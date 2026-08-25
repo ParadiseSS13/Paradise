@@ -23,3 +23,9 @@
 		/datum/ai_behavior/flock/resist,
 		/datum/ai_behavior/flock/find_conversion_target,
 	)
+
+/datum/ai_planning_subtree/flock_stare/select_behaviors(datum/ai_controller/controller, seconds_per_tick)
+	controller.queue_behavior(/datum/ai_behavior/flock/stare)
+
+/datum/ai_planning_subtree/flock_convert/select_behaviors(datum/ai_controller/controller, seconds_per_tick)
+	controller.queue_behavior(/datum/ai_behavior/flock/find_conversion_target)
