@@ -105,6 +105,10 @@
 	new /obj/structure/table/reinforced/cult(loc)
 	qdel(src)
 
+/obj/structure/table/try_flock_convert(datum/flock/flock, force)
+	new /obj/structure/table/reinforced/flock(loc)
+	qdel(src)
+
 /obj/structure/table/start_climb(mob/living/user)
 	. = ..()
 	item_placed(user)
@@ -811,7 +815,7 @@
 	desc = "A cold slab of stone engraved with indecipherable symbols. Studying them causes your head to pound."
 
 /obj/structure/table/reinforced/cult/no_metal/deconstruct(disassembled = TRUE, wrench_disassembly = 0)
-	visible_message("<span class = 'warning'>[src] suddenly crumbles to dust!<span/>")
+	visible_message(SPAN_WARNING("[src] suddenly crumbles to dust!"))
 	qdel(src)
 
 // MARK: Wheeled table
