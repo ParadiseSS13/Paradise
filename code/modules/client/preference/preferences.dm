@@ -143,6 +143,7 @@ GLOBAL_LIST_INIT(special_role_times, list(
 	var/viewrange = DEFAULT_CLIENT_VIEWSIZE
 	/// Map preferences for the first past the post system
 	var/list/map_vote_pref_json = list()
+	var/datum/ui_module/general_prefences/perf_ui
 
 /datum/preferences/New(client/C, datum/db_query/Q) // Process our query
 	parent = C
@@ -577,6 +578,11 @@ GLOBAL_LIST_INIT(special_role_times, list(
 			dat += "</table>"
 
 		if(TAB_TOGGLES)
+			perf_ui.ui_interact(user)
+
+
+
+			/*
 			dat += "<div align='center'><b>Preference Toggles:&nbsp;</b>"
 
 			dat += "<table align='center' width='100%'>"
@@ -616,6 +622,7 @@ GLOBAL_LIST_INIT(special_role_times, list(
 							dat += "<td style='width: 20%'><a href='byond://?_src_=prefs;preference=preference_toggles;toggle=[toggle.UID()];'>[(light & toggle.preftoggle_bitflag) ? SPAN_GOOD("Enabled") : SPAN_BAD("Disabled")]</a></td>"
 					dat += "</tr>"
 				dat += "<tr><td colspan=4><br></td></tr>"
+			*/
 
 
 	dat += "<hr><center>"
