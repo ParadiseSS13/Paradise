@@ -82,7 +82,7 @@
 
 #define isapc(A) (istype(A, /obj/machinery/power/apc))
 
-#define ismecha(A) (istype(A, /obj/mecha))
+#define ismecha(A) (istype(A, /obj/mecha)) || (istype(A, /obj/tgvehicle/sealed/mecha))
 
 #define isclowncar(A) (istype(A, /obj/tgvehicle/sealed/car/clowncar))
 
