@@ -1,0 +1,608 @@
+/obj/tgvehicle/sealed/mecha
+	name = "generic mecha"
+	icon = 'icons/mecha/mecha.dmi'
+	icon_state = "ripley"
+	layer = MOB_LAYER
+	anchored = TRUE
+	pass_flags = 0
+
+	/// Our primary occupant, we should only really have one anyway.
+	var/mob/living/pilot = null
+	enter_delay = 4 SECONDS
+
+	/// Did we get a bit too silly?
+	var/afrozen = FALSE
+	/// Are we able to walk through objects
+	var/phasing = FALSE
+
+	/// DMI containing greyscale emissive overlays, responsible for what parts of the mech glow in the dark
+	var/emissive_appearance_icon = 'icons/mecha/mecha_emissive.dmi'
+
+	max_integrity = 300
+	armor = list(MELEE = 20, BULLET = 10, LASER = 0, ENERGY = 0, BOMB = 0, RAD = 0, FIRE = 100, ACID = 75)
+	var/alist/facing_modifiers = alist(MECHA_FRONT_ARMOUR = 1.5, MECHA_SIDE_ARMOUR = 1, MECHA_BACK_ARMOUR = 0.5)
+	resistance_flags = FIRE_PROOF
+	cares_about_temperature = TRUE
+	/// Chance to reflect projectiles or reduce the effect of ex_act().
+	var/deflect_chance = 10
+
+	var/melee_cooldown = 1 SECONDS
+	/// Are we currently on punch cooldown?
+	var/mecha_melee_cooldown = FALSE
+	// Used for Melee Damage
+	force = 5
+
+	/// How long between each step
+	var/step_delay = 0.5 SECONDS
+	/// Are we currently strafing - NOTE: Strafing behavior is currently unable to be toggled by players for the sake of keeping this as a refactor, but does exist.
+	var/strafing = FALSE
+	/// Multiplier for `step_energy_drain` while strafing
+	var/strafing_power_mult = 2
+	/// Multiplier for `step_delay while` strafing
+	var/strafing_step_mult = 1.25
+
+	/// Multiplier applied to step_delay, for abilities/whatever that affects time between steps.
+	var/step_delay_mult = 1
+	/// Multiplier applied to step_energy_drain, for abilities/whatever that affects step power use.
+	var/step_power_mult = 1
+
+	/// Temperature in kelvin we can withstand before it starts melting.
+	var/max_temperature = 25000
+	/// Can take internal damage when under this percentage of max_integrity.
+	var/internal_damage_threshold = 50
+	/// Internal damage bitflags.
+	var/internal_damage = 0
+
+	var/state = MECHA_MAINT_OFF
+
+	/// Are we currently being repaired?
+	var/repairing = FALSE
+
+	headlight_power = 6
+	var/lights_power_ambient = LIGHTING_MINIMUM_POWER
+	var/lights_range_ambient = MINIMUM_USEFUL_LIGHT_RANGE
+
+	var/list/equipment = list()
+	var/obj/item/mecha_parts/mecha_equipment/selected
+	var/max_equip = 3
+
+	// You need at least one of these access types to use the mech.
+	req_one_access = list()
+
+	/// Cell this chassis spawns with on creation.
+	var/default_cell = /obj/item/stock_parts/cell/high/plus
+	var/obj/item/stock_parts/cell/cell
+	/// KJ of energy used on step.
+	var/step_energy_drain = 10
+	/// KJ of energy used on punch.
+	var/melee_energy_drain = 15
+
+	var/emp_proof = FALSE
+	var/emag_proof = FALSE
+
+	/// String of the DNA lock on the mech, if any.
+	var/dna
+
+	/// How long does our pilot sleep on destruction of the mecha?
+	var/destruction_sleep_duration = 2 SECONDS
+	/// Typepath created on destruction of the mecha, if any.
+	var/wreckage_type = null
+
+	var/list/log = list()
+
+	var/use_internal_tank = FALSE
+	var/internal_tank_valve = ONE_ATMOSPHERE
+	var/obj/machinery/atmospherics/portable/canister/internal_tank
+	var/datum/gas_mixture/cabin_air
+	var/obj/machinery/atmospherics/unary/portables_connector/connected_port = null
+
+	var/obj/item/radio/radio = null
+	var/list/trackers = list()
+
+	/// Voice kit we start with
+	var/default_voice_kit = /obj/item/mecha_modkit/voice
+	var/obj/item/mecha_modkit/voice/voice_kit
+
+	var/stepsound = 'sound/mecha/mechstep.ogg'
+	var/turnsound = 'sound/mecha/mechturn.ogg'
+
+	/// Have we already given the occupant the low power warning? so we dont repeat it
+	var/power_warned = FALSE
+
+	var/datum/effect_system/spark_spread/spark_system = new
+	var/datum/effect_system/smoke_spread/smoke_system = new
+
+	var/turf/crashing = null
+
+	hud_possible = list (DIAG_STAT_HUD, DIAG_BATT_HUD, DIAG_MECH_HUD, DIAG_TRACK_HUD)
+
+/obj/tgvehicle/sealed/mecha/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+	add_radio()
+	add_cabin()
+	add_airtank()
+	add_cell()
+
+	spark_system.set_up(2, 0, src)
+	spark_system.attach(src)
+	smoke_system.set_up(3, FALSE, src)
+	smoke_system.attach(src)
+
+	var/obj/item/mecha_modkit/voice/V = default_voice_kit
+	V.install(src)
+	qdel(V)
+
+	GLOB.poi_list |= src
+	GLOB.mechas_list += src
+
+	prepare_huds()
+	for(var/hud_key, hud in GLOB.huds)
+		var/datum/atom_hud/data/diagnostic/diag_hud = hud
+		if(!istype(diag_hud))
+			continue
+		diag_hud.add_to_hud(src)
+//	diag_hud_set_mechhealth()
+//	diag_hud_set_mechcell()
+//	diag_hud_set_mechstat()
+//	diag_hud_set_mechtracking()
+
+// MARK: General
+/obj/tgvehicle/sealed/mecha/examine(mob/user)
+	. = ..()
+	if(length(equipment))
+		. += "It's equipped with:"
+		for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
+			. += "[bicon(ME)] [ME]"
+
+/obj/tgvehicle/sealed/mecha/hear_talk(mob/M, list/message_pieces)
+	if(M == pilot && radio.broadcasting)
+		radio.talk_into(M, message_pieces)
+
+/obj/tgvehicle/sealed/mecha/MouseDrop_T(mob/living/M, mob/living/user)
+	if(afrozen)
+		to_chat(user, SPAN_WARNING("Do not enter Admin-Frozen mechs."))
+		return
+	if(user.incapacitated())
+		return
+	if(user != M)
+		return
+	if(length(occupants))
+		to_chat(M, SPAN_WARNING("[src] is already occupied!"))
+		return
+	if(!ishuman(M))
+		to_chat(M, SPAN_WARNING("Non-humanoid DNA detected!"))
+		return
+	if(dna)
+		if(!(M.dna.unique_enzymes == dna))
+			to_chat(M, SPAN_WARNING("[src] is locked!"))
+			return
+	if(!allowed(M))
+		to_chat(M, SPAN_WARNING("[src] is locked!"))
+		return
+	if(user.buckled)
+		to_chat(user, SPAN_WARNING("You are currently buckled and cannot move."))
+		return TRUE
+	if(user.has_buckled_mobs()) //mob attached to us
+		to_chat(user, SPAN_WARNING("You can't enter the exosuit with other creatures attached to you!"))
+		return TRUE
+	visible_message(SPAN_NOTICE("[user] starts to climb into [src]"))
+	. = ..()
+
+// Some checks are repeated as they can change between the time someone starts entering and when they actually enter
+/obj/tgvehicle/sealed/mecha/add_occupant(mob/M, control_flags)
+	if(obj_integrity <= 0) // For if the mech is destroyed as we enter.
+		to_chat(M, SPAN_WARNING("You cannot get in [src], it has been destroyed!"))
+	if(length(occupants))
+		to_chat(M, SPAN_DANGER("[occupants[1]] was faster! Try better next time, loser."))
+		return
+	if(M.buckled)
+		to_chat(M, SPAN_WARNING("You can't enter the exosuit while buckled."))
+		return
+	if(M.has_buckled_mobs())
+		to_chat(M, SPAN_WARNING("You can't enter the exosuit with other creatures attached to you!"))
+		return
+	. = ..()
+
+/obj/tgvehicle/sealed/mecha/after_add_occupant(mob/M)
+	playsound(src, 'sound/machines/windowdoor.ogg', 50, 1)
+	if(voice_kit && !internal_damage)
+//		SEND_SOUND(pilot, sound(voice_kit.enter_sound, volume = 50)) // TGVehicle has its own enter sound stuff, but since the voice kit contains other stuff no need to set it.
+	auto_assign_occupant_flags(M)
+	update_icon()
+
+/obj/tgvehicle/sealed/mecha/after_remove_occupant(mob/M)
+	pilot = null
+	update_icon()
+
+// MARK: Misc
+/obj/tgvehicle/sealed/mecha/proc/add_cell(obj/item/stock_parts/cell/C)
+	if(C && istype(C))
+		C.forceMove(src)
+		cell = C
+		return
+	cell = new default_cell(src)
+
+/obj/tgvehicle/sealed/mecha/proc/add_radio()
+	radio = new(src)
+	radio.name = "[src] radio"
+	radio.icon = icon
+	radio.icon_state = icon_state
+
+/obj/tgvehicle/sealed/mecha/proc/add_airtank()
+	internal_tank = new /obj/machinery/atmospherics/portable/canister/air(src)
+	return internal_tank
+
+/obj/tgvehicle/sealed/mecha/proc/add_cabin()
+	cabin_air = new
+	cabin_air.set_temperature(T20C)
+	cabin_air.volume = 200
+	cabin_air.set_oxygen(O2STANDARD * cabin_air.volume / (R_IDEAL_GAS_EQUATION * cabin_air.temperature()))
+	cabin_air.set_nitrogen(N2STANDARD * cabin_air.volume / (R_IDEAL_GAS_EQUATION * cabin_air.temperature()))
+	return cabin_air
+
+/obj/tgvehicle/sealed/mecha/update_icon_state()
+	. = ..()
+	if(!driver_amount())
+		dir = 2 // Open states only have a south facing sprite.
+		icon_state = initial(icon_state)
+		icon_state += "-open"
+	else
+		icon_state = initial(icon_state)
+
+/obj/tgvehicle/sealed/mecha/update_overlays()
+	. = ..()
+	underlays.Cut()
+	underlays += emissive_appearance(emissive_appearance_icon, "[icon_state]_lightmask")
+	overlays.Cut()
+	if(istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield) && !istype(cell, /obj/item/stock_parts/cell/infinite) && driver_amount())
+		overlays += mutable_appearance('icons/effects/effects.dmi', "at_shield2", MOB_LAYER + 0.01, alpha = 120)
+
+/obj/tgvehicle/sealed/mecha/auto_assign_occupant_flags(mob/M)
+	if(driver_amount() < max_drivers)
+		add_control_flags(M, FULL_MECHA_CONTROL)
+		pilot = M
+
+// MARK: Movement
+/obj/tgvehicle/sealed/mecha/relaymove(mob/living/user, direction)
+	if(!get_power())
+		return
+	if(get_power() < step_energy_drain * step_power_mult)
+		return
+	if(is_driver(user) && canmove && (!key_type || istype(inserted_key, key_type)))
+		vehicle_move(direction)
+	return TRUE
+
+/obj/tgvehicle/sealed/mecha/vehicle_move(direction, ignore_cooldown = FALSE)
+	if(!COOLDOWN_FINISHED(src, cooldown_vehicle_move) && !ignore_cooldown)
+		return FALSE
+	COOLDOWN_START(src, cooldown_vehicle_move, (step_delay * step_delay_mult))
+	if(!strafing)
+		if(dir != direction)
+			dir = direction
+			playsound(get_turf(src), turnsound, 100, TRUE)
+			return
+		var/did_step = step(src, direction)
+		if(did_step)
+			after_move()
+			return
+	else
+		var/old_dir = dir
+		var/did_step = step(src, direction)
+		dir = old_dir
+		if(did_step)
+			after_move()
+
+/obj/tgvehicle/sealed/mecha/after_move()
+	playsound(get_turf(src), stepsound, 100, TRUE)
+	use_power(step_energy_drain * step_power_mult)
+
+/obj/tgvehicle/sealed/mecha/Bump(atom/obstacle) // MIXTODO - Fix up this whole thing, only here for now so it pushes stuff.
+	if(throwing) //high velocity mechas in your face!
+		var/breakthrough = FALSE
+		if(istype(obstacle, /obj/structure/window))
+			qdel(obstacle)
+			breakthrough = TRUE
+
+		else if(istype(obstacle, /obj/structure/grille/))
+			var/obj/structure/grille/G = obstacle
+			G.obj_break()
+			breakthrough = TRUE
+
+		else if(istype(obstacle, /obj/structure/table))
+			var/obj/structure/table/T = obstacle
+			qdel(T)
+			breakthrough = TRUE
+
+		else if(istype(obstacle, /obj/structure/rack))
+			new /obj/item/rack_parts(obstacle.loc)
+			qdel(obstacle)
+			breakthrough = TRUE
+
+		else if(istype(obstacle, /obj/structure/reagent_dispensers/fueltank))
+			obstacle.ex_act(EXPLODE_DEVASTATE)
+
+		else if(isliving(obstacle))
+			var/mob/living/L = obstacle
+			var/hit_sound = list('sound/weapons/genhit1.ogg','sound/weapons/genhit2.ogg','sound/weapons/genhit3.ogg')
+			if(L.flags & GODMODE)
+				return
+			L.take_overall_damage(5,0) // For something that literally qdel's any type of window, 5 damage is a *tad* small.
+			if(L.buckled)
+				L.buckled = 0
+			L.Weaken(10 SECONDS)
+			L.apply_effect(STUTTER, 10 SECONDS)
+			playsound(src, pick(hit_sound), 50, FALSE, 0)
+			breakthrough = TRUE
+
+		else
+			if(throwing)
+				throwing.finalize(FALSE)
+			crashing = null
+
+		..()
+
+		if(breakthrough)
+			if(crashing)
+				spawn(1)
+					throw_at(crashing, 50, throw_speed)
+			else
+				spawn(1)
+					crashing = get_distant_turf(get_turf(src), dir, 3)//don't use get_dir(src, obstacle) or the mech will stop if he bumps into a one-direction window on his tile.
+					throw_at(crashing, 50, throw_speed)
+
+	else
+		if(..())
+			return
+		if(isobj(obstacle))
+			var/obj/O = obstacle
+			if(!O.anchored)
+				step(obstacle, dir)
+				vehicle_move(dir, TRUE)
+		else if(ismob(obstacle))
+			step(obstacle, dir)
+			vehicle_move(dir, TRUE)
+
+/obj/tgvehicle/sealed/mecha/proc/toggle_strafe()
+	if(!strafing)
+		step_delay_mult *= strafing_step_mult
+		step_power_mult *= strafing_power_mult
+		strafing = TRUE
+	else
+		step_delay_mult -= strafing_step_mult
+		step_power_mult -= strafing_power_mult
+		strafing = FALSE
+
+// MARK: Internal Damage
+/obj/tgvehicle/sealed/mecha/proc/try_internal_damage(list/possible_int_damage, ignore_threshold = FALSE)
+	if(!islist(possible_int_damage) || !length(possible_int_damage))
+		return
+	for(var/T in possible_int_damage)
+		if(internal_damage & T)
+			possible_int_damage -= T
+	if(prob(20))
+		if(ignore_threshold || obj_integrity * 100 / max_integrity < internal_damage_threshold)
+			var/int_dam_flag = safepick(possible_int_damage)
+			if(int_dam_flag)
+				set_internal_damage(int_dam_flag)
+	if(prob(5) && length(equipment))
+		if(ignore_threshold || obj_integrity * 100 / max_integrity < internal_damage_threshold)
+			var/obj/item/mecha_parts/mecha_equipment/ME = safepick(equipment)
+			if(ME)
+				qdel(ME) // Kinda crazy that this is a qdel rather then drop but not changing it for the sake of keeping behaviour.
+
+/obj/tgvehicle/sealed/mecha/proc/has_internal_damage(int_dam_flag = null)
+	return int_dam_flag ? internal_damage & int_dam_flag : internal_damage
+
+/obj/tgvehicle/sealed/mecha/proc/set_internal_damage(int_dam_flag)
+	internal_damage |= int_dam_flag
+	SEND_SOUND(pilot, sound('sound/machines/warning-buzzer.ogg'))
+//	diag_hud_set_mechstat()
+
+/// Removes inputed internal damage flag.
+/obj/tgvehicle/sealed/mecha/proc/remove_internal_damage(int_dam_flag)
+	internal_damage &= ~int_dam_flag
+/*
+	switch(int_dam_flag)
+		if(MECHA_INT_TEMP_CONTROL)
+		occupant_message(SPAN_NOTICE("Life support system reactivated."))
+		if(MECHA_INT_FIRE)
+			occupant_message(SPAN_NOTICE("Internal fire extinquished."))
+		if(MECHA_INT_TANK_BREACH)
+			occupant_message(SPAN_NOTICE("Damaged internal tank has been sealed."))
+	diag_hud_set_mechstat()
+*/
+
+/// Removes all internal damage.
+/obj/tgvehicle/sealed/mecha/proc/clear_internal_damage()
+	internal_damage = 0
+
+// MARK: Equipment & Melee
+/obj/tgvehicle/sealed/mecha/proc/click_action(atom/target, mob/user, params)
+	if(!pilot || pilot != user)
+		return
+	if(user.incapacitated() || !get_power())
+		return
+	if(phasing)
+		to_chat(user, SPAN_WARNING("Unable to interact with objects while phasing."))
+		return
+	if(state)
+		to_chat(user, SPAN_WARNING("Maintenance protocols in effect."))
+		return
+	if(src == target)
+		to_chat(user, SPAN_WARNING("You cannot punch yourself."))
+		return
+
+	var/dir_to_target = get_dir(src, target)
+	if(dir_to_target && !(dir_to_target & dir)) // Wrong direction
+		to_chat(user, SPAN_WARNING("You're facing the wrong way!"))
+		return
+
+	if(has_internal_damage(MECHA_INT_CONTROL_LOST))
+		target = safepick(view(3, target))
+		if(!target)
+			return
+
+	if(isliving(target) && selected?.harmful && HAS_TRAIT(pilot, TRAIT_PACIFISM))
+		to_chat(user, SPAN_WARNING("You don't want to harm other living beings!"))
+		return
+
+	if(selected?.is_ranged())
+		if(!target.Adjacent(src) || (target.Adjacent(src) && (pilot.a_intent == INTENT_HELP || pilot.a_intent == INTENT_GRAB)))
+			if(user.mind?.martial_art?.no_guns)
+				to_chat(pilot, SPAN_WARNING("[pilot.mind.martial_art.no_guns_message]"))
+				return
+			selected.action(target, params)
+			return
+
+		do_melee_attack(target)
+
+	else if(selected && selected.is_melee())
+		selected.action(target, params)
+	else
+		do_melee_attack(target)
+
+/obj/tgvehicle/sealed/mecha/proc/do_melee_attack(atom/target)
+	if(internal_damage & MECHA_INT_CONTROL_LOST)
+		target = safepick(oview(1, src))
+
+	if(mecha_melee_cooldown || !isatom(target) || !target.Adjacent(src))
+		return
+	if(!iswallturf(target) && !isliving(target) && !isobj(target))
+		return
+	target.mech_melee_attack(src)
+	mecha_melee_cooldown = TRUE
+	after_melee_attack(target)
+	addtimer(VARSET_CALLBACK(src, mecha_melee_cooldown, FALSE), melee_cooldown)
+
+/obj/tgvehicle/sealed/mecha/proc/after_melee_attack(atom/target)
+	use_power(melee_energy_drain)
+	return
+
+/obj/tgvehicle/sealed/mecha/mech_melee_attack(obj/mecha/M)
+	use_power(melee_energy_drain)
+	if(M.damtype == BRUTE || M.damtype == BURN)
+		add_attack_logs(M.occupant, src, "Mecha-attacked with [M] ([uppertext(M.occupant.a_intent)]) ([uppertext(M.damtype)])")
+		. = ..()
+
+/obj/tgvehicle/sealed/mecha/proc/range_action(atom/target)
+	return
+
+// MARK: Power
+/obj/tgvehicle/sealed/mecha/proc/get_power()
+	if(!cell)
+		return
+	return cell.charge
+
+/obj/tgvehicle/sealed/mecha/proc/has_power(amount)
+	return(get_power() >= amount)
+
+/obj/tgvehicle/sealed/mecha/proc/use_power(amount)
+	if(!cell)
+		return
+	if(amount > cell.charge)
+		amount = cell.charge
+	cell.charge -= amount
+	return amount
+
+// MARK: Interactions
+/obj/tgvehicle/sealed/mecha/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(state == MECHA_BATTERY_UNSCREW)
+		var/obj/item/stock_parts/cell/C = used
+		if(!istype(C))
+			return
+		if(!cell)
+			if(!user.drop_item())
+				return
+			add_cell(C)
+			to_chat(user, SPAN_NOTICE("You insert the cell into [src]."))
+		else
+			to_chat(user, SPAN_NOTICE("[src] already has a powercell!"))
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/card/id))
+		var/obj/item/card/id/card = used
+		var/list/maint_options = list("Toggle Maintenance Mode : [state ? "Enabled" : "Disabled"]")
+		var/choice = tgui_input_list(user, "Select an option", "Maintenance Panel", maint_options)
+		if(choice == "Toggle Maintenance Mode : Enabled" || choice == "Toggle Maintenance Mode : Disabled")
+			if(!state)
+				state = MECHA_MAINT_ON
+			else if(state == 1)
+				state = MECHA_MAINT_OFF
+		return ITEM_INTERACT_COMPLETE
+
+/obj/tgvehicle/sealed/mecha/wrench_act(mob/living/user, obj/item/I)
+	if(state != MECHA_MAINT_ON && state != MECHA_BOLTS_UP)
+		return
+	if(!I.use_tool(src, user, 0, volume = I.tool_volume))
+		return
+	. = TRUE
+	if(state == MECHA_MAINT_ON)
+		state = MECHA_BOLTS_UP
+		to_chat(user, SPAN_NOTICE("You undo the securing bolts."))
+	else if(state == MECHA_BOLTS_UP)
+		state = MECHA_MAINT_ON
+		to_chat(user, SPAN_NOTICE("You tighten the securing bolts."))
+
+/obj/tgvehicle/sealed/mecha/crowbar_act(mob/living/user, obj/item/I)
+	if(state != MECHA_BOLTS_UP && state != MECHA_OPEN_HATCH)
+		return
+	if(!I.use_tool(src, user, 0, volume = I.tool_volume))
+		return
+	. = TRUE
+	if(state == MECHA_BOLTS_UP)
+		state = MECHA_OPEN_HATCH
+		to_chat(user, SPAN_NOTICE("You open the hatch to the power unit"))
+	else if(state == MECHA_OPEN_HATCH)
+		state = MECHA_BOLTS_UP
+		to_chat(user, SPAN_NOTICE("You close the hatch to the power unit"))
+
+/obj/tgvehicle/sealed/mecha/screwdriver_act(mob/living/user, obj/item/I)
+	if(state != MECHA_OPEN_HATCH && state != MECHA_BATTERY_UNSCREW)
+		return
+	if(!I.use_tool(src, user, 0, volume = I.tool_volume))
+		return
+	. = TRUE
+	if(state == MECHA_OPEN_HATCH)
+		if(cell)
+			user.put_in_hands(cell)
+			cell = null
+			state = MECHA_BATTERY_UNSCREW
+			to_chat(user, SPAN_NOTICE("You unscrew and pry out the powercell."))
+		else
+			to_chat(user, SPAN_NOTICE("There is no powercell!"))
+	else if(state == MECHA_BATTERY_UNSCREW)
+		if(cell)
+			state = MECHA_OPEN_HATCH
+			to_chat(user, SPAN_NOTICE("You screw the cell in place."))
+		else
+			to_chat(user, SPAN_NOTICE("There is no powercell!"))
+
+/obj/tgvehicle/sealed/mecha/welder_act(mob/user, obj/item/I)
+	if(user.a_intent == INTENT_HARM)
+		return
+	. = TRUE
+	if(!I.tool_use_check(user, 0))
+		return
+	if((obj_integrity >= max_integrity) && !(internal_damage & MECHA_INT_TANK_BREACH))
+		to_chat(user, SPAN_NOTICE("[src] is at full integrity!"))
+		return
+	if(repairing)
+		to_chat(user, SPAN_NOTICE("[src] is currently being repaired!"))
+		return
+	if(!state)
+		to_chat(user, SPAN_WARNING("[src] can not be repaired without maintenance protocols active!"))
+		return
+	WELDER_ATTEMPT_REPAIR_MESSAGE
+	repairing = TRUE
+	if(I.use_tool(src, user, 15, volume = I.tool_volume))
+		if(internal_damage & MECHA_INT_TANK_BREACH)
+			remove_internal_damage(MECHA_INT_TANK_BREACH)
+			user.visible_message(SPAN_NOTICE("[user] repairs the damaged gas tank."), SPAN_NOTICE("You repair the damaged gas tank."))
+		else if(obj_integrity < max_integrity)
+			user.visible_message(SPAN_NOTICE("[user] repairs some damage to [name]."), SPAN_NOTICE("You repair some damage to [name]."))
+			obj_integrity += min(10, max_integrity - obj_integrity)
+		else
+			to_chat(user, SPAN_NOTICE("[src] is at full integrity!"))
+	repairing = FALSE
