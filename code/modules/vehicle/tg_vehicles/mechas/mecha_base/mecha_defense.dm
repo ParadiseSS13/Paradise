@@ -99,7 +99,7 @@
 		return TRUE
 
 /obj/tgvehicle/sealed/mecha/handle_basic_attack(mob/living/basic/attacker, list/modifiers)
-	log_message("Attacked by lifeform ([user])")
+	log_message("Attacked by lifeform ([attacker])")
 	if(!attacker.melee_damage_upper && !attacker.obj_damage)
 		attacker.custom_emote(EMOTE_VISIBLE, "[attacker.friendly_verb_continuous] [src].")
 		return FALSE
