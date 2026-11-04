@@ -310,11 +310,6 @@
 			G.obj_break()
 			breakthrough = TRUE
 
-		else if(istype(obstacle, /obj/structure/table))
-			var/obj/structure/table/T = obstacle
-			T.deconstruct(FALSE)
-			breakthrough = TRUE
-
 		else if(istype(obstacle, /obj/structure/reagent_dispensers/fueltank))
 			obstacle.ex_act(EXPLODE_DEVASTATE)
 
