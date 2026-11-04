@@ -296,8 +296,8 @@
 	playsound(get_turf(src), stepsound, 100, TRUE)
 	use_power(step_energy_drain * step_power_mult)
 
-/obj/tgvehicle/sealed/mecha/Bump(atom/obstacle) // MIXTODO - Fix up this whole thing, only here for now so it pushes stuff.
-	if(throwing) //high velocity mechas in your face!
+/obj/tgvehicle/sealed/mecha/Bump(atom/obstacle)
+	if(throwing) // Gulp
 		// Essentially, if we "breakthrough" an object while throwing we want the mecha to keep flying.
 		var/breakthrough = FALSE
 		if(istype(obstacle, /obj/structure/window))
@@ -318,7 +318,7 @@
 			var/hit_sound = list('sound/weapons/genhit1.ogg','sound/weapons/genhit2.ogg','sound/weapons/genhit3.ogg')
 			if(L.flags & GODMODE)
 				return
-			L.take_overall_damage(5,0) // For something that literally qdel's any type of window, 5 damage is a *tad* small.
+			L.take_overall_damage(5,0) // For something that use to qdel any type of window, 5 damage is a *tad* small.
 			if(L.buckled)
 				L.buckled = 0
 			L.Weaken(10 SECONDS)
