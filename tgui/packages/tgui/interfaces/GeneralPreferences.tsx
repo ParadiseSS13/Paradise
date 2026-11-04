@@ -9,7 +9,7 @@ import { useBackend } from '../backend';
 
 type Perf = {
   name: string;
-  category: number;
+  category: string;
   description: string;
 };
 
