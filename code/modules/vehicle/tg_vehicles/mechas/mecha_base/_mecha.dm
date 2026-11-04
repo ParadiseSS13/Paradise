@@ -112,8 +112,6 @@
 	var/datum/effect_system/spark_spread/spark_system = new
 	var/datum/effect_system/smoke_spread/smoke_system = new
 
-	var/turf/crashing = null
-
 	hud_possible = list (DIAG_STAT_HUD, DIAG_BATT_HUD, DIAG_MECH_HUD, DIAG_TRACK_HUD)
 
 /obj/tgvehicle/sealed/mecha/Initialize(mapload)
@@ -300,9 +298,11 @@
 
 /obj/tgvehicle/sealed/mecha/Bump(atom/obstacle) // MIXTODO - Fix up this whole thing, only here for now so it pushes stuff.
 	if(throwing) //high velocity mechas in your face!
+		// Essentially, if we "breakthrough" an object while throwing we want the mecha to keep flying.
 		var/breakthrough = FALSE
 		if(istype(obstacle, /obj/structure/window))
-			qdel(obstacle)
+			var/obj/structure/window/W = obstacle
+			W.deconstruct(FALSE)
 			breakthrough = TRUE
 
 		else if(istype(obstacle, /obj/structure/grille/))
@@ -312,12 +312,7 @@
 
 		else if(istype(obstacle, /obj/structure/table))
 			var/obj/structure/table/T = obstacle
-			qdel(T)
-			breakthrough = TRUE
-
-		else if(istype(obstacle, /obj/structure/rack))
-			new /obj/item/rack_parts(obstacle.loc)
-			qdel(obstacle)
+			T.deconstruct(FALSE)
 			breakthrough = TRUE
 
 		else if(istype(obstacle, /obj/structure/reagent_dispensers/fueltank))
@@ -336,21 +331,13 @@
 			playsound(src, pick(hit_sound), 50, FALSE, 0)
 			breakthrough = TRUE
 
-		else
-			if(throwing)
-				throwing.finalize(FALSE)
-			crashing = null
-
+		var/turf/simulated/targ_turf = throwing.target_turf // We grab the target turf before the parent call as it finalizes throwing and directly thrownthing it isnt a great idea.
 		..()
-
-		if(breakthrough)
-			if(crashing)
-				spawn(1)
-					throw_at(crashing, 50, throw_speed)
-			else
-				spawn(1)
-					crashing = get_distant_turf(get_turf(src), dir, 3)//don't use get_dir(src, obstacle) or the mech will stop if he bumps into a one-direction window on his tile.
-					throw_at(crashing, 50, throw_speed)
+		if(breakthrough && istype(targ_turf) && targ_turf != loc)
+			var/targ_distance = abs((get_dist(src, targ_turf) / 2))
+			var/targ_dir = get_dir(src, targ_turf)
+			var/turf/simulated/real_target = get_distant_turf(get_turf(src), targ_dir, targ_distance) // We just broke through something, lets not go as far.
+			throw_at(real_target, 50, throw_speed) // Real target is already calculated based on the distance to prevent being able to infinitely chain throw.
 
 	else
 		if(..())
@@ -370,8 +357,8 @@
 		step_power_mult *= strafing_power_mult
 		strafing = TRUE
 	else
-		step_delay_mult -= strafing_step_mult
-		step_power_mult -= strafing_power_mult
+		step_delay_mult /= strafing_step_mult
+		step_power_mult /= strafing_power_mult
 		strafing = FALSE
 
 // MARK: Internal Damage
