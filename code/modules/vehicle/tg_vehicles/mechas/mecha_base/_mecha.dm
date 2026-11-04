@@ -3,7 +3,9 @@
 	icon = 'icons/mecha/mecha.dmi'
 	icon_state = "ripley"
 	layer = MOB_LAYER
-	anchored = TRUE
+	move_resist = MOVE_FORCE_VERY_STRONG
+	move_force = MOVE_FORCE_VERY_STRONG
+	pull_force = MOVE_FORCE_VERY_STRONG // I uh, dont think this would even be really used but its here.
 	pass_flags = 0
 
 	/// Our primary occupant, we should only really have one anyway.
@@ -296,16 +298,19 @@
 	playsound(get_turf(src), stepsound, 100, TRUE)
 	use_power(step_energy_drain * step_power_mult)
 
+/obj/tgvehicle/sealed/mecha/air_push(direction, strength)
+	return // nuh uh
+
 /obj/tgvehicle/sealed/mecha/Bump(atom/obstacle)
 	if(throwing) // Gulp
 		// Essentially, if we "breakthrough" an object while throwing we want the mecha to keep flying.
 		var/breakthrough = FALSE
 		if(istype(obstacle, /obj/structure/window))
 			var/obj/structure/window/W = obstacle
-			W.deconstruct(FALSE)
-			breakthrough = TRUE
+			if(W.obj_integrity <= W.take_damage((move_force / 10))) // For non-combat mecha this is 299.9, 900 for combat.
+				breakthrough = TRUE
 
-		else if(istype(obstacle, /obj/structure/grille/))
+		else if(istype(obstacle, /obj/structure/grille))
 			var/obj/structure/grille/G = obstacle
 			G.obj_break()
 			breakthrough = TRUE
@@ -326,12 +331,12 @@
 			playsound(src, pick(hit_sound), 50, FALSE, 0)
 			breakthrough = TRUE
 
-		var/turf/simulated/targ_turf = throwing.target_turf // We grab the target turf before the parent call as it finalizes throwing and directly thrownthing it isnt a great idea.
+		var/turf/targ_turf = throwing.target_turf // We grab the target turf before the parent call as it finalizes throwing and directly thrownthing it isnt a great idea.
 		..()
 		if(breakthrough && istype(targ_turf) && targ_turf != loc)
 			var/targ_distance = abs((get_dist(src, targ_turf) / 2))
 			var/targ_dir = get_dir(src, targ_turf)
-			var/turf/simulated/real_target = get_distant_turf(get_turf(src), targ_dir, targ_distance) // We just broke through something, lets not go as far.
+			var/turf/real_target = get_distant_turf(get_turf(src), targ_dir, targ_distance) // We just broke through something, lets not go as far.
 			throw_at(real_target, 50, throw_speed) // Real target is already calculated based on the distance to prevent being able to infinitely chain throw.
 
 	else
