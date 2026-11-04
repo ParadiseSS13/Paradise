@@ -31,7 +31,7 @@
 				try_internal_damage(list(MECHA_INT_FIRE,MECHA_INT_TEMP_CONTROL,MECHA_INT_TANK_BREACH,MECHA_INT_CONTROL_LOST,MECHA_INT_SHORT_CIRCUIT))
 //		if((. >= 5 || prob(33)) && !(. == 1 && leg_overload_mode)) //If it takes 1 damage and leg_overload_mode is true, do not say TAKING DAMAGE! to the user several times a second.
 //			occupant_message(SPAN_USERDANGER("Taking damage!")) MIXTODO - Fix this
-//		log_message("Took [damage_amount] points of damage. Damage type: [damage_type]")
+		log_message("Hull Damage: [.] | [damage_type].", TRUE)
 
 /obj/tgvehicle/sealed/mecha/run_obj_armor(damage_amount, damage_type, damage_flag = 0, attack_dir)
 	. = ..()
@@ -59,7 +59,7 @@
 		booster_deflection_modifier *= facing_modifier
 	if(prob(deflect_chance * booster_deflection_modifier))
 		visible_message(SPAN_DANGER("[src]'s armour deflects the attack!"))
-//		log_message("Armor saved.")
+		log_message("Armor deflected [damage_amount] damage.", TRUE)
 		return FALSE
 	if(.)
 		. *= booster_damage_modifier
@@ -72,17 +72,15 @@
 		SPAN_NOTICE("[user] hits [name]. Nothing happens"),
 		SPAN_NOTICE("You hit [name] with no visible effect.")
 	)
-//	log_message("Attack by hand/paw. Attacker - [user].")
-
 
 /obj/tgvehicle/sealed/mecha/attack_alien(mob/living/user)
-//	log_message("Attack by alien. Attacker - [user].", TRUE)
+	log_message("Attacked by alien lifeform ([user]).")
 	add_attack_logs(user, OCCUPANT_LOGGING, "Alien attacked mech [src]")
 	playsound(src.loc, 'sound/weapons/slash.ogg', 100, TRUE)
 	attack_generic(user, 15, BRUTE, MELEE, 0)
 
 /obj/tgvehicle/sealed/mecha/attack_animal(mob/living/simple_animal/user)
-//	log_message("Attack by simple animal. Attacker - [user].")
+	log_message("Attacked by lifeform ([user])")
 	if(!user.melee_damage_upper && !user.obj_damage)
 		user.custom_emote(EMOTE_VISIBLE, "[user.friendly] [src].")
 		return FALSE
@@ -101,7 +99,7 @@
 		return TRUE
 
 /obj/tgvehicle/sealed/mecha/handle_basic_attack(mob/living/basic/attacker, list/modifiers)
-//	log_message("Attack by basic mob. Attacker - [attacker].")
+	log_message("Attacked by lifeform ([user])")
 	if(!attacker.melee_damage_upper && !attacker.obj_damage)
 		attacker.custom_emote(EMOTE_VISIBLE, "[attacker.friendly_verb_continuous] [src].")
 		return FALSE
@@ -127,25 +125,25 @@
 /obj/tgvehicle/sealed/mecha/attack_hulk(mob/living/carbon/human/user)
 	. = ..()
 	if(.)
-//		log_message("Attack by hulk. Attacker - [user].", 1)
+		log_message("Attacked by humanoid ([user])")
 		add_attack_logs(user, OCCUPANT_LOGGING, "Hulk punched mech [src]")
 
 /obj/tgvehicle/sealed/mecha/blob_act(obj/structure/blob/B)
-//	log_message("Attack by blob. Attacker - [B].")
+	log_message("Attacked by biological growth ([B])")
 	take_damage(30, BRUTE, MELEE, 0, get_dir(src, B))
 
 /obj/tgvehicle/sealed/mecha/attack_tk()
 	return
 
 /obj/tgvehicle/sealed/mecha/hitby(atom/movable/AM, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum) //wrapper
-//	log_message("Hit by [AM].")
+	log_message("Hit by [AM].")
 	if(isitem(AM))
 		var/obj/item/I = AM
 		add_attack_logs(locateUID(I.thrownby), OCCUPANT_LOGGING, "threw [AM] at mech [src]")
 	. = ..()
 
 /obj/tgvehicle/sealed/mecha/bullet_act(obj/projectile/Proj) //wrapper
-//	log_message("Hit by projectile. Type: [Proj.name]([Proj.flag]).")
+	log_message("Hit by [Proj.name] ([Proj.flag]).")
 	add_attack_logs(Proj.firer, OCCUPANT_LOGGING, "shot [Proj.name]([Proj.flag]) at mech [src]")
 	if(Proj.shield_buster && istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
 //		occupant_message(SPAN_USERDANGER("Shield breached!"))
@@ -153,10 +151,18 @@
 	..()
 
 /obj/tgvehicle/sealed/mecha/ex_act(severity, target)
-//	log_message("Affected by explosion of severity: [severity].")
+	var/log_severity = "error"
+	switch(severity)
+		if(EXPLODE_DEVASTATE)
+			log_severity = "devastating"
+		if(EXPLODE_HEAVY)
+			log_severity = "heavy"
+		if(EXPLODE_LIGHT)
+			log_severity = "light"
+	log_message("Affected by [log_severity] explosion.", TRUE)
 	if(prob(deflect_chance))
 		severity++
-//		log_message("Armor saved, changing severity to [severity]")
+		log_append_last("Armor partially absorbed shockwave.", TRUE)
 	..()
 	severity++
 	for(var/X in equipment)
@@ -220,13 +226,14 @@
 	if(get_power())
 		use_power((cell.charge/3)/(severity*2))
 		take_damage(30 / severity, BURN, ENERGY, 1)
-//	log_message("EMP detected", 1)
+	var/emp_message = stutter("Affected by electromagnetic pulse", 0, TRUE) // Fuck it, scramble it
+	log_message("[emp_message]", TRUE)
 	try_internal_damage(list(MECHA_INT_FIRE, MECHA_INT_TEMP_CONTROL, MECHA_INT_CONTROL_LOST, MECHA_INT_SHORT_CIRCUIT), 1)
 
 /obj/tgvehicle/sealed/mecha/temperature_expose(exposed_temperature, exposed_volume)
 	..()
 	if(exposed_temperature > max_temperature)
-//		log_message("Exposed to dangerous temperature.", 1)
+		log_message("Exposed to dangerous temperature: [exposed_temperature]", TRUE)
 		take_damage(5, BURN, 0, 1)
 		try_internal_damage(list(MECHA_INT_FIRE, MECHA_INT_TEMP_CONTROL))
 
