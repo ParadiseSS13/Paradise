@@ -130,9 +130,11 @@
 	smoke_system.set_up(3, FALSE, src)
 	smoke_system.attach(src)
 
-	var/obj/item/mecha_modkit/voice/V = default_voice_kit
+	var/obj/item/mecha_modkit/voice/V = new default_voice_kit(src)
 	V.install(src)
 	qdel(V)
+
+	START_PROCESSING(SSobj, src)
 
 	GLOB.poi_list |= src
 	GLOB.mechas_list += src
@@ -143,10 +145,10 @@
 		if(!istype(diag_hud))
 			continue
 		diag_hud.add_to_hud(src)
-//	diag_hud_set_mechhealth()
-//	diag_hud_set_mechcell()
-//	diag_hud_set_mechstat()
-//	diag_hud_set_mechtracking()
+	diag_hud_set_mechhealth()
+	diag_hud_set_mechcell()
+	diag_hud_set_mechstat()
+	diag_hud_set_mechtracking()
 
 // MARK: General
 /obj/tgvehicle/sealed/mecha/examine(mob/user)
@@ -264,11 +266,101 @@
 		add_control_flags(M, FULL_MECHA_CONTROL)
 		pilot = M
 
+// MARK: Processing
+
+/obj/tgvehicle/sealed/mecha/process()
+	process_internal_damage()
+	regulate_temp()
+	give_air()
+	update_huds()
+
+/obj/tgvehicle/sealed/mecha/proc/process_internal_damage()
+	if(!internal_damage)
+		return
+
+	if(has_internal_damage(MECHA_INT_FIRE))
+		if(!has_internal_damage(MECHA_INT_TEMP_CONTROL) && prob(5))
+			remove_internal_damage(MECHA_INT_FIRE)
+		if(internal_tank)
+			var/datum/gas_mixture/int_tank_air = internal_tank.return_obj_air()
+			if(int_tank_air.return_pressure() > internal_tank.maximum_pressure && !has_internal_damage(MECHA_INT_TANK_BREACH))
+				set_internal_damage(MECHA_INT_TANK_BREACH)
+
+			if(int_tank_air && int_tank_air.return_volume() > 0)
+				int_tank_air.set_temperature(min(6000 + T0C, cabin_air.temperature() + rand(10, 15)))
+
+			if(cabin_air && cabin_air.return_volume() > 0)
+				cabin_air.set_temperature(min(6000 + T0C, cabin_air.temperature() + rand(10, 15)))
+				if(cabin_air.temperature() > max_temperature / 2)
+					take_damage(4 / round(max_temperature / cabin_air.temperature(), 0.1), BURN, 0, 0)
+
+	if(has_internal_damage(MECHA_INT_TANK_BREACH)) //remove some air from internal tank
+		if(internal_tank)
+			var/datum/gas_mixture/int_tank_air = internal_tank.return_obj_air()
+			var/datum/gas_mixture/leaked_gas = int_tank_air.remove_ratio(0.10)
+			var/turf/T = get_turf(src)
+			if(T)
+				T.blind_release_air(leaked_gas)
+			else
+				qdel(leaked_gas)
+
+	if(has_internal_damage(MECHA_INT_SHORT_CIRCUIT))
+		if(get_charge())
+			spark_system.start()
+			cell.charge -= min(20,cell.charge)
+			cell.maxcharge -= min(20,cell.maxcharge)
+
+/obj/tgvehicle/sealed/mecha/proc/regulate_temp()
+	if(has_internal_damage(MECHA_INT_TEMP_CONTROL))
+		return
+
+	if(cabin_air && cabin_air.return_volume() > 0)
+		var/delta = cabin_air.temperature() - T20C
+		cabin_air.set_temperature(cabin_air.temperature() - max(-10, min(10, round(delta / 4, 0.1))))
+
+/obj/tgvehicle/sealed/mecha/proc/give_air() // code carried over for now because i fear touching gas code.
+	if(!internal_tank)
+		return
+
+	var/datum/gas_mixture/tank_air = internal_tank.return_obj_air()
+
+	var/release_pressure = internal_tank_valve
+	var/cabin_pressure = cabin_air.return_pressure()
+	var/pressure_delta = min(release_pressure - cabin_pressure, (tank_air.return_pressure() - cabin_pressure)/2)
+	var/transfer_moles = 0
+	if(pressure_delta > 0) //cabin pressure lower than release pressure
+		if(tank_air.temperature() > 0)
+			transfer_moles = pressure_delta*cabin_air.return_volume() / (cabin_air.temperature() * R_IDEAL_GAS_EQUATION)
+			var/datum/gas_mixture/removed = tank_air.remove(transfer_moles)
+			cabin_air.merge(removed)
+	else if(pressure_delta < 0) //cabin pressure higher than release pressure
+		var/datum/gas_mixture/active_tank_air = return_obj_air()
+		pressure_delta = cabin_pressure - release_pressure
+		if(active_tank_air)
+			pressure_delta = min(cabin_pressure - active_tank_air.return_pressure(), pressure_delta)
+		if(pressure_delta > 0) //if location pressure is lower than cabin pressure
+			transfer_moles = pressure_delta * cabin_air.return_volume() / (cabin_air.temperature() * R_IDEAL_GAS_EQUATION)
+			var/datum/gas_mixture/removed = cabin_air.remove(transfer_moles)
+			if(active_tank_air)
+				active_tank_air.merge(removed)
+			else
+				var/turf/T = get_turf(src)
+				if(T)
+					T.blind_release_air(removed)
+				else
+					qdel(removed)
+
+/obj/tgvehicle/sealed/mecha/proc/update_huds()
+	diag_hud_set_mechhealth()
+	diag_hud_set_mechcell()
+	diag_hud_set_mechstat()
+	diag_hud_set_mechtracking()
+
 // MARK: Movement
 /obj/tgvehicle/sealed/mecha/relaymove(mob/living/user, direction)
-	if(!get_power())
+	if(!get_charge())
 		return
-	if(get_power() < step_energy_drain * step_power_mult)
+	if(get_charge() < step_energy_drain * step_power_mult)
 		return
 	if(is_driver(user) && canmove && (!key_type || istype(inserted_key, key_type)))
 		vehicle_move(direction)
@@ -323,7 +415,7 @@
 			var/hit_sound = list('sound/weapons/genhit1.ogg','sound/weapons/genhit2.ogg','sound/weapons/genhit3.ogg')
 			if(L.flags & GODMODE)
 				return
-			L.take_overall_damage(5,0) // For something that use to qdel any type of window, 5 damage is a *tad* small.
+			L.take_overall_damage(5,0) // For something that used to qdel any type of window, 5 damage is a *tad* small.
 			if(L.buckled)
 				L.buckled = 0
 			L.Weaken(10 SECONDS)
@@ -385,7 +477,7 @@
 /obj/tgvehicle/sealed/mecha/proc/set_internal_damage(int_dam_flag)
 	internal_damage |= int_dam_flag
 	SEND_SOUND(pilot, sound('sound/machines/warning-buzzer.ogg'))
-//	diag_hud_set_mechstat()
+	diag_hud_set_mechstat()
 
 /// Removes inputed internal damage flag.
 /obj/tgvehicle/sealed/mecha/proc/remove_internal_damage(int_dam_flag)
@@ -409,7 +501,7 @@
 /obj/tgvehicle/sealed/mecha/proc/click_action(atom/target, mob/user, params)
 	if(!pilot || pilot != user)
 		return
-	if(user.incapacitated() || !get_power())
+	if(user.incapacitated() || !get_charge())
 		return
 	if(phasing)
 		to_chat(user, SPAN_WARNING("Unable to interact with objects while phasing."))
@@ -477,13 +569,13 @@
 	return
 
 // MARK: Power
-/obj/tgvehicle/sealed/mecha/proc/get_power()
+/obj/tgvehicle/sealed/mecha/proc/get_charge()
 	if(!cell)
 		return
 	return cell.charge
 
-/obj/tgvehicle/sealed/mecha/proc/has_power(amount)
-	return(get_power() >= amount)
+/obj/tgvehicle/sealed/mecha/proc/has_charge(amount)
+	return(get_charge() >= amount)
 
 /obj/tgvehicle/sealed/mecha/proc/use_power(amount)
 	if(!cell)
