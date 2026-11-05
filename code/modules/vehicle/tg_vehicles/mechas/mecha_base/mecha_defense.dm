@@ -31,7 +31,7 @@
 				try_internal_damage(list(MECHA_INT_FIRE,MECHA_INT_TEMP_CONTROL,MECHA_INT_TANK_BREACH,MECHA_INT_CONTROL_LOST,MECHA_INT_SHORT_CIRCUIT))
 //		if((. >= 5 || prob(33)) && !(. == 1 && leg_overload_mode)) //If it takes 1 damage and leg_overload_mode is true, do not say TAKING DAMAGE! to the user several times a second.
 //			occupant_message(SPAN_USERDANGER("Taking damage!")) MIXTODO - Fix this
-		log_message("Hull Damage: [.] | [damage_type].", TRUE)
+		log_message("Hull Damage: [.] | [damage_type]. | [dir2text(attack_dir)]", TRUE)
 
 /obj/tgvehicle/sealed/mecha/run_obj_armor(damage_amount, damage_type, damage_flag = 0, attack_dir)
 	. = ..()
@@ -145,9 +145,9 @@
 /obj/tgvehicle/sealed/mecha/bullet_act(obj/projectile/Proj) //wrapper
 	log_message("Hit by [Proj.name] ([Proj.flag]).")
 	add_attack_logs(Proj.firer, OCCUPANT_LOGGING, "shot [Proj.name]([Proj.flag]) at mech [src]")
-	if(Proj.shield_buster && istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
+//	if(Proj.shield_buster && istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
 //		occupant_message(SPAN_USERDANGER("Shield breached!"))
-		selected.on_unequip()
+//		selected.on_unequip()
 	..()
 
 /obj/tgvehicle/sealed/mecha/ex_act(severity, target)
@@ -223,7 +223,7 @@
 	if(istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
 //		occupant_message(SPAN_USERDANGER("Shield breached!"))
 		selected.on_unequip()
-	if(get_power())
+	if(get_charge())
 		use_power((cell.charge/3)/(severity*2))
 		take_damage(30 / severity, BURN, ENERGY, 1)
 	var/emp_message = stutter("Affected by electromagnetic pulse", 0, TRUE) // Fuck it, scramble it
