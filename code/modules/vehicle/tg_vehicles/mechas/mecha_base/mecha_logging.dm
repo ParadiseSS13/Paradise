@@ -24,3 +24,7 @@
 	if(message)
 		log_message(message)
 
+/obj/tgvehicle/sealed/mecha/proc/pilot_message(message)
+	if(!message || !pilot)
+		return
+	to_chat(pilot, message)

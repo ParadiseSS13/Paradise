@@ -7,7 +7,7 @@
 #define MECHA_MELEE 			(1<<0)
 #define MECHA_RANGED 			(1<<1)
 
-#define MECHAMOVE_RAND 			(1<<0)
+#define MECHAMOVE_RAND 			(1<<0) // MIXTODO - Remove these.
 #define MECHAMOVE_TURN 			(1<<1)
 #define MECHAMOVE_STEP 			(1<<2)
 

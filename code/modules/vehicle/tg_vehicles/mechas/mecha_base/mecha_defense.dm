@@ -17,7 +17,7 @@
 				damage_amount = 0
 				spark_system.start()
 			else
-				occupant_message(SPAN_USERDANGER("Shield breached!"))
+				pilot_message(SPAN_USERDANGER("Shield breached!"))
 				shield.on_unequip() */
 	. = ..()
 	if(. && obj_integrity > 0)
@@ -30,7 +30,7 @@
 			else
 				try_internal_damage(list(MECHA_INT_FIRE,MECHA_INT_TEMP_CONTROL,MECHA_INT_TANK_BREACH,MECHA_INT_CONTROL_LOST,MECHA_INT_SHORT_CIRCUIT))
 //		if((. >= 5 || prob(33)) && !(. == 1 && leg_overload_mode)) //If it takes 1 damage and leg_overload_mode is true, do not say TAKING DAMAGE! to the user several times a second.
-//			occupant_message(SPAN_USERDANGER("Taking damage!")) MIXTODO - Fix this
+//			pilot_message(SPAN_USERDANGER("Taking damage!")) MIXTODO - Fix this
 		log_message("Hull Damage: [.] | [damage_type]. | [dir2text(attack_dir)]", TRUE)
 
 /obj/tgvehicle/sealed/mecha/run_obj_armor(damage_amount, damage_type, damage_flag = 0, attack_dir)
@@ -146,7 +146,7 @@
 	log_message("Hit by [Proj.name] ([Proj.flag]).")
 	add_attack_logs(Proj.firer, OCCUPANT_LOGGING, "shot [Proj.name]([Proj.flag]) at mech [src]")
 //	if(Proj.shield_buster && istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
-//		occupant_message(SPAN_USERDANGER("Shield breached!"))
+//		pilot_message(SPAN_USERDANGER("Shield breached!"))
 //		selected.on_unequip()
 	..()
 
@@ -221,7 +221,7 @@
 	if(emp_proof)
 		return
 	if(istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
-//		occupant_message(SPAN_USERDANGER("Shield breached!"))
+//		pilot_message(SPAN_USERDANGER("Shield breached!"))
 		selected.on_unequip()
 	if(get_charge())
 		use_power((cell.charge/3)/(severity*2))

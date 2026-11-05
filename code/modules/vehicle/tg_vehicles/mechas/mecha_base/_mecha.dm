@@ -10,7 +10,7 @@
 
 	/// Our primary occupant, we should only really have one anyway.
 	var/mob/living/pilot = null
-	enter_delay = 4 SECONDS
+	enter_delay = 1 // MIXTODO - Value 1 for testing, change back to 4 SECONDS
 
 	/// Did we get a bit too silly?
 	var/afrozen = FALSE
@@ -485,11 +485,11 @@
 /*
 	switch(int_dam_flag)
 		if(MECHA_INT_TEMP_CONTROL)
-		occupant_message(SPAN_NOTICE("Life support system reactivated."))
+		pilot_message(SPAN_NOTICE("Life support system reactivated."))
 		if(MECHA_INT_FIRE)
-			occupant_message(SPAN_NOTICE("Internal fire extinquished."))
+			pilot_message(SPAN_NOTICE("Internal fire extinquished."))
 		if(MECHA_INT_TANK_BREACH)
-			occupant_message(SPAN_NOTICE("Damaged internal tank has been sealed."))
+			pilot_message(SPAN_NOTICE("Damaged internal tank has been sealed."))
 	diag_hud_set_mechstat()
 */
 
