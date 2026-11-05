@@ -6,6 +6,8 @@
 	new_log["time"] = curr_time
 	new_log["msg"] = message
 	new_log["crit"] = critical
+	log.len++
+	log[length(log)] = new_log
 
 /obj/tgvehicle/sealed/mecha/proc/log_append_last(message)
 	if(!length(log))
