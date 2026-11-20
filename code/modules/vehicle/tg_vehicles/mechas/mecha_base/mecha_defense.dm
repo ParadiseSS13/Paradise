@@ -1,4 +1,4 @@
-#define OCCUPANT_LOGGING pilot ? pilot : "empty mech"
+#define OCCUPANT_LOGGING driver_amount() ? occupants[1] : "empty mech" // This is horrible
 
 /obj/tgvehicle/sealed/mecha/proc/get_armour_facing(relative_dir)
 	switch(abs(relative_dir))
@@ -9,8 +9,8 @@
 	return facing_modifiers[MECHA_SIDE_ARMOUR] //always return non-0
 
 /obj/tgvehicle/sealed/mecha/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir)
-/*	for(var/obj/item/mecha_parts/mecha_equipment/pulse_shield/shield in equipment) MIXTODO - Move shield code to the shield itself.
-		if(selected == shield && !leg_overload_mode && !istype(cell, /obj/item/stock_parts/cell/infinite) && pilot)
+	for(var/obj/item/mecha_parts/mecha_equipment/pulse_shield/shield in equipment) // MIXTODO - Move shield code to shield itself.
+		if(selected == shield && !leg_overload_mode && !istype(cell, /obj/item/stock_parts/cell/infinite) && driver_amount())
 			var/required_power = shield.energy_drain * damage_amount
 			if(cell && cell.use(required_power))
 				log_message("Took [damage_amount] points of damage. Damage absorbed by [shield].")
@@ -18,7 +18,7 @@
 				spark_system.start()
 			else
 				pilot_message(SPAN_USERDANGER("Shield breached!"))
-				shield.on_unequip() */
+				shield.on_unequip()
 	. = ..()
 	if(. && obj_integrity > 0)
 		spark_system.start()
@@ -29,8 +29,8 @@
 				try_internal_damage(list(MECHA_INT_TEMP_CONTROL,MECHA_INT_TANK_BREACH,MECHA_INT_CONTROL_LOST))
 			else
 				try_internal_damage(list(MECHA_INT_FIRE,MECHA_INT_TEMP_CONTROL,MECHA_INT_TANK_BREACH,MECHA_INT_CONTROL_LOST,MECHA_INT_SHORT_CIRCUIT))
-//		if((. >= 5 || prob(33)) && !(. == 1 && leg_overload_mode)) //If it takes 1 damage and leg_overload_mode is true, do not say TAKING DAMAGE! to the user several times a second.
-//			pilot_message(SPAN_USERDANGER("Taking damage!")) MIXTODO - Fix this
+		if((. >= 5 || prob(33)) && !(. == 1 && step_delay <= initial(step_delay)))
+			pilot_message(SPAN_USERDANGER("Taking damage!"))
 		log_message("Hull Damage: [.] | [damage_type]. | [dir2text(attack_dir)]", TRUE)
 
 /obj/tgvehicle/sealed/mecha/run_obj_armor(damage_amount, damage_type, damage_flag = 0, attack_dir)
@@ -145,9 +145,9 @@
 /obj/tgvehicle/sealed/mecha/bullet_act(obj/projectile/Proj) //wrapper
 	log_message("Hit by [Proj.name] ([Proj.flag]).")
 	add_attack_logs(Proj.firer, OCCUPANT_LOGGING, "shot [Proj.name]([Proj.flag]) at mech [src]")
-//	if(Proj.shield_buster && istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
-//		pilot_message(SPAN_USERDANGER("Shield breached!"))
-//		selected.on_unequip()
+	if(Proj.shield_buster && istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
+		pilot_message(SPAN_USERDANGER("Shield breached!"))
+		selected.on_unequip()
 	..()
 
 /obj/tgvehicle/sealed/mecha/ex_act(severity, target)
@@ -171,28 +171,24 @@
 	for(var/Y in trackers)
 		var/obj/item/mecha_parts/mecha_tracking/MT = Y
 		MT.ex_act(severity)
-	if(pilot)
-		pilot.ex_act(severity)
+	var/list/people_having_a_bad_day = return_occupants()
+	for(var/mob/living/L in people_having_a_bad_day)
+		L.ex_act(severity)
 
 /obj/tgvehicle/sealed/mecha/handle_atom_del(atom/A)
-	if(A == pilot)
-		pilot = null
-		update_icon_state()
+	update_icon_state()
 	if(A in trackers)
 		trackers -= A
 
 /obj/tgvehicle/sealed/mecha/Destroy()
-	STOP_PROCESSING(SSobj, src)
-	if(pilot)
-		pilot.SetSleeping(destruction_sleep_duration)
-	mob_exit(pilot)
-	for(var/mob/M in src) //Let's just be ultra sure
+	var/list/eepers = return_occupants()
+	for(var/mob/M in eepers)
 		if(is_ai(M))
-			var/mob/living/silicon/ai/AI = M //AIs are loaded into the mech computer itself. When the mech dies, so does the AI. They can be recovered with an AI card from the wreck.
+			var/mob/living/silicon/ai/AI = M // AIs are intergrated directly into the mecha, so they get dragged with it.
 			AI.gib() //No wreck, no AI to recover
 		else
-			M.forceMove(loc)
-	pilot = null
+			M.SetSleeping(destruction_sleep_duration)
+			mob_exit(M)
 	selected = null
 	for(var/obj/item/mecha_parts/mecha_equipment/E in equipment)
 		E.detach(loc)
@@ -213,15 +209,15 @@
 	QDEL_NULL(smoke_system)
 	QDEL_LIST_CONTENTS(trackers)
 	remove_from_all_data_huds()
-	GLOB.mechas_list -= src //global mech list
-	return ..()
+	GLOB.mechas_list -= src
+	. = ..()
 
 //TODO
 /obj/tgvehicle/sealed/mecha/emp_act(severity)
 	if(emp_proof)
 		return
 	if(istype(selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
-//		pilot_message(SPAN_USERDANGER("Shield breached!"))
+		pilot_message(SPAN_USERDANGER("Shield breached!"))
 		selected.on_unequip()
 	if(get_charge())
 		use_power((cell.charge/3)/(severity*2))

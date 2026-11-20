@@ -25,6 +25,8 @@
 		log_message(message)
 
 /obj/tgvehicle/sealed/mecha/proc/pilot_message(message)
-	if(!message || !pilot)
+	if(!message || !driver_amount())
 		return
+	var/list/temp_drivers = return_drivers()
+	for(var/mob/living/pilot in temp_drivers)
 	to_chat(pilot, message)

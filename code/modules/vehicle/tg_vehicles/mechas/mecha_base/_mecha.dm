@@ -5,11 +5,9 @@
 	layer = MOB_LAYER
 	move_resist = MOVE_FORCE_VERY_STRONG
 	move_force = MOVE_FORCE_VERY_STRONG
-	pull_force = MOVE_FORCE_VERY_STRONG // I uh, dont think this would even be really used but its here.
 	pass_flags = 0
 
-	/// Our primary occupant, we should only really have one anyway.
-	var/mob/living/pilot = null
+	dump_ais = FALSE // AIs controlling mecha get trapped and die if mecha is destroyed.
 	enter_delay = 1 // MIXTODO - Value 1 for testing, change back to 4 SECONDS
 
 	/// Did we get a bit too silly?
@@ -159,7 +157,7 @@
 			. += "[bicon(ME)] [ME]"
 
 /obj/tgvehicle/sealed/mecha/hear_talk(mob/M, list/message_pieces)
-	if(M == pilot && radio.broadcasting)
+	if(M in return_drivers() && radio.broadcasting)
 		radio.talk_into(M, message_pieces)
 
 /obj/tgvehicle/sealed/mecha/MouseDrop_T(mob/living/M, mob/living/user)
@@ -176,17 +174,16 @@
 	if(!ishuman(M))
 		to_chat(M, SPAN_WARNING("Non-humanoid DNA detected!"))
 		return
-	if(dna)
-		if(!(M.dna.unique_enzymes == dna))
-			to_chat(M, SPAN_WARNING("[src] is locked!"))
-			return
+	if(dna && M.dna.unique_enzymes != dna)
+		to_chat(M, SPAN_WARNING("[src] is locked!"))
+		return
 	if(!allowed(M))
 		to_chat(M, SPAN_WARNING("[src] is locked!"))
 		return
 	if(user.buckled)
 		to_chat(user, SPAN_WARNING("You are currently buckled and cannot move."))
 		return TRUE
-	if(user.has_buckled_mobs()) //mob attached to us
+	if(user.has_buckled_mobs())
 		to_chat(user, SPAN_WARNING("You can't enter the exosuit with other creatures attached to you!"))
 		return TRUE
 	visible_message(SPAN_NOTICE("[user] starts to climb into [src]"))
@@ -196,8 +193,8 @@
 /obj/tgvehicle/sealed/mecha/add_occupant(mob/M, control_flags)
 	if(obj_integrity <= 0) // For if the mech is destroyed as we enter.
 		to_chat(M, SPAN_WARNING("You cannot get in [src], it has been destroyed!"))
-	if(length(occupants))
-		to_chat(M, SPAN_DANGER("[occupants[1]] was faster! Try better next time, loser."))
+	if(driver_amount())
+		to_chat(M, SPAN_DANGER("someone else was faster! Try better next time!"))
 		return
 	if(M.buckled)
 		to_chat(M, SPAN_WARNING("You can't enter the exosuit while buckled."))
@@ -209,13 +206,10 @@
 
 /obj/tgvehicle/sealed/mecha/after_add_occupant(mob/M)
 	playsound(src, 'sound/machines/windowdoor.ogg', 50, 1)
-	if(voice_kit && !internal_damage)
-//		SEND_SOUND(pilot, sound(voice_kit.enter_sound, volume = 50)) // TGVehicle has its own enter sound stuff, but since the voice kit contains other stuff no need to set it.
 	auto_assign_occupant_flags(M)
 	update_icon()
 
 /obj/tgvehicle/sealed/mecha/after_remove_occupant(mob/M)
-	pilot = null
 	update_icon()
 
 // MARK: Misc
@@ -264,7 +258,6 @@
 /obj/tgvehicle/sealed/mecha/auto_assign_occupant_flags(mob/M)
 	if(driver_amount() < max_drivers)
 		add_control_flags(M, FULL_MECHA_CONTROL)
-		pilot = M
 
 // MARK: Processing
 
@@ -476,13 +469,13 @@
 
 /obj/tgvehicle/sealed/mecha/proc/set_internal_damage(int_dam_flag)
 	internal_damage |= int_dam_flag
-	SEND_SOUND(pilot, sound('sound/machines/warning-buzzer.ogg'))
+	var/list/temp_drivers = return_drivers()
+	SEND_SOUND(temp_drivers[1], sound('sound/machines/warning-buzzer.ogg'))
 	diag_hud_set_mechstat()
 
 /// Removes inputed internal damage flag.
 /obj/tgvehicle/sealed/mecha/proc/remove_internal_damage(int_dam_flag)
 	internal_damage &= ~int_dam_flag
-/*
 	switch(int_dam_flag)
 		if(MECHA_INT_TEMP_CONTROL)
 		pilot_message(SPAN_NOTICE("Life support system reactivated."))
@@ -491,7 +484,6 @@
 		if(MECHA_INT_TANK_BREACH)
 			pilot_message(SPAN_NOTICE("Damaged internal tank has been sealed."))
 	diag_hud_set_mechstat()
-*/
 
 /// Removes all internal damage.
 /obj/tgvehicle/sealed/mecha/proc/clear_internal_damage()
@@ -499,7 +491,7 @@
 
 // MARK: Equipment & Melee
 /obj/tgvehicle/sealed/mecha/proc/click_action(atom/target, mob/user, params)
-	if(!pilot || pilot != user)
+	if(!driver_amount || !is_driver(user))
 		return
 	if(user.incapacitated() || !get_charge())
 		return
@@ -523,14 +515,14 @@
 		if(!target)
 			return
 
-	if(isliving(target) && selected?.harmful && HAS_TRAIT(pilot, TRAIT_PACIFISM))
+	if(isliving(target) && selected?.harmful && HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, SPAN_WARNING("You don't want to harm other living beings!"))
 		return
 
 	if(selected?.is_ranged())
-		if(!target.Adjacent(src) || (target.Adjacent(src) && (pilot.a_intent == INTENT_HELP || pilot.a_intent == INTENT_GRAB)))
+		if(!target.Adjacent(src) || (target.Adjacent(src) && (user.a_intent == INTENT_HELP || user.a_intent == INTENT_GRAB)))
 			if(user.mind?.martial_art?.no_guns)
-				to_chat(pilot, SPAN_WARNING("[pilot.mind.martial_art.no_guns_message]"))
+				to_chat(user, SPAN_WARNING("[user.mind.martial_art.no_guns_message]"))
 				return
 			selected.action(target, params)
 			return
