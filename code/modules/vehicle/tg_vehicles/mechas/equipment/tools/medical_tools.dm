@@ -38,7 +38,7 @@
 	equip_cooldown = 20
 	var/mob/living/carbon/patient = null
 	var/inject_amount = 10
-	salvageable = 0
+	salvageable = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/AllowDrop()
 	return FALSE
