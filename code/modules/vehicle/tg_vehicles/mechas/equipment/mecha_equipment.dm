@@ -1,6 +1,3 @@
-//DO NOT ADD MECHA PARTS TO THE GAME WITH THE DEFAULT "SPRITE ME" SPRITE!
-//I'm annoyed I even have to tell you this! SPRITE FIRST, then commit.
-
 /obj/item/mecha_parts/mecha_equipment
 	name = "mecha equipment"
 	icon = 'icons/mecha/mecha_equipment.dmi'
@@ -20,7 +17,6 @@
 	/// If true, pacifists cannot use this equipment.
 	var/harmful = FALSE
 
-
 /obj/item/mecha_parts/mecha_equipment/proc/update_chassis_page()
 	if(chassis)
 		send_byjax(chassis.occupant,"exosuit.browser","eq_list",chassis.get_equipment_list())
@@ -38,7 +34,6 @@
 		SEND_SOUND(chassis.occupant, sound(get_destroy_sound(), volume = 50))
 		detach(chassis)
 	return ..()
-
 
 /obj/item/mecha_parts/mecha_equipment/proc/get_destroy_sound()
 	return chassis.critdestrsound
@@ -159,7 +154,6 @@
 		return TRUE
 	if(href_list["detach"])
 		detach()
-
 
 /obj/item/mecha_parts/mecha_equipment/proc/set_ready_state(state)
 	equip_ready = state
