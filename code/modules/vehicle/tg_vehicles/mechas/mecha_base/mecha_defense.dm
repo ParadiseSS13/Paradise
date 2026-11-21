@@ -10,7 +10,7 @@
 
 /obj/tgvehicle/sealed/mecha/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir)
 	for(var/obj/item/mecha_parts/mecha_equipment/pulse_shield/shield in equipment) // MIXTODO - Move shield code to shield itself.
-		if(selected == shield && !leg_overload_mode && !istype(cell, /obj/item/stock_parts/cell/infinite) && driver_amount())
+		if(selected == shield && !istype(cell, /obj/item/stock_parts/cell/infinite) && driver_amount())
 			var/required_power = shield.energy_drain * damage_amount
 			if(cell && cell.use(required_power))
 				log_message("Took [damage_amount] points of damage. Damage absorbed by [shield].")
@@ -182,7 +182,7 @@
 
 /obj/tgvehicle/sealed/mecha/Destroy()
 	var/list/eepers = return_occupants()
-	for(var/mob/M in eepers)
+	for(var/mob/living/M in eepers)
 		if(is_ai(M))
 			var/mob/living/silicon/ai/AI = M // AIs are intergrated directly into the mecha, so they get dragged with it.
 			AI.gib() //No wreck, no AI to recover
