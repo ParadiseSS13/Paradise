@@ -4,7 +4,7 @@
 	icon_state = "ripley"
 	layer = MOB_LAYER
 	move_resist = MOVE_FORCE_VERY_STRONG
-	move_force = MOVE_FORCE_VERY_STRONG
+	move_force = MOVE_FORCE_VERY_STRONG // This is additionally used inplace of throw force, though modified for specific cases.
 	pass_flags = 0
 
 	dump_ais = FALSE // AIs controlling mecha get trapped and die if mecha is destroyed.
@@ -384,7 +384,7 @@
 	use_power(step_energy_drain * step_power_mult)
 
 /obj/tgvehicle/sealed/mecha/air_push(direction, strength)
-	return // nuh uh
+	return // We're technically unanchored but we're also a wall of metal so nuh uh.
 
 /obj/tgvehicle/sealed/mecha/Bump(atom/obstacle)
 	if(throwing) // Gulp
@@ -392,7 +392,7 @@
 		var/breakthrough = FALSE
 		if(istype(obstacle, /obj/structure/window))
 			var/obj/structure/window/W = obstacle
-			if(W.obj_integrity <= W.take_damage((move_force / 10))) // For non-combat mecha this is 299.9, 900 for combat.
+			if(W.obj_integrity <= W.take_damage((move_force / 10))) // ~300/900 for normal and combat mechs respectively
 				breakthrough = TRUE
 
 		else if(istype(obstacle, /obj/structure/grille))
@@ -408,15 +408,16 @@
 			var/hit_sound = list('sound/weapons/genhit1.ogg','sound/weapons/genhit2.ogg','sound/weapons/genhit3.ogg')
 			if(L.flags & GODMODE)
 				return
-			L.take_overall_damage(5,0) // For something that used to qdel any type of window, 5 damage is a *tad* small.
+			var/temp_damage = (move_force / 150) // ~20/60 for normal and combat mechs respectively.
+			L.take_overall_damage(temp_damage, 0) // For something that used to qdel any type of window, 5 damage is a *tad* small.
 			if(L.buckled)
 				L.buckled = 0
-			L.Weaken(10 SECONDS)
+			L.Weaken(5 SECONDS)
 			L.apply_effect(STUTTER, 10 SECONDS)
 			playsound(src, pick(hit_sound), 50, FALSE, 0)
 			breakthrough = TRUE
 
-		var/turf/targ_turf = throwing.target_turf // We grab the target turf before the parent call as it finalizes throwing and directly thrownthing it isnt a great idea.
+		var/turf/targ_turf = throwing.target_turf // We grab the target turf before the parent call as it finalizes throwing and directly editing thrownthing is probably not a great idea.
 		..()
 		if(breakthrough && istype(targ_turf) && targ_turf != loc)
 			var/targ_distance = abs((get_dist(src, targ_turf) / 2))
@@ -478,7 +479,7 @@
 	internal_damage &= ~int_dam_flag
 	switch(int_dam_flag)
 		if(MECHA_INT_TEMP_CONTROL)
-		pilot_message(SPAN_NOTICE("Life support system reactivated."))
+			pilot_message(SPAN_NOTICE("Life support system reactivated."))
 		if(MECHA_INT_FIRE)
 			pilot_message(SPAN_NOTICE("Internal fire extinquished."))
 		if(MECHA_INT_TANK_BREACH)
@@ -487,11 +488,12 @@
 
 /// Removes all internal damage.
 /obj/tgvehicle/sealed/mecha/proc/clear_internal_damage()
+	pilot_message(SPAN_NOTICE("All systems repaired."))
 	internal_damage = 0
 
 // MARK: Equipment & Melee
 /obj/tgvehicle/sealed/mecha/proc/click_action(atom/target, mob/user, params)
-	if(!driver_amount || !is_driver(user))
+	if(!driver_amount() || !is_driver(user))
 		return
 	if(user.incapacitated() || !get_charge())
 		return
@@ -552,7 +554,6 @@
 	return
 
 /obj/tgvehicle/sealed/mecha/mech_melee_attack(obj/mecha/M)
-	use_power(melee_energy_drain)
 	if(M.damtype == BRUTE || M.damtype == BURN)
 		add_attack_logs(M.occupant, src, "Mecha-attacked with [M] ([uppertext(M.occupant.a_intent)]) ([uppertext(M.damtype)])")
 		. = ..()
