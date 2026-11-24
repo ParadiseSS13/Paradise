@@ -259,6 +259,14 @@
 	if(driver_amount() < max_drivers)
 		add_control_flags(M, FULL_MECHA_CONTROL)
 
+/// Gets provided sound from installed voice kit or returns a default sound.
+/obj/tgvehicle/sealed/mecha/proc/get_sound(sound_to_get)
+	var/default_sound = 'sound/mecha/lowpower.ogg'
+	if(!voice_kit || !sound_to_get)
+		return default_sound
+	if(voice_kit.sound_to_get)
+		return voice_kit.sound_to_get
+
 // MARK: Processing
 
 /obj/tgvehicle/sealed/mecha/process()
@@ -580,10 +588,8 @@
 
 // MARK: Interactions
 /obj/tgvehicle/sealed/mecha/item_interaction(mob/living/user, obj/item/used, list/modifiers)
-	if(state == MECHA_BATTERY_UNSCREW)
+	if(state == MECHA_BATTERY_UNSCREW && istype(used, /obj/item/stock_parts/cell))
 		var/obj/item/stock_parts/cell/C = used
-		if(!istype(C))
-			return
 		if(!cell)
 			if(!user.drop_item())
 				return
@@ -591,6 +597,23 @@
 			to_chat(user, SPAN_NOTICE("You insert the cell into [src]."))
 		else
 			to_chat(user, SPAN_NOTICE("[src] already has a powercell!"))
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/mecha_parts/mecha_equipment))
+		var/obj/item/mecha_parts/mecha_equipment/ME = used
+		if(!ME.can_attach(src))
+			to_chat(user, SPAN_WARNING("You were unable to attach [ME] to [src]!"))
+			return
+		if(!user.drop_item())
+			to_chat(user, SPAN_WARNING("[ME] is stuck to your hand!"))
+			return
+
+		ME.attach(src)
+		user.visible_message(
+			SPAN_NOTICE("[user] attaches [ME] to [src]."),
+			SPAN_NOTICE("You attach [ME] to [src].")
+		)
+		add_fingerprint(user)
 		return ITEM_INTERACT_COMPLETE
 
 	if(istype(used, /obj/item/card/id))
