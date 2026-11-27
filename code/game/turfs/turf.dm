@@ -215,8 +215,6 @@ GLOBAL_LIST_EMPTY(station_turfs)
 		our_rpd.delete_all_pipes(user, src)
 
 /turf/bullet_act(obj/projectile/Proj)
-	if(istype(Proj, /obj/projectile/bullet/gyro))
-		explosion(src, -1, 0, 2, cause = "[Proj.type] fired by [key_name(Proj.firer)] (hit turf)")
 	..()
 	return FALSE
 
@@ -724,6 +722,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /datum/milla_safe/initialize_turf/on_run(turf/T)
 	if(!isnull(T))
 		set_tile_atmos(T, atmos_mode = T.atmos_mode, environment_id = SSmapping.environments[T.atmos_environment], innate_heat_capacity = T.heat_capacity, temperature = T.temperature)
+		// This writes straight to MILLA, so anything fetched from it before now may be out of date.
+		SSair.watched_tiles = null
 
 /// Do not call this directly. Use get_readonly_air or implement /datum/milla_safe.
 /turf/proc/private_unsafe_get_air()
