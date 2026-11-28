@@ -213,6 +213,26 @@
 	display_name = "Checkered Suit"
 	path = /obj/item/clothing/under/suit/checkered
 
+/datum/gear/uniform/suit/waiter
+	display_name = "Waiter's outfit"
+	path = /obj/item/clothing/under/misc/waiter
+
+/datum/gear/uniform/suit/dress_shirt
+	display_name = "Dress shirt"
+	path = /obj/item/clothing/under/suit/dress_shirt
+
+/datum/gear/uniform/suit/victsuit
+	display_name = "Victorian suit, black"
+	path = /obj/item/clothing/under/suit/victsuit
+
+/datum/gear/uniform/suit/victsuit_redblk
+	display_name = "Victorian suit, red and black"
+	path = /obj/item/clothing/under/suit/victsuit/redblk
+
+/datum/gear/uniform/suit/victsuit_red
+	display_name = "Victorian suit, red"
+	path = /obj/item/clothing/under/suit/victsuit/red
+
 /datum/gear/uniform/skirt
 	main_typepath = /datum/gear/uniform/skirt
 
@@ -231,6 +251,18 @@
 /datum/gear/uniform/skirt/black
 	display_name = "Skirt, black"
 	path = /obj/item/clothing/under/dress/blackskirt
+
+/datum/gear/uniform/skirt/striped
+	display_name = "Dress, striped"
+	path = /obj/item/clothing/under/dress/stripeddress
+
+/datum/gear/uniform/skirt/sailor
+	display_name = "Dress, sailor"
+	path = /obj/item/clothing/under/dress/sailordress
+
+/datum/gear/uniform/skirt/schoolgirl
+	display_name = "Uniform, schoolgirl"
+	path = /obj/item/clothing/under/dress/schoolgirl
 
 /datum/gear/uniform/skirt/black_tango
 	display_name = "black tango dress"
@@ -694,6 +726,10 @@
 	display_name = "Pants, cargo"
 	path = /obj/item/clothing/under/pants/cargo
 
+/datum/gear/uniform/suit/overalls
+	display_name = "Overalls, laborer's"
+	path = /obj/item/clothing/under/misc/overalls
+
 /datum/gear/uniform/suit/tacticool
 	display_name = "Tacticool turtleneck"
 	description = "A sleek black turtleneck paired with some khakis (WARNING DOES NOT HAVE SUIT SENSORS)"
@@ -728,6 +764,10 @@
 	display_name = "Orange Hawaiian T-Shirt"
 	description = "A nice t-shirt to remind about warm beaches. This one is orange."
 	path = /obj/item/clothing/under/misc/orangehawaiianshirt
+
+/datum/gear/uniform/suit/cuban
+	display_name = "Rhumba outfit"
+	path = /obj/item/clothing/under/costume/cuban_suit
 
 /datum/gear/uniform/suit/baseball
 	display_name = "Baseball Uniform, Generic"
