@@ -9,12 +9,14 @@ import { useBackend } from '../backend';
 
 type Perf = {
   name: string;
-  category: string;
   description: string;
 };
 
 type Perfs = {
-  perfs: Perf[];
+  perfsGeneral: Perf[];
+  perfsLiving: Perf[];
+  perfsGhost: Perf[];
+  perfsAdmin: Perf[];
 };
 
 export const GeneralPreferences = (properties) => {

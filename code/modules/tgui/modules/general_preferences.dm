@@ -26,6 +26,8 @@
 			var/datum/preference_toggle/toggle = GLOB.preference_toggles[toggle_type]
 			pref_toggles_by_category["[toggle.preftoggle_category]"] += list(toggle)
 
+	data["pref_toggles_by_category"] = pref_toggles_by_category
+
 	return data
 
 
@@ -43,11 +45,7 @@
 		if("save")
 		if("reset")
 
-
-
-/datum/ui_module/general_prefences/shit()
-	var/dat
-
+	/*
 	dat += "<div align='center'><b>Preference Toggles:&nbsp;</b>"
 
 	dat += "<table align='center' width='100%'>
@@ -58,6 +56,7 @@
 		for(var/toggle_type in GLOB.preference_toggles)
 			var/datum/preference_toggle/toggle = GLOB.preference_toggles[toggle_type]
 			pref_toggles_by_category["[toggle.preftoggle_category]"] += list(toggle)
+
 	for(var/category in GLOB.preference_toggle_groups)
 		dat += "<tr><td colspan=4><hr></td></tr>"
 		dat += "<tr><td colspan=3><h2>[category]</h2></td></tr>"
@@ -85,3 +84,4 @@
 					dat += "<td style='width: 20%'><a href='byond://?_src_=prefs;preference=preference_toggles;toggle=[toggle.UID()];'>[(light & toggle.preftoggle_bitflag) ? SPAN_GOOD("Enabled") : SPAN_BAD("Disabled")]</a></td>"
 			dat += "</tr>"
 		dat += "<tr><td colspan=4><br></td></tr>"
+	*/
