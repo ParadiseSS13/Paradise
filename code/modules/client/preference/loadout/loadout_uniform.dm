@@ -582,6 +582,10 @@
 /datum/gear/uniform/overalls
 	main_typepath = /datum/gear/uniform/overalls
 
+/datum/gear/uniform/overalls/laborers
+	display_name = "Overalls, laborer's"
+	path = /obj/item/clothing/under/misc/overalls
+
 /datum/gear/uniform/overalls/job
 	main_typepath = /datum/gear/uniform/overalls/job
 	subtype_selection_cost = FALSE
@@ -725,10 +729,6 @@
 /datum/gear/uniform/pants/cargo
 	display_name = "Pants, cargo"
 	path = /obj/item/clothing/under/pants/cargo
-
-/datum/gear/uniform/suit/overalls
-	display_name = "Overalls, laborer's"
-	path = /obj/item/clothing/under/misc/overalls
 
 /datum/gear/uniform/suit/tacticool
 	display_name = "Tacticool turtleneck"
