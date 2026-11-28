@@ -5,6 +5,8 @@
 	icon_state = "salvage"
 	base_icon_state = "salvage"
 	use_sound = 'sound/effects/toolbox.ogg'
+	/// Is the crate currently open
+	var/is_open = FALSE
 	/// Has this salvage crate been opened yet?
 	var/opened = FALSE
 	/// Is this salvage crate still locked
@@ -65,12 +67,12 @@
 
 /obj/item/storage/salvage_crate/dropped(mob/user, silent)
 	. = ..()
-	if(icon_state == "[base_icon_state]_open")
+	if(is_open)
 		close()
 
 /obj/item/storage/salvage_crate/throw_at(atom/target, range, speed, mob/thrower, spin, diagonals_first, datum/callback/callback, force, dodgeable)
 	. = ..()
-	if(icon_state == "[base_icon_state]_open")
+	if(is_open)
 		close()
 
 /obj/item/storage/salvage_crate/open(mob/user)
@@ -83,6 +85,7 @@
 	. = ..()
 	if(living_viewers())
 		flick("[icon_state]_opening", src)
+	is_open = TRUE
 	update_appearance(UPDATE_ICON_STATE)
 	for(var/mob/M in src.contents)
 		M.forceMove(get_turf(src))
@@ -93,7 +96,7 @@
 
 /obj/item/storage/salvage_crate/emp_act(severity)
 	. = ..()
-	if(icon_state == "[base_icon_state]_open")
+	if(is_open)
 		close()
 	locked = !locked
 
@@ -102,6 +105,7 @@
 	if(!living_viewers()) // I know it's inverse of open but if it ain't done this way you get broken animations
 		update_appearance(UPDATE_ICON_STATE)
 		flick("[icon_state]_closing", src)
+		is_open = FALSE
 
 /obj/item/storage/salvage_crate/can_be_inserted(obj/item/I)
 	if(locked)
