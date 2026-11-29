@@ -62,6 +62,7 @@
 
 /obj/item/organ/internal/lungs/cybernetic/examine(mob/user)
 	. = ..()
+	. += SPAN_NOTICE("Use a multitool to reconfigure [src] for a different species.")
 	. += SPAN_NOTICE("[src] is configured for [species_state] standards of atmosphere.")
 
 /obj/item/organ/internal/lungs/cybernetic/multitool_act(mob/user, obj/item/I)
@@ -80,12 +81,15 @@
 	var/datum/organ/lungs/lungs = new typepath(src)
 	qdel(organ_datums[lungs.organ_tag])
 	organ_datums[lungs.organ_tag] = lungs
-	if(owner) // this should never happen, but in case it somehow does...
+	if(owner) // This should never happen, but in case it somehow does...
 		owner.internal_organ_datums[lungs.organ_tag] = lungs
 
 /obj/item/organ/internal/lungs/cybernetic/upgraded
 	name = "upgraded cybernetic lungs"
-	desc = "A more advanced version of the stock cybernetic lungs. They are capable of filtering out lower levels of toxins and carbon dioxide."
+	desc = "An advanced version of the stock cybernetic lungs. \
+	They are twice as effective than normal lungs at pulling the selected breathing gas from the atmosphere, \
+	and have built-in filtration systems that allow them to resist up to 200 kPa of toxic gasses (not including N2O). \
+	The air-exchange surfaces can also withstand lower tempratures than standard lungs."
 	icon_state = "lungs-c-u"
 	origin_tech = "biotech=5"
 	materials = list(MAT_METAL = 500, MAT_GLASS = 500, MAT_SILVER = 500)
