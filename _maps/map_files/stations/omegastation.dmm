@@ -31763,7 +31763,7 @@
 	dir = 4
 	},
 /turf/simulated/wall/r_wall,
-/area/station/engineering/engine/reactor)
+/area/station/maintenance/aft)
 "ljf" = (
 /obj/structure/cable{
 	icon_state = "0-8"
@@ -82087,12 +82087,12 @@ bkW
 kLv
 kLv
 kLv
-gBG
+wBo
 liG
-gBG
-gBG
-gBG
-gBG
+wBo
+wBo
+wBo
+wBo
 nvj
 nvj
 vPc
