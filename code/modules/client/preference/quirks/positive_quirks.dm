@@ -145,7 +145,7 @@
 /datum/quirk/upgraded_lungs
 	name = "Upgraded Cybernetic Lungs"
 	desc  = "Your lungs have been replaced with upgraded cybernetics."
-	cost = 3
+	cost = 1
 	species_flags = QUIRK_MACHINE_INCOMPATIBLE
 	organ_to_give = /obj/item/organ/internal/lungs/cybernetic/upgraded
 
