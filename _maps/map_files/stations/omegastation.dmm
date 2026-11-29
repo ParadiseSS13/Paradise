@@ -31763,7 +31763,7 @@
 	dir = 4
 	},
 /turf/simulated/wall/r_wall,
-/area/station/engineering/engine/reactor)
+/area/station/maintenance/aft)
 "ljf" = (
 /obj/structure/cable{
 	icon_state = "0-8"
@@ -77984,7 +77984,7 @@ gBG
 gBG
 gBG
 gBG
-gBG
+kXf
 vIJ
 qXj
 cZu
@@ -78241,7 +78241,7 @@ tnW
 hZH
 fRJ
 axj
-gBG
+kXf
 bib
 bor
 kVC
@@ -78498,7 +78498,7 @@ poC
 hZH
 hZH
 nJn
-gBG
+kXf
 msx
 uoP
 rLm
@@ -78755,7 +78755,7 @@ sIQ
 hZH
 hZH
 qaK
-gBG
+kXf
 heE
 uoP
 rLm
@@ -79012,7 +79012,7 @@ xoa
 hZH
 hZH
 iCI
-gBG
+kXf
 tLX
 bnp
 gJO
@@ -82087,12 +82087,12 @@ bkW
 kLv
 kLv
 kLv
-gBG
+wBo
 liG
-gBG
-gBG
-gBG
-gBG
+wBo
+wBo
+wBo
+wBo
 nvj
 nvj
 vPc
