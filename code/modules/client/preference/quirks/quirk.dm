@@ -130,7 +130,6 @@ GLOBAL_LIST_EMPTY(quirk_paths)
 	for(var/datum/quirk/existing_quirk in active_character.quirks)
 		point_balance += existing_quirk.cost
 	if((point_balance + to_add.cost) > 0)
-		to_chat(src.client, SPAN_WARNING("You do not have enough points to afford this quirk!"))
 		return FALSE
 	active_character.quirks += to_add
 	return TRUE
