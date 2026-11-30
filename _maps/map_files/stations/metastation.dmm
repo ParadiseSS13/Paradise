@@ -49715,10 +49715,10 @@
 "keg" = (
 /obj/effect/spawner/random/dirt/frequent,
 /obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
-/obj/machinery/power/apc/directional/east,
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-8"
 	},
+/obj/machinery/power/apc/reinforced/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/shipwright)
 "ken" = (

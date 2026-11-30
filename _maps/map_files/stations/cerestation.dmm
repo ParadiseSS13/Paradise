@@ -85197,11 +85197,11 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 8
 	},
-/obj/machinery/power/apc/directional/west,
 /obj/effect/turf_decal/stripes/end{
 	dir = 4
 	},
 /obj/structure/cable/extra_insulated,
+/obj/machinery/power/apc/reinforced/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "raI" = (

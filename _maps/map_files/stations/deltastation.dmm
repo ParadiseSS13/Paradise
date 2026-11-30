@@ -83242,11 +83242,11 @@
 /area/station/maintenance/apmaint)
 "rDJ" = (
 /obj/structure/closet/secure_closet/shipwright,
-/obj/machinery/power/apc/directional/east,
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-8"
 	},
 /obj/item/clothing/head/welding,
+/obj/machinery/power/apc/reinforced/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "rDQ" = (

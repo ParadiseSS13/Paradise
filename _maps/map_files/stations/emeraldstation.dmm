@@ -79617,7 +79617,6 @@
 /turf/simulated/floor/catwalk/black,
 /area/station/turret_protected/aisat/interior)
 "pMA" = (
-/obj/machinery/power/apc/directional/north,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -79629,6 +79628,7 @@
 	},
 /obj/effect/turf_decal/stripes/end,
 /obj/effect/spawner/random/dirt/frequent,
+/obj/machinery/power/apc/reinforced/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "pMG" = (

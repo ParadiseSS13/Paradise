@@ -74706,7 +74706,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/machinery/power/apc/directional/north,
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-4"
 	},
@@ -74715,6 +74714,7 @@
 	dir = 4
 	},
 /obj/effect/spawner/random/dirt/frequent,
+/obj/machinery/power/apc/reinforced/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "qEJ" = (
