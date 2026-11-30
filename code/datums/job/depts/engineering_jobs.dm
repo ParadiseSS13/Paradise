@@ -91,6 +91,11 @@
 		ACCESS_MINERAL_STOREROOM,
 		ACCESS_SHIPWRIGHT,
 	)
+	skeleton_access = list(
+		ACCESS_ENGINE,
+		ACCESS_STATION_ENGINEER,
+		ACCESS_ENGINE_EQUIP,
+	)
 	exp_map = list(EXP_TYPE_CREW = 300)
 	outfit = /datum/outfit/job/shipwright
 	standard_paycheck = CREW_PAY_MEDIUM
