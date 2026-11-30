@@ -126,6 +126,11 @@ GLOBAL_LIST_EMPTY(quirk_paths)
 			if(existing_quirk.type in to_add.conflicting_quirks)
 				to_chat(src.client, SPAN_WARNING("You can't take that quirk at the same time as [existing_quirk::name]!"))
 				return FALSE
+	var/point_balance = 0
+	for(var/datum/quirk/existing_quirk in active_character.quirks)
+		point_balance += existing_quirk.cost
+	if((point_balance + to_add.cost) > 0)
+		return FALSE
 	active_character.quirks += to_add
 	return TRUE
 
@@ -134,6 +139,11 @@ GLOBAL_LIST_EMPTY(quirk_paths)
 	var/datum/character_save/active_character = src.client?.prefs?.active_character
 	if(!active_character)
 		return FALSE
+	var/point_balance = 0
+	for(var/datum/quirk/existing_quirk in active_character.quirks)
+		point_balance += existing_quirk.cost
+		if((point_balance - to_remove.cost) > 0)
+			return FALSE
 	for(var/datum/quirk/quirk as anything in active_character.quirks)
 		if(quirk.name == to_remove.name)
 			active_character.quirks.Remove(quirk)
