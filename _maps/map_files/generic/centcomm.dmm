@@ -451,6 +451,17 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/centcom/control)
+"bz" = (
+/obj/structure/table/reinforced,
+/obj/item/toy/ai{
+	pixel_y = 6
+	},
+/obj/structure/sign/poster/contraband/borg_fancy_1/directional/north,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "bA" = (
 /obj/structure/gunrack,
 /obj/item/gun/energy/telegun{
@@ -530,6 +541,17 @@
 "bM" = (
 /turf/simulated/floor/holofloor,
 /area/holodeck/source_emptycourt)
+"bO" = (
+/obj/structure/table/reinforced,
+/obj/item/taperecorder{
+	pixel_y = 3
+	},
+/obj/structure/sign/poster/official/enlist/directional/north,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "bP" = (
 /obj/effect/landmark/abductor/scientist{
 	team = 4
@@ -694,6 +716,12 @@
 	},
 /turf/simulated/floor/holofloor,
 /area/holodeck/source_boxingcourt)
+"cy" = (
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 5
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "cA" = (
 /obj/structure/flora/grass/both,
 /turf/simulated/floor/holofloor{
@@ -1299,17 +1327,6 @@
 /obj/effect/spawner/window/plastitanium,
 /turf/simulated/floor/plating,
 /area/shuttle/administration)
-"eZ" = (
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/machinery/atmospherics/unary/portables_connector{
-	dir = 4
-	},
-/obj/machinery/atmospherics/portable/canister/nitrogen,
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "fb" = (
 /obj/machinery/door/airlock/hatch/syndicate{
 	req_access = null;
@@ -2944,6 +2961,13 @@
 /obj/effect/turf_decal/delivery/red/hollow,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
+"kf" = (
+/obj/machinery/ai_node/network_node/upgraded,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 9
+	},
+/turf/simulated/floor/greengrid,
+/area/centcom/control)
 "kg" = (
 /turf/simulated/wall/indestructible/fakeglass,
 /area/tdome/tdomeobserve)
@@ -4115,6 +4139,17 @@
 /obj/structure/flora/junglebush,
 /turf/simulated/floor/grass/jungle,
 /area/centcom/evac)
+"nD" = (
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 4
+	},
+/obj/machinery/atmospherics/portable/canister/nitrogen,
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "nE" = (
 /obj/effect/turf_decal{
 	dir = 8
@@ -4293,6 +4328,12 @@
 /obj/item/ashtray/glass,
 /turf/simulated/floor/wood,
 /area/ghost_bar)
+"od" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "oe" = (
 /obj/structure/table,
 /obj/item/storage/pill_bottle/random_drug_bottle,
@@ -5470,6 +5511,15 @@
 /obj/machinery/atmospherics/unary/tank/air,
 /turf/simulated/wall/mineral/plastitanium,
 /area/shuttle/syndicate)
+"rS" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 6
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "rT" = (
 /obj/structure/table/wood/poker,
 /obj/item/reagent_containers/drinks/bottle/cognac,
@@ -5542,11 +5592,11 @@
 /turf/simulated/floor/carpet/black,
 /area/wizard_station)
 "sp" = (
-/obj/machinery/ai_node/processing_node/upgraded,
+/obj/machinery/ai_node/network_node/upgraded,
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 5
+	dir = 10
 	},
-/turf/simulated/floor/bluegrid,
+/turf/simulated/floor/greengrid,
 /area/centcom/control)
 "sq" = (
 /obj/structure/gunrack,
@@ -6403,12 +6453,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/centcom/control)
-"vc" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 9
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "vd" = (
 /turf/simulated/floor/carpet/green,
 /area/ghost_bar)
@@ -6903,15 +6947,6 @@
 /obj/item/storage/firstaid/adv,
 /turf/simulated/floor/plasteel/white,
 /area/centcom/control)
-"wL" = (
-/obj/machinery/door/airlock/centcom{
-	name = "CentCom AI Chamber";
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/locked,
-/obj/effect/mapping_helpers/airlock/access/all/centcomm/security,
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "wM" = (
 /obj/structure/closet/wardrobe/xenos,
 /turf/simulated/floor/mineral/plastitanium/red,
@@ -7072,6 +7107,15 @@
 /obj/structure/flora/grass/green,
 /turf/simulated/floor/plating/asteroid/snow,
 /area/syndicate_mothership)
+"xk" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 10
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "xl" = (
 /obj/structure/gunrack,
 /obj/item/gun/energy/kinetic_accelerator/energy_net{
@@ -7090,6 +7134,13 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ghost_bar)
+"xn" = (
+/obj/machinery/ai_node/processing_node/upgraded,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 5
+	},
+/turf/simulated/floor/bluegrid,
+/area/centcom/control)
 "xo" = (
 /turf/simulated/floor/grass/jungle,
 /area/wizard_station)
@@ -7509,12 +7560,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/suppy)
-"za" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "zc" = (
 /obj/machinery/door/airlock/hatch/syndicate{
 	req_access = null
@@ -7527,15 +7572,6 @@
 	dir = 1
 	},
 /turf/simulated/floor/plasteel/white,
-/area/centcom/control)
-"ze" = (
-/obj/machinery/turretid/lethal{
-	check_synth = 1;
-	name = "AI Chamber Turret Control";
-	pixel_y = -6;
-	req_access = list(75)
-	},
-/turf/simulated/wall,
 /area/centcom/control)
 "zf" = (
 /obj/structure/chair/comfy/shuttle,
@@ -7978,10 +8014,13 @@
 /turf/simulated/floor/plasteel/freezer,
 /area/ghost_bar)
 "Az" = (
-/obj/machinery/atmospherics/pipe/simple/visible{
-	dir = 5
+/obj/machinery/turretid/lethal{
+	check_synth = 1;
+	name = "AI Chamber Turret Control";
+	pixel_y = -6;
+	req_access = list(75)
 	},
-/turf/simulated/floor/plasteel/dark,
+/turf/simulated/wall,
 /area/centcom/control)
 "AB" = (
 /obj/machinery/computer/arcade/battle{
@@ -8063,12 +8102,6 @@
 /obj/machinery/status_display,
 /turf/simulated/wall/indestructible/riveted,
 /area/centcom/gamma)
-"AY" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 5
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "AZ" = (
 /obj/effect/baseturf_helper/asteroid/basalt,
 /turf/simulated/floor/wood,
@@ -8341,6 +8374,13 @@
 /obj/item/ammo_box/shotgun/tranquilizer,
 /turf/simulated/floor/plasteel,
 /area/admin)
+"BS" = (
+/obj/machinery/ai_node/processing_node/upgraded,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 6
+	},
+/turf/simulated/floor/bluegrid,
+/area/centcom/control)
 "BT" = (
 /obj/effect/landmark/spawner/tdomeobserve,
 /turf/simulated/floor/plasteel/dark,
@@ -8463,15 +8503,9 @@
 /turf/simulated/floor/plasteel,
 /area/centcom/evac)
 "Ck" = (
-/obj/structure/table/reinforced,
-/obj/item/taperecorder{
-	pixel_y = 3
-	},
-/obj/structure/sign/poster/official/enlist/directional/north,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
+/obj/machinery/ai_node/network_node/upgraded,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging,
+/turf/simulated/floor/greengrid,
 /area/centcom/control)
 "Cl" = (
 /obj/effect/turf_decal/stripes/line,
@@ -8501,9 +8535,7 @@
 /area/admin)
 "Co" = (
 /obj/machinery/ai_node/processing_node/upgraded,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 6
-	},
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging,
 /turf/simulated/floor/bluegrid,
 /area/centcom/control)
 "Cp" = (
@@ -8757,16 +8789,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/suppy)
-"Dj" = (
-/obj/effect/mapping_helpers/airlock/access/all/centcomm/commander,
-/obj/machinery/door/window/reinforced/normal{
-	name = "A.L.I.C.E. Core"
-	},
-/obj/machinery/atmospherics/pipe/manifold/visible{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "Dk" = (
 /obj/effect/turf_decal/tiles/dark/checker,
 /obj/machinery/cooking/stovetop/loaded/upgraded,
@@ -9011,12 +9033,12 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "Eb" = (
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 4
+/obj/effect/mapping_helpers/airlock/access/all/centcomm/commander,
+/obj/machinery/door/window/reinforced/normal{
+	name = "A.L.I.C.E. Core"
 	},
-/obj/machinery/atmospherics/unary/thermomachine/freezer/on/server{
-	dir = 8
+/obj/machinery/atmospherics/pipe/manifold/visible{
+	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
@@ -9776,6 +9798,11 @@
 /obj/structure/sink/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
+"GD" = (
+/obj/effect/turf_decal/caution,
+/obj/machinery/atmospherics/pipe/simple/visible,
+/turf/simulated/floor/plasteel/dark,
+/area/centcom/control)
 "GE" = (
 /obj/machinery/chem_dispenser/upgraded,
 /turf/simulated/floor/mineral/titanium,
@@ -10184,9 +10211,14 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/administration)
 "HZ" = (
-/obj/machinery/ai_node/processing_node/upgraded,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging,
-/turf/simulated/floor/bluegrid,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/machinery/atmospherics/unary/thermomachine/freezer/on/server{
+	dir = 8
+	},
+/turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
 "Ia" = (
 /obj/structure/flora/ausbushes/fullgrass,
@@ -10251,15 +10283,6 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/simulated/floor/grass,
 /area/centcom/evac)
-"Ik" = (
-/obj/effect/turf_decal/stripes/corner{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 10
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "Il" = (
 /obj/structure/sink/puddle,
 /turf/simulated/floor/grass/jungle,
@@ -11274,11 +11297,11 @@
 /turf/simulated/floor/plasteel/dark,
 /area/tdome/tdomeadmin)
 "LD" = (
-/obj/machinery/ai_node/network_node/upgraded,
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 10
+	dir = 4
 	},
-/turf/simulated/floor/greengrid,
+/obj/machinery/tcomms/relay/cc,
+/turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
 "LE" = (
 /obj/structure/chair/sofa/left{
@@ -11465,15 +11488,6 @@
 /obj/item/storage/box/trackimp,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/administration)
-"Mn" = (
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 6
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "Mo" = (
 /obj/item/flag,
 /turf/simulated/floor/plasteel/dark,
@@ -11492,17 +11506,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ghost_bar)
-"Mr" = (
-/obj/structure/table/reinforced,
-/obj/item/toy/ai{
-	pixel_y = 6
-	},
-/obj/structure/sign/poster/contraband/borg_fancy_1/directional/north,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "Ms" = (
 /obj/effect/turf_decal/stripes/end,
 /obj/effect/turf_decal/tiles/dark/checker,
@@ -11730,8 +11733,9 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/ghost_bar)
 "Na" = (
-/obj/effect/turf_decal/caution,
-/obj/machinery/atmospherics/pipe/simple/visible,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 5
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
 "Nb" = (
@@ -12481,13 +12485,6 @@
 "Pu" = (
 /turf/simulated/floor/plasteel/freezer,
 /area/ghost_bar)
-"Pv" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/machinery/tcomms/relay/cc,
-/turf/simulated/floor/plasteel/dark,
-/area/centcom/control)
 "Pw" = (
 /obj/structure/table/wood,
 /obj/item/storage/box/drinkingglasses,
@@ -13881,13 +13878,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/centcom/evac)
-"Ub" = (
-/obj/machinery/ai_node/network_node/upgraded,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 9
-	},
-/turf/simulated/floor/greengrid,
-/area/centcom/control)
 "Uc" = (
 /obj/structure/rack,
 /obj/item/clothing/under/plasmaman/wizard,
@@ -14409,9 +14399,10 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "VT" = (
-/obj/machinery/ai_node/network_node/upgraded,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging,
-/turf/simulated/floor/greengrid,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 9
+	},
+/turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
 "VV" = (
 /obj/structure/flora/grass/brown,
@@ -39720,11 +39711,11 @@ aN
 aN
 YA
 YA
+BS
 Co
-HZ
-HZ
-HZ
-sp
+Co
+Co
+xn
 YA
 YA
 zT
@@ -39976,13 +39967,13 @@ aN
 aN
 aN
 YA
-Co
-vc
+BS
+VT
 ZC
 Gz
 kd
-Ik
-sp
+xk
+xn
 YA
 IC
 IC
@@ -40233,11 +40224,11 @@ aN
 aN
 aN
 YA
-Mr
+bz
 ZC
 Re
 Za
-eZ
+nD
 GW
 ZC
 YA
@@ -40490,14 +40481,14 @@ aN
 aN
 aN
 YA
-Pv
+LD
 ZC
 Re
 cY
-Dj
-Na
-Az
-wL
+Eb
+GD
+cy
+yg
 pY
 ZC
 ZC
@@ -40747,13 +40738,13 @@ aN
 aN
 aN
 YA
-Ck
+bO
 ZC
 Re
-ze
-Eb
+Az
+HZ
 GW
-za
+od
 YA
 kd
 kd
@@ -41004,13 +40995,13 @@ aN
 aN
 aN
 YA
-LD
-AY
+sp
+Na
 ZC
 qX
 ZK
-Mn
-Ub
+rS
+kf
 YA
 IC
 IC
@@ -41262,11 +41253,11 @@ aN
 aN
 YA
 YA
-LD
-VT
-VT
-VT
-VT
+sp
+Ck
+Ck
+Ck
+Ck
 YA
 YA
 zT
