@@ -1,6 +1,9 @@
 /datum/ui_module/general_prefences
 	name = "General Preferences"
 
+/datum/ui_module/general_prefences/ui_state(mob/user)
+	return GLOB.always_state
+
 /datum/ui_module/general_prefences/ui_interact(mob/user, datum/tgui/ui = null)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -10,23 +13,36 @@
 /datum/ui_module/general_prefences/ui_static_data(mob/user)
 	var/list/data = list()
 
-	var/list/perfs_data = list()
-	for(var/datum/preference_toggle/P in subtypesof(/datum/preference_toggle))
-		perfs_data = list(list(
-						"name" = P.name,
-						"description" = P.description
-		))
-	data["perfs"] = perfs_data
-
 	// Lookup lists to make our life easier.
-	var/static/list/pref_toggles_by_category
+	var/static/list/pref_toggles_by_category = list()
 	if(!pref_toggles_by_category)
-		pref_toggles_by_category = list()
 		for(var/toggle_type in GLOB.preference_toggles)
 			var/datum/preference_toggle/toggle = GLOB.preference_toggles[toggle_type]
 			pref_toggles_by_category["[toggle.preftoggle_category]"] += list(toggle)
+	/*
+	name: string;
+	description: string;
+	uid: string;
+	enabled: boolean | null;
+	*/
+	for(var/toggle_category in GLOB.preference_toggle_groups)
+		for(var/datum/preference_toggle/toggle in pref_toggles_by_category["[GLOB.preference_toggle_groups[toggle_category]]"])
+			var/list/perf_data = list(
+				"name" = toggle.name,
+				"description" = toggle.description,
+				"uid" = toggle.UID(),
+				"enabled" = toggle.get_toggle(user.client),
+				"locked" = !check_rights(toggle.rights_required, FALSE, user))
 
-	data["pref_toggles_by_category"] = pref_toggles_by_category
+			switch(toggle.preftoggle_category)
+				if(PREFTOGGLE_CATEGORY_GENERAL)
+					data["perfsGeneral"] += list(perf_data)
+				if(PREFTOGGLE_CATEGORY_LIVING)
+					data["perfsLiving"] += list(perf_data)
+				if(PREFTOGGLE_CATEGORY_GHOST)
+					data["perfsGhost"] += list(perf_data)
+				if(PREFTOGGLE_CATEGORY_ADMIN)
+					data["perfsAdmin"] += list(perf_data)
 
 	return data
 
@@ -44,6 +60,7 @@
 		if("undo")
 		if("save")
 		if("reset")
+		if("toggle")
 
 	/*
 	dat += "<div align='center'><b>Preference Toggles:&nbsp;</b>"

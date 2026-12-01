@@ -25,6 +25,23 @@
 	/// Rights required to be able to use this pref option
 	var/rights_required
 
+/// Gets the status of a toggle, returns `null` if the toggle can't be `TRUE/FALSE`.
+/datum/preference_toggle/proc/get_toggle(client/user)
+	var/datum/preferences/our_prefs = user.prefs
+	switch(preftoggle_toggle)
+		if(PREFTOGGLE_SPECIAL)
+			return
+		if(PREFTOGGLE_TOGGLE1)
+			return our_prefs.toggles & preftoggle_bitflag
+		if(PREFTOGGLE_TOGGLE2)
+			return our_prefs.toggles2 & preftoggle_bitflag
+		if(PREFTOGGLE_TOGGLE3)
+			return our_prefs.toggles3 & preftoggle_bitflag
+		if(PREFTOGGLE_SOUND)
+			return our_prefs.sound & preftoggle_bitflag
+		if(PREFTOGGLE_LIGHT)
+			return our_prefs.light & preftoggle_bitflag
+
 /datum/preference_toggle/proc/set_toggles(client/user)
 	var/datum/preferences/our_prefs = user.prefs
 	switch(preftoggle_toggle)
