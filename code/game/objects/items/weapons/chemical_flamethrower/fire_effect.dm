@@ -174,7 +174,7 @@ GLOBAL_LIST_EMPTY(flame_effects)
 		var/datum/effect_system/smoke_spread/bad/smoke = new /datum/effect_system/smoke_spread
 		smoke.set_up(1, FALSE, get_turf(src))
 		smoke.start()
-	if(prob(2)) // It can SPREAD, although slowly
+	if(prob(2)) // It can SPREAD, although slowly.
 		var/turf/T = get_step(get_turf(src), pick(GLOB.alldirs))
 		if(!istype(T) || T == get_turf(src) || T.density)
 			return
