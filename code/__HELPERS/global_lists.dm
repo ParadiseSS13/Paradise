@@ -135,6 +135,20 @@
 		GLOB.quirk_paths[quirk.name] = quirk.type // This will let us get the datum of a quirk with just the name later.
 		GLOB.quirk_tgui_info += list(data)
 
+	// Setup a list of preferences
+	for(var/perf_type in subtypesof(/datum/preference_toggle))
+		var/datum/preference_toggle/perf = perf_type
+		if(!perf || !perf.name)
+			continue
+		perf = new perf_type
+		var/list/data = list(
+			"name" = perf.name,
+			"description" = perf.description,
+			"path" = perf.type,
+			"category" = perf.preftoggle_category,
+			"special" = istype(perf, /datum/preference_toggle/special_toggle)
+		)
+		GLOB.perfs_tgui_info += list(data)
 	// Setup a list of robolimbs
 	GLOB.basic_robolimb = new()
 	for(var/limb_type in typesof(/datum/robolimb))

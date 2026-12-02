@@ -1,3 +1,5 @@
+GLOBAL_LIST_EMPTY(perfs_tgui_info)
+
 /datum/ui_module/general_prefences
 	name = "General Preferences"
 
@@ -12,43 +14,49 @@
 
 /datum/ui_module/general_prefences/ui_static_data(mob/user)
 	var/list/data = list()
-
-	// Lookup lists to make our life easier.
-	var/static/list/pref_toggles_by_category = list()
-	if(!pref_toggles_by_category)
-		for(var/toggle_type in GLOB.preference_toggles)
-			var/datum/preference_toggle/toggle = GLOB.preference_toggles[toggle_type]
-			pref_toggles_by_category["[toggle.preftoggle_category]"] += list(toggle)
-	/*
-	name: string;
-	description: string;
-	uid: string;
-	enabled: boolean | null;
-	*/
-	for(var/toggle_category in GLOB.preference_toggle_groups)
-		for(var/datum/preference_toggle/toggle in pref_toggles_by_category["[GLOB.preference_toggle_groups[toggle_category]]"])
-			var/list/perf_data = list(
-				"name" = toggle.name,
-				"description" = toggle.description,
-				"uid" = toggle.UID(),
-				"enabled" = toggle.get_toggle(user.client),
-				"locked" = !check_rights(toggle.rights_required, FALSE, user))
-
-			switch(toggle.preftoggle_category)
-				if(PREFTOGGLE_CATEGORY_GENERAL)
-					data["perfsGeneral"] += list(perf_data)
-				if(PREFTOGGLE_CATEGORY_LIVING)
-					data["perfsLiving"] += list(perf_data)
-				if(PREFTOGGLE_CATEGORY_GHOST)
-					data["perfsGhost"] += list(perf_data)
-				if(PREFTOGGLE_CATEGORY_ADMIN)
-					data["perfsAdmin"] += list(perf_data)
+	data["allPerfs"] = GLOB.perfs_tgui_info
 
 	return data
 
-
 /datum/ui_module/general_prefences/ui_data(mob/user)
 	var/list/data = list()
+
+	/*
+	name: string;
+	description: string;
+	path: string;
+	locked: boolean;
+	category: number;
+	special: boolean;
+	*/
+	var/list/selected_perfs = list()
+	var/list/locked_perfs = list()
+	var/datum/preferences/pref = user.client.prefs
+	for(var/datum/preference_toggle/toggle as anything in GLOB.preference_toggles)
+		if(toggle.preftoggle_category == PREFTOGGLE_CATEGORY_ADMIN)
+			if(!check_rights(toggle.rights_required, 0, user))
+				locked_perfs += toggle
+		switch(toggle.preftoggle_toggle)
+			if(PREFTOGGLE_SPECIAL)
+				continue
+			if(PREFTOGGLE_TOGGLE1)
+				if(pref.toggles & toggle.preftoggle_bitflag)
+					selected_perfs += toggle
+			if(PREFTOGGLE_TOGGLE2)
+				if(pref.toggles2 & toggle.preftoggle_bitflag)
+					selected_perfs += toggle
+			if(PREFTOGGLE_TOGGLE3)
+				if(pref.toggles3 & toggle.preftoggle_bitflag)
+					selected_perfs += toggle
+			if(PREFTOGGLE_SOUND)
+				if(pref.sound & toggle.preftoggle_bitflag)
+					selected_perfs += toggle
+			if(PREFTOGGLE_LIGHT)
+				if(pref.light & toggle.preftoggle_bitflag)
+					selected_perfs += toggle
+
+	data["lockedPerfs"] = locked_perfs
+	data["selectedPerfs"] = selected_perfs
 
 	return data
 
@@ -61,6 +69,15 @@
 		if("save")
 		if("reset")
 		if("toggle")
+			var/toggle_path = params["path"]
+			if(!istype(toggle_path, /datum/preference_toggle))
+				to_chat(ui.user, SPAN_ALERT("uh oh something went wrong please Ahelp or file a bug report, decrypt action."))
+				return
+			var/datum/preference_toggle/toggle = toggle_path
+			if(!check_rights(toggle.rights_required, 0, ui.user))
+				to_chat(ui.user, SPAN_ALERT("You do not have the required rights to do that."))
+				return
+
 
 	/*
 	dat += "<div align='center'><b>Preference Toggles:&nbsp;</b>"

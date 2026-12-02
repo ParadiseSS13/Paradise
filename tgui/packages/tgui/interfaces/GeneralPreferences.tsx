@@ -1,4 +1,4 @@
-import { Button, Flex, LabeledList, Section } from 'tgui-core/components';
+import { Box, Button, Flex, Section, Stack } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -6,23 +6,53 @@ import { Window } from '../layouts';
 type Perf = {
   name: string;
   description: string;
-  uid: string;
-  enabled: boolean | null; // Not all perf are strictly on/off.
-  locked: boolean;
+  path: string;
+  category: number;
+  special: boolean;
 };
 
-type Perfs = {
-  perfsGeneral: Perf[];
-  perfsLiving: Perf[];
-  perfsGhost: Perf[];
-  perfsAdmin: Perf[];
+type Data = {
+  allPerfs: Perf[];
+  selectedPerfs: string[];
+  lockedPerfs: string[];
 };
 
 export const GeneralPreferences = (properties) => {
-  const { act, data } = useBackend<Perfs>();
-  const { perfsGeneral, perfsLiving, perfsGhost, perfsAdmin } = data;
+  const { act, data } = useBackend<Data>();
+  const { allPerfs } = data;
 
-  const categories = ['General Preferences', 'In-Round Preferences', 'Ghost Preferences', 'Admin Preferences'];
+  const GENERAL = 1;
+  const LIVING = 2;
+  const GHOST = 3;
+  const ADMIN = 4;
+
+  const renderList = (allPerfs: Perf[], category: string) => (
+    <>
+      <Box>
+        <Section align="center" title={category} key={category} />
+      </Box>
+      {allPerfs.map((P) => {
+        const enabled = data.selectedPerfs.includes(P.path);
+        const locked = data.lockedPerfs.includes(P.path);
+        return (
+          <Section
+            title={P.name}
+            key={P.path}
+            buttons={
+              <Button
+                disabled={locked}
+                content={P.special ? 'Edit' : enabled ? 'Disable' : 'Enable'}
+                color={enabled ? 'bad' : 'good'}
+                onClick={() => act('toggle', { path: P.path })}
+              />
+            }
+          >
+            {P.description}
+          </Section>
+        );
+      })}
+    </>
+  );
 
   return (
     <Window width={1000} height={1000}>
@@ -40,25 +70,35 @@ export const GeneralPreferences = (properties) => {
             </Flex.Item>
           </Flex>
         </Section>
-        {categories.filter((C) => (
-          <Section title={C} key={C}>
-            {perfsGeneral.map((P) => (
-              <Section
-                title={P.name}
-                key={P.uid}
-                color={P.enabled ? 'good' : 'bad'}
-                buttons={
-                  <Button content={P.enabled ? 'Disable' : 'Enable'} onClick={() => act('toggle', { uid: P.uid })} />
-                }
-              >
-                <LabeledList>
-                  <LabeledList.Item label="Name">{P.name}</LabeledList.Item>
-                  <LabeledList.Item label="Description">{P.description}</LabeledList.Item>
-                </LabeledList>
-              </Section>
-            ))}
-          </Section>
-        ))}
+        <Stack vertical>
+          <Stack.Item>
+            {renderList(
+              allPerfs.filter((P) => P.category === GENERAL),
+              'General Preferences'
+            )}
+          </Stack.Item>
+          <Stack.Divider />
+          <Stack.Item>
+            {renderList(
+              allPerfs.filter((P) => P.category === LIVING),
+              'In-Round Preferences'
+            )}
+          </Stack.Item>
+          <Stack.Divider />
+          <Stack.Item>
+            {renderList(
+              allPerfs.filter((P) => P.category === GHOST),
+              'Ghost Preferences'
+            )}
+          </Stack.Item>
+          <Stack.Divider />
+          <Stack.Item>
+            {renderList(
+              allPerfs.filter((P) => P.category === ADMIN),
+              'Admin Preferences'
+            )}
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );
