@@ -352,6 +352,7 @@ GLOBAL_VAR_INIT(global_singulo_id, 1)
 		done++
 	return length(pull_queue)
 
+/// Lets a singularity run on two subsystems. It moves and grows on SSobj and this pulls things in on SSfastprocess.
 /datum/singularity_puller
 	var/obj/singularity/singularity
 
