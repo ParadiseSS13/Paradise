@@ -9,9 +9,9 @@
 	/// Current amount of metal stored in the applicator
 	var/metal_stored = 0
 	/// Maximum metal that can be stored
-	var/max_metal_stored = 5
+	var/max_metal_stored = 30
 	/// Metal required per application
-	var/metal_per_use = 5
+	var/metal_per_use = 3
 
 	var/applying = FALSE
 
@@ -83,7 +83,7 @@
 	if(ismachineperson(target) && def_zone == BODY_ZONE_HEAD && affected.model)
 		var/datum/robolimb/R = GLOB.all_robolimbs[affected.model]
 		if(R && R.is_monitor)
-			to_chat(user, SPAN_WARNING("The applicator fails to find purchase on your big cube head. Probably for the best."))
+			to_chat(user, SPAN_WARNING("The applicator fails to find purchase on the big cube head. Probably for the best."))
 			return TRUE
 
 	// Check if we have enough metal
@@ -148,7 +148,7 @@
 	playsound(get_turf(src), 'sound/effects/spray.ogg', 50, TRUE)
 
 	// 10 second do-after
-	if(do_after(user, 10 SECONDS, target = target))
+	if(do_after(user, 3 SECONDS, target = target))
 		// Play end sound
 		playsound(get_turf(src), 'sound/effects/spray3.ogg', 50, TRUE)
 
