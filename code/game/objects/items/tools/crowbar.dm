@@ -99,7 +99,6 @@
 	name = "hydraulic crowbar"
 	desc = "A powerful and compact hydraulic crowbar typically found in construction and engineering robots."
 	usesound = 'sound/items/jaws_pry.ogg'
-	force = 10
 	toolspeed = 0.5
 
 /obj/item/crowbar/cyborg/red
