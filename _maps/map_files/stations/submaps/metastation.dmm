@@ -3379,10 +3379,6 @@
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plasteel/dark,
 /area/station/maintenance/fsmaint2)
-"Io" = (
-/obj/effect/map_effect/marker/mapmanip/submap/extract/station/omegastation/engine,
-/turf/template_noop,
-/area/template_noop)
 "Iv" = (
 /obj/effect/turf_decal/trimline/misc/toxins/line{
 	dir = 4
@@ -5536,7 +5532,7 @@ wY
 wY
 wY
 wY
-Io
+Ak
 wY
 "}
 (3,1,1) = {"
