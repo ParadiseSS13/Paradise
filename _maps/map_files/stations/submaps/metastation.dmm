@@ -4618,7 +4618,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "Td" = (
-/obj/machinery/atmospherics/supermatter_crystal,
+/obj/machinery/atmospherics/supermatter_crystal/engine,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
 "Tg" = (
