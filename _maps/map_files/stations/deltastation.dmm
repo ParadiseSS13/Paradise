@@ -6396,7 +6396,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/supply/storage)
 "aBX" = (
-/obj/machinery/atmospherics/supermatter_crystal,
+/obj/machinery/atmospherics/supermatter_crystal/engine,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
 "aBZ" = (
