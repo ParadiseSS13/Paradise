@@ -139,3 +139,7 @@
 #define BB_ENGINE_NEXT_CHECK "engine_next_check"
 /// Key that holds where the engine drone parks while watching
 #define BB_ENGINE_PARK_TARGET "engine_park_target"
+/// Key that holds why the engine drone's last job didn't take
+#define BB_ENGINE_JOB_PROBLEM "engine_job_problem"
+/// Key that holds the floor the engine drone works on its target from
+#define BB_ENGINE_JOB_SPOT "engine_job_spot"

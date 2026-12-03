@@ -43,6 +43,20 @@
 /datum/engine_job/proc/do_work(mob/living/basic/bot/engine_drone/drone, atom/target)
 	return FALSE
 
+/// Whether the work took, checked right after do_work
+/datum/engine_job/proc/work_done(mob/living/basic/bot/engine_drone/drone, atom/target)
+	return is_done(target)
+
+/// Why the work on a target didn't take, for the radio
+/datum/engine_job/proc/why_not(atom/target)
+	if(ismachinery(target))
+		var/obj/machinery/machine = target
+		if(machine.stat & NOPOWER)
+			return "has no power"
+		if(machine.stat & BROKEN)
+			return "is broken"
+	return "didn't respond"
+
 /datum/engine_job/proc/get_work_time()
 	return work_time
 

@@ -13,7 +13,7 @@
 	hackables = "engine safety protocols"
 	ai_controller = /datum/ai_controller/basic_controller/bot/engine_drone
 	mode = BOT_ENGINE_WAITING
-	initial_traits = list(TRAIT_NOFIRE, TRAIT_FLYING, TRAIT_RADIMMUNE, TRAIT_SHOCKIMMUNE)
+	initial_traits = list(TRAIT_NOFIRE, TRAIT_FLYING, TRAIT_RADIMMUNE, TRAIT_SHOCKIMMUNE, TRAIT_CYCLES_AIRLOCKS)
 	/// Whether Build Engine is switched on
 	var/building = FALSE
 	/// Which engine to start in a singularity/tesla room: null, "singularity" or "tesla"
@@ -22,13 +22,54 @@
 	var/list/checklists = list()
 	/// Radio message to the world.time it last went out, so a repeat waits a minute
 	var/list/reported = list()
+	/// The one item the drone is carrying, like a plasma tank
+	var/obj/item/carried
+	/// UID of the cycling airlock the drone last asked to open
+	var/cycling_door_uid
+	/// When the drone asked it
+	var/cycling_since = 0
 
 /mob/living/basic/bot/engine_drone/Destroy()
 	QDEL_LIST_CONTENTS(checklists)
+	QDEL_NULL(carried)
 	return ..()
+
+/// Picks up an item to carry
+/mob/living/basic/bot/engine_drone/proc/carry(obj/item/item)
+	item.forceMove(src)
+	carried = item
+	update_appearance(UPDATE_OVERLAYS)
+
+/// Puts down the carried item at new_loc, or hands it over when new_loc is a machine taking it
+/mob/living/basic/bot/engine_drone/proc/drop_carried(atom/new_loc)
+	var/obj/item/item = carried
+	carried = null
+	item?.forceMove(new_loc)
+	update_appearance(UPDATE_OVERLAYS)
+	return item
+
+/mob/living/basic/bot/engine_drone/update_overlays()
+	. = ..()
+	if(carried)
+		var/mutable_appearance/held = mutable_appearance(carried.icon, carried.icon_state)
+		held.pixel_y = -8
+		. += held
 
 /mob/living/basic/bot/engine_drone/Process_Spacemove(movement_dir, continuous_move)
 	return TRUE
+
+/// Bumping a bolted airlock that an access controller cycles asks for it, and keeps trying for 10 seconds while it opens
+/mob/living/basic/bot/engine_drone/Bump(atom/bumped)
+	. = ..()
+	var/obj/machinery/door/airlock/door = bumped
+	if(!istype(door) || !door.locked || !door.cycle_controller_uid)
+		return
+	if(door.UID() != cycling_door_uid || world.time > cycling_since + 15 SECONDS)
+		cycling_door_uid = door.UID()
+		cycling_since = world.time
+		door.request_cycle(src)
+	if(world.time < cycling_since + 10 SECONDS)
+		ai_controller?.consecutive_pathing_attempts = 0
 
 /// Handles a panel toggle; Build also lends the drone the presser's access, as a PDA summon does
 /mob/living/basic/bot/engine_drone/proc/press(control, mob/user)
@@ -79,4 +120,6 @@
 
 /mob/living/basic/bot/engine_drone/explode()
 	new /obj/item/assembly/prox_sensor(drop_location())
+	if(carried)
+		drop_carried(drop_location())
 	return ..()

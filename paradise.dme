@@ -2832,6 +2832,7 @@
 #include "code\modules\mob\living\basic\bots\ed209\ed209_ability.dm"
 #include "code\modules\mob\living\basic\bots\ed209\ed209_ai.dm"
 #include "code\modules\mob\living\basic\bots\engine_drone\checklist_power.dm"
+#include "code\modules\mob\living\basic\bots\engine_drone\checklist_supermatter.dm"
 #include "code\modules\mob\living\basic\bots\engine_drone\engine_drone.dm"
 #include "code\modules\mob\living\basic\bots\engine_drone\engine_drone_ai.dm"
 #include "code\modules\mob\living\basic\bots\engine_drone\engine_drone_item.dm"

@@ -349,6 +349,12 @@ send an additional command to open the door again.
 	name = "airlock access controller"
 	icon_state = "access_control_standby"
 
+/obj/machinery/airlock_controller/access_controller/link_all_items()
+	. = ..()
+	for(var/door_uid in exterior_doors | interior_doors)
+		var/obj/machinery/door/airlock/door = locateUID(door_uid)
+		door?.cycle_controller_uid = UID()
+
 /obj/machinery/airlock_controller/access_controller/update_icon_state()
 	if(has_power(power_channel))
 		if(state != target_state)

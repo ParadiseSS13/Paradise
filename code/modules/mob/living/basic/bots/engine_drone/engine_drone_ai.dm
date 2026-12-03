@@ -14,6 +14,7 @@
 	reset_keys = list(
 		BB_ENGINE_JOB,
 		BB_ENGINE_JOB_TARGET,
+		BB_ENGINE_JOB_SPOT,
 		BB_ENGINE_PARK_TARGET,
 		BB_BOT_SUMMON_TARGET,
 	)
@@ -43,10 +44,17 @@
 			if(job)
 				break
 	if(job)
+		var/atom/target = job.find_target(drone)
+		var/turf/spot = engine_drone_work_spot(drone, target)
 		drone.update_bot_mode(job.name)
+		if(!spot)
+			controller.add_to_blacklist(target)
+			drone.report("[job.name]: no room to reach [target] in [get_area_name(target, TRUE)].", once = TRUE)
+			return SUBTREE_RETURN_FINISH_PLANNING
 		controller.set_blackboard_key(BB_ENGINE_JOB, job)
-		controller.set_blackboard_key(BB_ENGINE_JOB_TARGET, job.find_target(drone))
-		controller.queue_behavior(/datum/ai_behavior/engine_drone_work, BB_ENGINE_JOB, BB_ENGINE_JOB_TARGET)
+		controller.set_blackboard_key(BB_ENGINE_JOB_TARGET, target)
+		controller.set_blackboard_key(BB_ENGINE_JOB_SPOT, spot)
+		controller.queue_behavior(/datum/ai_behavior/engine_drone_work, BB_ENGINE_JOB, BB_ENGINE_JOB_TARGET, BB_ENGINE_JOB_SPOT)
 		return SUBTREE_RETURN_FINISH_PLANNING
 	controller.set_blackboard_key(BB_ENGINE_NEXT_CHECK, world.time + ENGINE_DRONE_WATCH_INTERVAL)
 	for(var/datum/engine_checklist/checklist as anything in drone.checklists)
@@ -60,19 +68,36 @@
 		controller.queue_behavior(/datum/ai_behavior/engine_drone_park, BB_ENGINE_PARK_TARGET)
 		return SUBTREE_RETURN_FINISH_PLANNING
 
-/// Flies to the job's target and does the job there
+/// Free floor beside the target that it can be reached from, nearest the drone and away from any crystal
+/proc/engine_drone_work_spot(mob/living/drone, atom/target)
+	var/turf/best
+	var/best_score
+	for(var/turf/spot in range(1, target))
+		if(spot.density || spot.is_blocked_turf(exclude_mobs = TRUE) || !spot.Adjacent(target))
+			continue
+		var/score = get_dist(drone, spot)
+		if(locate(/obj/machinery/atmospherics/supermatter_crystal) in range(1, spot))
+			score += 100
+		if(!best || score < best_score)
+			best = spot
+			best_score = score
+	return best
+
+/// Flies to a spot beside the job's target and does the job there
 /datum/ai_behavior/engine_drone_work
-	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT | AI_BEHAVIOR_REQUIRE_REACH
+	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT
+	required_distance = 0
 	action_cooldown = 0.5 SECONDS
 
-/datum/ai_behavior/engine_drone_work/setup(datum/ai_controller/controller, job_key, target_key)
+/datum/ai_behavior/engine_drone_work/setup(datum/ai_controller/controller, job_key, target_key, spot_key)
 	. = ..()
 	var/atom/target = controller.blackboard[target_key]
-	if(QDELETED(target) || isnull(controller.blackboard[job_key]))
+	var/turf/spot = controller.blackboard[spot_key]
+	if(QDELETED(target) || isnull(spot) || isnull(controller.blackboard[job_key]))
 		return FALSE
-	set_movement_target(controller, target)
+	set_movement_target(controller, spot)
 
-/datum/ai_behavior/engine_drone_work/perform(seconds_per_tick, datum/ai_controller/controller, job_key, target_key)
+/datum/ai_behavior/engine_drone_work/perform(seconds_per_tick, datum/ai_controller/controller, job_key, target_key, spot_key)
 	. = ..()
 	var/mob/living/basic/bot/engine_drone/drone = controller.pawn
 	var/datum/engine_job/job = controller.blackboard[job_key]
@@ -83,19 +108,26 @@
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 	if(!do_after(drone, job.get_work_time(), target = target) || QDELETED(target))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
-	if(!job.do_work(drone, target))
+	if(!job.do_work(drone, target) || !job.work_done(drone, target))
+		controller.set_blackboard_key(BB_ENGINE_JOB_PROBLEM, job.why_not(target))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
-/datum/ai_behavior/engine_drone_work/finish_action(datum/ai_controller/basic_controller/bot/controller, succeeded, job_key, target_key)
+/datum/ai_behavior/engine_drone_work/finish_action(datum/ai_controller/basic_controller/bot/controller, succeeded, job_key, target_key, spot_key)
 	var/mob/living/basic/bot/engine_drone/drone = controller.pawn
 	var/datum/engine_job/job = controller.blackboard[job_key]
 	var/atom/target = controller.blackboard[target_key]
+	var/problem = controller.blackboard[BB_ENGINE_JOB_PROBLEM]
 	if(!succeeded && !QDELETED(target) && !QDELETED(drone))
 		controller.add_to_blacklist(target)
-		drone.report("[job?.name]: can't reach [target] in [get_area_name(target, TRUE)].", once = TRUE)
+		if(problem)
+			drone.report("[job?.name]: [target] in [get_area_name(target, TRUE)] [problem].", once = TRUE)
+		else
+			drone.report("[job?.name]: can't reach [target] in [get_area_name(target, TRUE)].", once = TRUE)
 	controller.clear_blackboard_key(job_key)
 	controller.clear_blackboard_key(target_key)
+	controller.clear_blackboard_key(spot_key)
+	controller.clear_blackboard_key(BB_ENGINE_JOB_PROBLEM)
 	return ..()
 
 /// Flies within 3 tiles of the engine to wait
