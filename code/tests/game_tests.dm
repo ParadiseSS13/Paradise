@@ -55,5 +55,6 @@
 
 #ifdef MAP_TESTS
 #include "test_areas_apcs.dm"
+#include "test_main_supermatter.dm"
 #include "test_map_tests.dm"
 #endif
