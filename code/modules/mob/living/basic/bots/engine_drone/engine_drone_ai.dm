@@ -34,10 +34,19 @@
 		return
 	var/datum/engine_job/job
 	for(var/datum/engine_checklist/checklist as anything in drone.checklists)
-		if(checklist.in_trouble())
-			job = checklist.next_job(drone, checklist.trouble_job_types)
-			if(job)
-				break
+		if(checklist.is_engine && !checklist.running_reported && checklist.running())
+			checklist.running_reported = TRUE
+			drone.report("The [checklist.name] is running.")
+		var/trouble = checklist.in_trouble()
+		if(!trouble)
+			checklist.trouble_reported = FALSE
+			continue
+		if(!checklist.trouble_reported)
+			checklist.trouble_reported = TRUE
+			drone.report("[capitalize(checklist.name)] in trouble: [trouble].")
+		job = checklist.next_job(drone, checklist.trouble_job_types)
+		if(job)
+			break
 	if(!job)
 		for(var/datum/engine_checklist/checklist as anything in drone.checklists)
 			job = checklist.next_job(drone, checklist.job_types)
@@ -45,7 +54,7 @@
 				break
 	if(job)
 		var/atom/target = job.find_target(drone)
-		var/turf/spot = engine_drone_work_spot(drone, target)
+		var/turf/spot = engine_drone_work_spot(drone, target, job)
 		drone.update_bot_mode(job.name)
 		if(!spot)
 			controller.add_to_blacklist(target)
@@ -61,6 +70,7 @@
 		if(checklist.has_work(drone, checklist.job_types))
 			return
 	drone.update_bot_mode(BOT_ENGINE_WATCHING)
+	drone.settled = TRUE
 	var/datum/engine_checklist/first = drone.checklists[1]
 	var/atom/spot = first.watch_spot()
 	if(spot && get_dist(drone, spot) > 3)
@@ -69,11 +79,13 @@
 		return SUBTREE_RETURN_FINISH_PLANNING
 
 /// Free floor beside the target that it can be reached from, nearest the drone and away from any crystal
-/proc/engine_drone_work_spot(mob/living/drone, atom/target)
+/proc/engine_drone_work_spot(mob/living/drone, atom/target, datum/engine_job/job)
 	var/turf/best
 	var/best_score
-	for(var/turf/spot in range(1, target))
+	for(var/turf/spot in (isturf(target) ? orange(1, target) : range(1, target)))
 		if(spot.density || spot.is_blocked_turf(exclude_mobs = TRUE) || !spot.Adjacent(target))
+			continue
+		if(job && !job.checklist.spot_allowed(spot, job))
 			continue
 		var/score = get_dist(drone, spot)
 		if(locate(/obj/machinery/atmospherics/supermatter_crystal) in range(1, spot))
@@ -111,6 +123,8 @@
 	if(!job.do_work(drone, target) || !job.work_done(drone, target))
 		controller.set_blackboard_key(BB_ENGINE_JOB_PROBLEM, job.why_not(target))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+	if(drone.settled && job.is_done(target))
+		drone.report("[job.name]: put [target] in [get_area_name(target, TRUE)] back.")
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 /datum/ai_behavior/engine_drone_work/finish_action(datum/ai_controller/basic_controller/bot/controller, succeeded, job_key, target_key, spot_key)
@@ -118,6 +132,8 @@
 	var/datum/engine_job/job = controller.blackboard[job_key]
 	var/atom/target = controller.blackboard[target_key]
 	var/problem = controller.blackboard[BB_ENGINE_JOB_PROBLEM]
+	if(!succeeded && !QDELETED(drone))
+		drone.stop_towing()
 	if(!succeeded && !QDELETED(target) && !QDELETED(drone))
 		controller.add_to_blacklist(target)
 		if(problem)

@@ -1,3 +1,6 @@
+/// How often the machines around an engine are looked up again
+#define ENGINE_DRONE_SCOPE_REFRESH (30 SECONDS)
+
 /// One kind of engine work, like switching on the emitters: finds its next undone target and does it
 /datum/engine_job
 	/// Status text while the drone does this job
@@ -73,19 +76,61 @@
 	var/name = "engine"
 	/// Checklists run lowest first
 	var/order = 100
+	/// Whether this is an engine; with none on the level the drone does nothing else either
+	var/is_engine = TRUE
 	var/list/job_types = list()
 	var/list/trouble_job_types = list()
 	var/list/sabotage_job_types = list()
+	/// Jobs the checklist hands out itself, like reopening shutters
+	var/list/extra_job_types = list()
 	/// Job type to job
 	var/list/jobs = list()
+	/// Whether the drone has said this engine is in trouble since it last wasn't
+	var/trouble_reported = FALSE
+	/// Whether the drone has said this engine is running
+	var/running_reported = FALSE
+	/// How far from the engine its machines go
+	var/reach = 15
+	/// Thing type to the things of that type in the engine's rooms, looked up every ENGINE_DRONE_SCOPE_REFRESH
+	var/list/scope_cache = list()
+	/// When scope_cache was filled
+	var/scope_time = 0
 
 /datum/engine_checklist/New()
-	for(var/job_type in job_types | trouble_job_types | sabotage_job_types)
+	for(var/job_type in job_types | trouble_job_types | sabotage_job_types | extra_job_types)
 		jobs[job_type] = new job_type(src)
 
 /datum/engine_checklist/Destroy()
 	QDEL_LIST_ASSOC_VAL(jobs)
+	scope_cache.Cut()
 	return ..()
+
+/// The engine itself, which its machines are found around
+/datum/engine_checklist/proc/scope_center()
+	return null
+
+/// Whether a thing is one of this engine's, within reach of it
+/datum/engine_checklist/proc/in_engine_room(atom/thing)
+	var/atom/center = scope_center()
+	return center && thing.z == center.z && get_dist(thing, center) <= reach
+
+/// Things of a type in the engine's rooms, nearest the engine first
+/datum/engine_checklist/proc/in_reach(thing_type)
+	if(world.time > scope_time + ENGINE_DRONE_SCOPE_REFRESH)
+		scope_cache.Cut()
+		scope_time = world.time
+	if(scope_cache[thing_type])
+		return scope_cache[thing_type]
+	var/atom/center = scope_center()
+	var/list/found = list()
+	if(center)
+		var/list/candidates = ispath(thing_type, /obj/machinery) ? SSmachines.get_by_type(thing_type) : range(reach, center)
+		for(var/atom/thing as anything in candidates)
+			if(istype(thing, thing_type) && in_engine_room(thing))
+				found += thing
+		found = engine_drone_nearest_first(found, center)
+	scope_cache[thing_type] = found
+	return found
 
 /// Whether this engine is on the drone's level
 /datum/engine_checklist/proc/present(mob/living/basic/bot/engine_drone/drone)
@@ -102,6 +147,10 @@
 /// Where the drone parks while it watches this engine
 /datum/engine_checklist/proc/watch_spot()
 	return null
+
+/// Whether the drone may stand on a spot to do one of this checklist's jobs
+/datum/engine_checklist/proc/spot_allowed(turf/spot, datum/engine_job/job)
+	return TRUE
 
 /// First job in job_type_list with a target; a risky job waits for every job before it and never runs in trouble
 /datum/engine_checklist/proc/next_job(mob/living/basic/bot/engine_drone/drone, list/job_type_list)
@@ -126,3 +175,5 @@
 
 /proc/cmp_engine_checklist_order(datum/engine_checklist/a, datum/engine_checklist/b)
 	return a.order - b.order
+
+#undef ENGINE_DRONE_SCOPE_REFRESH

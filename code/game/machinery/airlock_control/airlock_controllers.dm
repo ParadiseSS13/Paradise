@@ -55,8 +55,10 @@
 	for(var/obj/machinery/door/airlock/A in GLOB.airlocks)
 		if(A.id_tag == int_door_link_id)
 			interior_doors |= A.UID()
+			A.cycle_controller_uid = UID()
 		if(A.id_tag == ext_door_link_id)
 			exterior_doors |= A.UID()
+			A.cycle_controller_uid = UID()
 
 	if(!length(interior_doors))
 		stack_trace("[src] at [x],[y],[z] didnt setup any interior airlocks! Please double check the IDs!")
@@ -348,12 +350,6 @@ send an additional command to open the door again.
 /obj/machinery/airlock_controller/access_controller
 	name = "airlock access controller"
 	icon_state = "access_control_standby"
-
-/obj/machinery/airlock_controller/access_controller/link_all_items()
-	. = ..()
-	for(var/door_uid in exterior_doors | interior_doors)
-		var/obj/machinery/door/airlock/door = locateUID(door_uid)
-		door?.cycle_controller_uid = UID()
 
 /obj/machinery/airlock_controller/access_controller/update_icon_state()
 	if(has_power(power_channel))

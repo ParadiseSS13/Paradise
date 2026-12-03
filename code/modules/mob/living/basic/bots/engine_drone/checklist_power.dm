@@ -4,6 +4,7 @@
 /datum/engine_checklist/smes
 	name = "SMES"
 	order = 10
+	is_engine = FALSE
 	job_types = list(/datum/engine_job/smes_on)
 
 /datum/engine_checklist/smes/present(mob/living/basic/bot/engine_drone/drone)
@@ -42,6 +43,7 @@
 /datum/engine_checklist/solars
 	name = "solars"
 	order = 90
+	is_engine = FALSE
 	job_types = list(/datum/engine_job/solar_track)
 
 /datum/engine_checklist/solars/present(mob/living/basic/bot/engine_drone/drone)
