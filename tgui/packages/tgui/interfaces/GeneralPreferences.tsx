@@ -41,8 +41,9 @@ export const GeneralPreferences = (properties) => {
             buttons={
               <Button
                 disabled={locked}
-                content={P.special ? 'Edit' : enabled ? 'Disable' : 'Enable'}
-                color={enabled ? 'bad' : 'good'}
+                content={P.special ? 'Edit' : enabled ? 'Disabled' : 'Enabled'}
+                color={P.special ? null : enabled ? 'bad' : 'good'}
+                tooltip={locked ? 'You do not have the required rights to change this setting.' : null}
                 onClick={() => act('toggle', { path: P.path })}
               />
             }
@@ -60,13 +61,7 @@ export const GeneralPreferences = (properties) => {
         <Section>
           <Flex align="center" justify="center">
             <Flex.Item>
-              <Button mx="5px" content="Undo" onClick={() => act('undo')} />
-            </Flex.Item>
-            <Flex.Item>
               <Button mx="5px" content="Save Setup" onClick={() => act('save')} />
-            </Flex.Item>
-            <Flex.Item>
-              <Button mx="5px" content="Reset Setup" onClick={() => act('reset')} />
             </Flex.Item>
           </Flex>
         </Section>
