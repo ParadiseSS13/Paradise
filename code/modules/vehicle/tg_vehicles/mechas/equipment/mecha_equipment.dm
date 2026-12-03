@@ -12,7 +12,7 @@
 	var/equip_cooldown = 0
 	var/equip_ready = 1
 	var/energy_drain = 0
-	var/obj/mecha/chassis = null
+	var/obj/tgvehicle/sealed/mecha/chassis = null
 	var/range = MECHA_MELEE //bitflags
 	var/salvageable = 1
 	var/selectable = 1	// Set to 0 for passive equipment such as mining scanner or armor plates
@@ -107,13 +107,13 @@
 	if(!chassis || 	chassis.loc != C || src != chassis.selected || !(get_dir(chassis, target) & chassis.dir))
 		return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/proc/can_attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/proc/can_attach(obj/tgvehicle/sealed/mecha/M)
 	if(istype(M))
 		if(length(M.equipment)<M.max_equip)
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/proc/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/proc/attach(obj/tgvehicle/sealed/mecha/M)
 	M.equipment += src
 	chassis = M
 	loc = M
