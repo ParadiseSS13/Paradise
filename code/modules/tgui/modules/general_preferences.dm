@@ -21,14 +21,6 @@ GLOBAL_LIST_EMPTY(perfs_tgui_info)
 /datum/ui_module/general_prefences/ui_data(mob/user)
 	var/list/data = list()
 
-	/*
-	name: string;
-	description: string;
-	path: string;
-	locked: boolean;
-	category: number;
-	special: boolean;
-	*/
 	var/list/selected_perfs = list()
 	var/list/locked_perfs = list()
 	var/datum/preferences/pref = user.client.prefs
