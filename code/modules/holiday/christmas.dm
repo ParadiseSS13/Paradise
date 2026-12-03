@@ -32,7 +32,6 @@
 	icon_state = "cracker"
 	desc = "Directions for use: Requires two people, one to pull each end."
 	var/cracked = 0
-	new_attack_chain = TRUE
 
 /obj/item/toy/xmas_cracker/attack(mob/living/target, mob/living/carbon/human/user)
 	if(..())
