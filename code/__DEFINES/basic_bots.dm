@@ -127,6 +127,16 @@ DEFINE_BITFIELD(bot_mode_flags, list(
 #define BOT_WAIT_FOR_NAV "Calculating"
 /// MULEbot - No destination beacon found (or no route)
 #define BOT_NO_ROUTE "Returning Home"
+/// Engine Building Drone - Waiting for someone to press Build
+#define BOT_ENGINE_WAITING "Waiting for Build"
+/// Engine Building Drone - No engine on its level
+#define BOT_ENGINE_NO_ENGINE "No engine found"
+/// Engine Building Drone - Singularity/tesla room needs a pick
+#define BOT_ENGINE_PICK "Pick singularity or tesla"
+/// Engine Building Drone - Everything is done, keeping watch
+#define BOT_ENGINE_WATCHING "Watching the engine"
+/// Engine Building Drone - Told to stand down
+#define BOT_ENGINE_STOOD_DOWN "Stood down"
 
 // Secbot and ED209 judgement criteria bitflag values
 #define JUDGE_EMAGGED (1<<0)
