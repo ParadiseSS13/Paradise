@@ -50,7 +50,10 @@
 	var/obj/structure/closet/crate/cargo_pod/pod = new /obj/structure/closet/crate/cargo_pod(T)
 	for(var/I in pack_to_drop.contains)
 		new I(pod)
-	if(pack_to_drop.containertype && istype(pack_to_drop.containertype, /obj/structure/closet/critter))
-		var/obj/structure/closet/critter/crittercrate = pack_to_drop.containertype
-		for(var/I in 1 to crittercrate.amount)
-			new crittercrate.content_mob(pod)
+	if(ispath(pack_to_drop.containertype, /obj/structure/closet/critter))
+		// Some critter crates pick their animal when they spawn. We read it from a spare crate.
+		var/obj/structure/closet/critter/crittercrate = new pack_to_drop.containertype(null)
+		if(crittercrate.content_mob)
+			for(var/I in 1 to crittercrate.amount)
+				new crittercrate.content_mob(pod)
+		qdel(crittercrate)
