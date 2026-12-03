@@ -247,4 +247,30 @@
 	for(var/atom/thing as anything in by_distance)
 		. += thing
 
+/// Sabotage: the engine's loop pumps and filters off
+/datum/engine_job/sabotage_loop
+	name = "Switching off the cooling loop"
+	work_time = 1 SECONDS
+
+/datum/engine_job/sabotage_loop/get_candidates(mob/living/basic/bot/engine_drone/drone)
+	var/datum/engine_job/loop_pumps/pumps = checklist.jobs[/datum/engine_job/loop_pumps]
+	return pumps.get_candidates(drone) + checklist.in_reach(/obj/machinery/atmospherics/trinary/filter)
+
+/datum/engine_job/sabotage_loop/is_done(obj/machinery/atmospherics/target)
+	var/obj/machinery/atmospherics/binary/pump/pump = target
+	if(istype(pump))
+		return !pump.on
+	var/obj/machinery/atmospherics/trinary/filter/filter = target
+	return !filter.on
+
+/datum/engine_job/sabotage_loop/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/atmospherics/target)
+	var/obj/machinery/atmospherics/binary/pump/pump = target
+	if(istype(pump))
+		pump.on = FALSE
+	else
+		var/obj/machinery/atmospherics/trinary/filter/filter = target
+		filter.on = FALSE
+	target.update_icon()
+	return TRUE
+
 #undef ENGINE_DRONE_EMITTER_WELDED

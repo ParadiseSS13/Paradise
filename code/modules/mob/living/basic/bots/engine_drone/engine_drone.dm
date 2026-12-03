@@ -96,6 +96,8 @@
 
 /// Handles a panel toggle; Build also lends the drone the presser's access, as a PDA summon does
 /mob/living/basic/bot/engine_drone/proc/press(control, mob/user)
+	if(bot_access_flags & BOT_COVER_EMAGGED)
+		return
 	switch(control)
 		if("build_engine")
 			building = !building
@@ -147,8 +149,10 @@
 	. = sing_room.present(src)
 	qdel(sing_room)
 
-/// Says a message on the Engineering radio unless it went out in the last minute, or ever since Build if once
+/// Says a message on the Engineering radio unless it went out in the last minute, or ever since Build if once; emagged, never
 /mob/living/basic/bot/engine_drone/proc/report(message, once = FALSE)
+	if(bot_access_flags & BOT_COVER_EMAGGED)
+		return
 	if(reported[message] && (once || world.time < reported[message] + 1 MINUTES))
 		return
 	reported[message] = world.time
@@ -168,6 +172,20 @@
 	if(. || (bot_access_flags & BOT_COVER_LOCKED && !issilicon(ui.user)))
 		return
 	press(action, ui.user)
+
+/// Emagged: drops its build, finds the station's engines and waits for one to run so it can sabotage it
+/mob/living/basic/bot/engine_drone/emag_effects(mob/user)
+	building = FALSE
+	settled = FALSE
+	stop_towing()
+	QDEL_LIST_CONTENTS(checklists)
+	checklists = find_checklists()
+	ai_controller?.clear_blackboard_key(BB_ENGINE_NEXT_CHECK)
+	update_bot_mode(BOT_ENGINE_LURKING)
+	message_admins("[user ? key_name_admin(user) : "Something"] emagged [src] at [ADMIN_VERBOSEJMP(src)]; it will sabotage the engine.")
+
+/mob/living/basic/bot/engine_drone/get_emagged_message()
+	return "You are a sabotaged engine drone! Wreck the station's engine!"
 
 /mob/living/basic/bot/engine_drone/explode()
 	new /obj/item/assembly/prox_sensor(drop_location())

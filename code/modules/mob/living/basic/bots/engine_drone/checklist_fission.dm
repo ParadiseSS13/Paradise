@@ -24,6 +24,7 @@
 		/datum/engine_job/fission_power_up,
 	)
 	trouble_job_types = list(/datum/engine_job/fission_power_down)
+	sabotage_job_types = list(/datum/engine_job/fission_max_power, /datum/engine_job/sabotage_loop)
 	/// The station's reactor
 	var/obj/machinery/atmospherics/fission_reactor/reactor
 
@@ -217,6 +218,23 @@
 	return TRUE
 
 /datum/engine_job/fission_power_down/work_done(mob/living/basic/bot/engine_drone/drone, obj/machinery/atmospherics/fission_reactor/target)
+	return TRUE
+
+/// Sabotage: the power target all the way up
+/datum/engine_job/fission_max_power
+	name = "Raising the reactor's power"
+	work_time = 1 SECONDS
+
+/datum/engine_job/fission_max_power/get_candidates(mob/living/basic/bot/engine_drone/drone)
+	var/datum/engine_checklist/fission/fission = checklist
+	return fission.reactor ? list(fission.reactor) : list()
+
+/datum/engine_job/fission_max_power/is_done(obj/machinery/atmospherics/fission_reactor/target)
+	return target.desired_power >= 100
+
+/datum/engine_job/fission_max_power/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/atmospherics/fission_reactor/target)
+	target.desired_power = 100
+	target.investigate_log("power target set to 100% by emagged [drone].", INVESTIGATE_REACTOR)
 	return TRUE
 
 #undef ENGINE_DRONE_FISSION_POWER

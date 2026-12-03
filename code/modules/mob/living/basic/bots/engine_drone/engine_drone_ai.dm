@@ -24,6 +24,8 @@
 
 /datum/ai_planning_subtree/engine_drone_work/select_behaviors(datum/ai_controller/basic_controller/bot/controller, seconds_per_tick)
 	var/mob/living/basic/bot/engine_drone/drone = controller.pawn
+	if(drone.bot_access_flags & BOT_COVER_EMAGGED)
+		return plan_sabotage(controller, drone)
 	if(!drone.building)
 		return
 	if(!length(drone.checklists))
@@ -94,6 +96,30 @@
 			best = spot
 			best_score = score
 	return best
+
+/// Emagged: sabotages every running engine and keeps undoing repairs; waits while none is running
+/datum/ai_planning_subtree/engine_drone_work/proc/plan_sabotage(datum/ai_controller/basic_controller/bot/controller, mob/living/basic/bot/engine_drone/drone)
+	if(controller.blackboard[BB_ENGINE_NEXT_CHECK] > world.time)
+		return
+	for(var/datum/engine_checklist/checklist as anything in drone.checklists)
+		if(!checklist.running())
+			continue
+		var/datum/engine_job/job = checklist.next_job(drone, checklist.sabotage_job_types)
+		if(!job)
+			continue
+		var/atom/target = job.find_target(drone)
+		var/turf/spot = engine_drone_work_spot(drone, target, job)
+		if(!spot)
+			controller.add_to_blacklist(target)
+			continue
+		drone.update_bot_mode(job.name)
+		controller.set_blackboard_key(BB_ENGINE_JOB, job)
+		controller.set_blackboard_key(BB_ENGINE_JOB_TARGET, target)
+		controller.set_blackboard_key(BB_ENGINE_JOB_SPOT, spot)
+		controller.queue_behavior(/datum/ai_behavior/engine_drone_work, BB_ENGINE_JOB, BB_ENGINE_JOB_TARGET, BB_ENGINE_JOB_SPOT)
+		return SUBTREE_RETURN_FINISH_PLANNING
+	drone.update_bot_mode(BOT_ENGINE_LURKING)
+	controller.set_blackboard_key(BB_ENGINE_NEXT_CHECK, world.time + ENGINE_DRONE_WATCH_INTERVAL)
 
 /// Flies to a spot beside the job's target and does the job there
 /datum/ai_behavior/engine_drone_work

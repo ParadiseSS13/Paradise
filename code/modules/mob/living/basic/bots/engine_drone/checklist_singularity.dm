@@ -29,6 +29,7 @@
 	)
 	trouble_job_types = list(/datum/engine_job/room_pa_off, /datum/engine_job/emitters/singularity_room/keep)
 	extra_job_types = list(/datum/engine_job/room_shutters/open)
+	sabotage_job_types = list(/datum/engine_job/emitters_off/singularity_room, /datum/engine_job/room_pa_max)
 	/// The room's particle accelerator control box
 	var/obj/machinery/particle_accelerator/control_box/control_box
 	/// The engine room's area
@@ -148,7 +149,7 @@
 
 /// Picking singularity or tesla comes first; shut shutters are opened before any other job in the room
 /datum/engine_checklist/singularity_room/next_job(mob/living/basic/bot/engine_drone/drone, list/job_type_list)
-	if(!drone.engine_pick)
+	if(!drone.engine_pick && !(drone.bot_access_flags & BOT_COVER_EMAGGED))
 		drone.update_bot_mode(BOT_ENGINE_PICK)
 		drone.report("Pick singularity or tesla on my panel to start the engine room.", once = TRUE)
 		return null
@@ -456,6 +457,28 @@
 		part.update_icon()
 	target.investigate_log("turned <font color='green'>OFF</font> by [drone]", INVESTIGATE_SINGULO)
 	drone.report("Singularity room in trouble ([checklist.in_trouble() || "settling"]): accelerator off.")
+	return TRUE
+
+/datum/engine_job/emitters_off/singularity_room/get_emitters(mob/living/basic/bot/engine_drone/drone)
+	var/datum/engine_checklist/singularity_room/sing_room = checklist
+	return sing_room.things_in_room(/obj/machinery/power/emitter)
+
+/// Sabotage: the accelerator turned all the way up
+/datum/engine_job/room_pa_max
+	name = "Turning up the particle accelerator"
+	work_time = 2 SECONDS
+
+/datum/engine_job/room_pa_max/get_candidates(mob/living/basic/bot/engine_drone/drone)
+	var/datum/engine_checklist/singularity_room/sing_room = checklist
+	return sing_room.control_box?.assembled ? list(sing_room.control_box) : list()
+
+/datum/engine_job/room_pa_max/is_done(obj/machinery/particle_accelerator/control_box/target)
+	return target.strength >= target.strength_upper_limit
+
+/datum/engine_job/room_pa_max/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/particle_accelerator/control_box/target)
+	target.strength = target.strength_upper_limit
+	target.strength_change()
+	target.investigate_log("increased to <font color='red'>[target.strength]</font> by emagged [drone]", INVESTIGATE_SINGULO)
 	return TRUE
 
 #undef ENGINE_DRONE_FG_ONLINE

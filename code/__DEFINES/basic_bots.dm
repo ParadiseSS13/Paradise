@@ -137,6 +137,8 @@ DEFINE_BITFIELD(bot_mode_flags, list(
 #define BOT_ENGINE_WATCHING "Watching the engine"
 /// Engine Building Drone - Told to stand down
 #define BOT_ENGINE_STOOD_DOWN "Stood down"
+/// Engine Building Drone - Emagged, waiting for an engine to run
+#define BOT_ENGINE_LURKING "Waiting for the engine to run"
 
 // Secbot and ED209 judgement criteria bitflag values
 #define JUDGE_EMAGGED (1<<0)

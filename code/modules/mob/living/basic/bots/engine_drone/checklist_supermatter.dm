@@ -18,6 +18,7 @@
 		/datum/engine_job/emitters/supermatter,
 	)
 	trouble_job_types = list(/datum/engine_job/emitters_off/supermatter)
+	sabotage_job_types = list(/datum/engine_job/sabotage_loop)
 	reach = ENGINE_DRONE_SM_REACH
 	/// The engine's crystal, found when the checklist is made
 	var/obj/machinery/atmospherics/supermatter_crystal/engine_crystal
