@@ -236,7 +236,8 @@
 	if(try_attack_hand(user))
 		return TRUE
 
-	add_fingerprint(user)
+	if(!isobserver(user))
+		add_fingerprint(user)
 
 	return ..()
 
