@@ -50,7 +50,7 @@
 // The Rust library needs 1674 or newer, which changed how BYONDapi counts references
 // Expect more frequent bumps on this in the future
 #define MIN_COMPILER_BUILD 1674
-#if(DM_VERSION < MIN_COMPILER_VERSION || DM_BUILD < MIN_COMPILER_BUILD) && !defined(SPACEMAN_DMM)
+#if(DM_VERSION < MIN_COMPILER_VERSION || DM_BUILD < MIN_COMPILER_BUILD) && !defined(SPACEMAN_DMM) && !defined(OPENDREAM)
 //Don't forget to update this part
 #error Your version of BYOND is too out-of-date to compile this project. Go to secure.byond.com/download and update.
 #error You need version 516.1674 or higher
