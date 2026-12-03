@@ -6955,6 +6955,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas to Filter"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/machinery/power/apc/critical/directional/west{
 	shock_proof = 1
 	},
@@ -6976,6 +6977,7 @@
 	dir = 1;
 	name = "Gas to Chamber"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/machinery/alarm/engine/directional/east,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
@@ -6984,6 +6986,7 @@
 /area/station/engineering/engine/supermatter)
 "aEj" = (
 /obj/machinery/atmospherics/binary/pump,
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/engine,
 /area/station/engineering/controlroom)
@@ -7214,6 +7217,7 @@
 	name = "Cooling Loop Bypass";
 	dir = 1
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /turf/simulated/floor/engine,
 /area/station/engineering/controlroom)
 "aFd" = (
@@ -7448,6 +7452,7 @@
 	dir = 8;
 	name = "Gas to Filter"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -7856,6 +7861,7 @@
 	dir = 8;
 	name = "Gas to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -28941,6 +28947,7 @@
 /area/station/maintenance/fore)
 "cmC" = (
 /obj/machinery/atmospherics/binary/pump,
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "cmD" = (
@@ -31303,6 +31310,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "cuS" = (
@@ -47176,6 +47184,7 @@
 /obj/machinery/atmospherics/binary/valve{
 	name = "Hot Loop - Cold Loop Bridge Valve"
 	},
+/obj/effect/mapping_helpers/engine_loop/bridge_valve,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "dUG" = (
@@ -51110,6 +51119,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine/reactor)
 "fhl" = (
@@ -54978,6 +54988,7 @@
 /area/shuttle/pod_2)
 "gDb" = (
 /obj/machinery/atmospherics/binary/pump,
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -65666,6 +65677,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine/reactor)
 "kUN" = (
@@ -73688,6 +73700,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "ogd" = (
@@ -77864,6 +77877,7 @@
 	dir = 8;
 	name = "Pure to Engine"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/controlroom)
 "pKD" = (
@@ -79442,6 +79456,7 @@
 	dir = 4;
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/controlroom)
 "qul" = (
@@ -81494,6 +81509,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "rfa" = (

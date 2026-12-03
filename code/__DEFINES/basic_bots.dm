@@ -140,6 +140,11 @@ DEFINE_BITFIELD(bot_mode_flags, list(
 /// Engine Building Drone - Emagged, waiting for an engine to run
 #define BOT_ENGINE_LURKING "Waiting for the engine to run"
 
+/// Engine Building Drone - Singularity picked on its panel
+#define ENGINE_DRONE_PICK_SINGULARITY "singularity"
+/// Engine Building Drone - Tesla picked on its panel
+#define ENGINE_DRONE_PICK_TESLA "tesla"
+
 // Secbot and ED209 judgement criteria bitflag values
 #define JUDGE_EMAGGED (1<<0)
 #define JUDGE_IDCHECK (1<<1)

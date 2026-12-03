@@ -54,11 +54,6 @@ Strength being set by the computer and a null strength (Computer is powered off 
 So, hopefully this is helpful if any more icons are to be added/changed/wondering what the hell is going on here
 
 */
-#define ACCELERATOR_UNWRENCHED	0
-#define ACCELERATOR_WRENCHED	1
-#define ACCELERATOR_WIRED		2
-#define ACCELERATOR_READY		3
-
 /obj/structure/particle_accelerator
 	name = "Particle Accelerator"
 	desc = "Part of a Particle Accelerator."
@@ -298,9 +293,3 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 
 /obj/machinery/particle_accelerator/proc/update_state()
 	return 0
-
-
-#undef ACCELERATOR_UNWRENCHED
-#undef ACCELERATOR_WRENCHED
-#undef ACCELERATOR_WIRED
-#undef ACCELERATOR_READY

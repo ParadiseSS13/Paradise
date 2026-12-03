@@ -8222,6 +8222,7 @@
 	dir = 4;
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "bqs" = (
@@ -8411,6 +8412,7 @@
 	dir = 1;
 	name = "Cooling Loop Bypass"
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -8887,6 +8889,7 @@
 	dir = 8;
 	name = "Gas to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "buV" = (
@@ -9107,6 +9110,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Filtered to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "bwq" = (
@@ -9285,6 +9289,7 @@
 	dir = 8;
 	name = "Mix To Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "bxF" = (
@@ -9513,6 +9518,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas to Filter"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/machinery/alarm/engine/directional/west,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -9808,6 +9814,7 @@
 	dir = 8;
 	name = "Gas to Filter"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -12740,6 +12747,7 @@
 /area/station/command/office/rd)
 "bVJ" = (
 /obj/machinery/atmospherics/binary/pump,
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/delivery,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
@@ -28690,6 +28698,7 @@
 	dir = 4;
 	name = "Gas To Mix"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "eTN" = (
@@ -31883,6 +31892,7 @@
 	name = "Gas to Chamber";
 	dir = 1
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/machinery/power/apc/critical/directional/east{
 	shock_proof = 1
 	},
@@ -67430,6 +67440,7 @@
 /area/station/service/chapel)
 "nqg" = (
 /obj/machinery/atmospherics/binary/pump,
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/machinery/light{
 	dir = 8
 	},

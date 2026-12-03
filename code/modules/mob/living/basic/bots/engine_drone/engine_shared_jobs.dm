@@ -1,10 +1,8 @@
-/// Emitter state when welded to the floor
-#define ENGINE_DRONE_EMITTER_WELDED 2
+// Jobs shared between engines
 
-/// Nitrogen canisters standing on the loop's ports get connected
+/// Connects nitrogen canisters sitting on the loop's connector ports
 /datum/engine_job/loop_canisters
 	name = "Connecting nitrogen to the loop"
-	work_time = 2 SECONDS
 
 /datum/engine_job/loop_canisters/get_candidates(mob/living/basic/bot/engine_drone/drone)
 	. = list()
@@ -20,41 +18,18 @@
 	target.connect(port)
 	return TRUE
 
-/// Every pump on the engine's cooling loop on and turned all the way up
+/// Turns on every cooling loop pump at full pressure
 /datum/engine_job/loop_pumps
 	name = "Switching on the cooling loop"
 	work_time = 1 SECONDS
-	/// Pump names on Paradise's and Hippie's engine loops
-	var/static/list/loop_pump_names = list(
-		"gas to cooling loop", "cooling loop to gas", "cooling loop", "gas to filter", "gas to chamber", "filtered to gas",
-		"pure to engine", "mix to gas", "gas to mix", "external gas to loop", "gas to cold loop", "cold loop to gas",
-		"gas to loop", "filter to gas", "waste to filter", "hot to cold loop", "filtered loop to chamber", "filter to freezer",
-		"freezer return", "cooling to unfiltered", "thermo to gas", "input toggle", "output toggle", "gas extraction", "gas intake",
-		"port to cooling loop",
-	)
+	required_machines = "cooling loop pumps"
 
+/// Mappers mark the loop's pumps with /obj/effect/mapping_helpers/engine_loop/pump
 /datum/engine_job/loop_pumps/get_candidates(mob/living/basic/bot/engine_drone/drone)
-	var/list/pumps = checklist.in_reach(/obj/machinery/atmospherics/binary/pump)
-	var/any_named = FALSE
-	for(var/obj/machinery/atmospherics/binary/pump/pump as anything in pumps)
-		if(lowertext(pump.name) in loop_pump_names)
-			any_named = TRUE
-			break
 	. = list()
-	for(var/obj/machinery/atmospherics/binary/pump/pump as anything in pumps)
-		if(is_loop_pump(pump, any_named))
+	for(var/obj/machinery/atmospherics/binary/pump/pump as anything in checklist.in_reach(/obj/machinery/atmospherics/binary/pump))
+		if(HAS_TRAIT(pump, TRAIT_ENGINE_LOOP_PUMP))
 			. += pump
-
-/// Loop pumps go by name; an unnamed one counts beside a canister port, or when the room names none of its pumps
-/datum/engine_job/loop_pumps/proc/is_loop_pump(obj/machinery/atmospherics/binary/pump/pump, any_named)
-	var/pump_name = lowertext(pump.name)
-	if(findtext(pump_name, "bypass") || findtext(pump_name, "atmos"))
-		return FALSE
-	if(pump_name in loop_pump_names)
-		return TRUE
-	if(pump.name != initial(pump.name))
-		return FALSE
-	return !any_named || (locate(/obj/machinery/atmospherics/unary/portables_connector) in orange(1, pump))
 
 /datum/engine_job/loop_pumps/is_done(obj/machinery/atmospherics/binary/pump/target)
 	return target.on && target.target_pressure == MAX_OUTPUT_PRESSURE && !(target.stat & NOPOWER)
@@ -65,15 +40,16 @@
 	target.update_icon()
 	return TRUE
 
-/// Bypasses send the cold gas round the engine, so they get shut
+/// Turns off the loop's bypass pumps
 /datum/engine_job/loop_bypasses
 	name = "Shutting the loop bypasses"
 	work_time = 1 SECONDS
 
+/// Mappers mark the bypass pumps with /obj/effect/mapping_helpers/engine_loop/bypass
 /datum/engine_job/loop_bypasses/get_candidates(mob/living/basic/bot/engine_drone/drone)
 	. = list()
 	for(var/obj/machinery/atmospherics/binary/pump/pump as anything in checklist.in_reach(/obj/machinery/atmospherics/binary/pump))
-		if(findtext(lowertext(pump.name), "bypass"))
+		if(HAS_TRAIT(pump, TRAIT_ENGINE_LOOP_BYPASS))
 			. += pump
 
 /datum/engine_job/loop_bypasses/is_done(obj/machinery/atmospherics/binary/pump/target)
@@ -84,7 +60,7 @@
 	target.update_icon()
 	return TRUE
 
-/// Every filter on the loop on, keeping the gas it filters
+/// Turns on the loop's gas filters, leaving their filter settings alone
 /datum/engine_job/loop_filters
 	name = "Switching on the loop filters"
 	work_time = 1 SECONDS
@@ -100,7 +76,7 @@
 	target.update_icon()
 	return TRUE
 
-/// Freezers on at their coldest
+/// Turns on the freezers at their coldest setting
 /datum/engine_job/loop_freezers
 	name = "Switching on the freezers"
 	work_time = 1 SECONDS
@@ -121,94 +97,101 @@
 	target.update_icon()
 	return TRUE
 
-/// Collectors secured, each with a plasma tank from a tank dispenser, and switched on
+/// Bolts down the radiation collectors, loads them with plasma tanks and turns them on
 /datum/engine_job/collectors
 	name = "Loading the collectors"
-	work_time = 2 SECONDS
-
-/// Collectors this job loads
-/datum/engine_job/collectors/proc/get_collectors(mob/living/basic/bot/engine_drone/drone)
-	return list()
-
-/// Tank dispensers with plasma this job fetches from
-/datum/engine_job/collectors/proc/get_dispensers(mob/living/basic/bot/engine_drone/drone)
-	return list()
 
 /datum/engine_job/collectors/get_candidates(mob/living/basic/bot/engine_drone/drone)
-	return get_collectors(drone)
+	return checklist.in_reach(/obj/machinery/power/rad_collector)
 
-/// The next collector when the drone has a tank, else a dispenser to fetch one from
-/datum/engine_job/collectors/find_target(mob/living/basic/bot/engine_drone/drone)
-	. = ..()
-	if(!. || istype(drone.carried, /obj/item/tank/internals/plasma))
-		return
-	var/obj/machinery/power/rad_collector/collector = .
-	if(collector.loaded_tank?.air_contents.toxins())
-		return
-	var/list/ignored = drone.ai_controller?.blackboard[BB_TEMPORARY_IGNORE_LIST]
-	for(var/obj/structure/dispenser/dispenser as anything in get_dispensers(drone))
-		if(length(dispenser.stored_plasma_tanks) && !LAZYACCESS(ignored, dispenser))
+/// Returns TRUE if the collector holds a tank with plasma left in it
+/datum/engine_job/collectors/proc/has_fuel(obj/machinery/power/rad_collector/collector)
+	return collector.loaded_tank?.air_contents.toxins() > 0
+
+/datum/engine_job/collectors/is_done(obj/machinery/power/rad_collector/target)
+	return target.anchored && target.active && has_fuel(target)
+
+/// Needs a plasma tank brought over unless it already has fuel
+/datum/engine_job/collectors/needs_fetch(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/rad_collector/target)
+	return !istype(drone.carried, /obj/item/tank/internals/plasma) && !has_fuel(target)
+
+/// Returns a tank dispenser in the engine room that still has plasma tanks
+/datum/engine_job/collectors/find_source(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/rad_collector/target)
+	if(drone.carried)
+		return null
+	var/any_tanks = FALSE
+	for(var/obj/structure/dispenser/dispenser as anything in checklist.in_reach(/obj/structure/dispenser))
+		if(!length(dispenser.stored_plasma_tanks))
+			continue
+		any_tanks = TRUE
+		if(!drone.ignores(dispenser))
 			return dispenser
+	if(!any_tanks)
+		drone.report("[capitalize(checklist.name)]: no plasma tanks left in the engine room for the collectors.", once = TRUE)
 	return null
 
-/datum/engine_job/collectors/is_done(atom/target)
-	if(!istype(target, /obj/machinery/power/rad_collector))
-		return FALSE
-	var/obj/machinery/power/rad_collector/collector = target
-	return collector.anchored && collector.active && collector.loaded_tank?.air_contents.toxins() > 0
+/datum/engine_job/collectors/is_source(atom/thing)
+	return istype(thing, /obj/structure/dispenser)
 
-/datum/engine_job/collectors/do_work(mob/living/basic/bot/engine_drone/drone, atom/target)
-	if(istype(target, /obj/structure/dispenser))
-		var/obj/structure/dispenser/dispenser = target
-		if(!length(dispenser.stored_plasma_tanks) || drone.carried)
-			return FALSE
-		var/obj/item/tank/internals/plasma/tank = dispenser.stored_plasma_tanks[1]
-		dispenser.stored_plasma_tanks -= tank
-		dispenser.update_icon(UPDATE_OVERLAYS)
-		drone.carry(tank)
-		return TRUE
-	var/obj/machinery/power/rad_collector/collector = target
-	if(!collector.anchored)
-		collector.anchored = TRUE
-		collector.connect_to_network()
-	if(collector.loaded_tank && !collector.loaded_tank.air_contents.toxins())
-		collector.eject()
-	if(!collector.loaded_tank && istype(drone.carried, /obj/item/tank/internals/plasma))
-		collector.loaded_tank = drone.drop_carried(collector)
-		collector.update_icons()
-	if(!collector.active)
-		collector.toggle_power()
+/// Takes a plasma tank out of the dispenser
+/datum/engine_job/collectors/fetch(mob/living/basic/bot/engine_drone/drone, obj/structure/dispenser/source)
+	if(!length(source.stored_plasma_tanks) || drone.carried)
+		return FALSE
+	var/obj/item/tank/internals/plasma/tank = source.stored_plasma_tanks[1]
+	source.stored_plasma_tanks -= tank
+	source.update_icon(UPDATE_OVERLAYS)
+	drone.carry(tank)
 	return TRUE
 
-/datum/engine_job/collectors/work_done(mob/living/basic/bot/engine_drone/drone, atom/target)
-	if(istype(target, /obj/structure/dispenser))
-		return istype(drone.carried, /obj/item/tank/internals/plasma)
-	return is_done(target)
+/datum/engine_job/collectors/wants(mob/living/basic/bot/engine_drone/drone, obj/item/item)
+	if(!istype(item, /obj/item/tank/internals/plasma))
+		return FALSE
+	for(var/obj/machinery/power/rad_collector/collector as anything in get_candidates(drone))
+		if(!is_done(collector) && !has_fuel(collector))
+			return TRUE
+	return FALSE
 
-/// Emitters already secured in the engine room welded down and switched on, after everything before them
+/datum/engine_job/collectors/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/rad_collector/target)
+	if(!target.anchored)
+		target.anchored = TRUE
+		target.connect_to_network()
+	// Swap out an empty tank
+	if(target.loaded_tank && !has_fuel(target))
+		target.eject()
+	if(!target.loaded_tank && istype(drone.carried, /obj/item/tank/internals/plasma))
+		target.loaded_tank = drone.drop_carried(target)
+		target.update_icons()
+	if(!target.active)
+		target.toggle_power()
+	return TRUE
+
+/datum/engine_job/collectors/why_not(atom/target)
+	if(is_source(target))
+		return "has no plasma tanks left"
+	return ..()
+
+/// Welds down the bolted emitters and turns them on
 /datum/engine_job/emitters
 	name = "Switching on the emitters"
 	risky = TRUE
 	work_time = 4 SECONDS
+	required_machines = "emitters"
 
-/// Emitters this job switches on
-/datum/engine_job/emitters/proc/get_emitters(mob/living/basic/bot/engine_drone/drone)
-	return list()
-
+/// Only bolted emitters count. Loose ones might not be aimed at the engine
 /datum/engine_job/emitters/get_candidates(mob/living/basic/bot/engine_drone/drone)
 	. = list()
-	for(var/obj/machinery/power/emitter/emitter as anything in get_emitters(drone))
+	for(var/obj/machinery/power/emitter/emitter as anything in checklist.in_reach(/obj/machinery/power/emitter))
 		if(emitter.anchored)
 			. += emitter
 
 /datum/engine_job/emitters/is_done(obj/machinery/power/emitter/target)
-	return target.active && target.state == ENGINE_DRONE_EMITTER_WELDED
+	return target.active && target.state == EMITTER_WELDED
 
 /datum/engine_job/emitters/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/emitter/target)
-	target.state = ENGINE_DRONE_EMITTER_WELDED
+	target.state = EMITTER_WELDED
 	target.connect_to_network()
-	target.active = TRUE
-	target.update_icon()
+	if(!target.active)
+		target.toggle_power(drone, "Build pressed by [drone.builder_key]")
 	return TRUE
 
 /datum/engine_job/emitters/why_not(obj/machinery/power/emitter/target)
@@ -216,38 +199,110 @@
 		return "has no power cable"
 	return ..()
 
-/// In trouble: every emitter off
+/// Keeps the emitters on during trouble, for the singularity's field generators
+/datum/engine_job/emitters/keep
+	name = "Keeping the emitters on"
+	risky = FALSE
+
+/// Turns every emitter off during trouble
 /datum/engine_job/emitters_off
 	name = "Switching off the emitters"
 	work_time = 1 SECONDS
 
-/// Emitters this job switches off
-/datum/engine_job/emitters_off/proc/get_emitters(mob/living/basic/bot/engine_drone/drone)
-	return list()
-
 /datum/engine_job/emitters_off/get_candidates(mob/living/basic/bot/engine_drone/drone)
-	return get_emitters(drone)
+	return checklist.in_reach(/obj/machinery/power/emitter)
 
 /datum/engine_job/emitters_off/is_done(obj/machinery/power/emitter/target)
 	return !target.active
 
 /datum/engine_job/emitters_off/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/emitter/target)
-	target.active = FALSE
-	target.update_icon()
+	if(target.active)
+		target.toggle_power(drone)
 	drone.report("[capitalize(checklist.name)] in trouble ([checklist.in_trouble() || "cooling down"]): emitters off.")
 	return TRUE
 
-/// Things sorted nearest the center first
-/proc/engine_drone_nearest_first(list/things, atom/center)
-	var/list/by_distance = list()
-	for(var/atom/thing as anything in things)
-		by_distance[thing] = get_dist(thing, center)
-	sortTim(by_distance, GLOBAL_PROC_REF(cmp_numeric_asc), TRUE)
-	. = list()
-	for(var/atom/thing as anything in by_distance)
-		. += thing
+/// Shuts the radiation shutters once the engine runs. Warns first and never closes them on anyone
+/datum/engine_job/room_shutters
+	name = "Shutting the radiation shutters"
+	work_time = 5 SECONDS
 
-/// Sabotage: the engine's loop pumps and filters off
+/// Returns the radiation shutters that this button works
+/datum/engine_job/room_shutters/proc/shutters_for(obj/machinery/door_control/button)
+	. = list()
+	for(var/obj/machinery/door/poddoor/shutters/radiation/shutter in GLOB.airlocks)
+		if(shutter.id_tag == button.id && shutter.z == button.z)
+			. += shutter
+
+/// Returns the buttons in the engine's rooms that work radiation shutters
+/datum/engine_job/room_shutters/proc/buttons()
+	. = list()
+	for(var/obj/machinery/door_control/button as anything in checklist.in_reach(/obj/machinery/door_control))
+		if(length(shutters_for(button)))
+			. += button
+
+/// Returns TRUE once shutting the shutters won't lock the drone out of its work
+/datum/engine_job/room_shutters/proc/ready()
+	return checklist.running()
+
+/datum/engine_job/room_shutters/get_candidates(mob/living/basic/bot/engine_drone/drone)
+	return ready() ? buttons() : list()
+
+/// Done when the button's shutters are all shut. Ignores shutters welded open
+/datum/engine_job/room_shutters/is_done(obj/machinery/door_control/target)
+	for(var/obj/machinery/door/poddoor/shutter as anything in shutters_for(target))
+		if(!shutter.density && !shutter.operating && !shutter.welded)
+			return FALSE
+	return TRUE
+
+/// Don't stand under a shutter
+/datum/engine_job/room_shutters/spot_allowed(turf/spot)
+	return !(locate(/obj/machinery/door/poddoor) in spot)
+
+/// Returns TRUE if a mob or mech is in the shutter's way
+/datum/engine_job/room_shutters/proc/blocked(obj/machinery/door/poddoor/shutter)
+	for(var/turf/spot as anything in shutter.get_airlock_turfs())
+		if((locate(/mob/living) in spot) || (locate(/obj/mecha) in spot))
+			return TRUE
+	return FALSE
+
+/// Warns everyone nearby and on the radio before the shutters close
+/datum/engine_job/room_shutters/start_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/door_control/target)
+	var/warning = "Shutting the [checklist.name]'s radiation shutters in [work_time / (1 SECONDS)] seconds. Stand clear!"
+	drone.speak(warning)
+	drone.report(warning)
+	playsound(drone, 'sound/machines/warning-buzzer.ogg', 50, FALSE)
+	var/list/in_the_way = list()
+	for(var/obj/machinery/door/poddoor/shutter as anything in shutters_for(target))
+		if(!shutter.density)
+			for(var/mob/living/nearby in range(1, shutter))
+				in_the_way |= nearby
+	for(var/mob/living/nearby as anything in in_the_way)
+		to_chat(nearby, SPAN_USERDANGER("The radiation shutters beside you are about to shut!"))
+
+/// Shuts every shutter with nobody in the way. Blocked ones get tried again later
+/datum/engine_job/room_shutters/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/door_control/target)
+	for(var/obj/machinery/door/poddoor/shutter as anything in shutters_for(target))
+		if(!shutter.density && !blocked(shutter))
+			INVOKE_ASYNC(src, PROC_REF(shut), shutter)
+	return TRUE
+
+/// Closes a shutter, reopening it if someone steps in while it closes
+/datum/engine_job/room_shutters/proc/shut(obj/machinery/door/poddoor/shutter)
+	INVOKE_ASYNC(shutter, TYPE_PROC_REF(/obj/machinery/door/poddoor, close))
+	if(shutter.operating != DOOR_CLOSING)
+		return
+	// A safe shutter won't close over a window. Turn safe on after close() has started
+	shutter.safe = TRUE
+	UNTIL(QDELETED(shutter) || shutter.operating != DOOR_CLOSING)
+	shutter.safe = initial(shutter.safe)
+
+/datum/engine_job/room_shutters/why_not(obj/machinery/door_control/target)
+	for(var/obj/machinery/door/poddoor/shutter as anything in shutters_for(target))
+		if(!shutter.density && blocked(shutter))
+			return "can't shut a shutter with someone in the way"
+	return ..()
+
+/// Sabotage job, turns off the loop's pumps and filters
 /datum/engine_job/sabotage_loop
 	name = "Switching off the cooling loop"
 	work_time = 1 SECONDS
@@ -271,6 +326,5 @@
 		var/obj/machinery/atmospherics/trinary/filter/filter = target
 		filter.on = FALSE
 	target.update_icon()
+	target.investigate_log("was switched off by emagged [drone]", INVESTIGATE_ATMOS)
 	return TRUE
-
-#undef ENGINE_DRONE_EMITTER_WELDED

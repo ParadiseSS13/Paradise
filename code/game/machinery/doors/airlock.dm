@@ -1426,12 +1426,13 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 		return TRUE
 	if(pass_info.pass_flags & PASSDOOR && !locked)
 		return TRUE
-	//Airlock is passable if it is open (!density), bot has access, and is not bolted or welded shut)
+	// Mobs that can cycle airlocks path through bolted ones that have a controller. Bumping it asks for a cycle
 	if(locked && cycle_controller_uid && pass_info.cycles_airlocks)
 		return check_access_list(pass_info.access) && !welded && arePowerSystemsOn() && !pass_info.no_id
+	//Airlock is passable if it is open (!density), bot has access, and is not bolted or welded shut)
 	return check_access_list(pass_info.access) && !locked && !welded && arePowerSystemsOn() && !pass_info.no_id
 
-/// Asks the airlock's controller to cycle it open, like pressing its button on this side. Returns TRUE if it asked.
+/// Asks the airlock's controller to cycle it open, same as pressing the button on this side. Returns TRUE if it asked
 /obj/machinery/door/airlock/proc/request_cycle(mob/user)
 	var/obj/machinery/airlock_controller/controller = locateUID(cycle_controller_uid)
 	if(QDELETED(controller) || !controller.has_power(controller.power_channel) || !allowed(user))

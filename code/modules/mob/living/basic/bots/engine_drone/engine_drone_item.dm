@@ -3,7 +3,7 @@
 	desc = "An Engine Building Drone with its rotors folded in. Use it in hand to unfold it."
 	icon = 'icons/obj/aibots.dmi'
 	icon_state = "engine_drone0"
-	w_class = WEIGHT_CLASS_NORMAL
+	new_attack_chain = TRUE
 
 /obj/item/engine_drone_folded/activate_self(mob/user)
 	if(..())

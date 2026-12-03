@@ -135,11 +135,11 @@
 #define BB_ENGINE_JOB "engine_job"
 /// Key that holds the atom the engine drone is working on
 #define BB_ENGINE_JOB_TARGET "engine_job_target"
-/// Key that holds the world.time the engine drone looks for work again while watching
+/// Key that holds when the engine drone next looks for work while watching
 #define BB_ENGINE_NEXT_CHECK "engine_next_check"
 /// Key that holds where the engine drone parks while watching
 #define BB_ENGINE_PARK_TARGET "engine_park_target"
 /// Key that holds why the engine drone's last job didn't take
 #define BB_ENGINE_JOB_PROBLEM "engine_job_problem"
-/// Key that holds the floor the engine drone works on its target from
+/// Key that holds the tile the engine drone stands on to work
 #define BB_ENGINE_JOB_SPOT "engine_job_spot"

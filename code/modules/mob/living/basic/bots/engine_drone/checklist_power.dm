@@ -1,6 +1,4 @@
-#define ENGINE_DRONE_TRACKER_AUTO 2
-
-/// Engineering SMES charging at full and putting out power
+/// Side work done alongside an engine. Sets up the engineering SMES units
 /datum/engine_checklist/smes
 	name = "SMES"
 	order = 10
@@ -10,7 +8,7 @@
 /datum/engine_checklist/smes/present(mob/living/basic/bot/engine_drone/drone)
 	return length(find_smes(drone.z))
 
-/// Working SMES on level z in main engineering, the SMES room or an engine room
+/// Returns the working SMES units on level z in main engineering, the SMES room or an engine room
 /datum/engine_checklist/smes/proc/find_smes(z)
 	. = list()
 	for(var/obj/machinery/power/smes/smes as anything in SSmachines.get_by_type(/obj/machinery/power/smes))
@@ -20,6 +18,7 @@
 		if(smes_area.type == /area/station/engineering || istype(smes_area, /area/station/engineering/smes) || istype(smes_area, /area/station/engineering/engine))
 			. += smes
 
+/// Sets each SMES to full input with output on. Output goes to half of max if nobody set it
 /datum/engine_job/smes_on
 	name = "Setting the SMES"
 	work_time = 1 SECONDS
@@ -39,7 +38,7 @@
 		target.output_level = target.output_level_max / 2
 	return TRUE
 
-/// Solar arrays following the sun
+/// Side work done alongside an engine. Sets the solars to track the sun
 /datum/engine_checklist/solars
 	name = "solars"
 	order = 90
@@ -52,11 +51,12 @@
 			return TRUE
 	return FALSE
 
+/// Sets each solar console to auto tracking
 /datum/engine_job/solar_track
 	name = "Setting the solars to track the sun"
 	work_time = 1 SECONDS
 
-/// Powered solar consoles on the drone's level with a tracker on their wiring
+/// Powered solar consoles on the drone's z-level with a tracker wired in
 /datum/engine_job/solar_track/get_candidates(mob/living/basic/bot/engine_drone/drone)
 	. = list()
 	for(var/obj/machinery/power/solar_control/console as anything in SSsun.solars)
@@ -66,15 +66,13 @@
 			. += console
 
 /datum/engine_job/solar_track/is_done(obj/machinery/power/solar_control/target)
-	return target.track == ENGINE_DRONE_TRACKER_AUTO && target.connected_tracker
+	return target.track == TRACKER_AUTO && target.connected_tracker
 
 /datum/engine_job/solar_track/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/solar_control/target)
 	target.search_for_connected()
-	target.track = ENGINE_DRONE_TRACKER_AUTO
+	target.track = TRACKER_AUTO
 	if(!target.connected_tracker)
 		return FALSE
 	target.connected_tracker.modify_angle(SSsun.angle)
 	target.set_panels(target.cdir)
 	return TRUE
-
-#undef ENGINE_DRONE_TRACKER_AUTO

@@ -1,9 +1,9 @@
-/// How far from the crystal its loop and machines go
+/// How far from the crystal to look for its machines
 #define ENGINE_DRONE_SM_REACH 22
-/// Crystal turf temperature that counts as trouble, in kelvin
+/// Crystal tile temperature (in K) that counts as trouble
 #define ENGINE_DRONE_SM_HOT 5000
 
-/// Supermatter: nitrogen on the loop, the loop running, the chamber's air moving, collectors loaded, then the emitters
+/// Supermatter setup, from the cooling loop to the emitters and shutters
 /datum/engine_checklist/supermatter
 	name = "supermatter"
 	order = 20
@@ -14,33 +14,40 @@
 		/datum/engine_job/loop_filters,
 		/datum/engine_job/loop_freezers,
 		/datum/engine_job/sm_chamber_air,
-		/datum/engine_job/collectors/supermatter,
-		/datum/engine_job/emitters/supermatter,
+		/datum/engine_job/collectors,
+		/datum/engine_job/emitters,
+		/datum/engine_job/room_shutters,
 	)
-	trouble_job_types = list(/datum/engine_job/emitters_off/supermatter)
+	trouble_job_types = list(/datum/engine_job/emitters_off)
 	sabotage_job_types = list(/datum/engine_job/sabotage_loop)
 	reach = ENGINE_DRONE_SM_REACH
-	/// The engine's crystal, found when the checklist is made
+	/// The engine's supermatter crystal
 	var/obj/machinery/atmospherics/supermatter_crystal/engine_crystal
 
 /datum/engine_checklist/supermatter/Destroy()
 	engine_crystal = null
 	return ..()
 
+/// Returns the engine's crystal, or null if it's gone
 /datum/engine_checklist/supermatter/proc/crystal()
 	return QDELETED(engine_crystal) ? null : engine_crystal
 
-/// The station's engine crystal on the drone's level: the main engine, or a crystal in an engineering room
+/// Uses the main engine crystal, or failing that any crystal in engineering on the drone's z-level
 /datum/engine_checklist/supermatter/present(mob/living/basic/bot/engine_drone/drone)
 	var/obj/machinery/atmospherics/supermatter_crystal/main_crystal = GLOB.main_supermatter_engine
 	if(main_crystal?.z == drone.z)
 		engine_crystal = main_crystal
+		track_center(engine_crystal)
 		return TRUE
 	for(var/obj/machinery/atmospherics/supermatter_crystal/crystal as anything in SSmachines.get_by_type(/obj/machinery/atmospherics/supermatter_crystal))
 		if(crystal.z == drone.z && istype(get_area(crystal), /area/station/engineering))
 			engine_crystal = crystal
+			track_center(engine_crystal)
 			return TRUE
 	return FALSE
+
+/datum/engine_checklist/supermatter/forget_center()
+	engine_crystal = null
 
 /datum/engine_checklist/supermatter/running()
 	var/obj/machinery/atmospherics/supermatter_crystal/crystal = crystal()
@@ -58,7 +65,7 @@
 		return "the crystal is too hot"
 	return null
 
-/// Parks by the engine room's tank dispenser, out of the crystal's chamber
+/// Waits by the engine room's tank dispenser, outside the crystal's chamber
 /datum/engine_checklist/supermatter/watch_spot()
 	var/list/dispensers = in_reach(/obj/structure/dispenser)
 	return length(dispensers) ? dispensers[1] : crystal()
@@ -66,25 +73,25 @@
 /datum/engine_checklist/supermatter/scope_center()
 	return crystal()
 
-/// The crystal's room, main engineering, the engine rooms and the control rooms
+/// The crystal's own room, main engineering, and the engine and control rooms
 /datum/engine_checklist/supermatter/in_engine_room(atom/thing)
 	if(!..())
 		return FALSE
-	var/obj/machinery/atmospherics/supermatter_crystal/crystal = crystal()
 	var/area/room = get_area(thing)
-	return room == get_area(crystal) || room.type == /area/station/engineering || istype(room, /area/station/engineering/engine) || istype(room, /area/station/engineering/control) || istype(room, /area/station/engineering/controlroom)
+	if(room == get_area(crystal()) || room.type == /area/station/engineering)
+		return TRUE
+	return istype(room, /area/station/engineering/engine) || istype(room, /area/station/engineering/control) || istype(room, /area/station/engineering/controlroom)
 
-/// The chamber's air alarm set so its vents push without a limit and its scrubbers siphon wide
+/// Sets the chamber's air alarm to vents on with no pressure limit and scrubbers on siphon
 /datum/engine_job/sm_chamber_air
 	name = "Setting the chamber's air alarm"
-	work_time = 2 SECONDS
 
 /datum/engine_job/sm_chamber_air/get_candidates(mob/living/basic/bot/engine_drone/drone)
 	var/datum/engine_checklist/supermatter/sm = checklist
-	var/obj/machinery/atmospherics/supermatter_crystal/crystal = sm.crystal()
+	var/area/chamber = get_area(sm.crystal())
 	. = list()
 	for(var/obj/machinery/alarm/alarm as anything in sm.in_reach(/obj/machinery/alarm))
-		if(get_area(alarm) == get_area(crystal))
+		if(get_area(alarm) == chamber)
 			. += alarm
 
 /datum/engine_job/sm_chamber_air/is_done(obj/machinery/alarm/target)
@@ -99,6 +106,7 @@
 	return TRUE
 
 /datum/engine_job/sm_chamber_air/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/alarm/target)
+	// Custom mode stops the alarm from resetting the vents and scrubbers
 	target.mode = AALARM_MODE_CUSTOM
 	for(var/obj/machinery/atmospherics/unary/vent_pump/vent as anything in target.alarm_area.vents)
 		vent.on = TRUE
@@ -111,22 +119,6 @@
 		scrubber.widenet = TRUE
 		scrubber.update_icon(UPDATE_ICON_STATE)
 	return TRUE
-
-/datum/engine_job/collectors/supermatter/get_collectors(mob/living/basic/bot/engine_drone/drone)
-	var/datum/engine_checklist/supermatter/sm = checklist
-	return sm.in_reach(/obj/machinery/power/rad_collector)
-
-/datum/engine_job/collectors/supermatter/get_dispensers(mob/living/basic/bot/engine_drone/drone)
-	var/datum/engine_checklist/supermatter/sm = checklist
-	return sm.in_reach(/obj/structure/dispenser)
-
-/datum/engine_job/emitters/supermatter/get_emitters(mob/living/basic/bot/engine_drone/drone)
-	var/datum/engine_checklist/supermatter/sm = checklist
-	return sm.in_reach(/obj/machinery/power/emitter)
-
-/datum/engine_job/emitters_off/supermatter/get_emitters(mob/living/basic/bot/engine_drone/drone)
-	var/datum/engine_checklist/supermatter/sm = checklist
-	return sm.in_reach(/obj/machinery/power/emitter)
 
 #undef ENGINE_DRONE_SM_REACH
 #undef ENGINE_DRONE_SM_HOT

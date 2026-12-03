@@ -5504,6 +5504,7 @@
 /obj/machinery/atmospherics/binary/valve{
 	name = "Hot Loop - Cold Loop Bridge Valve"
 	},
+/obj/effect/mapping_helpers/engine_loop/bridge_valve,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "bhk" = (
@@ -18450,6 +18451,7 @@
 /area/station/maintenance/asmaint)
 "dHR" = (
 /obj/machinery/atmospherics/binary/pump,
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "dHT" = (
@@ -39037,6 +39039,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "hMT" = (
@@ -72267,6 +72270,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine/reactor)
 "owi" = (
@@ -84736,6 +84740,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "qVM" = (
@@ -99444,6 +99449,7 @@
 /area/station/engineering/atmos/asteroid_filtering)
 "tNa" = (
 /obj/machinery/atmospherics/binary/pump,
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -111400,6 +111406,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "whW" = (
@@ -118749,6 +118756,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine/reactor)
 "xJV" = (
