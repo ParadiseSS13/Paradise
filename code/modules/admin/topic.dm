@@ -3764,7 +3764,7 @@
 	N.mode = 3 //MODE_ADV, not defined here
 	N.setting = 2 //SETTING_OBJECT, not defined here
 	N.target = H
-	N.point_at(N.target)
+	N.point_at_target(N.target)
 	N.modelocked = TRUE
 	if(!locate(/obj/item/bio_chip/dust, hunter_mob))
 		var/obj/item/bio_chip/dust/D = new /obj/item/bio_chip/dust(hunter_mob)
