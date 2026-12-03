@@ -216,8 +216,8 @@
 
 			user.put_in_hands(my_flashlight)
 			to_chat(user, SPAN_NOTICE("You take [my_flashlight] from [src]."))
-			my_flashlight = null
 			my_flashlight.update_light()
+			my_flashlight = null
 
 		if("Mechanical Toolbox")
 			if(!my_blue_toolbox)
@@ -264,10 +264,13 @@
 		. += "cart_redtoolbox"
 	if(my_yellow_toolbox)
 		. += "cart_yellowtoolbox"
-	my_flashlight.update_light()
+	if(my_flashlight)
+		my_flashlight.update_light()
 
 
 /obj/structure/engineeringcart/extinguish_light(force = FALSE)
+	if(!my_flashlight)
+		return
 	my_flashlight.extinguish_light()
 	my_flashlight.update_light()
 
