@@ -112,9 +112,13 @@ GLOBAL_LIST_EMPTY(quirk_paths)
 	if((to_add.species_flags & QUIRK_ORGANIC_INCOMPATIBLE) && (active_character.species != "Machine"))
 		to_chat(src.client, SPAN_WARNING("You can't put that quirk on an organic character."))
 		return FALSE
-	if((to_add.species_flags & QUIRK_SLIME_INCOMPATIBLE) && (active_character.species == "Slime People")) // Since they don't have eyes.
-		to_chat(src.client, SPAN_WARNING("You can't put that quirk on a slime character, you have no eyes and this species' language is inherent."))
-		return FALSE
+	if((to_add.species_flags & QUIRK_SLIME_INCOMPATIBLE) && (active_character.species == "Slime People"))
+		if(istype(to_add, /datum/quirk/culturaldisconnect))
+			to_chat(src.client, SPAN_WARNING("You can't put that quirk on a slime person character; their language is inherent.")) // I was told their language is part of their physiology.
+			return FALSE
+		else
+			to_chat(src.client, SPAN_WARNING("You can't put that quirk on a slime person character; they don't have eyes."))
+			return FALSE
 	if((to_add.species_flags & QUIRK_PLASMAMAN_INCOMPATIBLE) && (active_character.species == "Plasmaman")) // If someone can figure out how to only let plasmaman with a secondary language take this feel free to do that.
 		to_chat(src.client, SPAN_WARNING("You can't put that quirk on a plasmaman, you have no species language!"))
 		return FALSE
