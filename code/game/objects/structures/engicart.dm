@@ -217,7 +217,7 @@
 			user.put_in_hands(my_flashlight)
 			to_chat(user, SPAN_NOTICE("You take [my_flashlight] from [src]."))
 			my_flashlight = null
-			update_flashlight_light()
+			my_flashlight.update_light()
 
 		if("Mechanical Toolbox")
 			if(!my_blue_toolbox)
@@ -264,23 +264,14 @@
 		. += "cart_redtoolbox"
 	if(my_yellow_toolbox)
 		. += "cart_yellowtoolbox"
-	update_flashlight_light()
+	my_flashlight.update_light()
 
-/obj/structure/engineeringcart/proc/update_flashlight_light()
-	if(my_flashlight && my_flashlight.on)
-		light_color = my_flashlight.light_color
-		set_light(my_flashlight.brightness_on)
-	else
-		light_color = null
-		set_light(0)
 
 /obj/structure/engineeringcart/extinguish_light(force = FALSE)
-	if(my_flashlight && my_flashlight.on)
-		my_flashlight.on = FALSE
-		my_flashlight.extinguish_light()
-		update_flashlight_light()
+	my_flashlight.extinguish_light()
+	my_flashlight.update_light()
 
 /obj/structure/engineeringcart/examine(mob/user)
 	. = ..()
 	if(my_flashlight && my_flashlight.on)
-		. += SPAN_NOTICE("The [my_flashlight.name] is currently [my_flashlight.on ? "on" : "off"].")
+		. += SPAN_NOTICE("[my_flashlight] is currently [my_flashlight.on ? "on" : "off"].")
