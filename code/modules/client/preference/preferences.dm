@@ -144,7 +144,6 @@ GLOBAL_LIST_INIT(special_role_times, list(
 	var/viewrange = DEFAULT_CLIENT_VIEWSIZE
 	/// Map preferences for the first past the post system
 	var/list/map_vote_pref_json = list()
-	var/datum/ui_module/general_prefences/general_prefences = new
 
 /datum/preferences/New(client/C, datum/db_query/Q) // Process our query
 	parent = C
@@ -185,7 +184,7 @@ GLOBAL_LIST_INIT(special_role_times, list(
 	dat += "<a href='byond://?_src_=prefs;preference=tab;tab=[TAB_GAME]' 	[current_tab == TAB_GAME 	? "class='linkOn'" : ""]>Game Preferences</a>"
 	dat += "<a href='byond://?_src_=prefs;preference=tab;tab=[TAB_ANTAG]' 	[current_tab == TAB_ANTAG 	? "class='linkOn'" : ""]>Antagonists and Maps</a>"
 	dat += "<a href='byond://?_src_=prefs;preference=tab;tab=[TAB_KEYS]' 	[current_tab == TAB_KEYS 	? "class='linkOn'" : ""]>Key Bindings</a>"
-	dat += "<a href='byond://?_src_=prefs;preference=tab;tab=[TAB_TOGGLES]'>General Preferences</a>"
+	dat += "<a href='byond://?_src_=prefs;preference=general;'>General Preferences</a>" // This one is tguified so it acts as a button
 	dat += "</center>"
 	dat += "<hr>"
 
@@ -584,9 +583,6 @@ GLOBAL_LIST_INIT(special_role_times, list(
 				dat += "<tr><td colspan=4><br></td></tr>"
 
 			dat += "</table>"
-
-		if(TAB_TOGGLES)
-			general_prefences.ui_interact(user)
 
 	dat += "<hr><center>"
 	if(!IsGuestKey(user.key))

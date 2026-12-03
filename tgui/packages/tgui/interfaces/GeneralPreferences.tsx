@@ -56,13 +56,14 @@ export const GeneralPreferences = (properties) => {
   );
 
   return (
-    <Window width={1000} height={1000}>
+    <Window width={820} height={810}>
       <Window.Content scrollable>
         <Section>
-          <Flex align="center" justify="center">
+          <Flex direction="column" align="center" justify="center">
             <Flex.Item>
               <Button mx="5px" content="Save Setup" onClick={() => act('save')} />
             </Flex.Item>
+            it takes some time to show the changes to Preferences
           </Flex>
         </Section>
         <Stack vertical>
