@@ -159,7 +159,7 @@
 		if(H.mind?.miming)
 			return "[H.dna.species?.scream_verb] silently!"
 		else if(HAS_TRAIT(H, TRAIT_QUIET_ZONE))
-			return "makes a loud noise!"
+			return to_chat(H, SPAN_WARNING("You can't scream!"))
 		else
 			return "[H.dna.species?.scream_verb]!"
 
