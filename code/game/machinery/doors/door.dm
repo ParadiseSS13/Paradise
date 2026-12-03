@@ -315,6 +315,16 @@
 /obj/machinery/door/proc/try_to_crowbar(mob/user, obj/item/I)
 	return
 
+/// Pries off the boards nailed over this door. Returns TRUE if there were boards to pry.
+/obj/machinery/door/proc/pry_barricade(mob/user, obj/item/I)
+	if(!barricaded)
+		return FALSE
+	var/obj/structure/barricade/wooden/boards = locate() in loc
+	if(!boards)
+		return FALSE
+	boards.crowbar_act(user, I)
+	return TRUE
+
 /obj/machinery/door/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(istype(used, /obj/item/stack/sheet/wood))
 		build_barricade(user, used)
@@ -334,6 +344,8 @@
 		return
 
 	. = TRUE
+	if(pry_barricade(user, I))
+		return
 	if(operating)
 		return
 	if(!I.use_tool(src, user, 0, volume = 0))
