@@ -1,0 +1,114 @@
+/// One kind of engine work, like switching on the emitters: finds its next undone target and does it
+/datum/engine_job
+	/// Status text while the drone does this job
+	var/name = "Working"
+	/// Whether this job can release or overheat an engine, so it waits for every job before it
+	var/risky = FALSE
+	/// How long one target takes, in deciseconds
+	var/work_time = 2 SECONDS
+	/// The checklist this job belongs to
+	var/datum/engine_checklist/checklist
+
+/datum/engine_job/New(datum/engine_checklist/owner)
+	checklist = owner
+
+/datum/engine_job/Destroy()
+	checklist = null
+	return ..()
+
+/// Every atom this job works on, done or not
+/datum/engine_job/proc/get_candidates(mob/living/basic/bot/engine_drone/drone)
+	return list()
+
+/// The next undone target the drone may work on now, or null
+/datum/engine_job/proc/find_target(mob/living/basic/bot/engine_drone/drone)
+	var/list/ignored = drone.ai_controller?.blackboard[BB_TEMPORARY_IGNORE_LIST]
+	for(var/atom/candidate as anything in get_candidates(drone))
+		if(QDELETED(candidate) || LAZYACCESS(ignored, candidate) || is_done(candidate) || near_singularity(candidate))
+			continue
+		return candidate
+
+/// Whether any target is still undone, even ones the drone can't reach right now
+/datum/engine_job/proc/has_work(mob/living/basic/bot/engine_drone/drone)
+	for(var/atom/candidate as anything in get_candidates(drone))
+		if(!QDELETED(candidate) && !is_done(candidate))
+			return TRUE
+	return FALSE
+
+/// Whether the target's live state is already right
+/datum/engine_job/proc/is_done(atom/target)
+	return TRUE
+
+/// Does the job on the target once the drone has worked on it; returns TRUE on success
+/datum/engine_job/proc/do_work(mob/living/basic/bot/engine_drone/drone, atom/target)
+	return FALSE
+
+/datum/engine_job/proc/get_work_time()
+	return work_time
+
+/// Whether a live singularity or energy ball is within 3 tiles of the target
+/datum/engine_job/proc/near_singularity(atom/target)
+	var/turf/target_turf = get_turf(target)
+	for(var/obj/singularity/singulo as anything in GLOB.singularities)
+		if(singulo.z == target_turf.z && get_dist(singulo, target_turf) <= 3)
+			return TRUE
+	return FALSE
+
+/// One engine's jobs in order, plus its jobs for when it is in trouble and for when the drone is emagged
+/datum/engine_checklist
+	var/name = "engine"
+	/// Checklists run lowest first
+	var/order = 100
+	var/list/job_types = list()
+	var/list/trouble_job_types = list()
+	var/list/sabotage_job_types = list()
+	/// Job type to job
+	var/list/jobs = list()
+
+/datum/engine_checklist/New()
+	for(var/job_type in job_types | trouble_job_types | sabotage_job_types)
+		jobs[job_type] = new job_type(src)
+
+/datum/engine_checklist/Destroy()
+	QDEL_LIST_ASSOC_VAL(jobs)
+	return ..()
+
+/// Whether this engine is on the drone's level
+/datum/engine_checklist/proc/present(mob/living/basic/bot/engine_drone/drone)
+	return FALSE
+
+/// Whether the engine is making power
+/datum/engine_checklist/proc/running()
+	return FALSE
+
+/// Why the engine is in trouble, or null
+/datum/engine_checklist/proc/in_trouble()
+	return null
+
+/// Where the drone parks while it watches this engine
+/datum/engine_checklist/proc/watch_spot()
+	return null
+
+/// First job in job_type_list with a target; a risky job waits for every job before it and never runs in trouble
+/datum/engine_checklist/proc/next_job(mob/living/basic/bot/engine_drone/drone, list/job_type_list)
+	var/blocked = FALSE
+	var/trouble = in_trouble()
+	for(var/job_type in job_type_list)
+		var/datum/engine_job/job = jobs[job_type]
+		if(!job.risky || !(blocked || trouble))
+			if(job.find_target(drone))
+				return job
+		if(!blocked && job.has_work(drone))
+			blocked = TRUE
+	return null
+
+/// Whether any job in job_type_list has undone targets
+/datum/engine_checklist/proc/has_work(mob/living/basic/bot/engine_drone/drone, list/job_type_list)
+	for(var/job_type in job_type_list)
+		var/datum/engine_job/job = jobs[job_type]
+		if(job.has_work(drone))
+			return TRUE
+	return FALSE
+
+/proc/cmp_engine_checklist_order(datum/engine_checklist/a, datum/engine_checklist/b)
+	return a.order - b.order

@@ -130,3 +130,12 @@
 #define BB_MULEBOT_HOME_BEACON "mulebot_home_beacon"
 /// key that holds our current delivery target atom
 #define BB_MULEBOT_TRAVEL_TARGET "mulebot_travel_target"
+
+/// Key that holds the engine drone's current job
+#define BB_ENGINE_JOB "engine_job"
+/// Key that holds the atom the engine drone is working on
+#define BB_ENGINE_JOB_TARGET "engine_job_target"
+/// Key that holds the world.time the engine drone looks for work again while watching
+#define BB_ENGINE_NEXT_CHECK "engine_next_check"
+/// Key that holds where the engine drone parks while watching
+#define BB_ENGINE_PARK_TARGET "engine_park_target"
