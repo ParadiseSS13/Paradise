@@ -29,10 +29,3 @@
 	var/list/temp_drivers = return_drivers()
 	for(var/mob/living/pilot in temp_drivers)
 		to_chat(pilot, message)
-
-/obj/tgvehicle/sealed/mecha/proc/pilot_sound(sound_to_send, sound_volume = 100)
-	if(!sound_to_send || !driver_amount())
-		return
-	var/list/temp_drivers = return_drivers()
-	for(var/mob/living/pilot in temp_drivers)
-		SEND_SOUND(pilot, sound(sound_to_send, volume = sound_volume))

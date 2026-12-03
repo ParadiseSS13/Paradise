@@ -17,16 +17,26 @@
 	/// If true, pacifists cannot use this equipment.
 	var/harmful = FALSE
 
+/obj/item/mecha_parts/mecha_equipment/proc/update_chassis_page()
+	if(chassis)
+		send_byjax(chassis.occupant,"exosuit.browser","eq_list",chassis.get_equipment_list())
+		send_byjax(chassis.occupant,"exosuit.browser","equipment_menu",chassis.get_equipment_menu(),"dropdowns")
+		return
+
+/obj/item/mecha_parts/mecha_equipment/proc/update_equip_info()
+	if(chassis)
+		send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
+
 /obj/item/mecha_parts/mecha_equipment/Destroy()//missiles detonating, teleporter creating singularity?
 	if(chassis)
-		chassis.pilot_message(SPAN_DANGER("[src] was destroyed!"))
-		chassis.log_message("[src] is destroyed.",1)
-		chassis.pilot_sound(get_destroy_sound(), volume = 50)
+		chassis.occupant_message(SPAN_DANGER("[src] is destroyed!"))
+		chassis.log_append_to_last("[src] is destroyed.",1)
+		SEND_SOUND(chassis.occupant, sound(get_destroy_sound(), volume = 50))
 		detach(chassis)
 	return ..()
 
 /obj/item/mecha_parts/mecha_equipment/proc/get_destroy_sound()
-	return chassis.get_sound(critdestrsound)
+	return chassis.critdestrsound
 
 /obj/item/mecha_parts/mecha_equipment/proc/get_equip_info()
 	if(!chassis)
@@ -81,8 +91,7 @@
 	var/C = chassis.loc
 	set_ready_state(0)
 	chassis.use_power(energy_drain)
-	for(var/mob/living/L in chassis.return_drivers())
-		. = do_after(L, equip_cooldown, target = target)
+	. = do_after(chassis.occupant, equip_cooldown, target = target)
 	set_ready_state(1)
 	if(!chassis || 	chassis.loc != C || src != chassis.selected || !(get_dir(chassis, target) & chassis.dir))
 		return FALSE
@@ -141,15 +150,19 @@
 /obj/item/mecha_parts/mecha_equipment/Topic(href,href_list)
 	if(!chassis)
 		return TRUE
+	if(usr != chassis.occupant)
+		return TRUE
 	if(href_list["detach"])
 		detach()
 
 /obj/item/mecha_parts/mecha_equipment/proc/set_ready_state(state)
 	equip_ready = state
-
-/obj/item/mecha_parts/mecha_equipment/proc/pilot_message(message)
 	if(chassis)
-		chassis.pilot_message("[bicon(src)] [message]")
+		send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",src.get_equip_info())
+
+/obj/item/mecha_parts/mecha_equipment/proc/occupant_message(message)
+	if(chassis)
+		chassis.occupant_message("[bicon(src)] [message]")
 
 /obj/item/mecha_parts/mecha_equipment/proc/log_message(message)
 	if(chassis)
