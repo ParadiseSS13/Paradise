@@ -10,14 +10,16 @@
 	materials = list(MAT_METAL = 10000)
 	max_integrity = 300
 	var/equip_cooldown = 0
-	var/equip_ready = 1
+	var/equip_ready = TRUE
 	var/energy_drain = 0
 	var/obj/tgvehicle/sealed/mecha/chassis = null
-	var/range = MECHA_MELEE //bitflags
-	var/salvageable = 1
-	var/selectable = 1	// Set to 0 for passive equipment such as mining scanner or armor plates
-	var/harmful = FALSE //Controls if equipment can be used to attack by a pacifist.
-
+	/// Melee/Ranged bitflags
+	var/range = MECHA_MELEE
+	var/salvageable = TRUE
+	/// Will this give an action button to select as active equipment?
+	var/selectable = TRUE
+	/// Is this module potentially harmful? if so it cant be used by a pacifist.
+	var/harmful = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/proc/update_chassis_page()
 	if(chassis)
@@ -36,7 +38,6 @@
 		SEND_SOUND(chassis.occupant, sound(get_destroy_sound(), volume = 50))
 		detach(chassis)
 	return ..()
-
 
 /obj/item/mecha_parts/mecha_equipment/proc/get_destroy_sound()
 	return chassis.critdestrsound
@@ -84,18 +85,18 @@
 	return
 
 /obj/item/mecha_parts/mecha_equipment/proc/start_cooldown()
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	chassis.use_power(energy_drain)
-	addtimer(CALLBACK(src, PROC_REF(set_ready_state), 1), equip_cooldown)
+	addtimer(CALLBACK(src, PROC_REF(set_ready_state), TRUE), equip_cooldown)
 
 /obj/item/mecha_parts/mecha_equipment/proc/do_after_cooldown(atom/target)
 	if(!chassis)
 		return FALSE
 	var/C = chassis.loc
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	chassis.use_power(energy_drain)
 	. = do_after(chassis.occupant, equip_cooldown, target = target)
-	set_ready_state(1)
+	set_ready_state(TRUE)
 	if(!chassis || 	chassis.loc != C || src != chassis.selected || !(get_dir(chassis, target) & chassis.dir))
 		return FALSE
 
@@ -157,7 +158,6 @@
 		return TRUE
 	if(href_list["detach"])
 		detach()
-
 
 /obj/item/mecha_parts/mecha_equipment/proc/set_ready_state(state)
 	equip_ready = state
