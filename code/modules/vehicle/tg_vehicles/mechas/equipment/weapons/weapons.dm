@@ -4,9 +4,10 @@
 	origin_tech = "materials=3;combat=3"
 	var/projectile
 	var/fire_sound
+	var/size=0
 	var/projectiles_per_shot = 1
 	var/variance = 0
-	var/randomspread = 0 // Use random spread for machineguns, instead of shotgun scatter.
+	var/randomspread = 0 //use random spread for machineguns, instead of shotgun scatter
 	var/projectile_delay = 0
 	var/projectiles
 	var/projectile_energy_cost

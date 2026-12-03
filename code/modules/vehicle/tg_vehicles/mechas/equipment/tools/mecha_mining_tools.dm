@@ -137,7 +137,7 @@
 	name = "exosuit mining scanner"
 	desc = "Equipment for engineering and combat exosuits. It will automatically check surrounding rock for useful minerals."
 	icon_state = "mecha_analyzer"
-	selectable = FALSE
+	selectable = 0
 	equip_cooldown = 15
 	materials = list(MAT_METAL = 5000, MAT_GLASS = 2500)
 	var/scanning_time = 0
