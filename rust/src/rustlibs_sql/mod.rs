@@ -1,3 +1,4 @@
+use crate::byond;
 use crate::jobs;
 use byondapi::{prelude::ValueType, value::ByondValue};
 use dashmap::DashMap;
@@ -65,22 +66,22 @@ fn sql_connect_pool(options_p: ByondValue) -> Result<ByondValue> {
         max_threads: options_p.read_number("max_threads").unwrap() as usize,
     };
 
-    let target_type = ByondValue::new_str("/datum/db_connection_response")?;
-    let mut response_datum = ByondValue::builtin_new(target_type, &[])?;
+    let target_type = byond::new_str("/datum/db_connection_response")?;
+    let mut response_datum = ByondValue::builtin_new(&target_type, &[])?;
 
     match sql_connect(options) {
         Ok(v) => {
             response_datum
                 .write_var("ok", &ByondValue::new_num(1 as f32))
                 .unwrap();
-            response_datum.write_var("handle", &ByondValue::new_str(v)?)?;
+            response_datum.write_var("handle", &byond::new_str(v)?)?;
         }
         Err(e) => {
             let error_message = unwrap_box(e);
             response_datum
                 .write_var("ok", &ByondValue::new_num(0 as f32))
                 .unwrap();
-            response_datum.write_var("error_message", &ByondValue::new_str(error_message)?)?;
+            response_datum.write_var("error_message", &byond::new_str(error_message)?)?;
         }
     }
 
@@ -107,12 +108,12 @@ fn sql_query_blocking(mut options_p: ByondValue) -> Result<ByondValue> {
         Ok(o) => {
             let query_response: LocalResponse = serde_json::from_str(&o).unwrap();
 
-            query_data_to_byond(query_response, options_p)
+            query_data_to_byond(query_response, &mut options_p)
         }
         Err(e) => {
             // Write error back to BYOND
             options_p
-                .write_var("last_error", &ByondValue::new_str(unwrap_box(e)).unwrap())
+                .write_var("last_error", &byond::new_str(unwrap_box(e)).unwrap())
                 .unwrap()
         }
     };
@@ -152,7 +153,7 @@ fn sql_disconnect_pool(options_p: ByondValue) -> Result<ByondValue> {
     let handle_p = options_p.get_string().unwrap();
     let handle = match handle_p.parse::<usize>() {
         Ok(o) => o,
-        Err(e) => return Ok(ByondValue::new_str(unwrap_box(e)).unwrap()),
+        Err(e) => return Ok(byond::new_str(unwrap_box(e)).unwrap()),
     };
 
     match POOL.remove(&handle) {
@@ -166,7 +167,7 @@ fn sql_connected(options_p: ByondValue) -> Result<ByondValue> {
     let handle_p = options_p.get_string().unwrap();
     let handle = match handle_p.parse::<usize>() {
         Ok(o) => o,
-        Err(e) => return Ok(ByondValue::new_str(unwrap_box(e)).unwrap()),
+        Err(e) => return Ok(byond::new_str(unwrap_box(e)).unwrap()),
     };
 
     match POOL.get(&handle) {
@@ -186,7 +187,7 @@ fn sql_check_query(mut query: ByondValue) -> Result<ByondValue> {
                 Ok(v) => {
                     // It decoded fine
                     let query_response: LocalResponse = v;
-                    query_data_to_byond(query_response, query);
+                    query_data_to_byond(query_response, &mut query);
                     query.write_var("last_error", &ByondValue::null())?;
                     query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                     return Ok(ByondValue::null());
@@ -202,13 +203,13 @@ fn sql_check_query(mut query: ByondValue) -> Result<ByondValue> {
                             last_insert_id: None,
                             rows: None,
                         };
-                        query_data_to_byond(localres, query);
+                        query_data_to_byond(localres, &mut query);
                         query.write_var("last_error", &ByondValue::null())?;
                         query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                         return Ok(ByondValue::null());
                     } else {
                         // But it probably wasnt
-                        query.write_var("last_error", &ByondValue::new_str(jobs::JOB_PANICKED)?)?;
+                        query.write_var("last_error", &byond::new_str(jobs::JOB_PANICKED)?)?;
                         query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                         return Err(eyre!("{} - {}", e, &res));
                     }
@@ -216,22 +217,19 @@ fn sql_check_query(mut query: ByondValue) -> Result<ByondValue> {
             },
             // Query still executed
             Err(flume::TryRecvError::Empty) => {
-                query.write_var("last_error", &ByondValue::new_str(jobs::NO_RESULTS_YET)?)?;
+                query.write_var("last_error", &byond::new_str(jobs::NO_RESULTS_YET)?)?;
                 return Ok(ByondValue::null());
             }
             // Something bad happened during the query
             Err(flume::TryRecvError::Disconnected) => {
-                query.write_var("last_error", &ByondValue::new_str(jobs::JOB_PANICKED)?)?;
+                query.write_var("last_error", &byond::new_str(jobs::JOB_PANICKED)?)?;
                 query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                 return Ok(ByondValue::null());
             }
         },
         // Job id does not exist
         None => {
-            query.write_var(
-                "last_error",
-                &ByondValue::new_str(jobs::NO_SUCH_JOB).unwrap(),
-            )?;
+            query.write_var("last_error", &byond::new_str(jobs::NO_SUCH_JOB).unwrap())?;
 
             return Ok(ByondValue::null());
         }
@@ -438,15 +436,15 @@ fn serde_to_byondvalue(val: serde_json::Value) -> ByondValue {
             let v = i.as_f64().unwrap();
             ByondValue::new_num(v as f32) // Loses precision - but we wont get that in BYOND anyway
         }
-        serde_json::Value::String(s) => ByondValue::new_str(s).unwrap(),
+        serde_json::Value::String(s) => byond::new_str(s).unwrap(),
         _ => ByondValue::null(),
     }
 }
 
-fn query_data_to_byond(raw_data: LocalResponse, mut byond_obj: ByondValue) {
+fn query_data_to_byond(raw_data: LocalResponse, byond_obj: &mut ByondValue) {
     if raw_data.status != "ok" {
         byond_obj
-            .write_var("last_error", &ByondValue::new_str("DB offline").unwrap())
+            .write_var("last_error", &byond::new_str("DB offline").unwrap())
             .unwrap();
         return;
     }
@@ -485,7 +483,7 @@ fn query_data_to_byond(raw_data: LocalResponse, mut byond_obj: ByondValue) {
             for column in v.iter() {
                 list_idx += 1f32;
                 // Get it as a proper DM string
-                let column_bv = ByondValue::new_str(column.to_owned()).unwrap();
+                let column_bv = byond::new_str(column.to_owned()).unwrap();
                 // Write to the list
                 column_list.write_list_index(list_idx, column_bv).unwrap();
             }

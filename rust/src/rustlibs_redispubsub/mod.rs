@@ -1,3 +1,4 @@
+use crate::byond;
 use byondapi::value::ByondValue;
 use redis::{Client, Commands, RedisError};
 use std::cell::RefCell;
@@ -161,7 +162,7 @@ fn redis_connect(raw_addr: ByondValue) -> eyre::Result<ByondValue> {
         .err()
         .map(|e| e.to_string())
     {
-        Some(e) => Ok(ByondValue::new_str(e).unwrap()),
+        Some(e) => Ok(byond::new_str(e).unwrap()),
         None => Ok(ByondValue::null()),
     }
 }
@@ -195,14 +196,14 @@ fn redis_get_messages() -> eyre::Result<ByondValue> {
 
         // Iterate each message on the channel
         for m in messages.get(k).unwrap() {
-            rust_vec.push(ByondValue::new_str(m.to_owned()).unwrap());
+            rust_vec.push(byond::new_str(m.to_owned()).unwrap());
         }
 
         // Write the rust list to a BYOND list
         sublist.write_list(rust_vec.as_slice()).unwrap();
 
         // Get our list key as a BYOND string
-        let bk = ByondValue::new_str(k.to_owned()).unwrap();
+        let bk = byond::new_str(k.to_owned()).unwrap();
 
         // Add it to our output list
         byond_list.write_list_index(bk, sublist).unwrap();
