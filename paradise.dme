@@ -3774,6 +3774,7 @@
 #include "code\modules\vehicle\tg_vehicles\mechas\equipment\tools\work_tools.dm"
 #include "code\modules\vehicle\tg_vehicles\mechas\equipment\weapons\weapons.dm"
 #include "code\modules\vehicle\tg_vehicles\mechas\mecha_base\_mecha.dm"
+#include "code\modules\vehicle\tg_vehicles\mechas\mecha_base\_mecha_actions.dm"
 #include "code\modules\vehicle\tg_vehicles\mechas\mecha_base\mecha_defense.dm"
 #include "code\modules\vehicle\tg_vehicles\mechas\mecha_base\mecha_logging.dm"
 #include "code\modules\virology\virology_goals.dm"
