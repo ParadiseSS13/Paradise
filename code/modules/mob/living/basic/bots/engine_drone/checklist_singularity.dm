@@ -188,8 +188,10 @@
 		var/datum/engine_job/opener = jobs[/datum/engine_job/room_shutters/singularity_room/open]
 		return opener.find_target(drone) ? opener : .
 
-/// Reports a gap in the field ring. The PA stays off until it's closed
+/// Reports emitters with no power, and gaps in the field ring. The PA stays off until the ring is closed
 /datum/engine_checklist/singularity_room/report_stall(mob/living/basic/bot/engine_drone/drone)
+	var/datum/engine_job/emitters/emitters = jobs[/datum/engine_job/emitters]
+	emitters.report_no_power(drone)
 	if(!control_box || control_box.active)
 		return
 	var/list/generators = ring_generators()

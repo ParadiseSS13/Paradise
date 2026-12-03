@@ -38,8 +38,7 @@
 		return
 	if(controller.blackboard[BB_ENGINE_NEXT_CHECK] > world.time)
 		return
-	if(drone.carried && !drone.carried_wanted())
-		drone.drop_carried(drone.drop_location())
+	drone.drop_unwanted()
 	// Engines in trouble come first
 	var/datum/engine_job/job = find_trouble_job(drone) || find_build_job(drone)
 	if(job)

@@ -126,11 +126,11 @@
 
 /// Needs a rod fetched unless we carry the right kind already
 /datum/engine_job/fission_rods/needs_fetch(mob/living/basic/bot/engine_drone/drone, obj/machinery/atmospherics/reactor_chamber/target)
-	return !istype(drone.carried, wanted_rod(target))
+	return !drone.carrying(wanted_rod(target))
 
 /// Returns a loose rod in the reactor room of the kind this chamber wants
 /datum/engine_job/fission_rods/find_source(mob/living/basic/bot/engine_drone/drone, obj/machinery/atmospherics/reactor_chamber/target)
-	if(drone.carried)
+	if(length(drone.carried))
 		return null
 	var/obj/item/nuclear_rod/wanted = wanted_rod(target)
 	var/any_rods = FALSE
@@ -149,7 +149,7 @@
 
 /// Picks the rod up off the floor
 /datum/engine_job/fission_rods/fetch(mob/living/basic/bot/engine_drone/drone, obj/item/nuclear_rod/source)
-	if(drone.carried || !isturf(source.loc))
+	if(length(drone.carried) || !isturf(source.loc))
 		return FALSE
 	drone.carry(source)
 	return TRUE
@@ -163,9 +163,9 @@
 	return FALSE
 
 /datum/engine_job/fission_rods/do_work(mob/living/basic/bot/engine_drone/drone, obj/machinery/atmospherics/reactor_chamber/target)
-	if(!istype(drone.carried, /obj/item/nuclear_rod) || target.held_rod || target.chamber_state != CHAMBER_DOWN)
+	if(!drone.carrying(/obj/item/nuclear_rod) || target.held_rod || target.chamber_state != CHAMBER_DOWN)
 		return FALSE
-	target.held_rod = drone.drop_carried(target)
+	target.held_rod = drone.drop_carried(target, /obj/item/nuclear_rod)
 	target.investigate_log("[drone] loaded [target.held_rod] into [target].", INVESTIGATE_REACTOR)
 	target.update_icon(UPDATE_OVERLAYS)
 	target.lower(FALSE)

@@ -113,11 +113,11 @@
 
 /// Needs a plasma tank brought over unless it already has fuel
 /datum/engine_job/collectors/needs_fetch(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/rad_collector/target)
-	return !istype(drone.carried, /obj/item/tank/internals/plasma) && !has_fuel(target)
+	return !drone.carrying(/obj/item/tank/internals/plasma) && !has_fuel(target)
 
 /// Returns a tank dispenser in the engine room that still has plasma tanks
 /datum/engine_job/collectors/find_source(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/rad_collector/target)
-	if(drone.carried)
+	if(length(drone.carried))
 		return null
 	var/any_tanks = FALSE
 	for(var/obj/structure/dispenser/dispenser as anything in checklist.in_reach(/obj/structure/dispenser))
@@ -133,14 +133,21 @@
 /datum/engine_job/collectors/is_source(atom/thing)
 	return istype(thing, /obj/structure/dispenser)
 
-/// Takes a plasma tank out of the dispenser
+/// Takes a plasma tank out of the dispenser for each collector that still needs one
 /datum/engine_job/collectors/fetch(mob/living/basic/bot/engine_drone/drone, obj/structure/dispenser/source)
-	if(!length(source.stored_plasma_tanks) || drone.carried)
+	if(!length(source.stored_plasma_tanks) || length(drone.carried))
 		return FALSE
-	var/obj/item/tank/internals/plasma/tank = source.stored_plasma_tanks[1]
-	source.stored_plasma_tanks -= tank
+	var/tanks_needed = 0
+	for(var/obj/machinery/power/rad_collector/collector as anything in get_candidates(drone))
+		if(!is_done(collector) && !has_fuel(collector))
+			tanks_needed++
+	tanks_needed = clamp(tanks_needed, 1, ENGINE_DRONE_MAX_CARRIED)
+	while(tanks_needed > 0 && length(source.stored_plasma_tanks))
+		var/obj/item/tank/internals/plasma/tank = source.stored_plasma_tanks[1]
+		source.stored_plasma_tanks -= tank
+		drone.carry(tank)
+		tanks_needed--
 	source.update_icon(UPDATE_OVERLAYS)
-	drone.carry(tank)
 	return TRUE
 
 /datum/engine_job/collectors/wants(mob/living/basic/bot/engine_drone/drone, obj/item/item)
@@ -158,8 +165,8 @@
 	// Swap out an empty tank
 	if(target.loaded_tank && !has_fuel(target))
 		target.eject()
-	if(!target.loaded_tank && istype(drone.carried, /obj/item/tank/internals/plasma))
-		target.loaded_tank = drone.drop_carried(target)
+	if(!target.loaded_tank && drone.carrying(/obj/item/tank/internals/plasma))
+		target.loaded_tank = drone.drop_carried(target, /obj/item/tank/internals/plasma)
 		target.update_icons()
 	if(!target.active)
 		target.toggle_power()
@@ -176,6 +183,8 @@
 	risky = TRUE
 	work_time = 4 SECONDS
 	required_machines = "emitters"
+	/// When we first saw every emitter on with no power to fire
+	var/no_power_since = 0
 
 /// Only bolted emitters count. Loose ones might not be aimed at the engine
 /datum/engine_job/emitters/get_candidates(mob/living/basic/bot/engine_drone/drone)
@@ -198,6 +207,38 @@
 	if(!target.powernet)
 		return "has no power cable"
 	return ..()
+
+/// Returns TRUE if every emitter is switched on but none of them has the power to fire
+/datum/engine_job/emitters/proc/no_power(mob/living/basic/bot/engine_drone/drone)
+	var/list/emitters = get_candidates(drone)
+	if(!length(emitters))
+		return FALSE
+	for(var/obj/machinery/power/emitter/emitter as anything in emitters)
+		if(!emitter.active || emitter.powered || emitter.get_surplus() >= emitter.active_power_consumption)
+			return FALSE
+	return TRUE
+
+/// Returns TRUE if the emitters have had no power to fire for 20 seconds. Fresh ones show no power until their first tick
+/datum/engine_job/emitters/proc/stuck_without_power(mob/living/basic/bot/engine_drone/drone)
+	if(!no_power(drone))
+		no_power_since = 0
+		return FALSE
+	if(!no_power_since)
+		no_power_since = world.time
+	return world.time >= no_power_since + 20 SECONDS
+
+/// Reports when every emitter is switched on but none of them has the power to fire
+/datum/engine_job/emitters/proc/report_no_power(mob/living/basic/bot/engine_drone/drone)
+	if(!stuck_without_power(drone))
+		return
+	var/smes_charge
+	for(var/obj/machinery/power/emitter/emitter as anything in get_candidates(drone))
+		for(var/obj/machinery/power/smes/smes in emitter.powernet?.nodes)
+			smes_charge += smes.charge
+	if(!isnull(smes_charge) && smes_charge < 1)
+		drone.report("[capitalize(checklist.name)]: the emitters are on but have no power to fire. The SMES powering them are empty.", once = TRUE)
+	else
+		drone.report("[capitalize(checklist.name)]: the emitters are on but have no power to fire.", once = TRUE)
 
 /// Keeps the emitters on during trouble, for the singularity's field generators
 /datum/engine_job/emitters/keep

@@ -144,6 +144,8 @@ DEFINE_BITFIELD(bot_mode_flags, list(
 #define ENGINE_DRONE_PICK_SINGULARITY "singularity"
 /// Engine Building Drone - Tesla picked on its panel
 #define ENGINE_DRONE_PICK_TESLA "tesla"
+/// Engine Building Drone - How many items it can carry at once
+#define ENGINE_DRONE_MAX_CARRIED 6
 
 // Secbot and ED209 judgement criteria bitflag values
 #define JUDGE_EMAGGED (1<<0)

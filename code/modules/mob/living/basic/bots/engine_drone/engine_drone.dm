@@ -29,8 +29,8 @@
 	var/list/reported = list()
 	/// Have we finished the build? Fixes after that get reported on the radio
 	var/build_finished = FALSE
-	/// The item we're carrying, like a plasma tank
-	var/obj/item/carried
+	/// The items we're carrying
+	var/list/carried = list()
 	/// The machine we're towing, like a singularity generator
 	var/obj/towed
 	/// Are we cancelling our job? Cancelled jobs don't get reported as failures
@@ -44,8 +44,7 @@
 
 /mob/living/basic/bot/engine_drone/Destroy()
 	QDEL_LIST_CONTENTS(checklists)
-	if(carried)
-		drop_carried(drop_location())
+	drop_all_carried(drop_location())
 	stop_towing()
 	return ..()
 
@@ -72,16 +71,40 @@
 /// Picks up an item to carry
 /mob/living/basic/bot/engine_drone/proc/carry(obj/item/item)
 	item.forceMove(src)
-	carried = item
+	carried += item
 	update_appearance(UPDATE_OVERLAYS)
 
-/// Moves the carried item into new_loc, a turf or a machine, and returns it
-/mob/living/basic/bot/engine_drone/proc/drop_carried(atom/new_loc)
-	var/obj/item/item = carried
-	carried = null
+/// Returns the first carried item of item_type, or null if we have none
+/mob/living/basic/bot/engine_drone/proc/carrying(item_type = /obj/item)
+	for(var/obj/item/item as anything in carried)
+		if(istype(item, item_type))
+			return item
+	return null
+
+/// Moves the first carried item of item_type into new_loc, a turf or a machine, and returns it
+/mob/living/basic/bot/engine_drone/proc/drop_carried(atom/new_loc, item_type = /obj/item)
+	var/obj/item/item = carrying(item_type)
 	item?.forceMove(new_loc)
-	update_appearance(UPDATE_OVERLAYS)
 	return item
+
+/// Puts down everything we're carrying
+/mob/living/basic/bot/engine_drone/proc/drop_all_carried(atom/new_loc)
+	for(var/obj/item/item as anything in carried.Copy())
+		item.forceMove(new_loc)
+
+/// Takes things off our carried list when they leave us
+/mob/living/basic/bot/engine_drone/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone in carried)
+		carried -= gone
+		update_appearance(UPDATE_OVERLAYS)
+
+/// Takes deleted things off our carried list. Deleting something doesn't call Exited()
+/mob/living/basic/bot/engine_drone/handle_atom_del(atom/deleting)
+	. = ..()
+	if(deleting in carried)
+		carried -= deleting
+		update_appearance(UPDATE_OVERLAYS)
 
 /// Returns TRUE if our AI is skipping this for now after failing to reach or use it
 /mob/living/basic/bot/engine_drone/proc/ignores(atom/thing)
@@ -89,10 +112,14 @@
 
 /mob/living/basic/bot/engine_drone/update_overlays()
 	. = ..()
-	if(carried)
-		var/mutable_appearance/held = mutable_appearance(carried.icon, carried.icon_state)
+	// Several items hang side by side under us
+	var/shift = -1.5 * (length(carried) - 1)
+	for(var/obj/item/item as anything in carried)
+		var/mutable_appearance/held = mutable_appearance(item.icon, item.icon_state)
+		held.pixel_x = round(shift)
 		held.pixel_y = -8
 		. += held
+		shift += 3
 
 /mob/living/basic/bot/engine_drone/Process_Spacemove(movement_dir, continuous_move)
 	return TRUE
@@ -161,8 +188,7 @@
 	ai_controller?.cancel_actions()
 	cancelling = FALSE
 	stop_towing()
-	if(carried)
-		drop_carried(drop_location())
+	drop_all_carried(drop_location())
 	QDEL_LIST_CONTENTS(checklists)
 	update_bot_mode(BOT_ENGINE_STOOD_DOWN)
 	report("Standing down.")
@@ -173,14 +199,20 @@
 	. = ..()
 	cancelling = FALSE
 
-/// Returns TRUE if any job would use the item we're carrying
-/mob/living/basic/bot/engine_drone/proc/carried_wanted()
+/// Returns TRUE if any job would use this item
+/mob/living/basic/bot/engine_drone/proc/is_wanted(obj/item/item)
 	for(var/datum/engine_checklist/checklist as anything in checklists)
 		for(var/job_type in checklist.job_types)
 			var/datum/engine_job/job = checklist.jobs[job_type]
-			if(job.wants(src, carried))
+			if(job.wants(src, item))
 				return TRUE
 	return FALSE
+
+/// Puts down anything we're carrying that no job wants anymore
+/mob/living/basic/bot/engine_drone/proc/drop_unwanted()
+	for(var/obj/item/item as anything in carried.Copy())
+		if(!is_wanted(item))
+			item.forceMove(drop_location())
 
 /// Returns checklists for the engines on our z-level, in work order. Empty if there's no engine
 /mob/living/basic/bot/engine_drone/proc/find_checklists()
@@ -246,8 +278,7 @@
 
 /mob/living/basic/bot/engine_drone/explode()
 	new /obj/item/assembly/prox_sensor(drop_location())
-	if(carried)
-		drop_carried(drop_location())
+	drop_all_carried(drop_location())
 	return ..()
 
 #undef ENGINE_DRONE_CYCLE_WAIT
