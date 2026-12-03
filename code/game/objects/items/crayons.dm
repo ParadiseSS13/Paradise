@@ -366,18 +366,19 @@
 		if("Change Drawing")
 			update_window(user)
 		if("Change Color")
-			crayon_color = tgui_input_color(user,"Please select a paint color.","Spray Can Color")
-			if(isnull(crayon_color))
+			var/new_crayon_color = tgui_input_color(user, "Please select a paint color.", "Spray Can Color", crayon_color)
+			if(!new_crayon_color) // This happens if we press cancel in the color input, or if something breaks horribly somehow.
 				return
+			crayon_color = new_crayon_color
 			update_icon()
 
 /obj/item/toy/crayon/spraycan/after_attack(atom/target, mob/user, proximity_flag, click_parameters)
-	. = ..()
 	if(!proximity_flag)
 		return
 	if(capped)
 		to_chat(user, SPAN_WARNING("You cannot spray [target] while the cap is still on!"))
 		return
+	. = ..()
 	if(istype(target, /obj/item/clothing/head/cardborg) || istype(target, /obj/item/clothing/suit/cardborg))	// Spraypainting your cardborg suit for more fashion options.
 		cardborg_recolor(target, user)
 		return
