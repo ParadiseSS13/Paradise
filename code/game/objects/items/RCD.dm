@@ -109,6 +109,7 @@
 		T.polarized_glass = rcd.electrochromic
 	T.name = rcd.door_name
 	T.autoclose = TRUE
+	T.dir = turn(user.dir, 90)
 	if(rcd.one_access)
 		T.req_one_access = rcd.selected_accesses.Copy()
 	else
@@ -690,7 +691,7 @@
  * Creates a delayed explosion centered around the RCD.
  */
 /obj/item/rcd/proc/detonate_pulse()
-	audible_message(SPAN_DANGER("<b>[src] begins to vibrate and buzz loudly!</b>"), SPAN_DANGER("<b>[src] begins vibrating violently!</b>"))
+	audible_message(SPAN_DANGER("<b>[src] begins to vibrate and buzz loudly!</b>"), deaf_message = SPAN_DANGER("<b>[src] begins vibrating violently!</b>"))
 	// 5 seconds to get rid of it
 	addtimer(CALLBACK(src, PROC_REF(detonate_pulse_explode)), 50)
 

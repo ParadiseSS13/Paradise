@@ -43,6 +43,22 @@
 				playsound(src.loc, "[toggle_sound]", 100, FALSE, 4)
 		return ITEM_INTERACT_COMPLETE
 
+/obj/item/clothing/head/helmet/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(!issignaler(used))
+		return ..()
+	var/obj/item/assembly/signaler/S = used
+	if(S.secured)
+		to_chat(user, SPAN_WARNING("[S] is secured!"))
+		return ITEM_INTERACT_COMPLETE
+
+	qdel(used)
+	var/obj/item/bot_assembly/secbot/A = new /obj/item/bot_assembly/secbot
+	user.put_in_hands(A)
+	to_chat(user, SPAN_NOTICE("You add [used] to the helmet."))
+	user.unequip(src, force = TRUE)
+	qdel(src)
+	return ITEM_INTERACT_COMPLETE
+
 /obj/item/clothing/head/helmet/visor
 	name = "visor helmet"
 	desc = "A helmet with a built-in visor. It doesn't seem to do anything, but it sure looks cool!"
@@ -59,16 +75,7 @@
 	name = "meson visor helmet"
 	desc = "A helmet with a built-in meson scanning visor."
 	icon_state = "helmetmesons"
-
-/obj/item/clothing/head/helmet/meson/equipped(mob/user, slot, initial)
-	. = ..()
-	if(slot == ITEM_SLOT_HEAD)
-		ADD_TRAIT(user, TRAIT_MESON_VISION, "meson_helmet[UID()]")
-
-/obj/item/clothing/head/helmet/meson/dropped(mob/user)
-	. = ..()
-	if(user)
-		REMOVE_TRAIT(user, TRAIT_MESON_VISION, "meson_helmet[UID()]")
+	clothing_traits = list(TRAIT_MESON_VISION)
 
 /obj/item/clothing/head/helmet/material
 	name = "material visor helmet"
