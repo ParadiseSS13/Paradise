@@ -165,3 +165,10 @@
 	cost = -1
 	trait_to_apply = TRAIT_WORK_HARD_PARTY_HARDER
 	conflicting_quirks = list(/datum/quirk/temperate_partier)
+
+/datum/quirk/emp_weakness
+	name = "EMP Weakness"
+	desc = "Your assembly is especially vulnerable to electromagnetic pulses."
+	cost = -2
+	trait_to_apply = TRAIT_EMP_WEAK
+	species_flags = QUIRK_ORGANIC_INCOMPATIBLE
