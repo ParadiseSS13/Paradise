@@ -23,16 +23,16 @@ type Data = {
   power: number;
 };
 
-export const MalfModuleMenu = (properties) => {
+export const MalfModuleMenu = () => {
   const { act, data } = useBackend<Data>();
   const { allModules, power, selectedModules } = data;
   console.log('Backend data:', data);
 
   const renderlist = () => (
     <>
-      { data.allModules.map((M) => {
-        const taken = data.selectedModules.includes(M.path);
-        const locked = M.cost > data.power;
+      {allModules.map((M) => {
+        const taken = selectedModules.includes(M.path);
+        const locked = M.cost > power;
 
         return (
           <ImageButton
@@ -61,7 +61,24 @@ export const MalfModuleMenu = (properties) => {
             </LabeledList>
           </Section>
           <Section title="Modules">
-            {renderlist()}
+            {allModules.map((M) => {
+              const taken = selectedModules.includes(M.path);
+              const locked = M.cost > power;
+
+              return (
+                <ImageButton
+                  fluid
+                  key={M.path}
+                  title={M.name}
+                  disabled={locked || taken}
+                  dmIcon={'icons/mob/actions/actions.dmi'}
+                  dmIconState={M.icon_state}
+                  onClick={() => act('purchase', { path: M.path })}
+                >
+                  {M.description}
+                </ImageButton>
+              );
+            })}
           </Section>
         </Stack>
       </Window.Content>

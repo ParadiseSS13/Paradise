@@ -198,16 +198,52 @@
 /datum/module_picker/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
-	. = FALSE
 
 	if(!is_ai(ui.user))
 		return
-	var/mob/living/silicon/ai/A = ui.user
-	if(A.stat == DEAD)
-		to_chat(A, SPAN_WARNING("You are dead!"))
+
+	var/mob/living/silicon/ai/AI = ui.user
+	if(AI.stat == DEAD)
+		to_chat(AI, SPAN_WARNING("You are dead!"))
 		return
 
-	//switch(action)
+	switch(action)
+		if("purchase")
+			var/module_path = text2path(params["path"])
+			var/datum/ai_module/module = new module_path
+			if(!istype(module, /datum/ai_module))
+				to_chat(AI, SPAN_WARNING("uh oh something went wrong please Ahelp or file a bug report, purchase action"))
+				return
+			if(module.cost > processing_time)
+				to_chat(AI, SPAN_NOTICE("you are too broke to purchase this module."))
+				return
+
+			// Give the power and take away the money.
+			if(module.upgrade) //upgrade and upgrade() are separate, be careful!
+				module.upgrade(AI)
+				possible_modules -= module
+				to_chat(AI, module.unlock_text)
+				AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
+			else
+				if(module.power_type)
+					if(!action) //Unlocking for the first time
+						var/datum/spell/ai_spell/AC = new module.power_type
+						AI.AddSpell(AC)
+						AI.current_modules += new module.type
+						temp = module.description
+						if(module.one_purchase)
+							possible_modules -= module
+						if(module.unlock_text)
+							to_chat(AI, module.unlock_text)
+						if(module.unlock_sound)
+							AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
+					else //Adding uses to an existing module
+						action.uses += initial(action.uses)
+						action.desc = "[initial(action.desc)] It has [action.uses] use\s remaining."
+						action.build_all_button_icons()
+						temp = "Additional use[action.uses > 1 ? "s" : ""] added to [action.name]!"
+			processing_time -= module.cost
+
 
 //The base module type, which holds info about each ability.
 /datum/ai_module
@@ -215,11 +251,16 @@
 	var/mod_pick_name
 	var/description = ""
 	var/cost = 5
-	var/one_purchase = FALSE //If this module can only be purchased once. This always applies to upgrades, even if the variable is set to false.
-	var/datum/spell/ai_spell/power_type = /datum/spell/ai_spell //If the module gives an active ability, use this. Mutually exclusive with upgrade.
-	var/upgrade //If the module gives a passive upgrade, use this. Mutually exclusive with power_type.
-	var/unlock_text = SPAN_NOTICE("Hello World!") //Text shown when an ability is unlocked
-	var/unlock_sound //Sound played when an ability is unlocked
+	/// If this module can only be purchased once. This always applies to upgrades, even if the variable is set to false.
+	var/one_purchase = FALSE
+	/// If the module gives an active ability, use this. Mutually exclusive with upgrade.
+	var/power_type = /datum/spell/ai_spell
+	/// If the module gives a passive upgrade, use this. Mutually exclusive with power_type.
+	var/upgrade
+	/// Text shown when an ability is unlocked
+	var/unlock_text = SPAN_NOTICE("Hello World!")
+	/// Sound played when an ability is unlocked
+	var/unlock_sound
 	var/uses = 0
 
 /// Apply the upgrade!
