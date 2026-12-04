@@ -36,8 +36,9 @@ export const MalfModuleMenu = () => {
           <ImageButton
             fluid
             key={M.path}
-            title={M.name}
+            title={`${M.name} (${M.cost})`}
             disabled={locked}
+            tooltip={locked ? 'Insufficient processing power' : null}
             dmIcon={'icons/mob/actions/actions.dmi'}
             dmIconState={M.icon_state}
             onClick={() => act('purchase', { path: M.path })}

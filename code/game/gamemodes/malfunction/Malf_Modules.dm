@@ -192,8 +192,7 @@
 	var/list/data = list()
 
 	data["power"] = processing_time
-	data["selectedModules"] = list()
-
+	data["selectedModules"] = taken_modules
 
 	return data
 
@@ -221,7 +220,7 @@
 				to_chat(AI, SPAN_NOTICE("you are too broke to purchase this module."))
 				return
 
-			var/datum/spell/ai_spell/action = locate(module.power_type) in AI.mob_spell_list
+			var/datum/spell/ai_spell/spell = locate(module.power_type) in AI.mob_spell_list
 			// Give the power and take away the money.
 			if(module.upgrade) //upgrade and upgrade() are separate, be careful!
 				module.upgrade(AI)
@@ -229,24 +228,22 @@
 				to_chat(AI, module.unlock_text)
 				AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
 			else
-				if(!module.power_type)
-					return
-				if(!action) //Unlocking for the first time
-					var/datum/spell/ai_spell/AC = new module.power_type
-					AI.AddSpell(AC)
-					AI.current_modules += new module.type
-					temp = module.description
-					if(module.one_purchase)
-						possible_modules -= module
-					if(module.unlock_text)
-						to_chat(AI, module.unlock_text)
-					if(module.unlock_sound)
-						AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
-				else //Adding uses to an existing module
-					action.uses += initial(action.uses)
-					action.desc = "[initial(action.desc)] It has [action.uses] use\s remaining."
-					action.build_all_button_icons()
-					temp = "Additional use[action.uses > 1 ? "s" : ""] added to [action.name]!"
+				if(module.power_type)
+					if(!spell) //Unlocking for the first time
+						var/datum/spell/ai_spell/AC = new module.power_type
+						AI.AddSpell(AC)
+						AI.current_modules += new module.type
+						if(module.one_purchase)
+							taken_modules += module
+						if(module.unlock_text)
+							to_chat(AI, module.unlock_text)
+						if(module.unlock_sound)
+							AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
+					else //Adding uses to an existing module
+						spell.uses += initial(spell.uses)
+						spell.desc = "[initial(spell.desc)] It has [spell.uses] use\s remaining."
+						spell.build_all_button_icons()
+						temp = "Additional use[spell.uses > 1 ? "s" : ""] added to [spell.name]!"
 			processing_time -= module.cost
 
 
