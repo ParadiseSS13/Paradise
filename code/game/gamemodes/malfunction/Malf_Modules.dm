@@ -143,7 +143,8 @@
 	/// CPU processing power
 	var/processing_time = 50
 	var/list/possible_modules
-	var/list/testing2
+	/// types of all the modules we have bought so far
+	var/list/taken_modules = list()
 
 /datum/module_picker/New(mob/living/silicon/ai/A)
 	if(!istype(A))
@@ -168,22 +169,29 @@
 		ui = new(user, src, "MalfModuleMenu", "Malf Programs Menu")
 		ui.open()
 
-/datum/module_picker/ui_data(mob/user)
+/datum/module_picker/ui_static_data(mob/user)
 	var/list/data = list()
+
 	var/list/module_info = list()
 	for(var/module in possible_modules)
 		if(istype(module, /datum/ai_module))
 			var/datum/ai_module/M = module
-			module_info = list(list(
+			module_info = list(
 				"name" = M.module_name,
 				"description" = M.description,
 				"cost" = M.cost,
-				"uid" = M.UID(),
-				"icon_state" = M.power_type.action_icon_state))
-	data["modules"] = module_info
-	data["power"] = processing_time
+				"path" = M.type,
+				"icon_state" = M.power_type.action_icon_state)
+			data["allModules"] += list(module_info)
 
-	testing2 = data
+	return data
+
+/datum/module_picker/ui_data(mob/user)
+	var/list/data = list()
+
+	data["power"] = processing_time
+	data["selectedModules"] = list()
+
 
 	return data
 
@@ -214,7 +222,8 @@
 	var/unlock_sound //Sound played when an ability is unlocked
 	var/uses = 0
 
-/datum/ai_module/proc/upgrade(mob/living/silicon/ai/AI) //Apply upgrades!
+/// Apply the upgrade!
+/datum/ai_module/proc/upgrade(mob/living/silicon/ai/AI)
 	return
 
 //Doomsday Device: Starts the self-destruct timer. It can only be stopped by killing the AI completely.

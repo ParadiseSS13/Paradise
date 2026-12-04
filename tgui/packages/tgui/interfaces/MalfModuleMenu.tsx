@@ -1,38 +1,55 @@
-import { useState } from 'react';
 import {
-  Box,
-  Button,
-  Dropdown,
-  Icon,
   LabeledList,
   Section,
   Stack,
-  Table,
-  Tabs,
-  TextArea,
   ImageButton,
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { L } from 'vitest/dist/chunks/reporters.d.BuRON0I0.js';
 
-type ModuleInfo = {
+
+type Module = {
   name: string;
   description: string;
   cost: number;
-  uid: string;
+  path: string;
   icon_state: string;
 };
 
-type MalfModule = {
-  modules: ModuleInfo[];
+type Data = {
+  allModules: Module[];
+  selectedModules: string[];
   power: number;
 };
 
 export const MalfModuleMenu = (properties) => {
-  const { act, data } = useBackend<MalfModule>();
-  const { modules, power } = data;
+  const { act, data } = useBackend<Data>();
+  const { allModules, power, selectedModules } = data;
+  console.log('Backend data:', data);
+
+  const renderlist = () => (
+    <>
+      { data.allModules.map((M) => {
+        const taken = data.selectedModules.includes(M.path);
+        const locked = M.cost > data.power;
+
+        return (
+          <ImageButton
+            fluid
+            key={M.path}
+            title={M.name}
+            disabled={locked || taken}
+            dmIcon={'icons/mob/actions/actions.dmi'}
+            dmIconState={M.icon_state}
+            onClick={() => act('purchase', { path: M.path })}
+          >
+            {M.description}
+          </ImageButton>
+        );
+      })}
+    </>
+  );
 
   return(
     <Window width={800} height={550}>
@@ -44,20 +61,7 @@ export const MalfModuleMenu = (properties) => {
             </LabeledList>
           </Section>
           <Section title="Modules">
-            {modules.map((M) => (
-              <Stack.Item key={M.uid}>
-                <ImageButton
-                  fluid
-                  dmIcon={'icons/mob/actions/actions.dmi'}
-                  dmIconState={M.icon_state}
-                  disabled={M.cost > power}
-                  title={M.name}
-                  onClick={() => act('purchase', { uid: M.uid })}
-                >
-                  {M.description}
-                </ImageButton>
-              </Stack.Item>
-              ))}
+            {renderlist()}
           </Section>
         </Stack>
       </Window.Content>
