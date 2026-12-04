@@ -1335,7 +1335,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "tM" = (
-/obj/machinery/atmospherics/supermatter_crystal,
+/obj/machinery/atmospherics/supermatter_crystal/engine,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
 "tO" = (
