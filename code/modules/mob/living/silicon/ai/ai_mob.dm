@@ -285,9 +285,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	GLOB.ai_list += src
 	GLOB.shuttle_caller_list += src
 
-	#warn DO NOT FUCKING PUT THIS IN A PR YOU WILL BURN IN HELL FOR ALL ETERNITY
 	add_program_picker()
-	add_malf_picker()
 
 	for(var/I in 1 to 4)
 		stored_locations += "unset" //This is checked in ai_keybinds.dm.
