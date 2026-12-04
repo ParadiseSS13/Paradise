@@ -220,7 +220,7 @@
 				to_chat(AI, SPAN_NOTICE("You are too broke to purchase this module."))
 				return
 			if(module.type in taken_modules)
-				to_chat(Ai, SPAN_NOTICE("You alredy have this upgrade"))
+				to_chat(AI, SPAN_NOTICE("You alredy have this upgrade"))
 				return
 
 			var/datum/spell/ai_spell/spell = locate(module.power_type) in AI.mob_spell_list
