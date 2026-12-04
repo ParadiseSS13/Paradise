@@ -1,13 +1,7 @@
-import {
-  LabeledList,
-  Section,
-  Stack,
-  ImageButton,
-} from 'tgui-core/components';
+import { LabeledList, Section, Stack, ImageButton } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-
 
 type Module = {
   name: string;
@@ -50,7 +44,7 @@ export const MalfModuleMenu = () => {
     </>
   );
 
-  return(
+  return (
     <Window width={800} height={550}>
       <Window.Content scrollable>
         <Stack fill vertical>
@@ -59,9 +53,7 @@ export const MalfModuleMenu = () => {
               <LabeledList.Item label="Available processing power">{power}</LabeledList.Item>
             </LabeledList>
           </Section>
-          <Section title="Modules">
-            {renderlist(allModules.filter((M) => !selectedModules.includes(M.path)))}
-          </Section>
+          <Section title="Modules">{renderlist(allModules.filter((M) => !selectedModules.includes(M.path)))}</Section>
         </Stack>
       </Window.Content>
     </Window>

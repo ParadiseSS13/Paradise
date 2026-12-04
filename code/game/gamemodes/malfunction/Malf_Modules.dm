@@ -217,7 +217,10 @@
 				to_chat(AI, SPAN_WARNING("uh oh something went wrong please Ahelp or file a bug report, purchase action"))
 				return
 			if(module.cost > processing_time)
-				to_chat(AI, SPAN_NOTICE("you are too broke to purchase this module."))
+				to_chat(AI, SPAN_NOTICE("You are too broke to purchase this module."))
+				return
+			if(module.type in taken_modules)
+				to_chat(Ai, SPAN_NOTICE("You alredy have this upgrade"))
 				return
 
 			var/datum/spell/ai_spell/spell = locate(module.power_type) in AI.mob_spell_list
@@ -245,7 +248,6 @@
 						spell.build_all_button_icons()
 						temp = "Additional use[spell.uses > 1 ? "s" : ""] added to [spell.name]!"
 			processing_time -= module.cost
-
 
 //The base module type, which holds info about each ability.
 /datum/ai_module
