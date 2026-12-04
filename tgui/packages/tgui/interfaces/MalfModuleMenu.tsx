@@ -26,12 +26,10 @@ type Data = {
 export const MalfModuleMenu = () => {
   const { act, data } = useBackend<Data>();
   const { allModules, power, selectedModules } = data;
-  console.log('Backend data:', data);
 
-  const renderlist = () => (
+  const renderlist = (modules: Module[]) => (
     <>
-      {allModules.map((M) => {
-        const taken = selectedModules.includes(M.path);
+      {modules.map((M) => {
         const locked = M.cost > power;
 
         return (
@@ -39,7 +37,7 @@ export const MalfModuleMenu = () => {
             fluid
             key={M.path}
             title={M.name}
-            disabled={locked || taken}
+            disabled={locked}
             dmIcon={'icons/mob/actions/actions.dmi'}
             dmIconState={M.icon_state}
             onClick={() => act('purchase', { path: M.path })}
@@ -61,24 +59,7 @@ export const MalfModuleMenu = () => {
             </LabeledList>
           </Section>
           <Section title="Modules">
-            {allModules.map((M) => {
-              const taken = selectedModules.includes(M.path);
-              const locked = M.cost > power;
-
-              return (
-                <ImageButton
-                  fluid
-                  key={M.path}
-                  title={M.name}
-                  disabled={locked || taken}
-                  dmIcon={'icons/mob/actions/actions.dmi'}
-                  dmIconState={M.icon_state}
-                  onClick={() => act('purchase', { path: M.path })}
-                >
-                  {M.description}
-                </ImageButton>
-              );
-            })}
+            {renderlist(allModules.filter((M) => !selectedModules.includes(M.path)))}
           </Section>
         </Stack>
       </Window.Content>

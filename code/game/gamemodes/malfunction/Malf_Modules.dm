@@ -176,12 +176,14 @@
 	for(var/module in possible_modules)
 		if(istype(module, /datum/ai_module))
 			var/datum/ai_module/M = module
+			var/datum/spell/ai_spell/S = M.power_type
 			module_info = list(
 				"name" = M.module_name,
 				"description" = M.description,
 				"cost" = M.cost,
 				"path" = M.type,
-				"icon_state" = M.power_type.action_icon_state)
+				"icon_state" = S.action_icon_state
+			)
 			data["allModules"] += list(module_info)
 
 	return data
@@ -211,6 +213,7 @@
 		if("purchase")
 			var/module_path = text2path(params["path"])
 			var/datum/ai_module/module = new module_path
+
 			if(!istype(module, /datum/ai_module))
 				to_chat(AI, SPAN_WARNING("uh oh something went wrong please Ahelp or file a bug report, purchase action"))
 				return
@@ -218,30 +221,32 @@
 				to_chat(AI, SPAN_NOTICE("you are too broke to purchase this module."))
 				return
 
+			var/datum/spell/ai_spell/action = locate(module.power_type) in AI.mob_spell_list
 			// Give the power and take away the money.
 			if(module.upgrade) //upgrade and upgrade() are separate, be careful!
 				module.upgrade(AI)
-				possible_modules -= module
+				taken_modules += module
 				to_chat(AI, module.unlock_text)
 				AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
 			else
-				if(module.power_type)
-					if(!action) //Unlocking for the first time
-						var/datum/spell/ai_spell/AC = new module.power_type
-						AI.AddSpell(AC)
-						AI.current_modules += new module.type
-						temp = module.description
-						if(module.one_purchase)
-							possible_modules -= module
-						if(module.unlock_text)
-							to_chat(AI, module.unlock_text)
-						if(module.unlock_sound)
-							AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
-					else //Adding uses to an existing module
-						action.uses += initial(action.uses)
-						action.desc = "[initial(action.desc)] It has [action.uses] use\s remaining."
-						action.build_all_button_icons()
-						temp = "Additional use[action.uses > 1 ? "s" : ""] added to [action.name]!"
+				if(!module.power_type)
+					return
+				if(!action) //Unlocking for the first time
+					var/datum/spell/ai_spell/AC = new module.power_type
+					AI.AddSpell(AC)
+					AI.current_modules += new module.type
+					temp = module.description
+					if(module.one_purchase)
+						possible_modules -= module
+					if(module.unlock_text)
+						to_chat(AI, module.unlock_text)
+					if(module.unlock_sound)
+						AI.playsound_local(AI, module.unlock_sound, 50, FALSE, use_reverb = FALSE)
+				else //Adding uses to an existing module
+					action.uses += initial(action.uses)
+					action.desc = "[initial(action.desc)] It has [action.uses] use\s remaining."
+					action.build_all_button_icons()
+					temp = "Additional use[action.uses > 1 ? "s" : ""] added to [action.name]!"
 			processing_time -= module.cost
 
 
