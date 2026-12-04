@@ -38,7 +38,7 @@
 	else
 		winset(src, "paramapwindow.map", "icon-size=0")
 
-	view = view_range
+	set_map_view(view_range)
 
 	var/view_range_calc = maxview()
 
@@ -52,6 +52,14 @@
 				mob.hud_used.show_hud(HUD_STYLE_REDUCED)
 		else
 			mob.hud_used.show_hud(HUD_STYLE_STANDARD)
+
+/client/proc/set_map_view(new_view)
+	if(view != new_view)
+		view = new_view
+		var/list/size = getviewsize(view)
+		void?.UpdateGreed(size[1], size[2])
+		debug_text_overlay?.update_view(src)
+	queue_viewport_fit()
 
 /* Viewmod datums */
 /datum/viewmod

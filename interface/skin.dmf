@@ -35,52 +35,57 @@ menu "menu"
 	elem
 		name = "&Size"
 		category = "&Icons"
+	elem "auto_fit"
+		name = "Auto Fit Viewport"
+		command = "Toggle-Auto-Fit"
+		category = "&Icons"
+		can-check = true
 	elem "stretch"
 		name = "&Stretch to fit"
-		command = ".winset \"paramapwindow.map.icon-size=0\""
+		command = "Set-Map-Icon-Size 0"
 		category = "&Size"
 		is-checked = true
 		can-check = true
 		group = "size"
 	elem "icon128"
 		name = "&128x128 (4x)"
-		command = ".winset \"paramapwindow.map.icon-size=128\""
+		command = "Set-Map-Icon-Size 128"
 		category = "&Size"
 		can-check = true
 		group = "size"
 	elem "icon112"
 		name = "&112x112 (3.5x)"
-		command = ".winset \"paramapwindow.map.icon-size=112\""
+		command = "Set-Map-Icon-Size 112"
 		category = "&Size"
 		can-check = true
 		group = "size"
 	elem "icon96"
 		name = "&96x96 (3x)"
-		command = ".winset \"paramapwindow.map.icon-size=96\""
+		command = "Set-Map-Icon-Size 96"
 		category = "&Size"
 		can-check = true
 		group = "size"
 	elem "icon80"
 		name = "&80x80 (2.5x)"
-		command = ".winset \"paramapwindow.map.icon-size=80\""
+		command = "Set-Map-Icon-Size 80"
 		category = "&Size"
 		can-check = true
 		group = "size"
 	elem "icon64"
 		name = "&64x64 (2x)"
-		command = ".winset \"paramapwindow.map.icon-size=64\""
+		command = "Set-Map-Icon-Size 64"
 		category = "&Size"
 		can-check = true
 		group = "size"
 	elem "icon48"
 		name = "&48x48 (1.5x)"
-		command = ".winset \"paramapwindow.map.icon-size=48\""
+		command = "Set-Map-Icon-Size 48"
 		category = "&Size"
 		can-check = true
 		group = "size"
 	elem "icon32"
 		name = "&32x32"
-		command = ".winset \"paramapwindow.map.icon-size=32\""
+		command = "Set-Map-Icon-Size 32"
 		category = "&Size"
 		can-check = true
 		group = "size"
@@ -143,6 +148,11 @@ window "mainwindow"
 		icon = 'icons\\paradise.png'
 		macro = "default"
 		menu = "menu"
+		on-size = "Viewport-Resized"
+	elem "manual_map_split"
+		type = LABEL
+		is-visible = false
+		saved-params = "text"
 	elem "mainvsplit"
 		type = CHILD
 		size = 0x0
