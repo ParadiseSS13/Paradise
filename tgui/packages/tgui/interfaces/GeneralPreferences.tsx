@@ -3,7 +3,7 @@ import { Box, Button, Flex, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
-type Perf = {
+type Pref = {
   name: string;
   description: string;
   path: string;
@@ -12,28 +12,28 @@ type Perf = {
 };
 
 type Data = {
-  allPerfs: Perf[];
-  selectedPerfs: string[];
-  lockedPerfs: string[];
+  allPrefs: Pref[];
+  selectedPrefs: string[];
+  lockedPrefs: string[];
 };
 
 export const GeneralPreferences = (properties) => {
   const { act, data } = useBackend<Data>();
-  const { allPerfs } = data;
+  const { allPrefs } = data;
 
   const GENERAL = 1;
   const LIVING = 2;
   const GHOST = 3;
   const ADMIN = 4;
 
-  const renderList = (allPerfs: Perf[], category: string) => (
+  const renderList = (allPerfs: Pref[], category: string) => (
     <>
       <Box>
         <Section align="center" title={category} key={category} />
       </Box>
       {allPerfs.map((P) => {
-        const enabled = data.selectedPerfs.includes(P.path);
-        const locked = data.lockedPerfs.includes(P.path);
+        const enabled = data.selectedPrefs.includes(P.path);
+        const locked = data.lockedPrefs.includes(P.path);
         return (
           <Section
             title={P.name}
@@ -69,28 +69,28 @@ export const GeneralPreferences = (properties) => {
         <Stack vertical>
           <Stack.Item>
             {renderList(
-              allPerfs.filter((P) => P.category === GENERAL),
+              allPrefs.filter((P) => P.category === GENERAL),
               'General Preferences'
             )}
           </Stack.Item>
           <Stack.Divider />
           <Stack.Item>
             {renderList(
-              allPerfs.filter((P) => P.category === LIVING),
+              allPrefs.filter((P) => P.category === LIVING),
               'In-Round Preferences'
             )}
           </Stack.Item>
           <Stack.Divider />
           <Stack.Item>
             {renderList(
-              allPerfs.filter((P) => P.category === GHOST),
+              allPrefs.filter((P) => P.category === GHOST),
               'Ghost Preferences'
             )}
           </Stack.Item>
           <Stack.Divider />
           <Stack.Item>
             {renderList(
-              allPerfs.filter((P) => P.category === ADMIN),
+              allPrefs.filter((P) => P.category === ADMIN),
               'Admin Preferences'
             )}
           </Stack.Item>

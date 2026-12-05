@@ -136,19 +136,19 @@
 		GLOB.quirk_tgui_info += list(data)
 
 	// Setup a list of preferences
-	for(var/perf_type in subtypesof(/datum/preference_toggle))
-		var/datum/preference_toggle/perf = perf_type
-		if(!perf || !perf.name)
+	for(var/pref_type in subtypesof(/datum/preference_toggle))
+		var/datum/preference_toggle/pref = pref_type
+		if(!pref || !pref.name)
 			continue
-		perf = new perf_type
+		pref = new pref_type
 		var/list/data = list(
-			"name" = perf.name,
-			"description" = perf.description,
-			"path" = perf.type,
-			"category" = perf.preftoggle_category,
-			"special" = istype(perf, /datum/preference_toggle/special_toggle)
+			"name" = pref.name,
+			"description" = pref.description,
+			"path" = pref.type,
+			"category" = pref.preftoggle_category,
+			"special" = istype(pref, /datum/preference_toggle/special_toggle)
 		)
-		GLOB.perfs_tgui_info += list(data)
+		GLOB.prefs_tgui_info += list(data)
 	// Setup a list of robolimbs
 	GLOB.basic_robolimb = new()
 	for(var/limb_type in typesof(/datum/robolimb))

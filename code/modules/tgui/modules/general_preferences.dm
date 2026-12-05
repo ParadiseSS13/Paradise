@@ -1,4 +1,4 @@
-GLOBAL_LIST_EMPTY(perfs_tgui_info)
+GLOBAL_LIST_EMPTY(prefs_tgui_info)
 
 /datum/ui_module/general_prefences
 	name = "General Preferences"
@@ -14,41 +14,41 @@ GLOBAL_LIST_EMPTY(perfs_tgui_info)
 
 /datum/ui_module/general_prefences/ui_static_data(mob/user)
 	var/list/data = list()
-	data["allPerfs"] = GLOB.perfs_tgui_info
+	data["allPrefs"] = GLOB.prefs_tgui_info
 
 	return data
 
 /datum/ui_module/general_prefences/ui_data(mob/user)
 	var/list/data = list()
 
-	var/list/selected_perfs = list()
-	var/list/locked_perfs = list()
+	var/list/selected_prefs = list()
+	var/list/locked_prefs = list()
 	var/datum/preferences/pref = user.client.prefs
 	for(var/datum/preference_toggle/toggle as anything in GLOB.preference_toggles)
 		if(toggle.preftoggle_category == PREFTOGGLE_CATEGORY_ADMIN)
 			if(!check_rights(toggle.rights_required, 0, user))
-				locked_perfs += toggle
+				locked_prefs += toggle
 		switch(toggle.preftoggle_toggle)
 			if(PREFTOGGLE_SPECIAL)
 				continue
 			if(PREFTOGGLE_TOGGLE1)
 				if(pref.toggles & toggle.preftoggle_bitflag)
-					selected_perfs += toggle
+					selected_prefs += toggle
 			if(PREFTOGGLE_TOGGLE2)
 				if(pref.toggles2 & toggle.preftoggle_bitflag)
-					selected_perfs += toggle
+					selected_prefs += toggle
 			if(PREFTOGGLE_TOGGLE3)
 				if(pref.toggles3 & toggle.preftoggle_bitflag)
-					selected_perfs += toggle
+					selected_prefs += toggle
 			if(PREFTOGGLE_SOUND)
 				if(pref.sound & toggle.preftoggle_bitflag)
-					selected_perfs += toggle
+					selected_prefs += toggle
 			if(PREFTOGGLE_LIGHT)
 				if(pref.light & toggle.preftoggle_bitflag)
-					selected_perfs += toggle
+					selected_prefs += toggle
 
-	data["lockedPerfs"] = locked_perfs
-	data["selectedPerfs"] = selected_perfs
+	data["lockedPrefs"] = locked_prefs
+	data["selectedPrefs"] = selected_prefs
 
 	return data
 
