@@ -26,12 +26,12 @@ export const GeneralPreferences = (properties) => {
   const GHOST = 3;
   const ADMIN = 4;
 
-  const renderList = (allPerfs: Pref[], category: string) => (
+  const renderList = (allPrefs: Pref[], category: string) => (
     <>
       <Box>
         <Section align="center" title={category} key={category} />
       </Box>
-      {allPerfs.map((P) => {
+      {allPrefs.map((P) => {
         const enabled = data.selectedPrefs.includes(P.path);
         const locked = data.lockedPrefs.includes(P.path);
         return (
