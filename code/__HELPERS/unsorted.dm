@@ -1544,7 +1544,7 @@ GLOBAL_DATUM_INIT(dview_mob, /mob/dview, new)
 	if(length(matches) == 1)
 		chosen = matches[1]
 	else
-		chosen = wrapped_selection_input(usr, "Select a type", "Pick Type", matches)
+		chosen = direct_input_list(usr, "Select a type", "Pick Type", matches)
 		if(!chosen)
 			return
 	chosen = matches[chosen]

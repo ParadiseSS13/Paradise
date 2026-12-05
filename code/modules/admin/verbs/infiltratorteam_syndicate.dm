@@ -22,7 +22,7 @@ GLOBAL_VAR_INIT(sent_syndicate_infiltration_team, 0)
 	if(alert("Pick the team members manually? If you select yes, you pick from ghosts. If you select no, ghosts get offered the chance to join.", null,"Yes","No")=="Yes")
 		pick_manually = 1
 	var/list/teamsizeoptions = list(2,3,4,5,6)
-	var/teamsize = wrapped_selection_input(src, "How many team members, including the team leader?", teamsizeoptions)
+	var/teamsize = direct_input_list(src, "How many team members, including the team leader?", teamsizeoptions)
 	if(!(teamsize in teamsizeoptions))
 		alert("Invalid team size specified. Aborting.")
 		return
@@ -50,7 +50,7 @@ GLOBAL_VAR_INIT(sent_syndicate_infiltration_team, 0)
 				if(!(G.mind && G.mind.current && G.mind.current.stat != DEAD))
 					possible_ghosts += G
 		for(var/i=teamsize,(i>0&&length(possible_ghosts)),i--) //Decrease with every SIT member selected.
-			var/candidate = wrapped_selection_input(usr, "Pick characters to spawn as a SIT member. This will go on until there either no more ghosts to pick from, or the slots are full.", "Active Players", possible_ghosts) // auto-picks if only one candidate
+			var/candidate = direct_input_list(usr, "Pick characters to spawn as a SIT member. This will go on until there either no more ghosts to pick from, or the slots are full.", "Active Players", possible_ghosts) // auto-picks if only one candidate
 			possible_ghosts -= candidate
 			infiltrators += candidate
 	else

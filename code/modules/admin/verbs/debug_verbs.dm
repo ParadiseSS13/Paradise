@@ -9,11 +9,11 @@ USER_VERB(advanced_proccall, R_PROCCALL, "Advanced ProcCall", "Advanced ProcCall
 			if("Yes")
 				targetselected = 1
 				if(client.holder && client.holder.marked_datum)
-					class = wrapped_selection_input(client, "Proc owned by...","Owner", list("Obj","Mob","Area or Turf","Client","Marked datum ([client.holder.marked_datum.type])"))
+					class = direct_input_list(client, "Proc owned by...","Owner", list("Obj","Mob","Area or Turf","Client","Marked datum ([client.holder.marked_datum.type])"))
 					if(class == "Marked datum ([client.holder.marked_datum.type])")
 						class = "Marked datum"
 				else
-					class = wrapped_selection_input(client, "Proc owned by...","Owner", list("Obj","Mob","Area or Turf","Client"))
+					class = direct_input_list(client, "Proc owned by...","Owner", list("Obj","Mob","Area or Turf","Client"))
 				switch(class)
 					if("Obj")
 						target = input(client, "Enter target:","Target",usr) as obj in world
@@ -25,7 +25,7 @@ USER_VERB(advanced_proccall, R_PROCCALL, "Advanced ProcCall", "Advanced ProcCall
 						var/list/keys = list()
 						for(var/client/C)
 							keys += C
-						target = wrapped_selection_input(client, "Please, select a player!", "Selection", keys)
+						target = direct_input_list(client, "Please, select a player!", "Selection", keys)
 					if("Marked datum")
 						target = client.holder.marked_datum
 					else
@@ -388,7 +388,7 @@ USER_VERB(mapping_area_test, R_DEBUG, "Test areas", "Run mapping area test", VER
 			outfits[initial(O.name)] = path
 	outfits = special_outfits + sortTim(outfits, GLOBAL_PROC_REF(cmp_text_asc))
 
-	var/dresscode = wrapped_selection_input(usr, "Select outfit", "Robust quick dress shop", outfits)
+	var/dresscode = direct_input_list(usr, "Select outfit", "Robust quick dress shop", outfits)
 	if(isnull(dresscode))
 		return
 
@@ -404,7 +404,7 @@ USER_VERB(mapping_area_test, R_DEBUG, "Test areas", "Run mapping area test", VER
 				job_outfits[initial(O.name)] = path
 		job_outfits = sortTim(job_outfits, GLOBAL_PROC_REF(cmp_text_asc))
 
-		dresscode = wrapped_selection_input(usr, "Select job equipment", "Robust quick dress shop", job_outfits)
+		dresscode = direct_input_list(usr, "Select job equipment", "Robust quick dress shop", job_outfits)
 		dresscode = job_outfits[dresscode]
 		if(isnull(dresscode))
 			return
@@ -413,13 +413,13 @@ USER_VERB(mapping_area_test, R_DEBUG, "Test areas", "Run mapping area test", VER
 		var/list/custom_names = list()
 		for(var/datum/outfit/D in GLOB.custom_outfits)
 			custom_names[D.name] = D
-		var/selected_name = wrapped_selection_input(usr, "Select outfit", "Robust quick dress shop", custom_names)
+		var/selected_name = direct_input_list(usr, "Select outfit", "Robust quick dress shop", custom_names)
 		dresscode = custom_names[selected_name]
 		if(isnull(dresscode))
 			return
 
 	if(dresscode == "Recover destroyed body...")
-		dresscode = wrapped_selection_input(usr, "Select body to rebuild", "Robust quick dress shop", potential_minds)
+		dresscode = direct_input_list(usr, "Select body to rebuild", "Robust quick dress shop", potential_minds)
 
 	return dresscode
 
@@ -466,7 +466,7 @@ USER_VERB(start_singulo, R_DEBUG, "Start Singularity", "Sets up the singularity 
 			SMES.input_attempt = 1
 
 USER_VERB(debug_mob_lists, R_DEBUG, "Debug Mob Lists", "For when you just gotta know", VERB_CATEGORY_DEBUG)
-	var/input_val = wrapped_selection_input(client, "Which List?", "Pick one", list("Players", "Admins", "Mobs", "Living Mobs", "Alive Mobs", "Dead Mobs", "Silicons", "Clients", "Respawnable Mobs"))
+	var/input_val = direct_input_list(client, "Which List?", "Pick one", list("Players", "Admins", "Mobs", "Living Mobs", "Alive Mobs", "Dead Mobs", "Silicons", "Clients", "Respawnable Mobs"))
 	switch(input_val)
 		if("Players")
 			to_chat(client, jointext(GLOB.player_list, ","))
@@ -549,7 +549,7 @@ USER_VERB(show_gc_queues, R_DEBUG|R_VIEWRUNTIMES, "View GC Queue", \
 		selectable_queues["Queue #[i] ([length(SSgarbage.queues[i])] item\s)"] = i
 
 	// Ask the user
-	var/choice = wrapped_selection_input(client, "Select a GC queue. Note that the queue lookup may lag the server.", "GC Queue", selectable_queues)
+	var/choice = direct_input_list(client, "Select a GC queue. Note that the queue lookup may lag the server.", "GC Queue", selectable_queues)
 	if(!choice)
 		return
 

@@ -1,6 +1,6 @@
 USER_VERB(manage_queue, R_SERVER, "Manage Queue Server", "Manage the queue server and its settings", VERB_CATEGORY_SERVER)
 	var/list/choices = list("Show Status", "Toggle Queue Server", "Set Threshold", "Toggle Setting Persistence")
-	var/choice = wrapped_selection_input(client, "Please, select an option", "Queue Server Manipulation", choices)
+	var/choice = direct_input_list(client, "Please, select an option", "Queue Server Manipulation", choices)
 
 	switch(choice)
 		if("Show Status")

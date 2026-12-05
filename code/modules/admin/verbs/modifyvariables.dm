@@ -102,7 +102,7 @@ GLOBAL_PROTECT(VVmaint_only)
 		if(extra_classes)
 			classes += extra_classes
 
-		.["class"] = wrapped_selection_input(src, "What kind of data?", "Variable Type", classes)
+		.["class"] = direct_input_list(src, "What kind of data?", "Variable Type", classes)
 		if(holder && holder.marked_datum && .["class"] == "[VV_MARKED_DATUM] ([holder.marked_datum.type])")
 			.["class"] = VV_MARKED_DATUM
 
@@ -181,7 +181,7 @@ GLOBAL_PROTECT(VVmaint_only)
 				.["class"] = null
 				return
 			var/list/things = vv_reference_list(type, subtypes)
-			var/value = wrapped_selection_input(usr, "Select reference:", "Reference", things, current_value)
+			var/value = direct_input_list(usr, "Select reference:", "Reference", things, current_value)
 			if(!value)
 				.["class"] = null
 				return
@@ -194,7 +194,7 @@ GLOBAL_PROTECT(VVmaint_only)
 				.["class"] = null
 				return
 			var/list/things = vv_reference_list(type, subtypes)
-			var/value = wrapped_selection_input(usr, "Select reference:", "Reference", things, current_value)
+			var/value = direct_input_list(usr, "Select reference:", "Reference", things, current_value)
 			if(!value)
 				.["class"] = null
 				return
@@ -207,7 +207,7 @@ GLOBAL_PROTECT(VVmaint_only)
 				.["class"] = null
 				return
 			var/list/things = vv_reference_list(type, subtypes)
-			var/value = wrapped_selection_input(usr, "Select reference:", "Reference", things, current_value)
+			var/value = direct_input_list(usr, "Select reference:", "Reference", things, current_value)
 			if(!value)
 				.["class"] = null
 				return
@@ -237,7 +237,7 @@ GLOBAL_PROTECT(VVmaint_only)
 					descendants += child
 
 			// Prompt for which to pick.
-			var/descendant = wrapped_selection_input(usr, "Pick an atom:", "Inside a Visible Atom", descendants, src)
+			var/descendant = direct_input_list(usr, "Pick an atom:", "Inside a Visible Atom", descendants, src)
 			if(!descendant)
 				.["class"] = null
 				return
@@ -255,7 +255,7 @@ GLOBAL_PROTECT(VVmaint_only)
 
 
 		if(VV_CLIENT)
-			.["value"] = wrapped_selection_input(usr, "Select reference:", "Reference", GLOB.clients, current_value)
+			.["value"] = direct_input_list(usr, "Select reference:", "Reference", GLOB.clients, current_value)
 			if(.["value"] == null)
 				.["class"] = null
 				return
@@ -441,7 +441,7 @@ GLOBAL_PROTECT(VVmaint_only)
 			value = "null"
 		names["#[i] [key] = [value]"] = i
 	if(!index)
-		var/variable = wrapped_selection_input(usr, "Which var?","Var", names + "(ADD VAR)" + "(CLEAR NULLS)" + "(CLEAR DUPES)" + "(SHUFFLE)")
+		var/variable = direct_input_list(usr, "Which var?","Var", names + "(ADD VAR)" + "(CLEAR NULLS)" + "(CLEAR DUPES)" + "(SHUFFLE)")
 
 		if(variable == null)
 			return
@@ -638,7 +638,7 @@ GLOBAL_PROTECT(VVmaint_only)
 
 		names = sortList(names)
 
-		variable = wrapped_selection_input(usr, "Which var?","Var", names)
+		variable = direct_input_list(usr, "Which var?","Var", names)
 		if(!variable)
 			return
 

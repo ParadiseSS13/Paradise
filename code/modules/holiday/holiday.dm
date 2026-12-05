@@ -330,7 +330,7 @@ USER_VERB(set_holiday, R_SERVER, "Set Holiday", \
 
 	choice += "--CANCEL--"
 
-	var/selected = wrapped_selection_input(client, "What holiday would you like to force?", "Holiday Forcing", choice, "--CANCEL--")
+	var/selected = direct_input_list(client, "What holiday would you like to force?", "Holiday Forcing", choice, "--CANCEL--")
 
 	if(selected == "--CANCEL--")
 		return

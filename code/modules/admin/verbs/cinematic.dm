@@ -8,7 +8,7 @@ USER_VERB(show_cinematic, R_MAINTAINER, "Cinematic", "Shows a cinematic.", VERB_
 			var/override
 			switch(parameter)
 				if(1)
-					override = wrapped_selection_input(client, "mode = ?","Enter Parameter", list("nuclear emergency", "fake", "no override"))
+					override = direct_input_list(client, "mode = ?","Enter Parameter", list("nuclear emergency", "fake", "no override"))
 				if(0)
-					override = wrapped_selection_input(client, "mode = ?","Enter Parameter", list("blob", "nuclear emergency", "AI malfunction", "no override"))
+					override = direct_input_list(client, "mode = ?","Enter Parameter", list("blob", "nuclear emergency", "AI malfunction", "no override"))
 			SSticker.station_explosion_cinematic(parameter, override)

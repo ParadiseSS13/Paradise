@@ -29,7 +29,7 @@ USER_VERB(serialize_datum, R_ADMIN|R_DEBUG, "Serialize Marked Datum", \
 
 		qdel(dbq)
 
-		var/slot_choice = wrapped_selection_input(client, "Select a slot to update, or create a new one.", "Slot Selection", slots)
+		var/slot_choice = direct_input_list(client, "Select a slot to update, or create a new one.", "Slot Selection", slots)
 
 		if(!slot_choice)
 			return

@@ -53,7 +53,7 @@ USER_VERB(play_server_sound, R_SOUNDS, "Play Server Sound", "Send a sound to pla
 	var/list/sounds = file2list("sound/serversound_list.txt")
 	sounds += GLOB.sounds_cache
 
-	var/melody = wrapped_selection_input(client, "Select a sound from the server to play", "Server sound list", sounds)
+	var/melody = direct_input_list(client, "Select a sound from the server to play", "Server sound list", sounds)
 	if(!melody)	return
 
 	SSuser_verbs.invoke_verb(client, /datum/user_verb/play_local_sound, melody)
@@ -69,7 +69,7 @@ USER_VERB(play_intercomm_sound, \
 	var/list/sounds = file2list("sound/serversound_list.txt")
 	sounds += GLOB.sounds_cache
 
-	var/melody = wrapped_selection_input(client, "Select a sound from the server to play", "Server sound list", sounds)
+	var/melody = direct_input_list(client, "Select a sound from the server to play", "Server sound list", sounds)
 	if(!melody)	return
 
 	var/cvol = 35

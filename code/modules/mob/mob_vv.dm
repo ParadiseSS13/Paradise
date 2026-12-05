@@ -139,7 +139,7 @@
 		possibleverbs -= verbs
 		possibleverbs += "Cancel" // ...And one for the bottom
 
-		var/verb = wrapped_selection_input(usr, "Select a verb!", "Verbs", possibleverbs)
+		var/verb = direct_input_list(usr, "Select a verb!", "Verbs", possibleverbs)
 		if(QDELETED(src))
 			to_chat(usr, SPAN_NOTICE("Mob doesn't exist anymore."))
 			return

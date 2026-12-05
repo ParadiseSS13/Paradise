@@ -226,7 +226,7 @@ USER_VERB(check_bomb_impact, R_DEBUG, "Check Bomb Impact", "Test bomb impact ran
 	var/heavy = 0
 	var/light = 0
 	var/list/choices = list("Small Bomb","Medium Bomb","Big Bomb","Custom Bomb")
-	var/choice = wrapped_selection_input(client, "Bomb Size?", "Booming", choices)
+	var/choice = direct_input_list(client, "Bomb Size?", "Booming", choices)
 	switch(choice)
 		if(null)
 			return 0

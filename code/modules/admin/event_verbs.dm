@@ -71,7 +71,7 @@ USER_VERB(give_spell, R_EVENT, "Give Spell", VERB_NO_DESCRIPTION, VERB_CATEGORY_
 	var/type_length = length("/datum/spell") + 2
 	for(var/A in GLOB.spells)
 		spell_list[copytext("[A]", type_length)] = A
-	var/datum/spell/S = wrapped_selection_input(client, "Choose the spell to give to that guy", "ABRAKADABRA", spell_list)
+	var/datum/spell/S = direct_input_list(client, "Choose the spell to give to that guy", "ABRAKADABRA", spell_list)
 	if(!S)
 		return
 	S = spell_list[S]
@@ -502,7 +502,7 @@ USER_VERB(create_centcom_report, R_SERVER|R_EVENT, "Create Communications Report
 		"Enemy Communications Intercepted" = 'sound/AI/intercept.ogg',
 		"New Command Report Created" = 'sound/AI/commandreport.ogg')
 
-	var/type = wrapped_selection_input(client, "Pick a type of report to send", "Report Type", MsgType)
+	var/type = direct_input_list(client, "Pick a type of report to send", "Report Type", MsgType)
 
 	if(type == "Custom")
 		type = clean_input("What would you like the report type to be?", "Report Type", "Encrypted Transmission", user = client)
@@ -516,7 +516,7 @@ USER_VERB(create_centcom_report, R_SERVER|R_EVENT, "Create Communications Report
 
 	switch(alert(client, "Should this be announced to the general population?", null,"Yes","No", "Cancel"))
 		if("Yes")
-			var/beepsound = wrapped_selection_input(client, "What sound should the announcement make?", "Announcement Sound", MsgSound)
+			var/beepsound = direct_input_list(client, "What sound should the announcement make?", "Announcement Sound", MsgSound)
 			var/should_translate = alert(client, "Should it be auto-translated for all human mobs?", "Translation", "Yes", "No")
 			if(should_translate != "Yes")
 				should_translate = null // We can just do it like this since force_translation just needs any value to not be false/null
@@ -684,7 +684,7 @@ USER_VERB(global_narrate, R_SERVER|R_EVENT, "Global Narrate", "Narrate text to t
 
 USER_CONTEXT_MENU(direct_narrate, R_SERVER|R_EVENT, "\[Admin\] Direct Narrate", mob/M)
 	if(!M)
-		M = wrapped_selection_input(client, "Direct narrate to who?", "Active Players", get_mob_with_client_list())
+		M = direct_input_list(client, "Direct narrate to who?", "Active Players", get_mob_with_client_list())
 
 	if(!M)
 		return
@@ -718,7 +718,7 @@ USER_CONTEXT_MENU(headset_message, R_SERVER|R_EVENT, "\[Admin\] Headset Message"
 		return
 
 	if(!sender)
-		sender = wrapped_selection_input(usr, "Who is the message from?", "Sender", list("Centcomm", "Syndicate"))
+		sender = direct_input_list(usr, "Who is the message from?", "Sender", list("Centcomm", "Syndicate"))
 		if(!sender)
 			return
 
@@ -748,7 +748,7 @@ USER_VERB(set_next_round_lavaland, R_ADMIN, "Set Next Round Lavaland", "Set the 
 USER_VERB(trigger_custom_false_alarm, R_EVENT, "Custom False Alarm", "Trigger specific false alarm.", VERB_CATEGORY_EVENT)
 	//var/list/options = list("Option 1", "Option 2")
 	var/list/event_list = GLOB.false_alarm_types
-	var/input_value = wrapped_selection_input(client, "Please select an announcement to imitate", "Custom False Alarm", event_list)
+	var/input_value = direct_input_list(client, "Please select an announcement to imitate", "Custom False Alarm", event_list)
 	if(!input_value)
 		return
 

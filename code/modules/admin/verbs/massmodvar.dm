@@ -13,7 +13,7 @@
 
 	if(A && A.type)
 		if(typesof(A.type))
-			var/choice = wrapped_selection_input(usr, "Strict object type detection?", "Strict?", list("Strictly this type","This type and subtypes", "Cancel"))
+			var/choice = direct_input_list(usr, "Strict object type detection?", "Strict?", list("Strictly this type","This type and subtypes", "Cancel"))
 			switch(choice)
 				if("Strictly this type")
 					method = 0
@@ -41,7 +41,7 @@
 
 		names = sortList(names)
 
-		variable = wrapped_selection_input(usr, "Which var?", "Var", names)
+		variable = direct_input_list(usr, "Which var?", "Var", names)
 	else
 		variable = var_name
 

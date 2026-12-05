@@ -23,7 +23,7 @@ USER_VERB(create_crate, R_SPAWN, "Create Crate", \
 	if(!length(matches))
 		return
 
-	var/chosen = wrapped_selection_input(client, "Select a supply crate type", "Create Crate", matches)
+	var/chosen = direct_input_list(client, "Select a supply crate type", "Create Crate", matches)
 	if(!chosen)
 		return
 	var/datum/supply_packs/the_pack = new chosen()
@@ -280,7 +280,7 @@ USER_VERB(admin_make_pai, R_SPAWN, "Make pAI", "Specify a location to spawn a pA
 	for(var/mob/C in GLOB.mob_list)
 		if(C.key)
 			available.Add(C)
-	var/mob/choice = wrapped_selection_input(client, "Choose a player to play the pAI", "Spawn pAI", available)
+	var/mob/choice = direct_input_list(client, "Choose a player to play the pAI", "Spawn pAI", available)
 	if(!choice)
 		return 0
 	if(!isobserver(choice))
@@ -337,7 +337,7 @@ USER_VERB(admin_super, R_SPAWN, "Make Superhero", "Turn the target mob into a su
 		alert(client, "Wait until the game starts")
 		return
 	if(ishuman(M))
-		var/type = wrapped_selection_input(client, "Pick the Superhero", "Superhero", GLOB.all_superheroes)
+		var/type = direct_input_list(client, "Pick the Superhero", "Superhero", GLOB.all_superheroes)
 		var/datum/superheroes/S = GLOB.all_superheroes[type]
 		if(S)
 			S.create(M)

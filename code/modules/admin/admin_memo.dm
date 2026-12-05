@@ -2,7 +2,7 @@ USER_VERB(server_memo, R_SERVER, "Memo", "View and modify server memos.", VERB_C
 	if(!SSdbcore.IsConnected())
 		to_chat(client, SPAN_DANGER("Failed to establish database connection."))
 		return
-	var/memotask = wrapped_selection_input(client, "Choose task.", "Memo", list("Show", "Write", "Edit", "Remove"))
+	var/memotask = direct_input_list(client, "Choose task.", "Memo", list("Show", "Write", "Edit", "Remove"))
 	if(!memotask)
 		return
 	client.admin_memo_output(memotask)
@@ -69,7 +69,7 @@ USER_VERB(server_memo, R_SERVER, "Memo", "View and modify server memos.", VERB_C
 				to_chat(src, "No memos found in database.")
 				return
 
-			var/target_ckey = wrapped_selection_input(src, "Select whose memo to edit", "Select memo", memolist)
+			var/target_ckey = direct_input_list(src, "Select whose memo to edit", "Select memo", memolist)
 			if(!target_ckey)
 				return
 
@@ -152,7 +152,7 @@ USER_VERB(server_memo, R_SERVER, "Memo", "View and modify server memos.", VERB_C
 				to_chat(src, "No memos found in database.")
 				return
 
-			var/target_ckey = wrapped_selection_input(src, "Select whose memo to delete", "Select memo", memolist)
+			var/target_ckey = direct_input_list(src, "Select whose memo to delete", "Select memo", memolist)
 			if(!target_ckey)
 				return
 

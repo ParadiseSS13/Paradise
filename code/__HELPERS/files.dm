@@ -47,7 +47,7 @@
 			choices.Insert(1,"/")
 
 
-		var/choice = wrapped_selection_input(src, "Choose a file to access:", "Download", choices)
+		var/choice = direct_input_list(src, "Choose a file to access:", "Download", choices)
 		switch(choice)
 			if(null)
 				return

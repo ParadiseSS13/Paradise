@@ -265,7 +265,7 @@ SUBSYSTEM_DEF(events)
 			var/datum/event_meta/EM = locate(href_list["set_name"])
 			EM.skeleton.name = name
 	else if(href_list["set_type"])
-		var/type = wrapped_selection_input(usr, "Select event type.", "Select", allEvents)
+		var/type = direct_input_list(usr, "Select event type.", "Select", allEvents)
 		if(type)
 			var/datum/event_meta/EM = locate(href_list["set_type"])
 			EM.change_event(type)

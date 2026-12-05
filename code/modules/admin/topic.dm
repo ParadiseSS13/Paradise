@@ -257,7 +257,7 @@
 			log_admin("[key_name(usr)] attempted to edit the admin permissions without sufficient rights.")
 			return
 
-		var/rank = wrapped_selection_input(usr, "Please select a rank", "Rank to edit", (get_db_ranks() | "*New Rank*"))
+		var/rank = direct_input_list(usr, "Please select a rank", "Rank to edit", (get_db_ranks() | "*New Rank*"))
 		if(!rank)
 			return
 		if(rank == "*New Rank*")
@@ -270,7 +270,7 @@
 				return
 
 		while(TRUE)
-			var/action = wrapped_selection_input(usr, "What do you want to do to [rank]?", "Editing rank [rank]", list("List Permissions", "Toggle Permission", "Delete Rank (must be unused)"))
+			var/action = direct_input_list(usr, "What do you want to do to [rank]?", "Editing rank [rank]", list("List Permissions", "Toggle Permission", "Delete Rank (must be unused)"))
 			if(!action)
 				return
 			if(action == "List Permissions")
@@ -280,7 +280,7 @@
 				var/list/permissionlist = list()
 				for(var/i=1, i<=R_MAXPERMISSION, i<<=1)		//that <<= is shorthand for i = i << 1. Which is a left bitshift
 					permissionlist[rights2text(i)] = i
-				var/permission = wrapped_selection_input(usr, "Select a permission to turn on/off", "Editing rank [rank]", permissionlist)
+				var/permission = direct_input_list(usr, "Select a permission to turn on/off", "Editing rank [rank]", permissionlist)
 				if(!permission)
 					continue
 				toggle_db_rank_permission(rank, permissionlist[permission])
@@ -337,11 +337,11 @@
 			var/new_rank
 			var/display_rank
 			if(GLOB.configuration.admin.use_database_admins)
-				new_rank = wrapped_selection_input(usr, "Please select a rank", "New rank", (get_db_ranks() | "*New Rank*"))
+				new_rank = direct_input_list(usr, "Please select a rank", "New rank", (get_db_ranks() | "*New Rank*"))
 			else if(length(GLOB.admin_ranks))
-				new_rank = wrapped_selection_input(usr, "Please select a rank", "New rank", (GLOB.admin_ranks | "*New Rank*"))
+				new_rank = direct_input_list(usr, "Please select a rank", "New rank", (GLOB.admin_ranks | "*New Rank*"))
 			else
-				new_rank = wrapped_selection_input(usr, "Please select a rank", "New rank", list("Mentor", "Trial Admin", "Game Admin", "Developer", "*New Rank*"))
+				new_rank = direct_input_list(usr, "Please select a rank", "New rank", list("Mentor", "Trial Admin", "Game Admin", "Developer", "*New Rank*"))
 
 			var/rights = 0
 			if(D)
@@ -405,7 +405,7 @@
 				var/list/permissionlist = list()
 				for(var/i=1, i<=R_MAXPERMISSION, i<<=1)		//that <<= is shorthand for i = i << 1. Which is a left bitshift
 					permissionlist[rights2text(i)] = i
-				var/new_permission = wrapped_selection_input(usr, "Select a permission to turn on/off", "[adm_ckey]'s Permissions", permissionlist)
+				var/new_permission = direct_input_list(usr, "Select a permission to turn on/off", "[adm_ckey]'s Permissions", permissionlist)
 				if(!new_permission)
 					return
 				if(GLOB.configuration.admin.use_database_admins)
@@ -1839,7 +1839,7 @@
 			for(var/datum/team/team_path as anything in typesof(/datum/team))
 				possible_teams[initial(team_path.name)] = team_path
 
-			var/chosen_team_name = wrapped_selection_input(usr, "Select a team type: (Creating a duplicate of a non-generic team may produce runtimes!)", "Team Type", possible_teams)
+			var/chosen_team_name = direct_input_list(usr, "Select a team type: (Creating a duplicate of a non-generic team may produce runtimes!)", "Team Type", possible_teams)
 			if(!chosen_team_name)
 				return
 
@@ -2058,7 +2058,7 @@
 			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob/living/carbon/human"))
 			return
 		var/etypes = list("Borgification", "Corgification", "Death By Fire", "Total Brain Death", "Honk Tumor", "Cluwne", "Demote", "Demote with Bot", "Revoke Fax Access", "Angry Fax Machine")
-		var/eviltype = wrapped_selection_input(src.owner, "Which type of evil fax do you wish to send [H]?","Its good to be baaaad...", etypes)
+		var/eviltype = direct_input_list(src.owner, "Which type of evil fax do you wish to send [H]?","Its good to be baaaad...", etypes)
 		if(!(eviltype in etypes))
 			return
 		var/customname = clean_input("Pick a title for the evil fax.", "Fax Title", null, owner)
@@ -2116,7 +2116,7 @@
 			btypes += "Human Protector"
 			btypes += "Sentient Pet"
 			btypes += "All Access"
-		var/blessing = wrapped_selection_input(owner, "How would you like to bless [M]?", "Its good to be good...", btypes)
+		var/blessing = direct_input_list(owner, "How would you like to bless [M]?", "Its good to be good...", btypes)
 		if(!(blessing in btypes))
 			return
 		var/logmsg = null
@@ -2154,7 +2154,7 @@
 			if("Scarab Guardian")
 				var/obj/item/guardiancreator/biological/scarab = new /obj/item/guardiancreator/biological(H)
 				var/list/possible_guardians = list("Chaos", "Standard", "Ranged", "Support", "Explosive", "Random")
-				var/typechoice = wrapped_selection_input(usr, "Select Guardian Type", "Type", possible_guardians)
+				var/typechoice = direct_input_list(usr, "Select Guardian Type", "Type", possible_guardians)
 				if(isnull(typechoice))
 					return
 				if(typechoice != "Random")
@@ -2167,7 +2167,7 @@
 				logmsg = "scarab guardian."
 			if("Sentient Pet")
 				var/pets = subtypesof(/mob/living/simple_animal)
-				var/petchoice = wrapped_selection_input(usr, "Select pet type", "Pets", pets)
+				var/petchoice = direct_input_list(usr, "Select pet type", "Pets", pets)
 				if(isnull(petchoice))
 					return
 				var/list/mob/dead/observer/candidates = SSghost_spawns.poll_candidates("Play as the special event pet [H]?", poll_time = 20 SECONDS, min_hours = 10, source = petchoice)
@@ -2243,7 +2243,7 @@
 			ptypes += "Nugget"
 			ptypes += "Bread"
 			ptypes += "Rod"
-		var/punishment = wrapped_selection_input(owner, "How would you like to smite [M]?", "Its good to be baaaad...", ptypes)
+		var/punishment = direct_input_list(owner, "How would you like to smite [M]?", "Its good to be baaaad...", ptypes)
 		if(!(punishment in ptypes))
 			return
 		var/logmsg = "UNSET LOG MESSAGE: [punishment]"
@@ -2460,7 +2460,7 @@
 		var/obj/machinery/photocopier/faxmachine/fax = locate(href_list["originfax"])
 		P.name = "Central Command - paper"
 		var/stypes = list("Handle it yourselves!","Illegible fax","Fax not signed","Not Right Now","You are wasting our time", "Keep up the good work", "ERT Instructions")
-		var/stype = wrapped_selection_input(src.owner, "Which type of standard reply do you wish to send to [H]?","Choose your paperwork", stypes)
+		var/stype = direct_input_list(src.owner, "Which type of standard reply do you wish to send to [H]?","Choose your paperwork", stypes)
 		var/tmsg = "<font face='Verdana' color='black'><center><img src = 'ntlogo.png'><br><br><br><font size='4'><b>[SSmapping.map_datum.fluff_name]</b></font><br><br><br><font size='4'>NAS Trurl Communications Department Report</font></center><br><br>"
 		if(stype == "Handle it yourselves!")
 			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>Please proceed in accordance with Standard Operating Procedure and/or Space Law. You are fully trained to handle this situation without Central Command intervention.<br><br><i><small>This is an automatic message.</small>"
@@ -2614,7 +2614,7 @@
 				P = new /obj/item/paper(null)
 		if(!fax)
 			var/list/departmentoptions = GLOB.alldepartments + GLOB.hidden_departments + "All Departments"
-			destination = wrapped_selection_input(usr, "To which department?", "Choose a department", departmentoptions)
+			destination = direct_input_list(usr, "To which department?", "Choose a department", departmentoptions)
 			if(!destination)
 				qdel(P)
 				return
@@ -2648,9 +2648,9 @@
 				stampvalue = "syndicate"
 				sendername = "UNKNOWN"
 			if("Administrator")
-				stamptype = wrapped_selection_input(src.owner, "Pick a stamp type.", "Stamp Type", list("icon","text","none"))
+				stamptype = direct_input_list(src.owner, "Pick a stamp type.", "Stamp Type", list("icon","text","none"))
 				if(stamptype == "icon")
-					stampname = wrapped_selection_input(src.owner, "Pick a stamp icon.", "Stamp Icon", list("centcom","syndicate","granted","denied","clown"))
+					stampname = direct_input_list(src.owner, "Pick a stamp icon.", "Stamp Icon", list("centcom","syndicate","granted","denied","clown"))
 					switch(stampname)
 						if("centcom")
 							stampvalue = "cent"
@@ -3511,7 +3511,7 @@
 		if(!check_rights(R_EVENT))
 			return
 		var/list/type_choices = typesof(/datum/station_goal) - typesof(/datum/station_goal/secondary)
-		var/picked = wrapped_selection_input(usr, "Choose goal type", "Goal", type_choices)
+		var/picked = direct_input_list(usr, "Choose goal type", "Goal", type_choices)
 		if(!picked)
 			return
 		var/datum/station_goal/G = new picked()
@@ -3559,7 +3559,7 @@
 			var/department_choices = list()
 			for(var/obj/machinery/requests_console/RC in GLOB.allRequestConsoles)
 				department_choices |= RC.department
-			var/department = wrapped_selection_input(usr, "Choose goal department", "Department", department_choices)
+			var/department = direct_input_list(usr, "Choose goal department", "Department", department_choices)
 			if(!department)
 				return
 			G.department = department
@@ -3738,7 +3738,7 @@
 	for(var/type in admin_outfits)
 		var/datum/outfit/admin/O = type
 		hunter_outfits[initial(O.name)] = type
-	var/dresscode = wrapped_selection_input(usr, "Select type", "Contracted Agents", hunter_outfits)
+	var/dresscode = direct_input_list(usr, "Select type", "Contracted Agents", hunter_outfits)
 	if(isnull(dresscode))
 		return
 	var/datum/outfit/O = hunter_outfits[dresscode]

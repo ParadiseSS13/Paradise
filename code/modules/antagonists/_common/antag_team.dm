@@ -120,7 +120,7 @@ GLOBAL_LIST_EMPTY(antagonist_teams)
 	if(!length(valid_minds))
 		to_chat(user, SPAN_WARNING("No suitable humanoid targets found!"))
 		return
-	var/name = wrapped_selection_input(user, "Choose a player to add to this team", "Add Team Member", valid_minds)
+	var/name = direct_input_list(user, "Choose a player to add to this team", "Add Team Member", valid_minds)
 	if(!name)
 		return
 
@@ -242,7 +242,7 @@ GLOBAL_LIST_EMPTY(antagonist_teams)
 	if(length(available_objectives))
 		available_objectives[SEPERATOR] = "Whatever, we never read this"
 	available_objectives += GLOB.admin_objective_list
-	var/selected = wrapped_selection_input(usr, "Select an objective type:", "Objective Type", available_objectives)
+	var/selected = direct_input_list(usr, "Select an objective type:", "Objective Type", available_objectives)
 	if(!selected || selected == SEPERATOR)
 		return
 

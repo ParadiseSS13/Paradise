@@ -2,9 +2,9 @@
 // Anything player-facing should be using TGUI inputs
 // These are only for admin related tools
 
-/proc/wrapped_selection_input(mob/user, input_text, input_title, list/values, default)
+/proc/direct_input_list(mob/user, input_text, input_title, list/values, default)
 	if(!length(values))
-		CRASH("Invalid list of values provided to wrapped_selection_input()")
+		CRASH("Invalid list of values provided to direct_input_list()")
 
 	if(default == null)
 		default = values[1]

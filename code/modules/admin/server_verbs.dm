@@ -85,7 +85,7 @@ USER_VERB(restart_server, R_SERVER, "Restart", "Restarts the world.", VERB_CATEG
 	if(world.TgsAvailable()) // TGS lets you kill the process entirely
 		options += "Terminate Process (Kill and restart DD)"
 
-	var/result = wrapped_selection_input(client, "Select reboot method", "World Reboot", options)
+	var/result = direct_input_list(client, "Select reboot method", "World Reboot", options)
 
 	if(result && is_live_server)
 		if(alert(client, "WARNING: THIS IS A LIVE SERVER, NOT A LOCAL TEST SERVER. DO YOU STILL WANT TO RESTART","This server is live","Restart","Cancel") != "Restart")

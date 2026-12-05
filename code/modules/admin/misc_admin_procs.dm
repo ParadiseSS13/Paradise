@@ -412,7 +412,7 @@ USER_CONTEXT_MENU(update_mob_sprite, R_ADMIN, "\[Admin\] Update Mob Sprite", mob
 
 	possible_targets = sortAtom(possible_targets)
 
-	var/mob/new_target = wrapped_selection_input(caller_mob, "Select target:", "Objective target", possible_targets, default_target)
+	var/mob/new_target = direct_input_list(caller_mob, "Select target:", "Objective target", possible_targets, default_target)
 	if(!QDELETED(new_target))
 		return new_target.mind
 

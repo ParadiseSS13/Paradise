@@ -727,7 +727,7 @@
 		return
 
 	if(href_list["role_edit"])
-		var/new_role = wrapped_selection_input(usr, "Select new role", "Assigned role", GLOB.joblist, assigned_role)
+		var/new_role = direct_input_list(usr, "Select new role", "Assigned role", GLOB.joblist, assigned_role)
 		if(!new_role)
 			return
 		assigned_role = new_role
@@ -1408,7 +1408,7 @@
 					subclass_selection[capitalize(initial(subclass.name))] = subtype
 				subclass_selection["Let them choose (remove current subclass)"] = NONE
 
-				var/new_subclass_name = wrapped_selection_input(usr, "Choose a new subclass:", "Change Vampire Subclass", subclass_selection)
+				var/new_subclass_name = direct_input_list(usr, "Choose a new subclass:", "Change Vampire Subclass", subclass_selection)
 				if(!new_subclass_name)
 					return
 
@@ -1739,7 +1739,7 @@
 						continue
 					possible_targets[possible_target.name] = possible_target
 
-				var/choice = wrapped_selection_input(usr, "Select the contract target:", "Add Contract", possible_targets)
+				var/choice = direct_input_list(usr, "Select the contract target:", "Add Contract", possible_targets)
 				var/datum/mind/target = possible_targets[choice]
 				if(!target || !target.current || !target.key)
 					return
@@ -1792,7 +1792,7 @@
 						continue
 					possible_targets[possible_target.name] = possible_target
 
-				var/choice = wrapped_selection_input(usr, "Select the new contract target:", "Set Contract Target", possible_targets)
+				var/choice = direct_input_list(usr, "Select the new contract target:", "Set Contract Target", possible_targets)
 				var/datum/mind/target = possible_targets[choice]
 				if(!target || !target.current || !target.key)
 					return
@@ -1823,7 +1823,7 @@
 					var/area/A = CO.contract.candidate_zones[diff]
 					difficulty_choices["[A.name] ([CO.reward_tc[diff]] TC)"] = diff
 
-				var/choice_diff = wrapped_selection_input(usr, "Select the location to change:", "Set Contract Location", difficulty_choices)
+				var/choice_diff = direct_input_list(usr, "Select the location to change:", "Set Contract Location", difficulty_choices)
 				var/difficulty = difficulty_choices[choice_diff]
 				if(!difficulty)
 					return
@@ -1835,7 +1835,7 @@
 						continue
 					area_choices += A
 
-				var/new_area = wrapped_selection_input(usr, "Select the new location:", "Set Contract Location", area_choices, CO.contract.candidate_zones[difficulty])
+				var/new_area = direct_input_list(usr, "Select the new location:", "Set Contract Location", area_choices, CO.contract.candidate_zones[difficulty])
 				if(!new_area)
 					return
 
@@ -1856,7 +1856,7 @@
 				if(!istype(CO))
 					return
 
-				var/choice = wrapped_selection_input(usr, "Select an action to take:", "Other Contract Actions", list("Edit Fluff Message", "Edit Prison Time", "Edit Credits Reward", "Delete Contract", "Cancel"))
+				var/choice = direct_input_list(usr, "Select an action to take:", "Other Contract Actions", list("Edit Fluff Message", "Edit Prison Time", "Edit Credits Reward", "Delete Contract", "Cancel"))
 				if(!choice)
 					return
 
