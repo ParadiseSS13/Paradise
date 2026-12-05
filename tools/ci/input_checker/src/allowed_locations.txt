@@ -4,11 +4,11 @@ code/__HELPERS/text.dm|16
 code/__HELPERS/text.dm|62
 code/__HELPERS/text.dm|91
 code/__HELPERS/text.dm|100
-code/__HELPERS/wrapped_inputs.dm|12
-code/__HELPERS/wrapped_inputs.dm|15
-code/__HELPERS/wrapped_inputs.dm|18
-code/__HELPERS/wrapped_inputs.dm|21
-code/__HELPERS/wrapped_inputs.dm|24
+code/__HELPERS/direct_inputs.dm|12
+code/__HELPERS/direct_inputs.dm|15
+code/__HELPERS/direct_inputs.dm|18
+code/__HELPERS/direct_inputs.dm|21
+code/__HELPERS/direct_inputs.dm|24
 code/modules/admin/verbs/debug_verbs.dm|19
 code/modules/admin/verbs/debug_verbs.dm|21
 code/modules/admin/verbs/debug_verbs.dm|23
