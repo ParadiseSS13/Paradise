@@ -267,20 +267,20 @@
 /datum/admin_smite/dock_pay/apply(mob/living/M)
 	var/mob/living/carbon/human/H = M
 	var/obj/item/card/id/card = H.get_idcard(TRUE)
-	if (!card)
+	if(!card)
 		to_chat(usr, SPAN_WARNING("[H] does not have an ID card on!"))
 		return null
 	var/datum/money_account/account = card.get_card_account()
-	if (!account)
+	if(!account)
 		to_chat(usr, SPAN_WARNING("[H]'s ID card has no linked bank account!"))
 		return null
-	if (account.credit_balance == 0)
+	if(account.credit_balance == 0)
 		to_chat(usr, SPAN_WARNING("ID Card lacks any funds. No pay to dock."))
 		return null
 	var/new_cost = input(usr, "How much pay are we docking? Current balance: [account.credit_balance] credits.", "BUDGET CUTS") as num|null
-	if (!new_cost)
+	if(!new_cost)
 		return null
-	if (!(GLOB.station_money_database.charge_account(account, new_cost, "Docked Pay", usr)))
+	if(!(GLOB.station_money_database.charge_account(account, new_cost, "Docked Pay", usr)))
 		GLOB.station_money_database.charge_account(account, account.credit_balance, "Docked Pay", usr, allow_overdraft = TRUE)
 		to_chat(usr, SPAN_WARNING("ID Card lacked funds. Account emptied."))
 	else
