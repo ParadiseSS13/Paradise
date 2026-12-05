@@ -1,3 +1,4 @@
+use crate::byond;
 use base64::{prelude::BASE64_STANDARD, Engine};
 use byondapi::value::ByondValue;
 use ed25519_dalek::{Signer, SigningKey};
@@ -10,7 +11,7 @@ const ED25519_SECRET_KEY_LEN: usize = 32;
 #[byondapi::bind]
 fn misc_new_uuid() -> eyre::Result<ByondValue> {
     let uuid: String = Uuid::new_v4().to_string();
-    Ok(ByondValue::new_str(uuid)?)
+    Ok(byond::new_str(uuid)?)
 }
 
 #[byondapi::bind]
@@ -23,7 +24,7 @@ fn misc_unix_timestamp() -> eyre::Result<ByondValue> {
             .as_secs_f64()
     );
 
-    Ok(ByondValue::new_str(ts)?)
+    Ok(byond::new_str(ts)?)
 }
 
 #[byondapi::bind]
@@ -53,7 +54,7 @@ fn misc_ed25519_sign(secret_key: ByondValue, message: ByondValue) -> eyre::Resul
     let signature = signing_key.sign(msg_bytes);
 
     // And send it back to byond
-    Ok(ByondValue::new_str(
+    Ok(byond::new_str(
         BASE64_STANDARD.encode(signature.to_bytes()),
     )?)
 }

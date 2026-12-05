@@ -1,3 +1,4 @@
+use crate::byond;
 use byondapi::value::ByondValue;
 use serde_json::Value;
 use std::cmp;
@@ -8,10 +9,12 @@ const VALID_JSON_MAX_RECURSION_DEPTH: usize = 8;
 fn json_is_valid(text: ByondValue) -> eyre::Result<ByondValue> {
     let value = match serde_json::from_str::<Value>(&text.get_string()?) {
         Ok(value) => value,
-        Err(_) => return Ok("false".try_into()?),
+        Err(_) => return Ok(byond::new_str("false")?),
     };
 
-    Ok(get_recursion_level(&value).is_ok().to_string().try_into()?)
+    Ok(byond::new_str(
+        get_recursion_level(&value).is_ok().to_string(),
+    )?)
 }
 
 /// Gets the recursion level of the given value

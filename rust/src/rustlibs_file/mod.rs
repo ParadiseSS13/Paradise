@@ -1,3 +1,4 @@
+use crate::byond;
 use byondapi::value::ByondValue;
 use std::{
     fs::File,
@@ -18,7 +19,7 @@ fn read(path: &str) -> eyre::Result<ByondValue> {
     file.read_to_string(&mut content)?;
     let content = content.replace('\r', "");
 
-    Ok(content.try_into()?)
+    Ok(byond::new_str(content)?)
 }
 
 #[byondapi::bind]

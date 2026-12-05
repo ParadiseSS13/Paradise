@@ -1,3 +1,4 @@
+use crate::byond;
 use crate::jobs;
 use byondapi::value::ByondValue;
 use eyre::Result;
@@ -189,8 +190,8 @@ fn http_check_job(mut request: ByondValue) -> Result<ByondValue> {
                 // Decode response
                 let web_response: Response = serde_json::from_str(&res).unwrap();
                 // We have a response - assemble our HTML datum
-                let target_type = ByondValue::new_str("/datum/http_response")?;
-                let mut response_datum = ByondValue::builtin_new(target_type, &[])?;
+                let target_type = byond::new_str("/datum/http_response")?;
+                let mut response_datum = ByondValue::builtin_new(&target_type, &[])?;
 
                 // Write primitives
                 response_datum
@@ -199,18 +200,17 @@ fn http_check_job(mut request: ByondValue) -> Result<ByondValue> {
                         &ByondValue::new_num(web_response.status_code as f32),
                     )
                     .unwrap();
-                response_datum
-                    .write_var("body", &ByondValue::new_str(web_response.body.unwrap())?)?;
+                response_datum.write_var("body", &byond::new_str(web_response.body.unwrap())?)?;
 
                 // Headers are more complicated since its an assoc list
                 let mut headers_list = ByondValue::new_list().unwrap();
                 for header_k in web_response.headers.keys() {
                     // Get the key as a BV
-                    let hk_bv = ByondValue::new_str(header_k.to_string())?;
+                    let hk_bv = byond::new_str(header_k.to_string())?;
 
                     // Get the value as a BV
                     let hv = web_response.headers.get(header_k).unwrap();
-                    let hv_bv = ByondValue::new_str(hv.to_string())?;
+                    let hv_bv = byond::new_str(hv.to_string())?;
 
                     headers_list.write_list_index(hk_bv, hv_bv)?;
                 }
@@ -220,22 +220,19 @@ fn http_check_job(mut request: ByondValue) -> Result<ByondValue> {
             }
             // Request is still being made
             Err(flume::TryRecvError::Empty) => {
-                request.write_var("error_code", &ByondValue::new_str(jobs::NO_RESULTS_YET)?)?;
+                request.write_var("error_code", &byond::new_str(jobs::NO_RESULTS_YET)?)?;
                 return Ok(ByondValue::null());
             }
             // Something bad happened during the request
             Err(flume::TryRecvError::Disconnected) => {
-                request.write_var("error_code", &ByondValue::new_str(jobs::JOB_PANICKED)?)?;
+                request.write_var("error_code", &byond::new_str(jobs::JOB_PANICKED)?)?;
                 request.write_var("in_progress", &ByondValue::new_num(0f32))?;
                 return Ok(ByondValue::null());
             }
         },
         // Job id does not exist
         None => {
-            request.write_var(
-                "error_code",
-                &ByondValue::new_str(jobs::NO_SUCH_JOB).unwrap(),
-            )?;
+            request.write_var("error_code", &byond::new_str(jobs::NO_SUCH_JOB).unwrap())?;
 
             return Ok(ByondValue::null());
         }
