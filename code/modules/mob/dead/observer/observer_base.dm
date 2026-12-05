@@ -978,8 +978,8 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		log_debug("[key_name(src)] ended up in regular cleanup_observe rather than the mentor cleanup observe despite having TRAIT_MENTOR_OBSERVING. This is likely a bug and may result in them being stuck outside of their bodies.")
 	cleanup_observe()
 
-/mob/dead/observer/verb/change_view_range()
-	set name = "Change View Range"
+/mob/dead/observer/verb/pick_ghost_zoom()
+	set name = "Ghost Zoom"
 	set category = "Ghost"
 
 	var/height = tgui_input_list(src, "Choose how many tiles tall the view should be.", "Ghost Zoom", list(15, 17, 19, 21))
@@ -992,5 +992,11 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	var/list/usual = getviewsize(client.prefs.viewrange)
 	var/width = 2 * round(height * usual[1] / usual[2] / 2) + 1
 	var/new_view = "[width]x[height]"
-	client.ghost_zoom_view = new_view == client.prefs.viewrange ? null : new_view
+	if(new_view == client.prefs.viewrange)
+		client.end_ghost_zoom()
+	else
+		// Stretch the map while zoomed out, a fixed icon size would cut off the edges
+		if(!client.ghost_zoom_view)
+			winset(client, "paramapwindow.map", "icon-size=0")
+		client.ghost_zoom_view = new_view
 	client.set_map_view(new_view)

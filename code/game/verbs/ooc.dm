@@ -235,6 +235,7 @@ GLOBAL_VAR_INIT(admin_ooc_colour, "#b82e00")
 	var/saved = winget(src, "mainwindow.manual_map_split", "text")
 	manual_map_split = length(saved) ? text2num(saved) : null
 	winset(src, "menu.auto_fit", "is-checked=[!isnull(manual_map_split)]")
+	ViewPreferedIconSize = winget(src, "paramapwindow.map", "icon-size")
 	queue_viewport_fit()
 
 /client/verb/toggle_auto_fit()
@@ -258,14 +259,15 @@ GLOBAL_VAR_INIT(admin_ooc_colour, "#b82e00")
 
 	queue_viewport_fit()
 
-/client/proc/queue_viewport_fit()
-	if(!isnull(manual_map_split))
-		addtimer(CALLBACK(src, PROC_REF(fit_map_pane), TRUE), 0.5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+/client/proc/queue_viewport_fit(forced = FALSE)
+	if(forced || !isnull(manual_map_split))
+		addtimer(CALLBACK(src, PROC_REF(fit_map_pane), !forced), 0.5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 
 /client/verb/set_map_icon_size(size as num)
 	set hidden = TRUE
 
 	if(size in list(0, 32, 48, 64, 80, 96, 112, 128))
+		ViewPreferedIconSize = size
 		winset(src, "paramapwindow.map", "icon-size=[size]")
 		queue_viewport_fit()
 

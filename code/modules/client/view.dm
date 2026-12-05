@@ -53,13 +53,23 @@
 		else
 			mob.hud_used.show_hud(HUD_STYLE_STANDARD)
 
-/client/proc/set_map_view(new_view)
+/client/proc/set_map_view(new_view, fit_now = FALSE)
 	if(view != new_view)
 		view = new_view
 		var/list/size = getviewsize(view)
 		void?.UpdateGreed(size[1], size[2])
 		debug_text_overlay?.update_view(src)
-	queue_viewport_fit()
+		mob?.hud_used?.screentip_text?.update_view()
+	queue_viewport_fit(fit_now)
+
+/// Ends ghost zoom and puts the map's icon size back.
+/client/proc/end_ghost_zoom()
+	if(!ghost_zoom_view)
+		return
+	winset(src, "paramapwindow.map", "icon-size=[ViewPreferedIconSize]")
+	if(view == ghost_zoom_view)
+		set_map_view(prefs.viewrange)
+	ghost_zoom_view = null
 
 /* Viewmod datums */
 /datum/viewmod

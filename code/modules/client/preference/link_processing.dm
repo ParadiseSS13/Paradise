@@ -919,8 +919,8 @@
 
 					viewrange = actual_new_range
 
-					parent.ghost_zoom_view = null
-					parent.set_map_view(actual_new_range)
+					parent.end_ghost_zoom()
+					parent.set_map_view(actual_new_range, TRUE)
 
 				if("afk_watch")
 					if(!(toggles2 & PREFTOGGLE_2_AFKWATCH))

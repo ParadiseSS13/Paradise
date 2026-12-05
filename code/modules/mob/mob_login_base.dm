@@ -31,10 +31,7 @@
 						log_adminwarn("Notice: [key_name(src)] has the same [matches] as [key_name(M)] (no longer logged in).")
 
 /mob/Login()
-	if(client.ghost_zoom_view)
-		if(client.view == client.ghost_zoom_view)
-			client.set_map_view(client.prefs.viewrange)
-		client.ghost_zoom_view = null
+	client.end_ghost_zoom()
 	GLOB.player_list |= src
 	update_Login_details()
 	world.update_status()

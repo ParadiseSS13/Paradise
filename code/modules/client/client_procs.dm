@@ -1228,7 +1228,7 @@
 		winset(usr, "mainwindow", "menu=menu")
 	var/fullscreen_state = fullscreen ? "on" : "off"
 	to_chat(usr, "Toggled fullscreen [fullscreen_state]. To Toggle fullscreen; Go to the tab OOC -> Toggle fullscreen or press F11")
-	queue_viewport_fit()
+	queue_viewport_fit(TRUE)
 
 /client/proc/try_open_reagent_editor(atom/target)
 	var/target_UID = target.UID()
