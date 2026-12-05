@@ -20,5 +20,5 @@
 /proc/direct_input_file(mob/user, input_text, input_title)
 	return input(user, input_text, input_title) as null|file
 
-/proc/wrapped_icon_input(mob/user, input_text, input_title)
+/proc/direct_input_icon(mob/user, input_text, input_title)
 	return input(user, input_text, input_title) as null|icon

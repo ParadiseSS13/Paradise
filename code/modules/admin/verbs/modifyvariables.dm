@@ -269,7 +269,7 @@ GLOBAL_PROTECT(VVmaint_only)
 
 
 		if(VV_ICON)
-			.["value"] = wrapped_icon_input(usr, "Pick icon:", "Icon")
+			.["value"] = direct_input_icon(usr, "Pick icon:", "Icon")
 			if(.["value"] == null)
 				.["class"] = null
 				return
