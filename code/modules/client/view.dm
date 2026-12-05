@@ -66,7 +66,7 @@
 /client/proc/end_ghost_zoom()
 	if(!ghost_zoom_view)
 		return
-	winset(src, "paramapwindow.map", "icon-size=[ViewPreferedIconSize]")
+	winset(src, null, "paramapwindow.map.icon-size=[ViewPreferedIconSize];mainwindow.zoom_icon_size.text=")
 	if(view == ghost_zoom_view)
 		set_map_view(prefs.viewrange)
 	ghost_zoom_view = null

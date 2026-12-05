@@ -997,6 +997,6 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	else
 		// Stretch the map while zoomed out, a fixed icon size would cut off the edges
 		if(!client.ghost_zoom_view)
-			winset(client, "paramapwindow.map", "icon-size=0")
+			winset(client, null, "paramapwindow.map.icon-size=0;mainwindow.zoom_icon_size.text=[client.ViewPreferedIconSize]")
 		client.ghost_zoom_view = new_view
 	client.set_map_view(new_view)

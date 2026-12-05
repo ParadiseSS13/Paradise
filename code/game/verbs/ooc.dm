@@ -232,10 +232,22 @@ GLOBAL_VAR_INIT(admin_ooc_colour, "#b82e00")
 		winset(src, "mainwindow.mainvsplit", "splitter=[position]")
 
 /client/proc/load_viewport_layout()
+	// Wait for their skin to finish loading first, winget just gets blank text before then
+	for(var/i in 1 to 60)
+		if(winexists(src, "mainwindow.manual_map_split"))
+			break
+		sleep(1 SECONDS)
 	var/saved = winget(src, "mainwindow.manual_map_split", "text")
 	manual_map_split = length(saved) ? text2num(saved) : null
 	winset(src, "menu.auto_fit", "is-checked=[!isnull(manual_map_split)]")
-	ViewPreferedIconSize = winget(src, "paramapwindow.map", "icon-size")
+	// If they quit while ghost zoomed, put their old icon size back
+	var/zoom_icon_size = winget(src, "mainwindow.zoom_icon_size", "text")
+	if(length(zoom_icon_size))
+		winset(src, "mainwindow.zoom_icon_size", "text=")
+		set_map_icon_size(text2num(zoom_icon_size))
+	var/icon_size = winget(src, "paramapwindow.map", "icon-size")
+	if(length(icon_size))
+		ViewPreferedIconSize = text2num(icon_size)
 	queue_viewport_fit()
 
 /client/verb/toggle_auto_fit()

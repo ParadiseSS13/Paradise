@@ -153,6 +153,10 @@ window "mainwindow"
 		type = LABEL
 		is-visible = false
 		saved-params = "text"
+	elem "zoom_icon_size"
+		type = LABEL
+		is-visible = false
+		saved-params = "text"
 	elem "mainvsplit"
 		type = CHILD
 		size = 0x0
