@@ -79,8 +79,8 @@
 			to_chat(src, SPAN_DANGER("Unrecognized egg type."))
 
 /mob/living/simple_animal/hostile/poison/terror_spider/queen/empress/proc/EmpressLings()
-	var/numlings = tgui_input_list(src, "How many?", "Well?", list(10, 20, 30, 40, 50))
-	var/sbpc = tgui_input_list("%chance to be stillborn?", "Well?", list(0, 25, 50, 75, 100))
+	var/numlings = tgui_input_list(src, "How many spiderlings?", "Amount?", list(10, 20, 30, 40, 50))
+	var/sbpc = tgui_input_list("%chance to be stillborn?", "Stillborn?", list(0, 25, 50, 75, 100))
 	for(var/i=0, i<numlings, i++)
 		var/mob/living/basic/spiderling/terror_spiderling/S = new /mob/living/basic/spiderling/terror_spiderling(get_turf(src))
 		S.grow_as = pick(/mob/living/simple_animal/hostile/poison/terror_spider/red, \

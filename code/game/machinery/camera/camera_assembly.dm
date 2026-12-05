@@ -99,13 +99,13 @@
 	if(!I.use_tool(src, user, 0, volume = I.tool_volume))
 		return
 	state = HEY_IM_WORKING_HERE
-	var/written_input = tgui_input_text(usr, "Which networks would you like to connect this camera to? Separate networks with a comma. No Spaces!\nFor example: SS13,Security,Secret", "Set Network", "SS13")
-	if(!written_input)
+	var/input_value = tgui_input_text(usr, "Which networks would you like to connect this camera to? Separate networks with a comma. No Spaces!\nFor example: SS13,Security,Secret", "Set Network", "SS13")
+	if(!input_value)
 		state = ASSEMBLY_WIRED
 		to_chat(usr, SPAN_WARNING("No input found. Please hang up and try your call again."))
 		return
 
-	var/list/tempnetwork = splittext(written_input, ",")
+	var/list/tempnetwork = splittext(input_value, ",")
 	if(length(tempnetwork) < 1)
 		state = ASSEMBLY_WIRED
 		to_chat(usr, SPAN_WARNING("No network found. Please hang up and try your call again."))

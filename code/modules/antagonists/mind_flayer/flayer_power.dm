@@ -257,6 +257,8 @@
 	else if(ispath(path, /datum/mindflayer_passive))
 		var/datum/mindflayer_passive/to_add = new path(user) //If its not a spell, it's a passive
 		return flayer.try_purchase_passive(to_add)
+	else
+		CRASH("Invalid path passed to flayer purchasing - [lesser_html_encode("[path]")]") // just incase somehow a bad path is passed
 
 /// This is the proc that handles spell upgrades, override this to have upgrades change duration/strength etc
 /datum/spell/flayer/proc/on_apply()

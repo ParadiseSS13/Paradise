@@ -380,14 +380,14 @@
 		return FALSE
 
 	var/datum/game_mode/traitor/temp = new()
-	var/no_mindshields = alert(owner, "Avoid mindshielded characters?", "Well?", "Yes", "No", "Cancel")
+	var/no_mindshields = alert(owner, "Avoid mindshielded characters?", "No Mindshields?", "Yes", "No", "Cancel")
 	if(no_mindshields == "Cancel")
 		qdel(temp)
 		return FALSE
 	else if(no_mindshields == "Yes")
 		temp.restricted_jobs += temp.protected_jobs
 
-	var/respect_traitor = alert(owner, "Require traitor willingness?", "Well?", "Yes", "No", "Cancel")
+	var/respect_traitor = alert(owner, "Require traitor willingness?", "Traitor Only?", "Yes", "No", "Cancel")
 	var/role = null
 	if(respect_traitor == "Cancel")
 		qdel(temp)
@@ -395,7 +395,7 @@
 	else if(respect_traitor == "Yes")
 		role = ROLE_TRAITOR
 
-	var/give_objective = alert(owner, "Give them a shared custom objective?", "Well?", "Yes", "No", "Cancel")
+	var/give_objective = alert(owner, "Give them a shared custom objective?", "Custom Objective?", "Yes", "No", "Cancel")
 	var/objective = null
 	if(give_objective == "Cancel")
 		qdel(temp)

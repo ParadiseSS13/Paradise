@@ -452,7 +452,7 @@
 	if(!istype(user))
 		return
 
-	var/amount = tgui_input_number(user, "Input a value between 1 and [user.max_drain_rate]. 0 will reset it to the maximum.", "Drain Speed Setting")
+	var/amount = tgui_input_number(user, "Input a value between 1 and [user.max_drain_rate]. 0 will reset it to the maximum.", "Drain Speed Setting", user.power_drain_rate, user.max_drain_rate, 0)
 	if(amount == null || amount < 0)
 		to_chat(user, SPAN_WARNING("Invalid input. Drain speed has not been modified."))
 		return
