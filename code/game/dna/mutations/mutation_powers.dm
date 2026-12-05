@@ -946,7 +946,7 @@
 
 	//Skin tone.
 	if(M.dna.species.bodyflags & HAS_SKIN_TONE)
-		var/new_tone = wrapped_number_input(usr, "Please select skin tone level: 1-220 (1=albino, 35=caucasian, 150=black, 220='very' black)", "Character Generation", M.s_tone)
+		var/new_tone = direct_input_number(usr, "Please select skin tone level: 1-220 (1=albino, 35=caucasian, 150=black, 220='very' black)", "Character Generation", M.s_tone)
 		if(!new_tone)
 			new_tone = 35
 		else
@@ -961,7 +961,7 @@
 				prompt += ", "
 		prompt += ")"
 
-		var/new_tone = wrapped_number_input(usr, prompt, "Character Generation", M.s_tone)
+		var/new_tone = direct_input_number(usr, prompt, "Character Generation", M.s_tone)
 		if(!new_tone)
 			new_tone = 0
 		else

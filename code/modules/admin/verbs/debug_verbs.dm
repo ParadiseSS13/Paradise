@@ -183,7 +183,7 @@ USER_CONTEXT_MENU(call_proc_datum, R_PROCCALL, "\[Admin\] Atom ProcCall", datum/
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Atom Proc-Call") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/get_callproc_args()
-	var/argnum = wrapped_number_input(usr, "Number of arguments", "Number:", 0)
+	var/argnum = direct_input_number(usr, "Number of arguments", "Number:", 0)
 	if(argnum <= 0)
 		return list() // to allow for calling with 0 args
 

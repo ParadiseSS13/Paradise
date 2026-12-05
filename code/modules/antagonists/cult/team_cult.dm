@@ -542,7 +542,7 @@ RESTRICT_TYPE(/datum/team/cult)
 
 	switch(href_list["cult_command"])
 		if("cult_adjustsacnumber")
-			var/amount = wrapped_number_input(usr, "Adjust the amount of sacrifices required before summoning Nar'Sie", "Sacrifice Adjustment", 2)
+			var/amount = direct_input_number(usr, "Adjust the amount of sacrifices required before summoning Nar'Sie", "Sacrifice Adjustment", 2)
 			if(amount > 0)
 				var/old = sacrifices_required
 				sacrifices_required = amount

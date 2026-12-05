@@ -20,13 +20,13 @@ USER_VERB(jump_to, R_ADMIN, "Jump to...", "Area, Mob, Key or Coordinate", VERB_C
 			if(jumping)
 				return client.jumptokey(jumping)
 		if("Coordinates")
-			var/x = wrapped_number_input(client, "X Coordinate", "Jump to Coordinates")
+			var/x = direct_input_number(client, "X Coordinate", "Jump to Coordinates")
 			if(!x)
 				return
-			var/y = wrapped_number_input(client, "Y Coordinate", "Jump to Coordinates")
+			var/y = direct_input_number(client, "Y Coordinate", "Jump to Coordinates")
 			if(!y)
 				return
-			var/z = wrapped_number_input(client, "Z Coordinate", "Jump to Coordinates")
+			var/z = direct_input_number(client, "Z Coordinate", "Jump to Coordinates")
 			if(!z)
 				return
 			return client.jumptocoord(x, y, z)

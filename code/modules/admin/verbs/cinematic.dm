@@ -4,7 +4,7 @@ USER_VERB(show_cinematic, R_MAINTAINER, "Cinematic", "Shows a cinematic.", VERB_
 
 	switch(cinematic)
 		if("explosion")
-			var/parameter = wrapped_number_input(client, "station_missed = ?", "Enter Parameter", 0)
+			var/parameter = direct_input_number(client, "station_missed = ?", "Enter Parameter", 0)
 			var/override
 			switch(parameter)
 				if(1)

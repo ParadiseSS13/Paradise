@@ -15,7 +15,7 @@ USER_VERB(manage_queue, R_SERVER, "Manage Queue Server", "Manage the queue serve
 			log_admin("[key_name(client)] has [SSqueue.queue_enabled ? "enabled" : "disabled"] the server queue.")
 			GLOB.discord_manager.send2discord_simple(DISCORD_WEBHOOK_ADMIN, "**\[Queue Server]** `[client.ckey]` has now **[SSqueue.queue_enabled ? "enabled" : "disabled"]** the queue server.")
 		if("Set Threshold")
-			var/new_threshold = wrapped_number_input(client, "Enter new threshold", "Queue Server Manipulation", SSqueue.queue_threshold)
+			var/new_threshold = direct_input_number(client, "Enter new threshold", "Queue Server Manipulation", SSqueue.queue_threshold)
 			if(!new_threshold)
 				return
 			SSqueue.queue_threshold = new_threshold

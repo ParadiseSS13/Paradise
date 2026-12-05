@@ -339,7 +339,7 @@
 			message_admins("[key_name_admin(usr)] has edited a ban for [pckey]'s reason from [reason] to [value]",1)
 		if("duration")
 			if(!value)
-				value = wrapped_number_input(usr, "Insert the new duration (in minutes) for [pckey]'s ban", "New Duration", duration)
+				value = direct_input_number(usr, "Insert the new duration (in minutes) for [pckey]'s ban", "New Duration", duration)
 				if(!isnum(value) || !value)
 					to_chat(usr, "Cancelled")
 					return

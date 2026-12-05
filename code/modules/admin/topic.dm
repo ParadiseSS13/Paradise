@@ -455,7 +455,7 @@
 	else if(href_list["edit_shuttle_time"])
 		if(!check_rights(R_SERVER))	return
 
-		var/timer = wrapped_number_input(usr, "Enter new shuttle duration (minutes):", "Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft(600))
+		var/timer = direct_input_number(usr, "Enter new shuttle duration (minutes):", "Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft(600))
 		SSshuttle.emergency.setTimer(timer MINUTES)
 		log_admin("[key_name(usr)] edited the Emergency Shuttle's timeleft to [timer] minutes")
 		GLOB.minor_announcement.Announce("The emergency shuttle will reach its destination in [round(SSshuttle.emergency.timeLeft(600))] minutes.")
@@ -859,7 +859,7 @@
 		if(length(notbannedlist)) //at least 1 unbanned job exists in joblist so we have stuff to ban.
 			switch(alert("Temporary Ban of [M.last_known_ckey]?", null,"Yes","No", "Cancel"))
 				if("Yes")
-					var/mins = wrapped_number_input(usr, "How long (in minutes)?", "Ban time", 1440)
+					var/mins = direct_input_number(usr, "How long (in minutes)?", "Ban time", 1440)
 					if(!mins)
 						return
 					var/reason = clean_input("Please state the reason","Reason", "", usr)
@@ -1011,7 +1011,7 @@
 
 		switch(alert("Temporary Ban of [M.last_known_ckey] / [ban_ckey_param]?", null,"Yes","No", "Cancel"))
 			if("Yes")
-				var/mins = wrapped_number_input(usr, "How long (in minutes)?", "Ban time", 1440)
+				var/mins = direct_input_number(usr, "How long (in minutes)?", "Ban time", 1440)
 				if(!mins)
 					return
 				if(mins >= 525600) mins = 525599
@@ -1188,7 +1188,7 @@
 		if(GLOB.master_mode != "dynamic" && !(GLOB.master_mode == "secret" && GLOB.secret_force_mode == "dynamic"))
 			return alert(usr, "The game mode has to be dynamic!", null, null, null, null)
 		if(href_list["f_dynamic2"] == "budget")
-			var/budget = wrapped_number_input(usr, "Pick a budget for the dynamic gamemode (-1 to randomize)", "Gamemode Budget")
+			var/budget = direct_input_number(usr, "Pick a budget for the dynamic gamemode (-1 to randomize)", "Gamemode Budget")
 			if(isnull(budget))
 				return
 			if(budget < 0)
@@ -1592,7 +1592,7 @@
 			to_chat(usr, SPAN_WARNING("[M] is already scheduled to return from the Syndicate Jail."))
 			return
 
-		var/time_seconds = wrapped_number_input(usr, "Enter the jail time in seconds:", "Start Syndicate Jail Timer")
+		var/time_seconds = direct_input_number(usr, "Enter the jail time in seconds:", "Start Syndicate Jail Timer")
 		time_seconds = text2num(time_seconds)
 		if(time_seconds < 0)
 			return
@@ -3156,7 +3156,7 @@
 			if("togglebombcap")
 				SSblackbox.record_feedback("tally", "admin_secrets_fun_used", 1, "Bomb Cap")
 
-				var/newBombCap = wrapped_number_input(usr,"What would you like the new bomb cap to be. (entered as the light damage range (the 3rd number in common (1,2,3) notation)) Must be between 4 and 128)", "New Bomb Cap", GLOB.configuration.general.bomb_cap)
+				var/newBombCap = direct_input_number(usr,"What would you like the new bomb cap to be. (entered as the light damage range (the 3rd number in common (1,2,3) notation)) Must be between 4 and 128)", "New Bomb Cap", GLOB.configuration.general.bomb_cap)
 				if(newBombCap < 4)
 					return
 				if(newBombCap > 128)

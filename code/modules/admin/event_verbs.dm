@@ -375,19 +375,19 @@ USER_VERB(everyone_random, R_SERVER|R_EVENT, "Make Everyone Random", \
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Make Everyone Random") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 USER_VERB(admin_explosion, R_DEBUG|R_EVENT, "Explosion", "Create a custom explosion.", VERB_CATEGORY_EVENT, atom/O as obj|mob|turf in view())
-	var/devastation = wrapped_number_input(client, "Range of total devastation. -1 to none", "Input")
+	var/devastation = direct_input_number(client, "Range of total devastation. -1 to none", "Input")
 	if(devastation == null)
 		return
-	var/heavy = wrapped_number_input(client, "Range of heavy impact. -1 to none", "Input")
+	var/heavy = direct_input_number(client, "Range of heavy impact. -1 to none", "Input")
 	if(heavy == null)
 		return
-	var/light = wrapped_number_input(client, "Range of light impact. -1 to none", "Input")
+	var/light = direct_input_number(client, "Range of light impact. -1 to none", "Input")
 	if(light == null)
 		return
-	var/flash = wrapped_number_input(client, "Range of flash. -1 to none", "Input")
+	var/flash = direct_input_number(client, "Range of flash. -1 to none", "Input")
 	if(flash == null)
 		return
-	var/flames = wrapped_number_input(client, "Range of flames. -1 to none", "Input")
+	var/flames = direct_input_number(client, "Range of flames. -1 to none", "Input")
 	if(flames == null)
 		return
 	var/ignore_cap = tgui_alert(client, "Ignore bomb cap?", "Bomb cap", list("Yes", "No"))
@@ -407,9 +407,9 @@ USER_VERB(admin_explosion, R_DEBUG|R_EVENT, "Explosion", "Create a custom explos
 		return
 
 USER_VERB(admin_emp, R_DEBUG|R_EVENT, "EM Pulse", "Cause an electromagnetic pulse.", VERB_CATEGORY_EVENT, atom/O as obj|mob|turf in view())
-	var/heavy = wrapped_number_input(client, "Range of heavy pulse.", "Input")
+	var/heavy = direct_input_number(client, "Range of heavy pulse.", "Input")
 	if(heavy == null) return
-	var/light = wrapped_number_input(client, "Range of light pulse.", "Input")
+	var/light = direct_input_number(client, "Range of light pulse.", "Input")
 	if(light == null) return
 
 	if(heavy || light)

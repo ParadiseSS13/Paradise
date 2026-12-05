@@ -243,9 +243,9 @@ USER_VERB(check_bomb_impact, R_DEBUG, "Check Bomb Impact", "Test bomb impact ran
 			heavy = 5
 			light = 7
 		if("Custom Bomb")
-			dev = wrapped_number_input(client, "Devastation range (Tiles):")
-			heavy = wrapped_number_input(client, "Heavy impact range (Tiles):")
-			light = wrapped_number_input(client, "Light impact range (Tiles):")
+			dev = direct_input_number(client, "Devastation range (Tiles):")
+			heavy = direct_input_number(client, "Heavy impact range (Tiles):")
+			light = direct_input_number(client, "Light impact range (Tiles):")
 
 	var/max_range = max(dev, heavy, light)
 	var/x0 = epicenter.x

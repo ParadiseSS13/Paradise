@@ -1376,7 +1376,7 @@
 					message_admins("[key_name_admin(usr)] has vampired [key_name_admin(current)]")
 
 			if("edit_usable_blood")
-				var/new_usable = wrapped_number_input(usr, "Select a new value:", "Modify usable blood")
+				var/new_usable = direct_input_number(usr, "Select a new value:", "Modify usable blood")
 				if(isnull(new_usable) || new_usable < 0)
 					return
 				var/datum/antagonist/vampire/vamp = has_antag_datum(/datum/antagonist/vampire)
@@ -1386,7 +1386,7 @@
 				message_admins("[key_name_admin(usr)] has set [key_name_admin(current)]'s usable blood to [new_usable].")
 
 			if("edit_total_blood")
-				var/new_total = wrapped_number_input(usr, "Select a new value:", "Modify total blood")
+				var/new_total = direct_input_number(usr, "Select a new value:", "Modify total blood")
 				if(isnull(new_total) || new_total < 0)
 					return
 
@@ -1507,7 +1507,7 @@
 				to_chat(current, "<b><font color='red'>You feel an entity stirring inside your chassis... You are a Mindflayer!</font></b>")
 				message_admins("[key_name(usr)] has flayer'd [key_name(current)].")
 			if("edit_total_swarms")
-				var/new_swarms = wrapped_number_input(usr, "Select a new value:", "Modify swarms")
+				var/new_swarms = direct_input_number(usr, "Select a new value:", "Modify swarms")
 				if(isnull(new_swarms) || new_swarms < 0)
 					return
 				var/datum/antagonist/mindflayer/MF = has_antag_datum(/datum/antagonist/mindflayer)
@@ -1756,7 +1756,7 @@
 			if("tc")
 				if(!H)
 					return
-				var/new_tc = wrapped_number_input(usr, "Enter the new amount of TC:", "Set Claimable TC", H.reward_tc_available)
+				var/new_tc = direct_input_number(usr, "Enter the new amount of TC:", "Set Claimable TC", H.reward_tc_available)
 				new_tc = text2num(new_tc)
 				if(isnull(new_tc) || new_tc < 0)
 					return
@@ -1768,7 +1768,7 @@
 			if("rep")
 				if(!H)
 					return
-				var/new_rep = wrapped_number_input(usr, "Enter the new amount of Rep:", "Set Available Rep", H.rep)
+				var/new_rep = direct_input_number(usr, "Enter the new amount of Rep:", "Set Available Rep", H.rep)
 				new_rep = text2num(new_rep)
 				if(isnull(new_rep) || new_rep < 0)
 					return
@@ -1839,7 +1839,7 @@
 				if(!new_area)
 					return
 
-				var/new_reward = wrapped_number_input(usr, "Enter the new amount of rewarded TC:", "Set Contract Location", CO.reward_tc[difficulty])
+				var/new_reward = direct_input_number(usr, "Enter the new amount of rewarded TC:", "Set Contract Location", CO.reward_tc[difficulty])
 				new_reward = text2num(new_reward)
 				if(isnull(new_reward) || new_reward < 0)
 					return
@@ -1869,14 +1869,14 @@
 						log_admin("[key_name(usr)] has edited [key_name(current)]'s contract fluff message")
 						message_admins("[key_name_admin(usr)] has edited [key_name_admin(current)]'s contract fluff message")
 					if("Edit Prison Time")
-						var/new_time = wrapped_number_input(usr, "Enter the new prison time in seconds:", "Edit Prison Time", CO.prison_time / 10)
+						var/new_time = direct_input_number(usr, "Enter the new prison time in seconds:", "Edit Prison Time", CO.prison_time / 10)
 						if(!new_time || new_time < 0)
 							return
 						CO.prison_time = new_time SECONDS
 						log_admin("[key_name(usr)] has edited [key_name(current)]'s contract prison time to [new_time] seconds")
 						message_admins("[key_name_admin(usr)] has edited [key_name_admin(current)]'s contract prison time to [new_time] seconds")
 					if("Edit Credits Reward")
-						var/new_creds = wrapped_number_input(usr, "Enter the new credits reward:", "Edit Credits Reward", CO.reward_credits)
+						var/new_creds = direct_input_number(usr, "Enter the new credits reward:", "Edit Credits Reward", CO.reward_credits)
 						if(!new_creds || new_creds < 0)
 							return
 						CO.reward_credits = new_creds
@@ -1983,7 +1983,7 @@
 					var/crystals
 					if(suplink)
 						crystals = suplink.uses
-					crystals = wrapped_number_input(usr, "Amount of telecrystals for [key]", "Syndicate uplink", crystals)
+					crystals = direct_input_number(usr, "Amount of telecrystals for [key]", "Syndicate uplink", crystals)
 					if(!isnull(crystals))
 						if(suplink)
 							suplink.uses = crystals

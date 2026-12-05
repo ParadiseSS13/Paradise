@@ -59,7 +59,7 @@ GLOBAL_VAR_INIT(deathsquad_sent, FALSE)
 
 	var/max_commandos = length(commando_spawn_locations)
 
-	var/commando_number = wrapped_number_input(src, "How many Deathsquad Commandos would you like to send? (Recommended is 6, Max is [max_commandos])", "Specify Commandos")
+	var/commando_number = direct_input_number(src, "How many Deathsquad Commandos would you like to send? (Recommended is 6, Max is [max_commandos])", "Specify Commandos")
 	if(!commando_number)
 		message_admins("[key_name_admin(proccaller)] cancelled their Deathsquad.")
 		log_admin("[key_name(proccaller)] cancelled their Deathsquad.")

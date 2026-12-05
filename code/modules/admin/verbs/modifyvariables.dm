@@ -121,7 +121,7 @@ GLOBAL_PROTECT(VVmaint_only)
 
 
 		if(VV_NUM)
-			.["value"] = wrapped_number_input(usr, "Enter new number:", "Num", current_value)
+			.["value"] = direct_input_number(usr, "Enter new number:", "Num", current_value)
 			if(.["value"] == null)
 				.["class"] = null
 				return

@@ -42,7 +42,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
 
-	var/antnum = wrapped_number_input(owner, "How many traitors you want to create? Enter 0 to cancel","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many traitors you want to create? Enter 0 to cancel","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 	log_admin("[key_name(owner)] tried making [antnum] traitors with One-Click-Antag")
@@ -74,7 +74,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
 
-	var/antnum = wrapped_number_input(owner, "How many changelings you want to create? Enter 0 to cancel.","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many changelings you want to create? Enter 0 to cancel.","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 	log_admin("[key_name(owner)] tried making [antnum] changelings with One-Click-Antag")
@@ -104,7 +104,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
 
-	var/antnum = wrapped_number_input(owner, "How many acolytes do you want to create? Enter 0 to cancel.","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many acolytes do you want to create? Enter 0 to cancel.","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 	log_admin("[key_name(owner)] tried making [antnum] acolytes with One-Click-Antag")
@@ -135,7 +135,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
 
-	var/antnum = wrapped_number_input(owner, "How many revolutionaries you want to create? Enter 0 to cancel","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many revolutionaries you want to create? Enter 0 to cancel","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 	log_admin("[key_name(owner)] tried making [antnum] revolutionaries with One-Click-Antag")
@@ -188,7 +188,7 @@
 
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
-	var/antnum = wrapped_number_input(owner, "How many cultists do you want to create? Enter 0 to cancel.", "Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many cultists do you want to create? Enter 0 to cancel.", "Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 	log_admin("[key_name(owner)] tried making a Cult with One-Click-Antag")
@@ -225,7 +225,7 @@
 	return TRUE
 
 /datum/admins/proc/makeAliens()
-	var/antnum = wrapped_number_input(owner, "How many aliens you want to create? Enter 0 to cancel.","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many aliens you want to create? Enter 0 to cancel.","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 	var/datum/event/alien_infestation/E = new /datum/event/alien_infestation
@@ -292,7 +292,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
 
-	var/antnum = wrapped_number_input(owner, "How many vampires you want to create? Enter 0 to cancel","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many vampires you want to create? Enter 0 to cancel","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 
@@ -321,7 +321,7 @@
 	if(GLOB.configuration.gamemode.prevent_mindshield_antags)
 		temp.restricted_jobs += temp.protected_jobs
 
-	var/input_num = wrapped_number_input(owner, "How many Mindflayers you want to create? Enter 0 to cancel","Amount:", 0)
+	var/input_num = direct_input_number(owner, "How many Mindflayers you want to create? Enter 0 to cancel","Amount:", 0)
 	if(input_num <= 0 || isnull(input_num))
 		qdel(temp)
 		return FALSE
@@ -348,7 +348,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
 
-	var/antnum = wrapped_number_input(owner, "How many Heretics you want to create? Enter 0 to cancel","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many Heretics you want to create? Enter 0 to cancel","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return
 	log_admin("[key_name(owner)] tried making [antnum] Heretics with One-Click-Antag")
@@ -375,7 +375,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/carbon/human/H = null
 
-	var/antnum = wrapped_number_input(owner, "How many event characters you want to create? Enter 0 to cancel","Amount:", 0)
+	var/antnum = direct_input_number(owner, "How many event characters you want to create? Enter 0 to cancel","Amount:", 0)
 	if(!antnum || antnum <= 0)
 		return FALSE
 

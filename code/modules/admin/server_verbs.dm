@@ -97,7 +97,7 @@ USER_VERB(restart_server, R_SERVER, "Restart", "Restarts the world.", VERB_CATEG
 		switch(result)
 
 			if("Regular Restart")
-				var/delay = wrapped_number_input(client, "What delay should the restart have (in seconds)?", "Restart Delay", 5)
+				var/delay = direct_input_number(client, "What delay should the restart have (in seconds)?", "Restart Delay", 5)
 				if(!delay)
 					return FALSE
 

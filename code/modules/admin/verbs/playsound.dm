@@ -73,7 +73,7 @@ USER_VERB(play_intercomm_sound, \
 	if(!melody)	return
 
 	var/cvol = 35
-	var/inputvol = wrapped_number_input(client, "How loud would you like this to be? (1-70)", "Volume", "35")
+	var/inputvol = direct_input_number(client, "How loud would you like this to be? (1-70)", "Volume", "35")
 	if(!inputvol)	return
 	if(inputvol && inputvol >= 1 && inputvol <= 70)
 		cvol = inputvol

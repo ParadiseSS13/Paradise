@@ -451,8 +451,8 @@ USER_VERB(create_rnd_restore_disk, R_ADMIN, "Create RnD Backup Restore Disk", "C
 	A.manual_follow(target)
 
 USER_VERB(check_new_players, R_MENTOR|R_MOD|R_ADMIN, "Check New Players", "Perform a player account age check.", VERB_CATEGORY_ADMIN)
-	var/age = wrapped_number_input(client, "Show accounts younger then ____ days", "Age check")
-	var/playtime_hours = wrapped_number_input(client, "Show accounts with less than ____ hours", "Playtime check")
+	var/age = direct_input_number(client, "Show accounts younger then ____ days", "Age check")
+	var/playtime_hours = direct_input_number(client, "Show accounts with less than ____ hours", "Playtime check")
 	if(isnull(age))
 		age = -1
 	if(isnull(playtime_hours))
