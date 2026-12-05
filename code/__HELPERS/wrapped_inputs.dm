@@ -14,7 +14,7 @@
 /proc/direct_input_number(mob/user, input_text, input_title, default = 0)
 	return text2num(input(user, input_text, input_title, default) as num|null)
 
-/proc/wrapped_sound_input(mob/user, input_text, input_title)
+/proc/direct_input_sound(mob/user, input_text, input_title)
 	return input(user, input_text, input_title) as null|sound
 
 /proc/wrapped_file_input(mob/user, input_text, input_title)

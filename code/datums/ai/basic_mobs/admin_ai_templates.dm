@@ -132,7 +132,7 @@
 	if(isnull(pick_sound))
 		return FALSE
 	if(pick_sound == "Yes")
-		projectile_sound = wrapped_sound_input(user, "", "Select fire sound")
+		projectile_sound = direct_input_sound(user, "", "Select fire sound")
 
 	return TRUE
 

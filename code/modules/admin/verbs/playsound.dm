@@ -170,7 +170,7 @@ USER_VERB(play_sound_tgchat, R_SOUNDS, "Play Global Sound", "Play a sound to be 
 				return
 			must_send_assets = TRUE
 
-		var/soundfile = wrapped_sound_input(client, "Choose an MP3 file to play", "Upload Sound")
+		var/soundfile = direct_input_sound(client, "Choose an MP3 file to play", "Upload Sound")
 		if(!soundfile)
 			return
 
