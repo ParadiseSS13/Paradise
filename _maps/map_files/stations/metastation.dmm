@@ -89841,9 +89841,7 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/machinery/status_display{
-	pixel_x = -32
-	},
+/obj/machinery/alarm/directional/west,
 /turf/simulated/floor/wood,
 /area/station/service/bar)
 "xpU" = (
