@@ -28,7 +28,7 @@ USER_VERB(map_template_place, R_DEBUG, "Map template - Place", "Map template - P
 	client.images -= preview
 
 USER_VERB(map_template_upload, R_DEBUG, "Map Template - Upload", "Map Template - Upload", VERB_CATEGORY_DEBUG)
-	var/map = wrapped_file_input(client, "Choose a Map Template to upload to template storage","Upload Map Template")
+	var/map = direct_input_file(client, "Choose a Map Template to upload to template storage","Upload Map Template")
 	if(!map)
 		return
 	if(copytext("[map]",-4) != ".dmm")

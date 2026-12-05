@@ -17,7 +17,7 @@
 /proc/direct_input_sound(mob/user, input_text, input_title)
 	return input(user, input_text, input_title) as null|sound
 
-/proc/wrapped_file_input(mob/user, input_text, input_title)
+/proc/direct_input_file(mob/user, input_text, input_title)
 	return input(user, input_text, input_title) as null|file
 
 /proc/wrapped_icon_input(mob/user, input_text, input_title)

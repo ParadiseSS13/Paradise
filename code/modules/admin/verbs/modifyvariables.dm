@@ -262,7 +262,7 @@ GLOBAL_PROTECT(VVmaint_only)
 
 
 		if(VV_FILE)
-			.["value"] = wrapped_file_input(usr, "Pick file:", "File")
+			.["value"] = direct_input_file(usr, "Pick file:", "File")
 			if(.["value"] == null)
 				.["class"] = null
 				return
