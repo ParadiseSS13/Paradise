@@ -225,7 +225,8 @@
 		var/botsCount = 0
 		var/list/mob/living/basic/bot/bots = list()
 		for(var/mob/living/basic/bot/secbot/SB in GLOB.bots_list)
-			bots += SB
+			if(!istype(SB, /mob/living/basic/bot/secbot/ed209))
+				bots += SB
 		for(var/mob/living/basic/bot/secbot/ed209/ED in GLOB.bots_list)
 			if(!("syndicate" in ED.faction))
 				bots += ED
