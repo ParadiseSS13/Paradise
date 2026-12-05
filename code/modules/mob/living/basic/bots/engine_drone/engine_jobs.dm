@@ -17,6 +17,8 @@
 	var/work_time = 2 SECONDS
 	/// If the engine can't run without this job's machines, what to call them when none are found
 	var/required_machines
+	/// Is doing this job again our own upkeep, like refuelling? Then the radio doesn't say something was put back
+	var/upkeep = FALSE
 	/// The checklist this job belongs to
 	var/datum/engine_checklist/checklist
 
@@ -46,6 +48,10 @@
 /// Returns TRUE if the work really took. Checked right after do_work()
 /datum/engine_job/proc/work_done(mob/living/basic/bot/engine_drone/drone, atom/target)
 	return is_done(target)
+
+/// Returns TRUE if redoing this job is our own upkeep. The radio only reports other redos as putting something back
+/datum/engine_job/proc/own_redo(atom/target)
+	return upkeep
 
 /// Returns TRUE if the drone has to bring something to this machine first
 /datum/engine_job/proc/needs_fetch(mob/living/basic/bot/engine_drone/drone, atom/target)
@@ -139,6 +145,10 @@
 	var/list/scope_cache = list()
 	/// When scope_cache was last cleared
 	var/scope_time = 0
+	/// The free tile picked for a spare PACMAN
+	var/turf/spare_spot
+	/// Tiles for a new cable from the emitters' grid to spare_spot, if the PACMAN needs one
+	var/list/spare_route
 
 /datum/engine_checklist/New()
 	for(var/job_type in job_types | trouble_job_types | sabotage_job_types | extra_job_types)
@@ -147,6 +157,8 @@
 /datum/engine_checklist/Destroy()
 	QDEL_LIST_ASSOC_VAL(jobs)
 	scope_cache.Cut()
+	spare_spot = null
+	spare_route = null
 	return ..()
 
 /// Returns TRUE if this engine is on the drone's z-level, and stores the engine for later

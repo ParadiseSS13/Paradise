@@ -6,6 +6,8 @@
 #define ENGINE_DRONE_STEADY_TIME (20 SECONDS)
 /// How far from the PA control box to look for the room's machines
 #define ENGINE_DRONE_SING_REACH 30
+/// How far the singularity's EMPs reach. A spare PACMAN goes farther than this from the inside of the ring
+#define ENGINE_DRONE_SING_EMP_REACH 10
 
 /// Singularity/tesla room setup. Ends with the field up and the PA on
 /datum/engine_checklist/singularity_room
@@ -16,6 +18,8 @@
 		/datum/engine_job/room_place_generator,
 		/datum/engine_job/room_pa_parts,
 		/datum/engine_job/emitters,
+		/datum/engine_job/spare_generator,
+		/datum/engine_job/spare_generator_fuel,
 		/datum/engine_job/room_coils,
 		/datum/engine_job/room_rods,
 		/datum/engine_job/collectors/singularity_room,
@@ -142,6 +146,28 @@
 			continue
 		if(singulo.z == control_box?.z && get_area(singulo) == room)
 			. += singulo
+
+/// Returns how many tiles a turf is from the nearest tile inside the ring
+/datum/engine_checklist/singularity_room/proc/distance_from_inside_ring(turf/spot)
+	var/list/generators = ring_generators()
+	if(!length(generators))
+		return 0
+	var/list/bounds = ring_bounds(generators)
+	var/inside_x = clamp(spot.x, bounds["min_x"] + 1, bounds["max_x"] - 1)
+	var/inside_y = clamp(spot.y, bounds["min_y"] + 1, bounds["max_y"] - 1)
+	return max(abs(spot.x - inside_x), abs(spot.y - inside_y))
+
+/// Keeps a spare PACMAN out of reach of the singularity's EMPs. They blow PACMANs up
+/datum/engine_checklist/singularity_room/spare_spot_allowed(turf/spot)
+	return ..() && distance_from_inside_ring(spot) > ENGINE_DRONE_SING_EMP_REACH
+
+/// Keeps the spare PACMAN's cable out of the field ring
+/datum/engine_checklist/singularity_room/spare_route_allowed(turf/spot)
+	return ..() && !inside_ring(spot)
+
+/// The field generators need the emitters the whole time the engine runs
+/datum/engine_checklist/singularity_room/spare_power_wanted()
+	return TRUE
 
 /// Only the generator job may stand inside the ring
 /datum/engine_checklist/singularity_room/spot_allowed(turf/spot, datum/engine_job/job)
@@ -416,6 +442,7 @@
 /datum/engine_job/room_shutters/singularity_room/open
 	name = "Opening the radiation shutters"
 	work_time = 1 SECONDS
+	upkeep = TRUE
 
 /datum/engine_job/room_shutters/singularity_room/open/ready()
 	return TRUE
@@ -435,6 +462,8 @@
 	for(var/obj/machinery/door/poddoor/shutter as anything in shutters_for(target))
 		if(shutter.density)
 			INVOKE_ASYNC(shutter, TYPE_PROC_REF(/obj/machinery/door/poddoor, open))
+	var/datum/engine_job/room_shutters/closer = checklist.jobs[/datum/engine_job/room_shutters/singularity_room]
+	closer.opened_by_us |= target
 	return TRUE
 
 /datum/engine_job/room_shutters/singularity_room/open/why_not(obj/machinery/door_control/target)
@@ -479,3 +508,4 @@
 #undef ENGINE_DRONE_FG_STEADY_ENERGY
 #undef ENGINE_DRONE_STEADY_TIME
 #undef ENGINE_DRONE_SING_REACH
+#undef ENGINE_DRONE_SING_EMP_REACH

@@ -198,7 +198,7 @@
 		controller.set_blackboard_key(BB_ENGINE_JOB_PROBLEM, job.why_not(target))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	// Someone messed with a machine after we finished, tell engineering
-	if(!fetching && drone.build_finished && job.is_done(target))
+	if(!fetching && drone.build_finished && job.is_done(target) && !job.own_redo(target))
 		drone.report("[job.name]: put [target] in [get_area_name(target, TRUE)] back.")
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 

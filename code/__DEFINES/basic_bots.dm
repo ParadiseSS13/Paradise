@@ -146,6 +146,8 @@ DEFINE_BITFIELD(bot_mode_flags, list(
 #define ENGINE_DRONE_PICK_TESLA "tesla"
 /// Engine Building Drone - How many items it can carry at once
 #define ENGINE_DRONE_MAX_CARRIED 6
+/// Engine Building Drone - Most tiles of new cable it runs to get a spare PACMAN onto the emitters' grid
+#define ENGINE_DRONE_MAX_CABLE_RUN 15
 
 // Secbot and ED209 judgement criteria bitflag values
 #define JUDGE_EMAGGED (1<<0)
