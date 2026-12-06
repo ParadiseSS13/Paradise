@@ -10215,7 +10215,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/machinery/atmospherics/unary/thermomachine/freezer/on/server{
+/obj/machinery/atmospherics/unary/thermomachine/upgraded{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
