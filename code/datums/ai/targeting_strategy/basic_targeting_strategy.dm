@@ -89,7 +89,7 @@
 		var/obj/tgvehicle/sealed/vectorcraft/spacepod/pod = the_target
 		if(!pod.driver)
 			return FALSE
-		return TRUE
+		return !faction_check(our_controller, living_mob, pod.driver)
 
 	return FALSE
 

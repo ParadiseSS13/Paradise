@@ -272,7 +272,7 @@
 	var/speed = calc_speed()
 	if(isliving(M))
 		var/mob/living/C = M
-		if(!C.anchored)
+		if(!C.anchored && C.move_resist <= move_force)
 			// Scale the speed/range of the mob collision based on the craft's speed
 			var/speed_ratio = clamp(speed / max_velocity, 0, 1)
 			var/throw_range = max(1, round(max_collision_throw_range * speed_ratio))
@@ -282,6 +282,7 @@
 		to_chat(C, SPAN_WARNING("You are hit by the [src]!"))
 		to_chat(driver, SPAN_WARNING("You feel a slight bump as you run into [C]!"))
 		C.adjustBruteLoss(speed / 4)
+		SEND_SIGNAL(C, COMSIG_ATOM_WAS_ATTACKED, src, ATTACKER_DAMAGING_ATTACK)
 		return ..()
 
 	if(istype(M, /obj/tgvehicle/sealed/vectorcraft))
