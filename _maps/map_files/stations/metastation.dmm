@@ -41460,6 +41460,10 @@
 /obj/structure/sign/service/drama,
 /turf/simulated/floor/plating,
 /area/station/public/dorms)
+"hCT" = (
+/obj/machinery/alarm/directional/east,
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/execution)
 "hDp" = (
 /obj/effect/turf_decal/loading_area,
 /obj/structure/extinguisher_cabinet{
@@ -49206,6 +49210,16 @@
 /obj/item/storage/toolbox/mechanical,
 /turf/simulated/floor/plasteel,
 /area/station/security/range)
+"jWH" = (
+/obj/effect/turf_decal/tiles/department/security/side{
+	dir = 1
+	},
+/obj/structure/extinguisher_cabinet{
+	name = "north bump";
+	pixel_y = 30
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/prison)
 "jWJ" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/extra_insulated{
@@ -64083,7 +64097,6 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/virology)
 "oRU" = (
-/obj/machinery/alarm/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -68629,6 +68642,9 @@
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
+/obj/machinery/light/small{
+	dir = 8
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/execution)
 "qub" = (
@@ -72377,6 +72393,19 @@
 "rEe" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
+	},
+/obj/machinery/door_control{
+	pixel_x = 28;
+	pixel_y = -4;
+	id = "justice_blast";
+	req_access = list(2);
+	name = "Justice Vent"
+	},
+/obj/machinery/flasher_button{
+	pixel_x = 28;
+	pixel_y = 5;
+	name = "Justice Flash";
+	id = "Execution"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/execution)
@@ -80715,16 +80744,6 @@
 /obj/machinery/hydroponics/soil,
 /turf/simulated/floor/grass,
 /area/station/service/pasture)
-"unE" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
-/obj/effect/turf_decal/tiles/department/security/side{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "unF" = (
 /turf/simulated/wall,
 /area/station/maintenance/xenobio_south)
@@ -118792,7 +118811,7 @@ mnI
 saZ
 dlU
 utw
-unE
+jaM
 rYN
 iIV
 vdE
@@ -119049,7 +119068,7 @@ hYt
 lqz
 wtv
 tKg
-jaM
+jWH
 rAk
 iqG
 vdE
@@ -121361,7 +121380,7 @@ nNJ
 wCt
 aqZ
 rEe
-sac
+hCT
 pSX
 jvo
 xcX
