@@ -1,4 +1,4 @@
-import { Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -27,7 +27,7 @@ export const SiliconAlerts = (properties) => {
             <div key={alert.areaName}>
               {alert.areaName}
             </div>
-          )) : 'All Systems Nominal'}
+          )) : <Box color="good">All Systems Nominal</Box>}
         </Section>
       );
     } else {
@@ -38,7 +38,7 @@ export const SiliconAlerts = (properties) => {
               {alert.areaName}
               <Button px="10px" mx="15px" position="right" content={alert.cameraName} icon="video" onClick={() => act('camera', { cameraUID: alert.cameraUID })} />
             </div>
-          )) : 'All Systems Nominal'}
+          )) : <Box color="good">All Systems Nominal</Box>}
         </Section>
       );
     }
