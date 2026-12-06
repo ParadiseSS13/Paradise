@@ -107,6 +107,9 @@
 	if(!allowed(M))
 		to_chat(M, SPAN_WARNING("Access denied. Insufficient operation keycodes."))
 		return
+	if(M.abiotic())
+		to_chat(M, SPAN_NOTICE("You must empty your hands before entering [src]."))
+		return
 	. = ..()
 	if(.)
 		moved_inside(M)
