@@ -92,6 +92,7 @@
 		balance += cash.amount
 		to_chat(user, SPAN_NOTICE("[cash] deposited."))
 		qdel(cash)
+		return ITEM_INTERACT_COMPLETE
 
 	return NONE
 
@@ -130,7 +131,7 @@
 	var/list/data = list()
 	data["balance"] = balance
 	data["fuel"] = round(target_fuel)
-	data["maxfuel"] = round(balance)
+	data["max_fuel"] = affordable_liters()
 	data["price"] = LITER_PRICE
 
 	return data
@@ -143,13 +144,17 @@
 		if("fuel")
 			var/pressure = params["fuel"]
 			if(pressure == "max")
-				pressure = balance
+				pressure = affordable_liters()
 				. = TRUE
 			else if(text2num(pressure) != null)
 				pressure = text2num(pressure)
 				. = TRUE
 			if(.)
-				target_fuel = clamp(pressure, 0, balance)
+				target_fuel = clamp(round(pressure), 0, affordable_liters())
+
+/// How many whole liters the current balance can pay for
+/obj/machinery/fuel_pump/proc/affordable_liters()
+	return max(0, round(balance / LITER_PRICE))
 
 /obj/machinery/fuel_pump/proc/detach_nozzle()
 	nozzle = null
@@ -189,8 +194,17 @@
 			to_chat(user, SPAN_WARNING("Your [pod] is already full!"))
 			return ITEM_INTERACT_COMPLETE
 		if(do_after(user, 60, target = user))
-			tank.balance -= tank.target_fuel
-			pod.pod_fueltank.reagents.add_reagent("plasma", tank.target_fuel)
+			// Only pump what fits and is paid for
+			var/datum/reagents/fuel_reagents = pod.pod_fueltank.reagents
+			var/free_space = fuel_reagents.maximum_volume - fuel_reagents.total_volume
+			var/liters = round(min(tank.target_fuel, tank.affordable_liters(), free_space))
+			if(liters <= 0)
+				to_chat(user, SPAN_WARNING("The fuel pump can't dispense any fuel!"))
+				return ITEM_INTERACT_COMPLETE
+			tank.balance -= liters * LITER_PRICE
+			tank.target_fuel = min(tank.target_fuel, tank.affordable_liters())
+			fuel_reagents.add_reagent("plasma", liters)
+			SStgui.update_uis(tank)
 			user.visible_message(
 				SPAN_NOTICE("[user] refills [user.p_their()] [pod]."),
 				SPAN_NOTICE("You refill [pod]."),
