@@ -1,4 +1,3 @@
-use crate::byond;
 use byondapi::value::ByondValue;
 use totp_rs::{Algorithm, Secret, TOTP};
 
@@ -22,7 +21,7 @@ fn instance_totp_manager(secret: String, accname: String) -> TOTP {
 fn mfa_generate_secret() -> eyre::Result<ByondValue> {
     let mfa_secret = Secret::generate_secret().to_encoded().to_string();
 
-    Ok(byond::new_str(mfa_secret)?)
+    Ok(ByondValue::new_str(mfa_secret)?)
 }
 
 #[byondapi::bind]
@@ -36,7 +35,7 @@ fn mfa_generate_qr(secret: ByondValue, ckey: ByondValue) -> eyre::Result<ByondVa
         .unwrap();
 
     // Send it back
-    Ok(byond::new_str(format!(
+    Ok(ByondValue::new_str(format!(
         "data:image/png;base64,{png_base64}"
     ))?)
 }

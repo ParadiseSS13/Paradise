@@ -843,7 +843,7 @@ fn milla_spawn_tick_thread() -> eyre::Result<ByondValue> {
             call_global_id(tick_finished, &[])?;
         } else {
             let err = format!("MILLA tick error:\n----\n{:#?}\n----", result);
-            call_global("milla_tick_error", &[byond::new_str(err)?])?;
+            call_global("milla_tick_error", &[ByondValue::new_str(err)?])?;
         }
 
         Ok(())

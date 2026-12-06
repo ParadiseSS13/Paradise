@@ -1,4 +1,3 @@
-use crate::byond;
 use byondapi::global_call::call_global;
 use byondapi::prelude::ByondValue;
 use byondapi::threadsync::thread_sync;
@@ -7,7 +6,7 @@ use uuid::Uuid;
 
 /// Call stack trace dm method with message.
 pub(crate) fn dm_call_stack_trace(msg: String) -> eyre::Result<()> {
-    call_global("stack_trace", &[byond::new_str(msg)?])?;
+    call_global("stack_trace", &[ByondValue::new_str(msg)?])?;
 
     Ok(())
 }

@@ -11,7 +11,7 @@ crate-type = ["cdylib"]
 [dependencies]
 atomic_float = "1.0.0"
 bitflags = "2.5.0"
-byondapi = { git = "https://github.com/spacestation13/byondapi-rs", rev = "56c872b14288c02a2fa831e8388cd315a7880a2b" }
+byondapi = { git = "https://github.com/spacestation13/byondapi-rs", rev = "7a0fc95e76d8793a537d5604ab0f9b610316b0d8" }
 eyre = "0.6.12"
 rand = { version = "0.8.6", features = ["small_rng"] }
 scc = "2.1.1"

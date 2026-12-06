@@ -1,4 +1,3 @@
-use crate::byond;
 use std::collections::HashMap;
 
 use core::map_to_string;
@@ -502,7 +501,7 @@ pub(crate) fn internal_mapmanip_read_dmm_file(path: ByondValue) -> eyre::Result<
     ))?;
 
     // and return it
-    Ok(byond::new_str(dmm)?)
+    Ok(ByondValue::new_str(dmm)?)
 }
 
 /// To be used by the `tools/rustlib_tools/mapmanip.ps1` script.

@@ -1,4 +1,3 @@
-use crate::byond;
 use byondapi::value::ByondValue;
 use dbpnoise::gen_noise;
 
@@ -11,14 +10,15 @@ fn dbp_generate(
     lower_range: ByondValue,
     upper_range: ByondValue,
 ) -> eyre::Result<ByondValue> {
-    Ok(byond::new_str(gen_dbp_noise(
+    Ok(gen_dbp_noise(
         &seed.get_string()?,
         &accuracy.get_string()?,
         &stamp_size.get_string()?,
         &world_size.get_string()?,
         &lower_range.get_string()?,
         &upper_range.get_string()?,
-    )?)?)
+    )?
+    .try_into()?)
 }
 
 fn gen_dbp_noise(
