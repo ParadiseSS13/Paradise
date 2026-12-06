@@ -87,8 +87,9 @@
 	if(welded)
 		scrubber_icon = "scrubberweld"
 
-	. += GLOB.pipe_icon_manager.get_atmos_icon("device", state = scrubber_icon)
-	update_pipe_image(.)
+	var/image/scrubber_image = GLOB.pipe_icon_manager.get_atmos_icon("device", state = scrubber_icon)
+	. += scrubber_image
+	update_pipe_image(scrubber_image)
 
 /obj/machinery/atmospherics/unary/vent_scrubber/update_underlays()
 	if(..())
