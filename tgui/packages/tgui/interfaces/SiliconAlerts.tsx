@@ -1,7 +1,6 @@
 import { Button, Section } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { createLogger } from '../logging';
 
 type Alert = {
   areaName: string;
@@ -16,8 +15,6 @@ type Data = {
   isRobot: boolean;
 }
 
-const logger = createLogger('Window');
-
 export const SiliconAlerts = (properties) => {
   const { act, data } = useBackend<Data>();
   const { alerts, categories, isRobot } = data;
@@ -26,29 +23,29 @@ export const SiliconAlerts = (properties) => {
     if (isRobot) {
       return (
         <Section title={category}>
-          {alerts.map((alert) => (
+          {alerts.length ? alerts.map((alert) => (
             <div key={alert.areaName}>
               {alert.areaName}
             </div>
-          ))}
+          )) : 'All Systems Nominal'}
         </Section>
       );
     } else {
       return (
         <Section title={category}>
-          {alerts.map((alert) => (
+          {alerts.length ? alerts.map((alert) => (
             <div key={alert.areaName}>
               {alert.areaName}
-              <Button content={alert.cameraName} icon="video" onClick={() => act('camera', { cameraUID: alert.cameraUID })} />
+              <Button px="10px" mx="15px" position="right" content={alert.cameraName} icon="video" onClick={() => act('camera', { cameraUID: alert.cameraUID })} />
             </div>
-          ))}
+          )) : 'All Systems Nominal'}
         </Section>
       );
     }
   };
 
   return (
-    <Window width={500} height={220}>
+    <Window width={500} height={500}>
       <Window.Content scrollable>
         {categories.map((category) =>
           renderAlerts(alerts.filter((alert) => alert.category === category), category)
