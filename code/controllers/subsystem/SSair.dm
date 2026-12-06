@@ -190,6 +190,20 @@ SUBSYSTEM_DEF(air)
 	was_paused = TRUE
 	return ..()
 
+/datum/controller/subsystem/air/Shutdown()
+	stop_milla()
+
+/// Stops atmos and waits for the running MILLA tick to finish.
+/datum/controller/subsystem/air/proc/stop_milla()
+	// BYOND unloads rustlibs when the world stops or reboots. A MILLA thread still running then crashes the server.
+	can_fire = FALSE
+	var/give_up_at = REALTIMEOFDAY + 10 SECONDS
+	// SS_NO_FIRE means MILLA crashed, and its last tick is already over.
+	while(!milla_idle && !(flags & SS_NO_FIRE) && REALTIMEOFDAY < give_up_at)
+		stoplag()
+	// The tick thread still has to get back out of milla_tick_finished().
+	stoplag()
+
 /datum/controller/subsystem/air/fire(resumed = 0)
 	// All atmos stuff assumes MILLA is synchronous. Ensure it actually is.
 	var/now = world.timeofday + (world.tick_lag * world.tick_usage) / 100
