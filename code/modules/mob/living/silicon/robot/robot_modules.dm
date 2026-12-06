@@ -881,7 +881,7 @@
 		/obj/item/melee/energy/sword/cyborg,
 		/obj/item/gun/energy/pulse/cyborg,
 		/obj/item/crowbar/cyborg/red,
-		/obj/item/gripper, // They're supposed to be ushering in the end of the round. No such thing as OP.
+		/obj/item/gripper/universal, // They're supposed to be ushering in the end of the round. No such thing as OP.
 	)
 	special_rechargables = list(/obj/item/gun/energy/pulse/cyborg)
 
