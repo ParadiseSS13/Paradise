@@ -12,6 +12,9 @@ GENERAL_PROTECT_DATUM(/datum/user_verb)
 	var/permissions //! The permissions required to use the verb.
 	var/visibility_flag //! The flag that determines if the verb is visible.
 	VAR_PROTECTED/verb_path //! The path to the verb proc.
+	/// Whether the verb can be assigned to a client.
+	/// If TRUE, can only be invoked via SSuser_verbs.invoke_verb.
+	VAR_PROTECTED/unassignable = FALSE
 
 /datum/user_verb/Destroy(force)
 	if(!force)
@@ -20,6 +23,8 @@ GENERAL_PROTECT_DATUM(/datum/user_verb)
 
 /// Assigns the verb to the user.
 /datum/user_verb/proc/assign_to_client(client/user)
+	if(unassignable)
+		return
 	add_verb(user, verb_path)
 
 /// Unassigns the verb from the user.

@@ -19,21 +19,25 @@
  * This sets up all of the above and also acts as syntatic sugar as a verb delcaration for the verb itself.
  * Note that the verb args have an injected `client/user` argument that is the user that called the verb.
  * Do not use usr in your verb; technically you can but I'll kill you.
+ *
+ * `show_in_context_menu` and `verb_unassignable` must be literal TRUE/FALSE: they are used directly in `set` statements,
+ * which only accept constants.
  */
-#define _USER_VERB(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, show_in_context_menu, verb_args...) \
+#define _USER_VERB(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, show_in_context_menu, verb_unassignable, verb_args...) \
 /datum/user_verb/##verb_path_name \
 { \
 	name = ##verb_name; \
 	description = ##verb_desc; \
 	category = ##verb_category; \
 	permissions = ##verb_permissions; \
+	unassignable = ##verb_unassignable; \
 	verb_path = /client/proc/__avd_##verb_path_name; \
 }; \
 /client/proc/__avd_##verb_path_name(##verb_args) \
 { \
 	set name = ##verb_name; \
 	set desc = ##verb_desc; \
-	set hidden = FALSE; /* this is explicitly needed as the proc begins with an underscore */ \
+	set hidden = ##verb_unassignable; /* must be explicit for assignable verbs, as the proc begins with an underscore */ \
 	set popup_menu = ##show_in_context_menu; \
 	set category = ##verb_category; \
 	var/list/_verb_args = list(usr, /datum/user_verb/##verb_path_name); \
@@ -43,13 +47,17 @@
 /datum/user_verb/##verb_path_name/__avd_do_verb(client/client, ##verb_args)
 
 #define USER_VERB(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, verb_args...) \
-_USER_VERB(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, FALSE, ##verb_args)
+_USER_VERB(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, FALSE, FALSE, ##verb_args)
 
 #define USER_CONTEXT_MENU(verb_path_name, verb_permissions, verb_name, verb_args...) \
-_USER_VERB(verb_path_name, verb_permissions, verb_name, VERB_NO_DESCRIPTION, VERB_CATEGORY_HIDDEN, TRUE, ##verb_args)
+_USER_VERB(verb_path_name, verb_permissions, verb_name, VERB_NO_DESCRIPTION, VERB_CATEGORY_HIDDEN, TRUE, FALSE, ##verb_args)
 
 #define USER_VERB_AND_CONTEXT_MENU(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, verb_args...) \
-_USER_VERB(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, TRUE, ##verb_args)
+_USER_VERB(verb_path_name, verb_permissions, verb_name, verb_desc, verb_category, TRUE, FALSE, ##verb_args)
+
+/// A verb used in admin topic UIs. Doesn't get assigned to a statpanel, and can't be invoked in the command bar.
+#define USER_TOPIC_VERB(verb_path_name, verb_permissions, verb_name, verb_args...) \
+_USER_VERB(verb_path_name, verb_permissions, verb_name, VERB_NO_DESCRIPTION, VERB_CATEGORY_HIDDEN, FALSE, TRUE, ##verb_args)
 
 /// Used to define a special check to determine if the admin verb should exist at all. Useful for verbs such as play sound which require configuration.
 #define USER_VERB_CUSTOM_EXIST_CHECK(verb_path_name) \
