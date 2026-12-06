@@ -100,8 +100,6 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	var/tracking_alert_interval = 30 SECONDS
 	/// Is the interval active
 	var/tracker_alert_cooldown = FALSE
-	///
-	var/datum/ui_module/silicon_alerts/station_alerts
 
 	//MALFUNCTION
 	var/datum/module_picker/malf_picker

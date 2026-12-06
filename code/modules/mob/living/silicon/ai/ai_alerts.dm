@@ -2,72 +2,40 @@
 	name = "Current station alerts"
 
 /datum/ui_module/silicon_alerts/ui_state(mob/user)
-	/*
-	var/z = 2
-	var/list/dat = list("<!DOCTYPE html><meta charset='utf-8'><head><title>Current Station Alerts</title><meta http-equiv='Refresh' content='10'></head><body>\n")
-	dat += "<a href='byond://?src=[UID()];mach_close=aialerts'>Close</a><br><br>"
-	var/list/list/temp_alarm_list = GLOB.alarm_manager.alarms.Copy()
-	for(var/cat in temp_alarm_list)
-		if(!(cat in user.alarms_listened_for))
-			continue
-		var/list/list/L = temp_alarm_list[cat].Copy()
-		for(var/alarm in L)
-			var/list/list/alm = L[alarm].Copy()
-			var/area_name = alm[1]
-			var/C = alm[2]
-			var/list/list/sources = alm[3].Copy()
-			for(var/thing in sources)
-				var/atom/A = locateUID(thing)
-				if(A && A.z != z)
-					L -= alarm
-					continue
-				dat += "<nobr>"
-				if(C && islist(C))
-					var/dat2 = ""
-					for(var/cam in C)
-						var/obj/machinery/camera/I = locateUID(cam)
-						if(!QDELETED(I))
-							dat2 += "[(dat2 == "") ? "" : " | "]<a href=byond://?src=[UID()];switchcamera=[cam]>[I.c_tag]</A>"
-					dat += "-- [area_name] ([(dat2 != "") ? dat2 : "No Camera"])"
-				else
-					dat += "-- [area_name] (No Camera)"
-				if(length(sources) > 1)
-					dat += "- [length(sources)] sources"
-				dat += "</nobr><br>\n"
-		if(!length(L))
-			dat += "-- All Systems Nominal<br>\n"
-		dat += "<br>\n"
-		*/
+	return GLOB.default_state
 
 /datum/ui_module/silicon_alerts/ui_data(mob/user)
 	var/list/data = list()
 	if(!istype(user, /mob/living/silicon))
 		return
 	var/mob/living/silicon/U = user
+	var/list/categories = list()
 	var/list/list/temp_alarm_list = GLOB.alarm_manager.alarms.Copy()
 	for(var/cat in temp_alarm_list)
 		if(!(cat in U.alarms_listened_for))
 			continue
+		categories += cat
 		var/list/list/L = temp_alarm_list[cat]
 		for(var/alarm in L)
 			var/list/list/alm = L[alarm]
 			var/area_name = alm[1]
 			var/C = alm[2]
-			var/camera
 			for(var/cam in C)
 				var/obj/machinery/camera/I = locateUID(cam)
 				if(QDELETED(I))
 					continue
 				if(!I.status)
 					continue
-				camera = cam
+				var/list/alarm_data = list(
+					"areaName" = area_name,
+					"cameraName" = I.c_tag,
+					"cameraUID" = cam,
+					"category" = cat
+				)
+				data["alerts"] += list(alarm_data)
 				break // We found the one camera we need so we don't need to loop over the other ones.
-			var/list/alarm_data = list(
-				"areaName" = area_name,
-				"cameraUid" = camera,
-				"category" = cat
-			)
-			data["alerts"] += list(alarm_data)
+
+	data["categories"] = categories
 	data["isRobot"] = istype(user, /mob/living/silicon/robot)
 	return data
 
@@ -78,3 +46,19 @@
 		ui.open()
 
 /datum/ui_module/silicon_alerts/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return
+	if(!issilicon(ui.user))
+		return
+	var/mob/living/silicon/ai/AI = null
+	if(is_ai(ui.user))
+		AI = ui.user
+
+	switch(action)
+		if("camera")
+			var/obj/machinery/camera/camera = locateUID(params["cameraUID"])
+			if(!istype(camera, /obj/machinery/camera))
+				to_chat(AI, SPAN_ALERT("uh oh something went wrong please Ahelp or file a bug report, camera action."))
+				return
+			AI.switchCamera(camera)
+

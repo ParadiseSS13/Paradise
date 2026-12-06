@@ -3,6 +3,7 @@
 	crew_monitor 	= new(src)
 	law_manager		= new(src)
 	power_monitor	= new(src)
+	silicon_alerts	= new(src)
 
 /mob/living/silicon/robot/init_subsystems()
 	. = ..()
@@ -44,6 +45,12 @@
 
 	power_monitor.ui_interact(usr)
 
+/************************
+*	View Station Alerts	*
+************************/
+/mob/living/silicon/proc/silicon_alerts(mob/living/silicon/user)
+	silicon_alerts.ui_interact(user)
+
 /mob/living/silicon/robot/proc/self_diagnosis()
 	set category = "Robot Commands"
 	set name = "Self Diagnosis"
@@ -63,3 +70,4 @@
 	set category = "Robot Commands"
 
 	mail_setter.ui_interact(src)
+
