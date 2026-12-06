@@ -795,6 +795,17 @@
 	for(var/i in 1 to 5)
 		new /obj/item/flashlight/flare(src)
 
+/obj/item/storage/box/large/rod_chamber_boards
+	name = "rod housing board pack"
+	desc = "A large box with NGCR rod housing circuits inside."
+
+/obj/item/storage/box/large/rod_chamber_boards/populate_contents()
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/stack/sheet/metal/twenty(src)
+	new /obj/item/stack/cable_coil(src)
 
 //////////////////
 /* Monkey Boxes */
