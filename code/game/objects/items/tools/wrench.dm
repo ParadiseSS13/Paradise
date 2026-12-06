@@ -6,8 +6,8 @@
 	belt_icon = "wrench"
 	flags = CONDUCT
 	slot_flags = ITEM_SLOT_BELT
-	force = 5
-	throwforce = 7
+	force = 10
+	throwforce = 10
 	usesound = 'sound/items/ratchet.ogg'
 	w_class = WEIGHT_CLASS_SMALL
 	materials = list(MAT_METAL = 600)
