@@ -321,7 +321,6 @@
 	)
 	cost = 150
 	containername = "rod housing pack crate"
-	access = ACCESS_CE
 
 /* Commented out as the TEG is fully problematic. If the syndie base is changed to be dependant on another powersource, we can look at a rework.
 /datum/supply_packs/engineering/engine/teg
