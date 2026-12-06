@@ -2915,16 +2915,6 @@
 /obj/structure/lattice/catwalk,
 /turf/space,
 /area/station/engineering/solar/fore_starboard)
-"ans" = (
-/obj/machinery/door_control{
-	id = "pod_hangar_inner";
-	name = "Hangar Inner Door Control";
-	pixel_y = -24;
-	req_access = list(82);
-	pixel_x = 6
-	},
-/turf/space,
-/area/space)
 "anu" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/stripes/red/line{
@@ -108938,7 +108928,7 @@ bnw
 jdz
 cjc
 aaa
-ans
+aaa
 aaa
 aaa
 aaa
