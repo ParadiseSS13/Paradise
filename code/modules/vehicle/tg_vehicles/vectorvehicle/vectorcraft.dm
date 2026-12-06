@@ -147,6 +147,10 @@
 	if(x_move || y_move)
 		new_turf = get_offset_target_turf(src, x_move, y_move)
 		for(var/atom/A in new_turf.contents)
+			if(isliving(A))
+				var/mob/living/L = A
+				if(L.incorporeal_move)
+					continue
 			Bump(A)
 			if(A.density)
 				ricochet()
