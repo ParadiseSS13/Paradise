@@ -261,7 +261,8 @@ USER_VERB(game_panel, R_ADMIN, "Game Panel", "Opens the game panel.", VERB_CATEG
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Game Panel") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 USER_VERB(secrets_panel, R_ADMIN, "Secrets", "Opens the secrets panel.", VERB_CATEGORY_ADMIN)
-	client.holder.Secrets()
+	var/datum/ui_module/admin/secrets_panel/panel = get_admin_ui_module(/datum/ui_module/admin/secrets_panel)
+	panel.ui_interact(client.mob)
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Secrets") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/getStealthKey()
