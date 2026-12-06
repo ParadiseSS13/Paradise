@@ -195,78 +195,93 @@ GLOBAL_VAR_INIT(admin_ooc_colour, "#b82e00")
 				to_chat(target, SPAN_OOC("[SPAN_LOOC("LOOC[SPAN_PREFIX("[prefix]: ")]<em>[display_name][admin_stuff]:</em> [SPAN_MESSAGE("[msg]")]")]"), MESSAGE_TYPE_OOC)
 
 
-// Ported from /tg/, full credit to SpaceManiac and Timberpoes.
 /client/verb/fit_viewport()
 	set name = "Fit Viewport"
-	set desc = "Fit the size of the map window to match the viewport."
+	set desc = "Fit the map and leave room for chat."
 	set category = "Special Verbs"
 
-	// Fetch aspect ratio
-	var/list/view_size = getviewsize(view)
-	var/aspect_ratio = view_size[1] / view_size[2]
+	fit_map_pane()
 
-	// Calculate desired pixel width using window size and aspect ratio
-	var/list/sizes = params2list(winget(src, "mainwindow.mainvsplit;paramapwindow", "size"))
-
-	// Client closed the window? Some other error? This is unexpected behaviour, let's CRASH with some info.
-	if(!sizes["paramapwindow.size"])
-		CRASH("sizes does not contain paramapwindow.size key. This means a winget() failed to return what we wanted. --- sizes var: [sizes] --- list contents:[list2params(sizes)] --- sizes length: [length(sizes)]")
-
-	var/list/map_size = splittext(sizes["paramapwindow.size"], "x")
-
-	// Gets the type of zoom we're currently using
-	// If it's 0 we do our pixel calculations based off the size of the mapwindow
-	// If it's not, we already know how big we want our window to be, since zoom is the exact pixel ratio of the map
-	var/icon_size = params2list(winget(src, "mainwindow.mainvsplit;paramapwindow;map", "icon-size")) || 0
-	var/zoom_value = text2num(icon_size["map.icon-size"]) / 32
-
-	var/desired_width = 0
-	if(zoom_value)
-		desired_width = round(view_size[1] * zoom_value * world.icon_size)
-	else
-
-		// Looks like we didn't expect paramapwindow.size to be "ixj" where i and j are numbers.
-		// If we don't get our expected 2 outputs, let's give some useful error info.
-		if(length(map_size) != 2)
-			CRASH("map_size of incorrect length --- map_size var: [map_size] --- map_size length: [length(map_size)]")
-
-		var/height = text2num(map_size[2])
-		desired_width = round(height * aspect_ratio)
-
-	if(text2num(map_size[1]) == desired_width)
-		// Nothing to do.
+/client/proc/fit_map_pane(automatic = FALSE)
+	var/list/map = params2list(winget(src, "paramapwindow.map", "size;view-size;zoom;icon-size"))
+	var/list/pane = splittext(map["size"], "x")
+	var/list/drawn = splittext(map["view-size"], "x")
+	if(length(pane) != 2 || length(drawn) != 2)
+		return
+	var/width = text2num(pane[1])
+	var/height = text2num(pane[2])
+	var/drawn_width = text2num(drawn[1])
+	var/drawn_height = text2num(drawn[2])
+	if(!width || !height || !drawn_width || !drawn_height)
 		return
 
-	var/list/split_size = splittext(sizes["mainwindow.mainvsplit.size"], "x")
+	var/list/split = params2list(winget(src, "mainwindow.mainvsplit", "size;splitter"))
+	var/list/split_size = splittext(split["size"], "x")
+	if(length(split_size) != 2)
+		return
 	var/split_width = text2num(split_size[1])
+	var/divider = text2num(split["splitter"])
+	if(!split_width || isnull(divider) || (automatic && isnull(manual_map_split)))
+		return
+	var/desired = drawn_width
+	if(!text2num(map["zoom"]) && !text2num(map["icon-size"]))
+		desired = round(height * drawn_width / drawn_height)
+	desired = min(desired, split_width - min(240, round(split_width / 4)))
+	if(abs(desired - width) > 1)
+		var/position = clamp(divider + 100 * (desired - width) / split_width, 0, 100)
+		winset(src, "mainwindow.mainvsplit", "splitter=[position]")
 
-	// Avoid auto-resizing the statpanel and chat into nothing.
-	desired_width = min(desired_width, split_width - 300)
+/client/proc/load_viewport_layout()
+	// Wait for their skin to finish loading first, winget just gets blank text before then
+	for(var/i in 1 to 60)
+		if(winexists(src, "mainwindow.manual_map_split"))
+			break
+		sleep(1 SECONDS)
+	var/saved = winget(src, "mainwindow.manual_map_split", "text")
+	manual_map_split = length(saved) ? text2num(saved) : null
+	winset(src, "menu.auto_fit", "is-checked=[!isnull(manual_map_split)]")
+	// If they quit while ghost zoomed, put their old icon size back
+	var/zoom_icon_size = winget(src, "mainwindow.zoom_icon_size", "text")
+	if(length(zoom_icon_size))
+		winset(src, "mainwindow.zoom_icon_size", "text=")
+		set_map_icon_size(text2num(zoom_icon_size))
+	var/icon_size = winget(src, "paramapwindow.map", "icon-size")
+	if(length(icon_size))
+		ViewPreferedIconSize = text2num(icon_size)
+	queue_viewport_fit()
 
-	// Calculate and apply a best estimate
-	// +4 pixels are for the width of the splitter's handle
-	var/pct = 100 * (desired_width + 4) / split_width
-	winset(src, "mainwindow.mainvsplit", "splitter=[pct]")
+/client/verb/toggle_auto_fit()
+	set name = "Toggle Auto Fit"
+	set hidden = TRUE
 
-	// Apply an ever-lowering offset until we finish or fail
-	var/delta
-	for(var/safety in 1 to 10)
-		var/after_size = winget(src, "paramapwindow", "size")
-		map_size = splittext(after_size, "x")
-		var/produced_width = text2num(map_size[1])
-
-		if(produced_width == desired_width)
-			// Success!
+	if(isnull(manual_map_split))
+		var/position = text2num(winget(src, "mainwindow.mainvsplit", "splitter"))
+		if(isnull(position))
 			return
-		else if(isnull(delta))
-			// Calculate a probably delta based on the difference
-			delta = 100 * (desired_width - produced_width) / split_width
-		else if((delta > 0 && produced_width > desired_width) || (delta < 0 && produced_width < desired_width))
-			// If we overshot, halve the delta and reverse direction
-			delta = -delta / 2
+		manual_map_split = position
+		queue_viewport_fit()
+	else
+		winset(src, "mainwindow.mainvsplit", "splitter=[manual_map_split]")
+		manual_map_split = null
+	winset(src, "mainwindow.manual_map_split", "text=[manual_map_split]")
+	winset(src, "menu.auto_fit", "is-checked=[!isnull(manual_map_split)]")
 
-	pct += delta
-	winset(src, "mainwindow.mainvsplit", "splitter=[pct]")
+/client/verb/viewport_resized()
+	set hidden = TRUE
+
+	queue_viewport_fit()
+
+/client/proc/queue_viewport_fit(forced = FALSE)
+	if(forced || !isnull(manual_map_split))
+		addtimer(CALLBACK(src, PROC_REF(fit_map_pane), !forced), 0.5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+
+/client/verb/set_map_icon_size(size as num)
+	set hidden = TRUE
+
+	if(size in list(0, 32, 48, 64, 80, 96, 112, 128))
+		ViewPreferedIconSize = size
+		winset(src, "paramapwindow.map", "icon-size=[size]")
+		queue_viewport_fit()
 
 
 /mob/proc/get_looc_source()
