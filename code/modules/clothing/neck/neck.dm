@@ -2,6 +2,12 @@
 	name = "tie"
 	desc = "A neosilk clip-on tie."
 	var/under_suit = FALSE
+	sprite_sheets = list(
+		"Grey" = 'icons/mob/clothing/species/grey/neck.dmi',
+		"Kidan" = 'icons/mob/clothing/species/kidan/neck.dmi',
+		"Skkulakin" = 'icons/mob/clothing/species/skkulakin/neck.dmi',
+		"Vox" = 'icons/mob/clothing/species/vox/neck.dmi'
+	)
 
 /obj/item/clothing/neck/tie/blue
 	name = "blue tie"
