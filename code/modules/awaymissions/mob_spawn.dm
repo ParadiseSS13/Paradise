@@ -146,10 +146,16 @@
 		return TRUE
 	return FALSE
 
+/obj/effect/mob_spawn/proc/make_mob()
+	return new mob_type(get_turf(src))
+
 /obj/effect/mob_spawn/proc/create(ckey, flavour = TRUE, name, mob/user = usr)
 	if(ckey) // we don't care about corpse spawners etc
 		log_game("[ckey] became [mob_name]")
-	var/mob/living/M = new mob_type(get_turf(src)) //living mobs only
+	// Setting up the human redraws the body over a dozen times. We draw it once at the end.
+	GLOB.hold_new_human_icons = TRUE
+	var/mob/living/M = make_mob() //living mobs only
+	GLOB.hold_new_human_icons = FALSE
 	if(mob_name)
 		M.rename_character(M.real_name, mob_name)
 	if(faction)
@@ -164,6 +170,9 @@
 	M.adjustFireLoss(burn_damage)
 	M.color = mob_color
 	equip(M)
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		H.release_icon_updates()
 
 	if(ckey)
 		M.ckey = ckey
@@ -293,7 +302,10 @@
 		H.get_dna_scrambled()
 
 	H.update_dna() // saves everything we've set above
-	H.regenerate_icons()
+	if(H.icon_updates_held)
+		H.release_icon_updates() // Draws the body now. Some outfits take an ID photo of it.
+	else
+		H.regenerate_icons()
 
 	if(outfit)
 		var/static/list/slots = list("uniform", "r_hand", "l_hand", "suit", "shoes", "gloves", "ears", "glasses", "mask", "head", "belt", "r_pocket", "l_pocket", "back", "id", "neck", "backpack_contents", "suit_store")
