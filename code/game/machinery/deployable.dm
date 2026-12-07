@@ -14,8 +14,6 @@
 
 /obj/structure/barricade
 	debris_icon_state = DEBRIS_WOOD
-	debris_velocity = -20
-	debris_amount = 10
 	name = "chest high wall"
 	desc = "Looks like this would make good cover."
 	anchored = TRUE

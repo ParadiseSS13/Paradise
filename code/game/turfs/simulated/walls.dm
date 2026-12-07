@@ -2,9 +2,6 @@
 
 /turf/simulated/wall
 	debris_icon_state = DEBRIS_SPARKS
-	debris_velocity = -20
-	debris_amount = 10
-	debris_scale = 1
 	name = "wall"
 	desc = "A huge chunk of metal used to separate rooms."
 	icon = 'icons/turf/walls/32x40wall.dmi'

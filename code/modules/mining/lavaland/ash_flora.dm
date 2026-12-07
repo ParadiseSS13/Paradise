@@ -171,8 +171,6 @@
 
 /obj/structure/flora/ash/rock
 	debris_icon_state = DEBRIS_ROCK
-	debris_velocity = -20
-	debris_amount = 10
 	name = "large rock"
 	desc = "A volcanic rock. Pioneers used to ride these babies for miles."
 	icon_state = "basalt1"

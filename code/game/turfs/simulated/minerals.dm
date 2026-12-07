@@ -3,9 +3,6 @@
 /// wall piece
 /turf/simulated/mineral
 	debris_icon_state = DEBRIS_ROCK
-	debris_velocity = -20
-	debris_amount = 10
-	debris_scale = 1
 	name = "rock"
 	icon = 'icons/turf/walls/32x40smoothrocks.dmi'
 	icon_state = "smoothrocks-0"

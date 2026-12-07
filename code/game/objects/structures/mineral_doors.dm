@@ -1,8 +1,6 @@
 //NOT using the existing /obj/machinery/door type, since that has some complications on its own, mainly based on its machineryness
 /obj/structure/mineral_door
 	debris_icon_state = DEBRIS_SPARKS
-	debris_velocity = -20
-	debris_amount = 10
 	name = "metal door"
 	desc = "An old-fashioned door built from two slabs of steel. Somehow completely airtight, and doesn't require any electricity to work."
 	density = TRUE

@@ -1,7 +1,5 @@
 /obj/structure/girder
 	debris_icon_state = DEBRIS_SPARKS
-	debris_velocity = -20
-	debris_amount = 10
 	name = "girder"
 	desc = "The basis of any wall, and therefore any space station or ship."
 	icon_state = "girder"
