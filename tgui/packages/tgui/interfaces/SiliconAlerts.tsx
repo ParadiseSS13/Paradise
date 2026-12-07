@@ -27,20 +27,20 @@ export const SiliconAlerts = (properties) => {
             <div key={alert.areaName}>
               {alert.areaName}
             </div>
-          )) : <span color="good">All Systems Nominal</span>}
+          )) : <Box color="good">All Systems Nominal</Box>}
         </Section>
       );
     } else {
       return (
         <Section title={category}>
           {alerts.length ? alerts.map((alert) => (
-            <div key={alert.areaName}>
+            <Box key={alert.areaName}>
               {alert.areaName}
-                {alert.cameraName ?
-                <Button px="10px" mx="15px" content={alert.cameraName} icon="video" onClick={() => act('camera', { cameraUID: alert.cameraUID })} />
-                : <span color="bad">No Camera</span>}
-            </div>
-          )) : <span color="good">All Systems Nominal</span>}
+              {alert.cameraName ?
+              <Button px="10px" mx="15px" content={alert.cameraName} icon="video" onClick={() => act('camera', { cameraUID: alert.cameraUID })} />
+              : <Box as='span' ml="15px" color="red">No Camera</Box>}
+            </Box>
+          )) : <Box color="good">All Systems Nominal</Box>}
         </Section>
       );
     }

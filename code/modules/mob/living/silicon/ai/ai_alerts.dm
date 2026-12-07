@@ -28,21 +28,21 @@
 					"category" = cat
 				)
 				data["alerts"] += list(alarm_data)
-				return
-			for(var/cam in C)
-				var/obj/machinery/camera/I = locateUID(cam)
-				if(QDELETED(I))
-					continue
-				if(!I.status)
-					continue
-				var/list/alarm_data = list(
-					"areaName" = area_name,
-					"cameraName" = I.c_tag,
-					"cameraUID" = cam,
-					"category" = cat
-				)
-				data["alerts"] += list(alarm_data)
-				break // We found the one camera we need so we don't need to loop over the other ones.
+			else
+				for(var/cam in C)
+					var/obj/machinery/camera/I = locateUID(cam)
+					if(QDELETED(I))
+						continue
+					if(!I.status)
+						continue
+					var/list/alarm_data = list(
+						"areaName" = area_name,
+						"cameraName" = I.c_tag,
+						"cameraUID" = cam,
+						"category" = cat
+					)
+					data["alerts"] += list(alarm_data)
+					break // We found the one camera we need so we don't need to loop over the other ones.
 
 	data["categories"] = categories
 	data["isRobot"] = istype(user, /mob/living/silicon/robot)
