@@ -6,6 +6,15 @@
 	var/flags_2 = NONE
 	/// how the atom should handle ricochet behavior
 	var/flags_ricochet = NONE
+	/// Icon state of the debris a bullet knocks off us. Null means no debris or smoke.
+	var/debris_icon_state
+	/// Velocity of debris particles
+	var/debris_velocity = -15
+	/// Amount of debris particles
+	var/debris_amount = 8
+	/// Scale of particle debris
+	var/debris_scale = 0.7
+
 	var/list/fingerprints
 	var/list/fingerprintshidden
 	var/fingerprintslast = null

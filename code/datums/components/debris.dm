@@ -3,16 +3,6 @@
  * Originally from https://github.com/tgstation/TerraGov-Marine-Corps/pull/12752
  */
 
-/atom
-	/// Icon state of the debris a bullet knocks off us. Null means no debris or smoke.
-	var/debris_icon_state
-	/// Velocity of debris particles
-	var/debris_velocity = -15
-	/// Amount of debris particles
-	var/debris_amount = 8
-	/// Scale of particle debris
-	var/debris_scale = 0.7
-
 /// Puffs smoke where a projectile hit us, plus debris if it was a brute hit
 /atom/proc/kick_up_debris(obj/projectile/P)
 	var/angle = !isnull(P.Angle) ? P.Angle : round(get_angle(P.starting, src), 1)
