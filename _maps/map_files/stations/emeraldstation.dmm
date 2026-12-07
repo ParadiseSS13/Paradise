@@ -6774,6 +6774,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
+"btV" = (
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/white,
+/area/station/medical/medbay2)
 "btW" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -8259,6 +8265,14 @@
 /obj/item/analyzer,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
+"bHg" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/railing/cap{
+	dir = 9
+	},
+/turf/simulated/floor/plasteel,
+/area/station/hallway/primary/central/south)
 "bHh" = (
 /obj/structure/closet/emcloset,
 /obj/effect/decal/cleanable/dirt,
@@ -11108,6 +11122,13 @@
 /obj/structure/sign/poster/contraband/random/directional/west,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
+"ciH" = (
+/obj/structure/flora/ash/rock/style_random,
+/obj/structure/railing/cap{
+	dir = 6
+	},
+/turf/simulated/floor/plating/asteroid/basalt/plasma,
+/area/station/engineering/atmos/asteroid_core)
 "ciJ" = (
 /obj/structure/table,
 /obj/item/poster/random_contraband,
@@ -14515,15 +14536,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/public/storage/emergency)
-"cUc" = (
-/obj/structure/railing/cap{
-	dir = 4
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/wood,
-/area/station/hallway/secondary/exit)
 "cUg" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -19494,6 +19506,12 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/science/testrange)
+"dUp" = (
+/obj/structure/railing/cap{
+	dir = 9
+	},
+/turf/simulated/floor/lava/plasma/fuming,
+/area/station/engineering/atmos/asteroid_core)
 "dUt" = (
 /obj/structure/closet/coffin,
 /obj/machinery/door/window/classic/normal{
@@ -20895,6 +20913,9 @@
 "ekz" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
+	},
+/obj/structure/railing/cap{
+	dir = 9
 	},
 /turf/simulated/floor/plasteel,
 /area/station/public/park)
@@ -24641,6 +24662,12 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
+"eWE" = (
+/obj/structure/railing/cap{
+	dir = 9
+	},
+/turf/simulated/floor/plasteel,
+/area/station/hallway/secondary/exit)
 "eWH" = (
 /obj/structure/chair/sofa{
 	dir = 1
@@ -28948,9 +28975,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
 "fLC" = (
-/obj/structure/railing/cap{
-	dir = 9
-	},
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/simulated/floor/grass,
@@ -32128,6 +32152,12 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room/secondary)
+"gsN" = (
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/turf/simulated/floor/plating/asteroid/basalt/plasma,
+/area/station/engineering/atmos/asteroid_core)
 "gsP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/trash,
@@ -49298,9 +49328,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
 "jQG" = (
-/obj/machinery/power/reactor_power{
-	dir = 1
-	},
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
@@ -53836,6 +53863,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
+"kMG" = (
+/obj/structure/railing/cap{
+	dir = 9
+	},
+/turf/simulated/floor/plasteel/white,
+/area/station/medical/medbay2)
 "kMJ" = (
 /obj/machinery/light{
 	dir = 1
@@ -58146,9 +58179,6 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/gravitygenerator)
 "lHn" = (
-/obj/structure/railing/cap{
-	dir = 9
-	},
 /turf/simulated/floor/wood,
 /area/station/hallway/secondary/exit)
 "lHr" = (
@@ -63093,12 +63123,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/security/aft_port)
-"mLz" = (
-/obj/structure/railing/cap{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/medical/surgery/observation)
 "mLA" = (
 /obj/machinery/door_control{
 	id = "shopdoor1";
@@ -65118,13 +65142,6 @@
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/simulated/floor/wood,
 /area/station/legal/courtroom/gallery)
-"nfo" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/structure/railing/cap{
-	dir = 6
-	},
-/turf/simulated/floor/lava/plasma/fuming,
-/area/station/engineering/atmos/asteroid_core)
 "nfM" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/turf_decal/tiles/department/virology/side{
@@ -66822,7 +66839,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prisonershuttle)
 "nws" = (
-/obj/machinery/dye_generator,
+/obj/machinery/economy/vending/dye_generator,
 /obj/machinery/newscaster/directional/east,
 /obj/effect/turf_decal/tiles/department/medical/checker,
 /turf/simulated/floor/plasteel/white,
@@ -74800,9 +74817,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/structure/railing/cap{
-	dir = 9
-	},
 /turf/simulated/floor/carpet/orange,
 /area/station/service/kitchen)
 "oVH" = (
@@ -76319,15 +76333,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
-"pjB" = (
-/obj/structure/railing/cap{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/plating/asteroid/basalt/plasma,
-/area/station/engineering/atmos/asteroid_core)
 "pjF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -77108,6 +77113,9 @@
 "prh" = (
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/structure/railing/cap{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/exit)
@@ -82192,12 +82200,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/maintenance/incinerator)
-"quC" = (
-/obj/structure/railing/cap{
-	dir = 9
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/medical/surgery/observation)
 "quF" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -86816,11 +86818,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
 "roN" = (
-/obj/machinery/computer/fission_monitor{
-	dir = 4
-	},
 /obj/effect/turf_decal/trimline/misc/toxins/filled/line{
 	dir = 8
+	},
+/obj/machinery/computer/reactor_monitor{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/engine)
@@ -89915,6 +89917,12 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/aft)
+"rTQ" = (
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel,
+/area/station/hallway/primary/central/south)
 "rUc" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -93946,9 +93954,6 @@
 /area/station/medical/break_room)
 "sKb" = (
 /obj/structure/flora/ausbushes/ywflowers,
-/obj/structure/railing/cap{
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/grass,
 /area/station/public/park)
@@ -113417,13 +113422,6 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/medical/cloning)
-"wEP" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/structure/railing/cap{
-	dir = 4
-	},
-/turf/simulated/floor/lava/plasma/fuming,
-/area/station/engineering/atmos/asteroid_core)
 "wET" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -113653,12 +113651,6 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/nw)
-"wHo" = (
-/obj/structure/railing/cap{
-	dir = 4
-	},
-/turf/simulated/floor/carpet/orange,
-/area/station/service/kitchen)
 "wHE" = (
 /obj/machinery/newscaster/directional/south,
 /obj/structure/disposalpipe/segment{
@@ -120460,6 +120452,9 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/machinery/hologram/holopad,
+/obj/structure/railing/cap{
+	dir = 4
+	},
 /turf/simulated/floor/plasteel,
 /area/station/public/park)
 "yds" = (
@@ -120956,15 +120951,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
-"yhU" = (
-/obj/structure/railing/cap{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/plating/asteroid/basalt/plasma,
-/area/station/engineering/atmos/asteroid_core)
 "yib" = (
 /obj/structure/window/reinforced,
 /obj/structure/table,
@@ -126292,10 +126278,10 @@ wPA
 wPA
 vPx
 vPx
-vPx
-wEP
-nfo
-sdA
+gsN
+pgC
+pgC
+ciH
 vPx
 rYG
 rYG
@@ -129897,8 +129883,8 @@ vPx
 rYG
 rYG
 pUV
-xPf
 vPx
+xPf
 rYG
 vPx
 vPx
@@ -130152,8 +130138,8 @@ sdA
 vPx
 rYG
 rYG
-rYG
-epc
+dUp
+vPx
 vPx
 vPx
 vPx
@@ -131683,10 +131669,10 @@ sdA
 vPx
 vPx
 vPx
-vPx
-pjB
-yhU
-vPx
+epc
+sRv
+sRv
+xPf
 sdA
 vPx
 vPx
@@ -152596,7 +152582,7 @@ osJ
 vAZ
 tbi
 dJp
-ffC
+bHg
 oVC
 jzD
 kBU
@@ -152853,8 +152839,8 @@ lMT
 vAZ
 evu
 iSc
-rxd
-wHo
+rTQ
+fyO
 kCk
 rYV
 eZF
@@ -167232,8 +167218,8 @@ juI
 eGE
 jJu
 ivo
-uBc
-quC
+kMG
+uEG
 rnE
 bhq
 mlm
@@ -167746,8 +167732,8 @@ tZw
 ibK
 vph
 ivo
-uBc
-mLz
+btV
+uEG
 dKr
 lQs
 tAu
@@ -172353,7 +172339,7 @@ qiw
 mKN
 rul
 mKN
-jgL
+eWE
 lHn
 biq
 gZV
@@ -172611,7 +172597,7 @@ eFA
 dmX
 uMW
 prh
-cUc
+hys
 hys
 hys
 vjF
