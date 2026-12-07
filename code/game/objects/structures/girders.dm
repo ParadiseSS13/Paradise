@@ -1,4 +1,7 @@
 /obj/structure/girder
+	debris_icon_state = DEBRIS_SPARKS
+	debris_velocity = -20
+	debris_amount = 10
 	name = "girder"
 	desc = "The basis of any wall, and therefore any space station or ship."
 	icon_state = "girder"
@@ -14,10 +17,6 @@
 	var/can_displace = TRUE //If the girder can be moved around by crowbarring it
 	var/metalUsed = 2 //used to determine amount returned in deconstruction
 	var/metal_type = /obj/item/stack/sheet/metal
-
-/obj/structure/girder/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/debris, DEBRIS_SPARKS, -20, 10)
 
 /obj/structure/girder/examine(mob/user)
 	. = ..()
