@@ -58,6 +58,40 @@ table {
 	background-color: #ffffff;
 }
 
+/* The search box goes after the tabs, and stays in view when the tabs scroll */
+#verbsearch {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	order: 9999;
+	position: sticky;
+	right: 0;
+	margin-left: auto;
+	padding: 0 0.25em 0 0.5em;
+	background-color: #ffffff;
+}
+
+#verbsearch-input {
+	width: 9em;
+	padding: 0.25em 0.66em;
+	border: 1px solid rgba(128, 128, 128, 0.5);
+	border-radius: 1em;
+	background-color: transparent;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	outline: none;
+}
+
+#verbsearch-input:focus {
+	border-color: currentColor;
+}
+
+#verbsearch-input::placeholder {
+	color: inherit;
+	opacity: 0.5;
+}
+
 .menu-wrap {
 	flex-wrap: wrap-reverse;
 }
@@ -108,6 +142,22 @@ table {
 
 .button:hover {
 	background-color: #ececec;
+}
+
+/* A tab that got new verbs while another tab was open */
+#menu .button.changed {
+	color: inherit;
+}
+
+.button.changed .button-text::after {
+	content: '';
+	display: inline-block;
+	width: 0.4em;
+	height: 0.4em;
+	margin-left: 0.4em;
+	vertical-align: middle;
+	border-radius: 50%;
+	background-color: currentColor;
 }
 
 .button.active {
@@ -173,6 +223,22 @@ table {
 	overflow: visible;
 	white-space: normal;
 	background-color: #ececec;
+}
+
+/* The verb that Enter runs in the search */
+.grid-item.picked .grid-item-text {
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.grid-item-note {
+	margin-left: 0.5em;
+	font-size: 0.85em;
+	opacity: 0.6;
+}
+
+.search-none {
+	padding: 0.25em;
+	opacity: 0.6;
 }
 
 @media only screen and (min-width: 300px) {
@@ -245,7 +311,8 @@ body.dark {
 	color: #80bfff;
 }
 
-.dark #menu {
+.dark #menu,
+.dark #verbsearch {
 	background-color: #131313;
 }
 
@@ -314,7 +381,8 @@ body.ntos {
 	color: #80bfff;
 }
 
-.ntos #menu {
+.ntos #menu,
+.ntos #verbsearch {
 	background-color: #121922;
 }
 
@@ -383,7 +451,8 @@ body.syndicate {
 	color: #80bfff;
 }
 
-.syndicate #menu {
+.syndicate #menu,
+.syndicate #verbsearch {
 	background-color: #2b0101;
 }
 
@@ -452,7 +521,8 @@ body.paradise {
 	color: #80bfff;
 }
 
-.paradise #menu {
+.paradise #menu,
+.paradise #verbsearch {
 	background-color: #400025;
 }
 

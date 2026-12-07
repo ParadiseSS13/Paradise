@@ -43,6 +43,19 @@ var imageRetryLimit = 50;
 var menu = document.getElementById('menu');
 var statcontentdiv = document.getElementById('statcontent');
 var split_admin_tabs = false;
+var SEARCH_TAB = '__search';
+var search_box = document.getElementById('verbsearch-input');
+var search_text = '';
+var search_found = []; // verbs the search found, in the order they're shown
+var search_index = 0; // which found verb Enter runs
+var tab_before_search = null;
+var recent_verbs = []; // names of the verbs used lately, newest first
+var recent_verbs_loading = null; // loading the saved list, once it has started
+var RECENT_VERBS_KEY = 'paradise-statpanel-recent-verbs';
+var RECENT_VERBS_MAX = 20;
+// Logging in sends the verbs in several messages, so tabs don't get dots until a few seconds after the first full list
+var dots_after = null;
+var DOTS_DELAY = 5000;
 
 // Any BYOND commands that could result in the client's focus changing go through this
 // to ensure that when we relinquish our focus, we don't do it after the result of
@@ -83,6 +96,21 @@ function createStatusTab(name) {
 	button.appendChild(button_text);
 	menu.appendChild(button);
 	SendTabToByond(name);
+}
+
+// Returns the name of the tab that a verb category shows up in
+function verb_tab_name(category) {
+	if (category.indexOf('.') == -1) return category;
+	var splitName = category.split('.');
+	if (split_admin_tabs && splitName[0] === 'Admin') return splitName[1];
+	return splitName[0];
+}
+
+// Puts a dot on a tab that got new verbs while another tab was open
+function mark_tab(name) {
+	if (dots_after === null || Date.now() < dots_after) return;
+	var button = document.getElementById(name);
+	if (button && name != current_tab) button.classList.add('changed');
 }
 
 function removeStatusTab(name) {
@@ -128,6 +156,7 @@ function removePermanentTab(name) {
 
 function checkStatusTab() {
 	for (var i = 0; i < menu.children.length; i++) {
+		if (menu.children[i].id == 'verbsearch') continue; // the search box sits in the tab row too
 		if (!verb_tabs.includes(menu.children[i].id) && !permanent_tabs.includes(menu.children[i].id)) {
 			menu.removeChild(menu.children[i]);
 		}
@@ -220,12 +249,15 @@ function TakeTabFromByond(tab) {
 
 function tab_change(tab) {
 	if (tab == current_tab) return;
+	if (current_tab == SEARCH_TAB) clear_search_box();
 	if (document.getElementById(current_tab)) document.getElementById(current_tab).className = 'button'; // disable active on last button
 	current_tab = tab;
-	set_byond_tab(tab);
+	if (tab != SEARCH_TAB) set_byond_tab(tab);
 	if (document.getElementById(tab)) document.getElementById(tab).className = 'button active'; // make current button active
 	var verb_tabs_thingy = verb_tabs.includes(tab);
-	if (tab == 'Status') {
+	if (tab == SEARCH_TAB) {
+		draw_search();
+	} else if (tab == 'Status') {
 		draw_status();
 	} else if (tab == 'MC') {
 		draw_mc();
@@ -653,12 +685,208 @@ function remove_mc() {
 	}
 }
 
-function make_verb_onclick(command) {
+function make_verb_onclick(command, name) {
 	return function () {
+		if (name) remember_verb(name);
 		run_after_focus(function () {
 			Byond.command(command);
 		});
 	};
+}
+
+// Makes the button for one verb. The note is shown after its name in smaller text.
+function make_verb_button(command, note) {
+	var a = document.createElement('a');
+	a.href = '#';
+	a.onclick = make_verb_onclick(command.replace(/\s/g, '-'), command);
+	a.className = 'grid-item';
+	var t = document.createElement('span');
+	t.textContent = command;
+	t.className = 'grid-item-text';
+	if (note) {
+		var small = document.createElement('span');
+		small.className = 'grid-item-note';
+		small.textContent = note;
+		t.appendChild(small);
+	}
+	a.appendChild(t);
+	return a;
+}
+
+// Moves a verb to the front of the recently used list and saves the list
+function remember_verb(name) {
+	var at = recent_verbs.indexOf(name);
+	if (at != -1) recent_verbs.splice(at, 1);
+	recent_verbs.unshift(name);
+	if (recent_verbs.length > RECENT_VERBS_MAX) recent_verbs.length = RECENT_VERBS_MAX;
+	// Saved after the old list is loaded, so a verb clicked straight after joining doesn't wipe it
+	load_recent_verbs().then(function () {
+		if (!window.hubStorage) return;
+		try {
+			window.hubStorage.setItem(RECENT_VERBS_KEY, JSON.stringify(recent_verbs));
+		} catch (e) {
+			// Not saved, so it's only kept until the panel reloads
+		}
+	});
+}
+
+// Loads the recently used verbs saved last time. Returns a promise that's done once they're in.
+// BYOND adds hubStorage to the page after it loads, so this waits for the first search or verb click.
+function load_recent_verbs() {
+	if (recent_verbs_loading) return recent_verbs_loading;
+	if (!window.hubStorage) return Promise.resolve();
+	recent_verbs_loading = Promise.resolve()
+		.then(function () {
+			return window.hubStorage.getItem(RECENT_VERBS_KEY);
+		})
+		.then(function (saved) {
+			var list = JSON.parse(saved || '[]');
+			if (!Array.isArray(list)) return;
+			for (var i = 0; i < list.length && recent_verbs.length < RECENT_VERBS_MAX; i++) {
+				if (typeof list[i] == 'string' && !recent_verbs.includes(list[i])) recent_verbs.push(list[i]);
+			}
+			if (current_tab == SEARCH_TAB) draw_search();
+		})
+		.catch(function () {});
+	return recent_verbs_loading;
+}
+
+// Returns true if every typed word is the start of a word in the verb's name
+function search_word_starts(name, words) {
+	var name_words = name.split(/[^a-z0-9]+/);
+	for (var w = 0; w < words.length; w++) {
+		var starts = false;
+		for (var n = 0; n < name_words.length; n++) {
+			if (name_words[n].lastIndexOf(words[w], 0) == 0) {
+				starts = true;
+				break;
+			}
+		}
+		if (!starts) return false;
+	}
+	return true;
+}
+
+// Shows every verb whose name has all the typed words in it, from every tab.
+// Recently used verbs go first, then the ones with words starting with what was typed.
+function draw_search() {
+	statcontentdiv.textContent = '';
+	var words = search_text.toLowerCase().split(/\s+/).filter(function (word) {
+		return word;
+	});
+	var found = [];
+	var word_starts = {};
+	for (var i = 0; i < verbs.length; i++) {
+		var part = verbs[i];
+		if (!part[1]) continue;
+		var name = part[1].toLowerCase();
+		var matches = true;
+		for (var w = 0; w < words.length; w++) {
+			if (name.indexOf(words[w]) == -1) {
+				matches = false;
+				break;
+			}
+		}
+		if (!matches) continue;
+		found.push(part);
+		word_starts[part[1]] = search_word_starts(name, words);
+	}
+	found.sort(function (a, b) {
+		var recent_a = recent_verbs.indexOf(a[1]);
+		var recent_b = recent_verbs.indexOf(b[1]);
+		if (recent_a != recent_b) {
+			if (recent_a == -1) return 1;
+			if (recent_b == -1) return -1;
+			return recent_a - recent_b;
+		}
+		if (word_starts[a[1]] != word_starts[b[1]]) return word_starts[a[1]] ? -1 : 1;
+		return a[1].toUpperCase() < b[1].toUpperCase() ? -1 : 1;
+	});
+	search_found = found;
+	if (search_index >= found.length) search_index = 0;
+	if (!found.length) {
+		var none = document.createElement('div');
+		none.className = 'search-none';
+		none.textContent = 'No verbs found.';
+		statcontentdiv.appendChild(none);
+		return;
+	}
+	var table = document.createElement('div');
+	table.className = 'grid-container';
+	var picked = null;
+	for (var f = 0; f < found.length; f++) {
+		var button = make_verb_button(found[f][1], verb_tab_name(found[f][0]));
+		if (f == search_index) {
+			button.classList.add('picked');
+			picked = button;
+		}
+		table.appendChild(button);
+	}
+	statcontentdiv.appendChild(table);
+	if (picked && picked.scrollIntoView) picked.scrollIntoView({ block: 'nearest' });
+}
+
+// Called when the search box text changes
+function set_search(text) {
+	load_recent_verbs();
+	search_text = text;
+	search_index = 0;
+	if (!text.trim()) {
+		end_search();
+	} else if (current_tab != SEARCH_TAB) {
+		tab_before_search = current_tab;
+		tab_change(SEARCH_TAB);
+	} else {
+		draw_search();
+	}
+}
+
+// Empties the search box and goes back to the tab that was open before the search
+function end_search() {
+	clear_search_box();
+	if (current_tab != SEARCH_TAB) return;
+	var back = tab_before_search;
+	if (!back || !document.getElementById(back)) back = 'Status';
+	tab_change(back);
+}
+
+function clear_search_box() {
+	search_text = '';
+	search_found = [];
+	search_index = 0;
+	if (search_box) search_box.value = '';
+}
+
+// Runs the picked verb from the search
+function run_picked_verb() {
+	var part = search_found[search_index];
+	if (!part) return;
+	var name = part[1];
+	end_search();
+	remember_verb(name);
+	run_after_focus(function () {
+		Byond.command(name.replace(/\s/g, '-'));
+	});
+	restoreFocus();
+}
+
+function search_keydown(e) {
+	if (e.key == 'Escape') {
+		e.preventDefault();
+		end_search();
+		restoreFocus();
+	} else if (e.key == 'Enter') {
+		e.preventDefault();
+		run_picked_verb();
+	} else if (e.key == 'ArrowDown' && search_found.length) {
+		e.preventDefault();
+		search_index = Math.min(search_index + 1, search_found.length - 1);
+		draw_search();
+	} else if (e.key == 'ArrowUp' && search_found.length) {
+		e.preventDefault();
+		search_index = Math.max(search_index - 1, 0);
+		draw_search();
+	}
 }
 
 function debug_statclick(stat_item_uid) {
@@ -695,15 +923,7 @@ function draw_verbs(cat) {
 				additions[subCat] = newTable;
 			}
 
-			var a = document.createElement('a');
-			a.href = '#';
-			a.onclick = make_verb_onclick(command.replace(/\s/g, '-'));
-			a.className = 'grid-item';
-			var t = document.createElement('span');
-			t.textContent = command;
-			t.className = 'grid-item-text';
-			a.appendChild(t);
-			(subCat ? additions[subCat] : table).appendChild(a);
+			(subCat ? additions[subCat] : table).appendChild(make_verb_button(command));
 		}
 	}
 
@@ -788,7 +1008,8 @@ function set_style_sheet(sheet) {
 	head.appendChild(sheetElement);
 }
 
-function restoreFocus() {
+function restoreFocus(e) {
+	if (e && e.target == search_box) return; // typing in the search box
 	run_after_focus(function () {
 		Byond.winset('map', {
 			focus: true,
@@ -809,7 +1030,8 @@ function getCookie(cname) {
 	return '';
 }
 
-function add_verb_list(payload) {
+// When quiet is set, tabs that get new verbs don't get a dot
+function add_verb_list(payload, quiet) {
 	var to_add = payload; // list of a list with category and verb inside it
 	to_add.sort(); // sort what we're adding
 	for (var i = 0; i < to_add.length; i++) {
@@ -832,11 +1054,20 @@ function add_verb_list(payload) {
 			verbs.push(part);
 			createStatusTab(category);
 		}
+		if (!quiet) mark_tab(category);
 	}
+	if (!quiet && current_tab == SEARCH_TAB) draw_search();
 }
 
 document.addEventListener('mouseup', restoreFocus);
 document.addEventListener('keyup', restoreFocus);
+
+if (search_box) {
+	search_box.oninput = function () {
+		set_search(search_box.value);
+	};
+	search_box.onkeydown = search_keydown;
+}
 
 if (!current_tab) {
 	addPermanentTab('Status');
@@ -855,11 +1086,25 @@ Byond.subscribeTo('remove_verb_list', function (v) {
 	check_verbs();
 	sortVerbs();
 	if (verb_tabs.includes(current_tab)) draw_verbs(current_tab);
+	else if (current_tab == SEARCH_TAB) draw_search();
 });
 
 // passes a 2D list of (verbcategory, verbname) creates tabs and adds verbs to respective list
 // example (IC, Say)
 Byond.subscribeTo('init_verbs', function (payload) {
+	// Remember which tabs and dots we had, so new tabs get a dot and old dots stay
+	var had_tabs = null;
+	if (verbs.length > 1) {
+		had_tabs = {};
+		for (var h = 0; h < verbs.length; h++) {
+			if (verbs[h][0]) had_tabs[verb_tab_name(verbs[h][0])] = true;
+		}
+	}
+	var dotted_tabs = [];
+	var dotted_buttons = menu.getElementsByClassName('changed');
+	for (var d = 0; d < dotted_buttons.length; d++) {
+		dotted_tabs.push(dotted_buttons[d].id);
+	}
 	wipe_verbs(); // remove all verb categories so we can replace them
 	checkStatusTab(); // remove all status tabs
 	verb_tabs = payload.panel_tabs;
@@ -874,12 +1119,22 @@ Byond.subscribeTo('init_verbs', function (payload) {
 		do_update = true;
 	}
 	if (payload.verblist) {
-		add_verb_list(payload.verblist);
+		add_verb_list(payload.verblist, true);
 		sortVerbs(); // sort them
 		if (do_update) {
 			draw_verbs(current_tab);
 		}
 	}
+	for (var t = 0; t < dotted_tabs.length; t++) {
+		mark_tab(dotted_tabs[t]);
+	}
+	if (had_tabs) {
+		for (var n = 0; n < verbs.length; n++) {
+			if (verbs[n][0] && !had_tabs[verb_tab_name(verbs[n][0])]) mark_tab(verb_tab_name(verbs[n][0]));
+		}
+	}
+	if (current_tab == SEARCH_TAB) draw_search();
+	if (dots_after === null) dots_after = Date.now() + DOTS_DELAY;
 	SendTabsToByond();
 });
 
