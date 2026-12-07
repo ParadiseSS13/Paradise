@@ -880,6 +880,9 @@ Byond.subscribeTo('init_verbs', function (payload) {
 			draw_verbs(current_tab);
 		}
 	}
+	if (!verb_tabs.includes(current_tab) && !permanent_tabs.includes(current_tab)) {
+		tab_change('Status'); // go back to Status if our open tab went away
+	}
 	SendTabsToByond();
 });
 
