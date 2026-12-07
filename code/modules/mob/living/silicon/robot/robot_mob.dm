@@ -111,7 +111,6 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 	/// Used when generating the number in default robot names.
 	var/ident = 0
 	//var/list/laws = list()
-	var/viewalerts = FALSE
 	/// What specialisation the robot has.
 	var/modtype = "Default"
 	var/datum/effect_system/spark_spread/spark_system //So they can initialize sparks whenever/N

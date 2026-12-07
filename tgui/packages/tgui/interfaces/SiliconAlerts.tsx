@@ -4,8 +4,8 @@ import { Window } from '../layouts';
 
 type Alert = {
   areaName: string;
-  cameraName: string;
-  cameraUID: string;
+  cameraName: string | null;
+  cameraUID: string | null;
   category: string;
 }
 
@@ -27,7 +27,7 @@ export const SiliconAlerts = (properties) => {
             <div key={alert.areaName}>
               {alert.areaName}
             </div>
-          )) : <Box color="good">All Systems Nominal</Box>}
+          )) : <span color="good">All Systems Nominal</span>}
         </Section>
       );
     } else {
@@ -36,9 +36,11 @@ export const SiliconAlerts = (properties) => {
           {alerts.length ? alerts.map((alert) => (
             <div key={alert.areaName}>
               {alert.areaName}
-              <Button px="10px" mx="15px" position="right" content={alert.cameraName} icon="video" onClick={() => act('camera', { cameraUID: alert.cameraUID })} />
+                {alert.cameraName ?
+                <Button px="10px" mx="15px" content={alert.cameraName} icon="video" onClick={() => act('camera', { cameraUID: alert.cameraUID })} />
+                : <span color="bad">No Camera</span>}
             </div>
-          )) : <Box color="good">All Systems Nominal</Box>}
+          )) : <span color="good">All Systems Nominal</span>}
         </Section>
       );
     }

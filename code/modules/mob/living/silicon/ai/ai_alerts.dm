@@ -20,6 +20,15 @@
 			var/list/list/alm = L[alarm]
 			var/area_name = alm[1]
 			var/C = alm[2]
+			if(!C) // Some areas may not have a camera, in this case we just send the area name and category, frontend handles the rest.
+				var/list/alarm_data = list(
+					"areaName" = area_name,
+					"cameraName" = null, // This is handeled on the frontend.
+					"cameraUID" = null, // This too.
+					"category" = cat
+				)
+				data["alerts"] += list(alarm_data)
+				return
 			for(var/cam in C)
 				var/obj/machinery/camera/I = locateUID(cam)
 				if(QDELETED(I))

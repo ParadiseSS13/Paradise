@@ -49,7 +49,9 @@
 *	View Station Alerts	*
 ************************/
 /mob/living/silicon/proc/silicon_alerts(mob/living/silicon/user)
-	silicon_alerts.ui_interact(user)
+	var/mob/living/silicon/U
+	U = user ? user : src
+	silicon_alerts.ui_interact(U)
 
 /mob/living/silicon/robot/proc/self_diagnosis()
 	set category = "Robot Commands"
