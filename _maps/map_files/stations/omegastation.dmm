@@ -7337,13 +7337,13 @@
 /turf/simulated/floor/wood,
 /area/station/public/dorms)
 "aFx" = (
-/obj/machinery/power/apc/directional/north,
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
+/obj/machinery/power/apc/critical/directional/north,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "aFy" = (
@@ -15091,11 +15091,13 @@
 /area/station/medical/storage)
 "caD" = (
 /obj/structure/table/wood,
-/obj/item/storage/fancy/candle_box/full{
-	pixel_x = 4;
-	pixel_y = 7
+/obj/item/storage/fancy/candle_box/eternal{
+	pixel_y = 10
 	},
-/obj/item/storage/fancy/candle_box/full,
+/obj/item/storage/fancy/candle_box/eternal{
+	pixel_y = 5;
+	pixel_x = 5
+	},
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/chapel)
 "caW" = (
@@ -17505,10 +17507,10 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/power/apc/directional/east,
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
+/obj/machinery/power/apc/critical/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "djD" = (
@@ -22834,10 +22836,10 @@
 /area/station/security/gamma_dock)
 "gdA" = (
 /obj/item/kirbyplants/large,
-/obj/machinery/power/apc/directional/north,
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
+/obj/machinery/power/apc/important/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
 "gdP" = (
@@ -25212,8 +25214,10 @@
 	id_tag = "Biohazard_medi";
 	name = "Quarantine Lockdown"
 	},
-/obj/machinery/door/airlock/medical/glass,
 /obj/effect/mapping_helpers/airlock/autoname,
+/obj/machinery/door/airlock/medical/glass{
+	id_tag = "medbayfoyerport"
+	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
 "hso" = (
@@ -25779,9 +25783,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
-	},
-/obj/structure/cable{
-	icon_state = "2-8"
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
@@ -26993,7 +26994,9 @@
 	id_tag = "Biohazard_medi";
 	name = "Quarantine Lockdown"
 	},
-/obj/machinery/door/airlock/medical/glass,
+/obj/machinery/door/airlock/medical/glass{
+	id_tag = "medbayfoyerport"
+	},
 /obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
@@ -29332,7 +29335,7 @@
 /obj/machinery/alarm/directional/north,
 /obj/machinery/power/apc/directional/west,
 /obj/structure/closet/radiation,
-/obj/structure/cable{
+/obj/structure/cable/green{
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/plasteel,
@@ -31759,7 +31762,7 @@
 	dir = 4
 	},
 /turf/simulated/wall/r_wall,
-/area/station/engineering/engine/reactor)
+/area/station/maintenance/aft)
 "ljf" = (
 /obj/structure/cable{
 	icon_state = "0-8"
@@ -33020,7 +33023,7 @@
 /obj/machinery/power/smes{
 	charge = 5e+006
 	},
-/obj/structure/cable{
+/obj/structure/cable/green{
 	icon_state = "0-8"
 	},
 /turf/simulated/floor/plating,
@@ -40862,10 +40865,7 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
 	},
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
-/obj/structure/cable{
+/obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel,
@@ -41974,7 +41974,7 @@
 	dir = 5
 	},
 /obj/machinery/camera/autoname,
-/obj/structure/cable{
+/obj/structure/cable/green{
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel,
@@ -42535,7 +42535,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable,
-/obj/machinery/power/apc/directional/east,
+/obj/machinery/power/apc/critical/directional/east,
 /turf/simulated/floor/catwalk/black,
 /area/station/engineering/control)
 "rgD" = (
@@ -46601,7 +46601,7 @@
 /area/station/hallway/primary/port/north)
 "sXD" = (
 /obj/structure/railing/cap{
-	dir = 6
+	dir = 4
 	},
 /turf/simulated/floor/grass,
 /area/station/hallway/secondary/entry/south)
@@ -47426,7 +47426,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/power/apc/directional/north,
+/obj/machinery/power/apc/critical/directional/north,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/equipmentstorage)
 "tsH" = (
@@ -49159,7 +49159,7 @@
 /area/station/maintenance/turbine)
 "utV" = (
 /obj/structure/railing/cap{
-	dir = 8
+	dir = 9
 	},
 /obj/structure/flora/ausbushes/fullgrass,
 /turf/simulated/floor/grass,
@@ -49524,9 +49524,6 @@
 /obj/effect/turf_decal/stripes/corner,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plasteel,
@@ -49969,9 +49966,6 @@
 	dir = 4
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/general,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/gravitygenerator)
@@ -53628,13 +53622,12 @@
 /obj/machinery/newscaster/directional/south,
 /obj/item/storage/fancy/crayons,
 /obj/item/folder,
-/obj/item/storage/fancy/candle_box/full{
-	pixel_x = 8;
-	pixel_y = 8
-	},
-/obj/item/storage/fancy/candle_box/full{
-	pixel_x = -8;
+/obj/item/storage/fancy/candle_box/eternal{
 	pixel_y = 10
+	},
+/obj/item/storage/fancy/candle_box/eternal{
+	pixel_y = 5;
+	pixel_x = 5
 	},
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/chapel)
@@ -77980,7 +77973,7 @@ gBG
 gBG
 gBG
 gBG
-gBG
+kXf
 vIJ
 qXj
 cZu
@@ -78237,7 +78230,7 @@ tnW
 hZH
 fRJ
 axj
-gBG
+kXf
 bib
 bor
 kVC
@@ -78494,7 +78487,7 @@ poC
 hZH
 hZH
 nJn
-gBG
+kXf
 msx
 uoP
 rLm
@@ -78751,7 +78744,7 @@ sIQ
 hZH
 hZH
 qaK
-gBG
+kXf
 heE
 uoP
 rLm
@@ -79008,7 +79001,7 @@ xoa
 hZH
 hZH
 iCI
-gBG
+kXf
 tLX
 bnp
 gJO
@@ -82083,12 +82076,12 @@ bkW
 kLv
 kLv
 kLv
-gBG
+wBo
 liG
-gBG
-gBG
-gBG
-gBG
+wBo
+wBo
+wBo
+wBo
 nvj
 nvj
 vPc
