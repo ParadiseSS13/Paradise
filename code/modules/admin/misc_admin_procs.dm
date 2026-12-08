@@ -417,4 +417,14 @@ USER_CONTEXT_MENU(update_mob_sprite, R_ADMIN, "\[Admin\] Update Mob Sprite", mob
 	if(!QDELETED(new_target))
 		return new_target.mind
 
+/// Asks the client if they're sure they want to perform an action, used for secrets.
+/proc/confirm_secret(client/user)
+	return alert(user, "Are you sure you want to do this?", "Confirmation", "Yes", "No") == "Yes"
+
+/// Logs the use of a secret, optionally telling the whole server about it.
+/proc/log_secret_used(client/user, secret_name, announce = FALSE)
+	log_admin("[key_name(user)] used secret [secret_name]")
+	if(announce)
+		to_chat(world, "<b>A secret has been activated by [user.key]!</b>")
+
 #undef PLAYER_NOTES_ENTRIES_PER_PAGE
