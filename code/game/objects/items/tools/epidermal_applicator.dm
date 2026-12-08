@@ -12,6 +12,7 @@
 	var/max_metal_stored = 30
 	/// Metal required per application
 	var/metal_per_use = 3
+	var/selected_tone = 'icons/mob/human_races/r_human.dmi'
 
 	var/applying = FALSE
 
@@ -53,6 +54,28 @@
 /obj/item/epidermal_applicator/activate_self(mob/user)
 	. = ..()
 	attack(user, user, null)
+
+/obj/item/epidermal_applicator/AltClick(mob/user, modifiers)
+	var/list/tones = alist(
+		'icons/mob/human_races/human_skintones/r_human_chestnut.dmi' = "Chestnut",
+		'icons/mob/human_races/human_skintones/r_human_Coffee.dmi' = "Coffee",
+		'icons/mob/human_races/human_skintones/r_human_caramel.dmi' = "Caramel",
+		'icons/mob/human_races/human_skintones/r_human_bronzed.dmi' = "Bronzed",
+		'icons/mob/human_races/human_skintones/r_human_almond.dmi' = "Almond",
+		'icons/mob/human_races/human_skintones/r_human_sienna.dmi' = "Sienna",
+		'icons/mob/human_races/human_skintones/r_human_latte.dmi' = "Latte",
+		'icons/mob/human_races/human_skintones/r_human_beige.dmi' = "Beige",
+		'icons/mob/human_races/human_skintones/r_human_Oliverandcompany.dmi' = "Oliver",
+		'icons/mob/human_races/human_skintones/r_human_Olive.dmi' = "Olive",
+		'icons/mob/human_races/human_skintones/r_human_classic.dmi' = "Classic",
+		'icons/mob/human_races/human_skintones/r_human_pale.dmi' = "Pale",
+		'icons/mob/human_races/r_human.dmi' = "Default White",
+	)
+
+	selected_tone = tgui_input_list(user, "skin tone list", "Skin Tones", tones)
+	if(!selected_tone)
+		to_chat(user, SPAN_NOTICE("You decide not to select a skin tone. Maybe another day..."))
+		return
 
 /obj/item/epidermal_applicator/attack(mob/living/M, mob/living/user, params)
 	. = ..(M, user, params)
@@ -168,8 +191,12 @@
 		affected.has_synthetic_skin = TRUE
 
 		// Apply owner skin color to synthetic skin
-		if(ishuman(target))
+		if(ishuman(target) && target.dna.species == /datum/species/human)
 			affected.synthetic_skin_colour = target.skin_colour
+
+		// Humans already have skin tones, mmkay?
+		if(ismachineperson(target))
+			affected.synthetic_skin_robot_tone = selected_tone
 
 		// Set identity if applying to head (we already got the choice above)
 		if(def_zone == BODY_ZONE_HEAD)
