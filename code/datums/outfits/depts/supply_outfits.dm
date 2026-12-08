@@ -169,6 +169,9 @@
 	satchel = /obj/item/storage/backpack/satchel_explorer
 	box = /obj/item/storage/box/survival_mining
 	species_outfits = list("Plasmaman" = /datum/outfit/plasmaman/expedition)
+	backpack_contents = list(
+		/obj/item/research_scanner = 1,
+	)
 
 /datum/outfit/job/explorer/on_mind_initialize(mob/living/carbon/human/H)
 	. = ..()
