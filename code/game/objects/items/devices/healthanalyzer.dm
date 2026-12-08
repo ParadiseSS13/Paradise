@@ -306,7 +306,9 @@
 		var/blood_volume = round(H.blood_volume)
 		if(blood_id != "blood")//special blood substance
 			var/datum/reagent/R = GLOB.chemical_reagents_list[blood_id]
-			if(R)
+			if(blood_id == "hemolymph")
+				blood_type = "[blood_type] Hemolymph"
+			else if(R)
 				blood_type = R.name
 			else
 				blood_type = blood_id

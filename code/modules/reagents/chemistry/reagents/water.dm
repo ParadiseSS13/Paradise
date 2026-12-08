@@ -231,6 +231,25 @@
 				holder.remove_reagent(id, blood_volume)
 				holder.add_reagent("virus_genes", blood_volume, strains)
 
+/datum/reagent/blood/on_mob_life(mob/living/M)
+	var/update_flags = STATUS_UPDATE_NONE
+	var/mob/living/carbon/C = M
+	if(iscarbon(C) && C.mind?.has_antag_datum(/datum/antagonist/vampire))
+		return ..() | update_flags
+
+	if(M.get_blood_id() != id && M.get_blood_id() != "slimejelly")
+		C.reagents.add_reagent("toxin", volume * 0.5)
+	return ..() | update_flags
+
+/datum/reagent/blood/hemolymph
+	name = "Hemolymph"
+	id = "hemolymph"
+	description = "A thick substance analogous to blood in insects."
+	color = "#DAA34E"
+	drink_icon = null
+	drink_name = "A glass of... orange juice?"
+	drink_desc = "It looks thick and gross..."
+	taste_description = SPAN_WARNING("bugblood")
 
 /datum/reagent/vaccine
 	//data must contain virus type
