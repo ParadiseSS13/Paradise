@@ -131,7 +131,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	var/can_shunt = TRUE
 	var/last_announcement = ""
 	var/datum/announcer/announcer
-	var/mob/living/basic/bot/Bot
+	var/mob/living/Bot
 	var/turf/waypoint //Holds the turf of the currently selected waypoint.
 	var/waypoint_mode = FALSE //Waypoint mode is for selecting a turf via clicking.
 	var/apc_override = FALSE	//hack for letting the AI use its APC even when visionless
@@ -952,7 +952,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	if(href_list["trackbot"])
-		var/mob/living/basic/bot/target = locate(href_list["trackbot"]) in GLOB.bots_list
+		var/mob/living/target = locate(href_list["trackbot"]) in GLOB.bots_list
 		if(istype(target))
 			ai_actual_track(target)
 		else
@@ -1047,11 +1047,23 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!Bot)
 		return
 
-	if(Bot.calling_ai && Bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
+	// MULEbots are still the older kind of bot and take calls their own way.
+	if(istype(Bot, /mob/living/simple_animal/bot))
+		var/mob/living/simple_animal/bot/old_bot = Bot
+		if(old_bot.calling_ai && old_bot.calling_ai != src)
+			to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
+			return
+		old_bot.call_bot(src, waypoint)
+		return
+
+	var/mob/living/basic/bot/basic_bot = Bot
+	if(!istype(basic_bot))
+		return
+	if(basic_bot.calling_ai && basic_bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
 		to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
 		return
 
-	Bot.summon_bot(src, waypoint)
+	basic_bot.summon_bot(src, waypoint)
 
 /mob/living/silicon/ai/alarm_triggered(source, class, area/A, list/O, obj/alarmsource)
 	if(!(class in alarms_listened_for))
