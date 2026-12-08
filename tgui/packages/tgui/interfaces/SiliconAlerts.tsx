@@ -36,9 +36,7 @@ export const SiliconAlerts = (properties) => {
           {alerts.length ? (
             alerts.map((alert) => (
               <Stack key={alert.areaName}>
-                <Stack.Item>
-                  {alert.areaName}
-                </Stack.Item>
+                <Stack.Item>{alert.areaName}</Stack.Item>
                 <Stack.Item>
                   {alert.cameraName ? (
                     <Button
