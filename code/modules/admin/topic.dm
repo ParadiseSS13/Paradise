@@ -983,6 +983,8 @@
 		show_note(index = target)
 
 	else if(href_list["noteedits"])
+		if(!check_rights(R_ADMIN|R_MOD))
+			return
 		var/note_id = text2num(href_list["noteedits"])
 		var/datum/db_query/query_noteedits = SSdbcore.NewQuery("SELECT edits FROM notes WHERE id=:note_id", list(
 			"note_id" = note_id
@@ -1083,6 +1085,8 @@
 		usr.client.watchlist_show()
 
 	else if(href_list["watcheditlog"])
+		if(!check_rights(R_ADMIN))
+			return
 		var/target_ckey = href_list["watcheditlog"]
 		var/datum/db_query/query_watchedits = SSdbcore.NewQuery("SELECT edits FROM watch WHERE ckey=:targetkey", list(
 			"targetkey" = target_ckey
@@ -3764,7 +3768,7 @@
 	N.mode = 3 //MODE_ADV, not defined here
 	N.setting = 2 //SETTING_OBJECT, not defined here
 	N.target = H
-	N.point_at(N.target)
+	N.point_at_target(N.target)
 	N.modelocked = TRUE
 	if(!locate(/obj/item/bio_chip/dust, hunter_mob))
 		var/obj/item/bio_chip/dust/D = new /obj/item/bio_chip/dust(hunter_mob)
