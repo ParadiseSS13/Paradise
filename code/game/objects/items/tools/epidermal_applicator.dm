@@ -73,7 +73,6 @@
 )
 
 	var/tone_name = tgui_input_list(user, "Select a skin tone (light-dark)", "Skin Tones", tones)
-	log_debug("SELECTED TONE IS [selected_tone]")
 	if(!selected_tone)
 		to_chat(user, SPAN_NOTICE("You decide not to select a skin tone. Maybe another day..."))
 		return
