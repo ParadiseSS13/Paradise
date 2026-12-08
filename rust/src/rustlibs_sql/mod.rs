@@ -1,7 +1,7 @@
 use crate::jobs;
 use byondapi::{prelude::ValueType, value::ByondValue};
 use dashmap::DashMap;
-use eyre::{eyre, Result};
+use eyre::Result;
 use mysql::{
     consts::{ColumnFlags, ColumnType::*},
     prelude::Queryable,
@@ -66,7 +66,7 @@ fn sql_connect_pool(options_p: ByondValue) -> Result<ByondValue> {
     };
 
     let target_type = ByondValue::new_str("/datum/db_connection_response")?;
-    let mut response_datum = ByondValue::builtin_new(target_type, &[])?;
+    let mut response_datum = ByondValue::builtin_new(&target_type, &[])?;
 
     match sql_connect(options) {
         Ok(v) => {
@@ -107,7 +107,7 @@ fn sql_query_blocking(mut options_p: ByondValue) -> Result<ByondValue> {
         Ok(o) => {
             let query_response: LocalResponse = serde_json::from_str(&o).unwrap();
 
-            query_data_to_byond(query_response, options_p)
+            query_data_to_byond(query_response, &mut options_p)
         }
         Err(e) => {
             // Write error back to BYOND
@@ -186,12 +186,13 @@ fn sql_check_query(mut query: ByondValue) -> Result<ByondValue> {
                 Ok(v) => {
                     // It decoded fine
                     let query_response: LocalResponse = v;
-                    query_data_to_byond(query_response, query);
+                    // Clear the error first so a "DB offline" set below isnt wiped
                     query.write_var("last_error", &ByondValue::null())?;
+                    query_data_to_byond(query_response, &mut query);
                     query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                     return Ok(ByondValue::null());
                 }
-                Err(e) => {
+                Err(_) => {
                     // It was not fine
                     if res.len() == 0 {
                         // But maybe it was
@@ -202,15 +203,16 @@ fn sql_check_query(mut query: ByondValue) -> Result<ByondValue> {
                             last_insert_id: None,
                             rows: None,
                         };
-                        query_data_to_byond(localres, query);
+                        query_data_to_byond(localres, &mut query);
                         query.write_var("last_error", &ByondValue::null())?;
                         query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                         return Ok(ByondValue::null());
                     } else {
-                        // But it probably wasnt
-                        query.write_var("last_error", &ByondValue::new_str(jobs::JOB_PANICKED)?)?;
+                        // The query failed and the job gave us its error message
+                        // Hand it back like a blocking query does, so DM can log it and clean up
+                        query.write_var("last_error", &ByondValue::new_str(res)?)?;
                         query.write_var("in_progress", &ByondValue::new_num(0f32))?;
-                        return Err(eyre!("{} - {}", e, &res));
+                        return Ok(ByondValue::null());
                     }
                 }
             },
@@ -456,7 +458,7 @@ fn serde_to_byondvalue(val: serde_json::Value) -> ByondValue {
     }
 }
 
-fn query_data_to_byond(raw_data: LocalResponse, mut byond_obj: ByondValue) {
+fn query_data_to_byond(raw_data: LocalResponse, byond_obj: &mut ByondValue) {
     if raw_data.status != "ok" {
         byond_obj
             .write_var("last_error", &ByondValue::new_str("DB offline").unwrap())
