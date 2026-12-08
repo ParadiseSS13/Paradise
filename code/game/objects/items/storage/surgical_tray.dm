@@ -3,10 +3,10 @@
 	name = "surgical tray"
 	desc = "A small metallic tray covered in sterile tarp. Intended to store surgical tools in a neat and clean fashion."
 	icon_state = "surgical_tray"
-	storage_slots = 22 // 11 Items, x2 to be sure
+	storage_slots = 22 // There are 14 items now, not 11, but I still feel 22 is more than generous.
 	w_class = WEIGHT_CLASS_BULKY
 	max_w_class = WEIGHT_CLASS_GIGANTIC
-	max_combined_w_class = 38 // Items listed add up to 19, x2 to be sure
+	max_combined_w_class = 40 // Items listed add up to 20, x2 to be sure
 	can_hold = list(
 		/obj/item/scalpel,
 		/obj/item/cautery,
@@ -21,6 +21,7 @@
 		/obj/item/stack/medical/ointment,
 		/obj/item/surgical_drapes,
 		/obj/item/dissector,
+		/obj/item/reagent_containers/dropper,
 	)
 
 /obj/item/storage/surgical_tray/Initialize(mapload)
