@@ -56,23 +56,24 @@
 	attack(user, user, null)
 
 /obj/item/epidermal_applicator/AltClick(mob/user, modifiers)
-	var/list/tones = alist(
-		'icons/mob/human_races/human_skintones/r_human_chestnut.dmi' = "Chestnut",
-		'icons/mob/human_races/human_skintones/r_human_Coffee.dmi' = "Coffee",
-		'icons/mob/human_races/human_skintones/r_human_caramel.dmi' = "Caramel",
-		'icons/mob/human_races/human_skintones/r_human_bronzed.dmi' = "Bronzed",
-		'icons/mob/human_races/human_skintones/r_human_almond.dmi' = "Almond",
-		'icons/mob/human_races/human_skintones/r_human_sienna.dmi' = "Sienna",
-		'icons/mob/human_races/human_skintones/r_human_latte.dmi' = "Latte",
-		'icons/mob/human_races/human_skintones/r_human_beige.dmi' = "Beige",
-		'icons/mob/human_races/human_skintones/r_human_Oliverandcompany.dmi' = "Oliver",
-		'icons/mob/human_races/human_skintones/r_human_Olive.dmi' = "Olive",
-		'icons/mob/human_races/human_skintones/r_human_classic.dmi' = "Classic",
-		'icons/mob/human_races/human_skintones/r_human_pale.dmi' = "Pale",
-		'icons/mob/human_races/r_human.dmi' = "Default White",
-	)
+	var/list/tones = list(
+        "Default (White)" = 'icons/mob/human_races/r_human.dmi',
+		"Pale" = 'icons/mob/human_races/human_skintones/r_human_pale.dmi',
+		"Classic" = 'icons/mob/human_races/human_skintones/r_human_classic.dmi',
+		"Olive" = 'icons/mob/human_races/human_skintones/r_human_Olive.dmi',
+		"Oliver" = 'icons/mob/human_races/human_skintones/r_human_Oliverandcompany.dmi',
+		"Beige" = 'icons/mob/human_races/human_skintones/r_human_beige.dmi',
+		"Latte" = 'icons/mob/human_races/human_skintones/r_human_latte.dmi',
+		"Sienna" = 'icons/mob/human_races/human_skintones/r_human_sienna.dmi',
+		"Almond" = 'icons/mob/human_races/human_skintones/r_human_almond.dmi',
+		"Bronzed" = 'icons/mob/human_races/human_skintones/r_human_bronzed.dmi',
+		"Caramel" = 'icons/mob/human_races/human_skintones/r_human_caramel.dmi',
+		"Coffee" = 'icons/mob/human_races/human_skintones/r_human_Coffee.dmi',
+		"Chestnut" = 'icons/mob/human_races/human_skintones/r_human_chestnut.dmi',
+    )
 
-	selected_tone = tgui_input_list(user, "skin tone list", "Skin Tones", tones)
+	selected_tone = tgui_input_list(user, "Select a skin tone (light-dark)", "Skin Tones", tones)
+	log_debug("SELECTED TONE IS [selected_tone]")
 	if(!selected_tone)
 		to_chat(user, SPAN_NOTICE("You decide not to select a skin tone. Maybe another day..."))
 		return
