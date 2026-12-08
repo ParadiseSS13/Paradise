@@ -1,5 +1,5 @@
 from avulto import DME, SourceLoc
-from avulto.ast import Expression
+from avulto.ast import Node
 import pytest
 
 from conftest import Lint
@@ -19,49 +19,49 @@ BAD_VARS = (
 
 class Walker:
     def __init__(self):
-        self.bad_names: list[tuple[Expression, SourceLoc]] = []
-        self.bad_inputs: list[tuple[Expression, SourceLoc]] = []
-        self.bad_calls: list[tuple[Expression.Call, SourceLoc]] = []
-        self.bad_clean_inputs: list[tuple[Expression.Call, SourceLoc]] = []
+        self.bad_names: list[tuple[Node, SourceLoc]] = []
+        self.bad_inputs: list[tuple[Node, SourceLoc]] = []
+        self.bad_calls: list[tuple[Node.Call, SourceLoc]] = []
+        self.bad_clean_inputs: list[tuple[Node.Call, SourceLoc]] = []
 
-    def visit_Identifier(self, node: Expression.Identifier, source_info: SourceLoc):
+    def visit_Identifier(self, node: Node.Identifier):
         if node.name in BAD_VARS:
-            self.bad_names.append((node, source_info))
+            self.bad_names.append((node, node.source_loc))
 
-    def visit_Input(self, node: Expression.Input, source_info: SourceLoc):
-        if isinstance(node.args[0], Expression.Constant):
-            self.bad_inputs.append((node, source_info))
+    def visit_Input(self, node: Node.Input):
+        if isinstance(node.args[0], Node.Constant):
+            self.bad_inputs.append((node, node.source_loc))
         elif str(node.args[0]) in BAD_VARS:
-            self.bad_names.append((node.args[0], source_info))
+            self.bad_names.append((node.args[0], node.source_loc))
 
-    def visit_Call(self, node: Expression.Call, source_info: SourceLoc):
-        if str(node.name) in PROCS_NEED_CLIENT and isinstance(node.args[0], Expression.Constant):
-            self.bad_calls.append((node, source_info))
+    def visit_Call(self, node: Node.Call):
+        if str(node.name) in PROCS_NEED_CLIENT and isinstance(node.args[0], Node.Constant):
+            self.bad_calls.append((node, node.source_loc))
 
         if str(node.name) == "clean_input":
             last_arg = node.args[-1]
-            if isinstance(last_arg, Expression.AssignOp):
+            if isinstance(last_arg, Node.AssignOp):
                 if str(last_arg.lhs) != "user" or str(last_arg.rhs) != "client":
-                    self.bad_clean_inputs.append((node, source_info))
+                    self.bad_clean_inputs.append((node, node.source_loc))
             else:
-                self.bad_clean_inputs.append((node, source_info))
+                self.bad_clean_inputs.append((node, node.source_loc))
 
         for arg in node.args:
-            if isinstance(arg, Expression.Identifier):
-                self.visit_Identifier(arg, source_info)
-            elif isinstance(arg, Expression.Call):
-                self.visit_Call(arg, source_info)
-            elif isinstance(arg, Expression.InterpString):
+            if isinstance(arg, Node.Identifier):
+                self.visit_Identifier(arg)
+            elif isinstance(arg, Node.Call):
+                self.visit_Call(arg)
+            elif isinstance(arg, Node.InterpString):
                 # "[key_name(usr)] blah blah"
                 #
                 # hate we have to nest this so deeply but once we have a
                 # visit_Node for any Node, its tree is not going to get
                 # visited node by node unless we so do explicitly.
                 for expr, _ in arg.token_pairs:
-                    if isinstance(expr, Expression.Call):
-                        self.visit_Call(expr, source_info)
-                    elif isinstance(expr, Expression.Identifier):
-                        self.visit_Identifier(expr, source_info)
+                    if isinstance(expr, Node.Call):
+                        self.visit_Call(expr)
+                    elif isinstance(expr, Node.Identifier):
+                        self.visit_Identifier(expr)
 
 
 @pytest.mark.lint("User Verbs")
@@ -69,7 +69,7 @@ def test_user_verb_params(dme: DME, lint: Lint):
     for pth in dme.subtypesof("/datum/user_verb"):
         walker = Walker()
         td = dme.types[pth]
-        proc = td.proc_decls("__avd_do_verb")[0]
+        proc = td.procs["__avd_do_verb"][0]
         proc.walk(walker)
 
         if walker.bad_names:

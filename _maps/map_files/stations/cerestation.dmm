@@ -5111,6 +5111,16 @@
 /obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel,
 /area/station/security/lobby)
+"aPV" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/railing/cap/reversed{
+	dir = 8
+	},
+/turf/space,
+/area/station/hallway/spacebridge/serveng)
 "aPW" = (
 /obj/item/kirbyplants/large/plant4,
 /obj/effect/turf_decal/tiles/department/security/corner,
@@ -105816,9 +105826,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/railing/cap/reversed{
-	dir = 8
-	},
 /obj/structure/lattice/catwalk,
 /turf/space,
 /area/station/hallway/spacebridge/serveng)
@@ -144211,7 +144218,7 @@ uay
 jwb
 yiS
 vFs
-qJG
+aBd
 qJG
 oZU
 oZU
@@ -144460,8 +144467,8 @@ rNK
 lzH
 qJG
 qJG
-aBd
-pVu
+qJG
+aPV
 dcw
 dPe
 bvp
