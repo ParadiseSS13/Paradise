@@ -172,7 +172,7 @@
 	desc = "You're incapable of screaming, for whatever miraculous reason."
 	cost = -1
 	trait_to_apply = TRAIT_QUIET_ZONE
-  
+
 /datum/quirk/culturaldisconnect
 	name = "Culturally Disconnected"
 	desc = "For whatever reason, you do not know your species language. Grey, Plasmamen, and Slime People cannot take this."
