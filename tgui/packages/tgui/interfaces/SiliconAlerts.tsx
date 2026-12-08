@@ -1,4 +1,4 @@
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -35,22 +35,26 @@ export const SiliconAlerts = (properties) => {
         <Section title={category}>
           {alerts.length ? (
             alerts.map((alert) => (
-              <Box key={alert.areaName}>
-                {alert.areaName}
-                {alert.cameraName ? (
-                  <Button
-                    px="10px"
-                    mx="15px"
-                    content={alert.cameraName}
-                    icon="video"
-                    onClick={() => act('camera', { cameraUID: alert.cameraUID })}
-                  />
-                ) : (
-                  <Box as="span" ml="15px" color="red">
-                    No Camera
-                  </Box>
-                )}
-              </Box>
+              <Stack key={alert.areaName}>
+                <Stack.Item>
+                  {alert.areaName}
+                </Stack.Item>
+                <Stack.Item>
+                  {alert.cameraName ? (
+                    <Button
+                      px="10px"
+                      mx="15px"
+                      content={alert.cameraName}
+                      icon="video"
+                      onClick={() => act('camera', { cameraUID: alert.cameraUID })}
+                    />
+                  ) : (
+                    <Box as="span" ml="15px" color="red">
+                      No Camera
+                    </Box>
+                  )}
+                </Stack.Item>
+              </Stack>
             ))
           ) : (
             <Box color="good">All Systems Nominal</Box>
