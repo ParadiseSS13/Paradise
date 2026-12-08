@@ -1,3 +1,4 @@
+use crate::byond;
 use crate::milla::constants::*;
 use atomic_float::AtomicF32;
 use bitflags::bitflags;
@@ -174,10 +175,10 @@ pub(crate) enum AtmosMode {
 impl From<AtmosMode> for ByondValue {
     fn from(value: AtmosMode) -> Self {
         match value {
-            AtmosMode::Space => ByondValue::from(0.0),
-            AtmosMode::Sealed => ByondValue::from(1.0),
-            AtmosMode::ExposedTo { .. } => ByondValue::from(2.0),
-            AtmosMode::NoDecay => ByondValue::from(3.0),
+            AtmosMode::Space => byond::num(0.0),
+            AtmosMode::Sealed => byond::num(1.0),
+            AtmosMode::ExposedTo { .. } => byond::num(2.0),
+            AtmosMode::NoDecay => byond::num(3.0),
         }
     }
 }
@@ -350,28 +351,28 @@ impl From<&Tile> for Vec<ByondValue> {
             environment_id = env;
         }
         vec![
-            ByondValue::from(value.airtight_directions.bits() as f32),
-            ByondValue::from(value.gases.oxygen()),
-            ByondValue::from(value.gases.carbon_dioxide()),
-            ByondValue::from(value.gases.nitrogen()),
-            ByondValue::from(value.gases.toxins()),
-            ByondValue::from(value.gases.sleeping_agent()),
-            ByondValue::from(value.gases.agent_b()),
-            ByondValue::from(value.gases.hydrogen()),
-            ByondValue::from(value.gases.water_vapor()),
+            byond::num(value.airtight_directions.bits() as f32),
+            byond::num(value.gases.oxygen()),
+            byond::num(value.gases.carbon_dioxide()),
+            byond::num(value.gases.nitrogen()),
+            byond::num(value.gases.toxins()),
+            byond::num(value.gases.sleeping_agent()),
+            byond::num(value.gases.agent_b()),
+            byond::num(value.gases.hydrogen()),
+            byond::num(value.gases.water_vapor()),
             ByondValue::from(value.mode),
-            ByondValue::from(environment_id as f32),
-            ByondValue::from(value.superconductivity.north),
-            ByondValue::from(value.superconductivity.east),
-            ByondValue::from(value.superconductivity.south),
-            ByondValue::from(value.superconductivity.west),
-            ByondValue::from(value.innate_heat_capacity),
-            ByondValue::from(value.temperature()),
-            ByondValue::from(value.hotspot_temperature),
-            ByondValue::from(value.hotspot_volume),
-            ByondValue::from(value.wind[AXIS_X]),
-            ByondValue::from(value.wind[AXIS_Y]),
-            ByondValue::from(value.fuel_burnt),
+            byond::num(environment_id as f32),
+            byond::num(value.superconductivity.north),
+            byond::num(value.superconductivity.east),
+            byond::num(value.superconductivity.south),
+            byond::num(value.superconductivity.west),
+            byond::num(value.innate_heat_capacity),
+            byond::num(value.temperature()),
+            byond::num(value.hotspot_temperature),
+            byond::num(value.hotspot_volume),
+            byond::num(value.wind[AXIS_X]),
+            byond::num(value.wind[AXIS_Y]),
+            byond::num(value.fuel_burnt),
         ]
     }
 }
@@ -418,9 +419,9 @@ impl From<&InterestingTile> for Vec<ByondValue> {
         let mut ret: Vec<ByondValue> = (&value.tile).into();
         ret.extend(vec![
             byond_locatexyz(value.coords).unwrap(),
-            ByondValue::from(value.reasons.bits() as f32),
-            ByondValue::from(value.wind_x),
-            ByondValue::from(value.wind_y),
+            byond::num(value.reasons.bits() as f32),
+            byond::num(value.wind_x),
+            byond::num(value.wind_y),
         ]);
 
         ret
