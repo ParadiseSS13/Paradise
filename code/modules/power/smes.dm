@@ -114,7 +114,7 @@
 	if(charge_level > 0)
 		underlays += emissive_appearance(icon, "smes-og[charge_level]_lightmask")
 
-	if(icon_state == "[initial(icon_state)]-o")
+	if(panel_open)
 		underlays += emissive_appearance(icon, "smes-o_lightmask")
 
 /obj/machinery/power/smes/item_interaction(mob/living/user, obj/item/used, list/modifiers)

@@ -108,7 +108,7 @@
 	. = ..()
 	underlays.Cut()
 
-	if(icon_state == "emitter_+a")
+	if(active && powernet && get_available_power())
 		underlays += emissive_appearance(icon, "emitter_+a_lightmask")
 
 /obj/machinery/power/emitter/update_icon_state()
