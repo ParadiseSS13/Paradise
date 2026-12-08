@@ -1022,7 +1022,7 @@
 
 /obj/item/clothing/suit/jacket/varsity
 	name = "varsity jacket"
-	desc = "Stylish jacket for young and invincible."
+	desc = "Stylish jacket for the young and invincible."
 	icon_state = "varsity_classic"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',
@@ -1032,7 +1032,7 @@
 
 /obj/item/clothing/suit/jacket/varsity_sport
 	name = "sport varsity jacket"
-	desc = "Stylish jacket for fast and furious."
+	desc = "Stylish jacket for the fast and furious."
 	icon_state = "varsity_sport"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',
@@ -1042,7 +1042,7 @@
 
 /obj/item/clothing/suit/jacket/varsity_blood
 	name = "blood varsity jacket"
-	desc = "Stylish jacket for dangerous and violent."
+	desc = "Stylish jacket for the dangerous and violent."
 	icon_state = "varsity_blood"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',
@@ -1052,7 +1052,7 @@
 
 /obj/item/clothing/suit/jacket/driver
 	name = "driver jacket"
-	desc = "Whoever wears such jacket is literally me."
+	desc = "Whoever wears such a jacket is literally me."
 	icon_state = "driver_jacket"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',
