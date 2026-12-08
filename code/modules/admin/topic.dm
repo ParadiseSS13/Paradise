@@ -10,22 +10,6 @@
 		check_antagonists()
 		return
 
-	if(href_list["rejectadminhelp"])
-		if(!check_rights(R_ADMIN|R_MOD))
-			return
-		var/client/C = locateUID(href_list["rejectadminhelp"])
-		if(!isclient(C))
-			return
-
-		SEND_SOUND(C, sound('sound/effects/adminhelp.ogg'))
-
-		to_chat(C, "<font color='red' size='4'><b>- AdminHelp Rejected! -</b></font>")
-		to_chat(C, "<font color='red'><b>Your admin help was rejected.</b></font>")
-		to_chat(C, "Please try to be calm, clear, and descriptive in admin helps, do not assume the admin has seen any related events, and clearly state the names of anybody you are reporting. If you asked a question, please ensure it was clear what you were asking.")
-
-		message_admins("[key_name_admin(usr)] rejected [key_name_admin(C.mob)]'s admin help")
-		log_admin("[key_name(usr)] rejected [key_name(C.mob)]'s admin help")
-
 	if(href_list["openticket"])
 		var/ticketID = text2num(href_list["openticket"])
 		if(!href_list["is_mhelp"])
@@ -1114,110 +1098,17 @@
 		cmd_admin_mute(M, mute_type)
 
 	else if(href_list["c_mode"])
-		if(!check_rights(R_ADMIN))	return
-
-		if(SSticker && SSticker.mode)
-			return alert(usr, "The game has already started.", null, null, null, null)
-		var/dat = {"<!DOCTYPE html><b>What mode do you wish to play?</b><hr>"}
-		for(var/mode in GLOB.configuration.gamemode.gamemodes)
-			dat += {"<A href='byond://?src=[UID()];c_mode2=[mode]'>[GLOB.configuration.gamemode.gamemode_names[mode]]</A><br>"}
-		dat += {"<A href='byond://?src=[UID()];c_mode2=secret'>Secret</A><br>"}
-		dat += {"<A href='byond://?src=[UID()];c_mode2=random'>Random</A><br>"}
-		dat += {"Now: [GLOB.master_mode]"}
-		usr << browse(dat, "window=c_mode")
-
+		SSuser_verbs.invoke_verb(usr, /datum/user_verb/open_change_game_mode)
 	else if(href_list["f_secret"])
-		if(!check_rights(R_ADMIN))	return
-
-		if(SSticker && SSticker.mode)
-			return alert(usr, "The game has already started.", null, null, null, null)
-		if(GLOB.master_mode != "secret")
-			return alert(usr, "The game mode has to be secret!", null, null, null, null)
-		var/dat = {"<!DOCTYPE html><b>What game mode do you want to force secret to be? Use this if you want to change the game mode, but want the players to believe it's secret. This will only work if the current game mode is secret.</b><hr>"}
-		for(var/mode in GLOB.configuration.gamemode.gamemodes)
-			dat += {"<A href='byond://?src=[UID()];f_secret2=[mode]'>[GLOB.configuration.gamemode.gamemode_names[mode]]</A><br>"}
-		dat += {"<A href='byond://?src=[UID()];f_secret2=secret'>Random (default)</A><br>"}
-		dat += {"Now: [GLOB.secret_force_mode]"}
-		usr << browse(dat, "window=f_secret")
-
+		SSuser_verbs.invoke_verb(usr, /datum/user_verb/open_secret_game_mode)
 	else if(href_list["f_dynamic"])
-		if(!check_rights(R_ADMIN))	return
-
-		if(SSticker && SSticker.mode)
-			return alert(usr, "The game has already started.", null, null, null, null)
-		if(GLOB.master_mode != "dynamic" && !(GLOB.master_mode == "secret" && GLOB.secret_force_mode == "dynamic"))
-			return alert(usr, "The game mode has to be dynamic!", null, null, null, null)
-		var/dat = {"<!DOCTYPE html><b>Possible Rulesets:</b><hr>"}
-		var/list/rulesets = subtypesof(/datum/ruleset) - typesof(/datum/ruleset/implied) - /datum/ruleset/team
-		dat += {"Budget: <a href='byond://?src=[UID()];f_dynamic2=budget'>[isnull(GLOB.dynamic_forced_rulesets["budget"]) ? "Random" : GLOB.dynamic_forced_rulesets["budget"]]</a><hr>"}
-		for(var/datum/ruleset/ruleset as anything in rulesets)
-			dat += {"[ruleset.name]: <a href='byond://?src=[UID()];f_dynamic2=[ruleset.type]'>[GLOB.dynamic_forced_rulesets[ruleset] || DYNAMIC_RULESET_NORMAL]</a><br>"}
-		usr << browse(dat, "window=f_dynamic")
-
+		SSuser_verbs.invoke_verb(usr, /datum/user_verb/open_dynamic_rulesets)
 	else if(href_list["c_mode2"])
-		if(!check_rights(R_ADMIN|R_SERVER))	return
-
-		if(SSticker && SSticker.mode)
-			return alert(usr, "The game has already started.", null, null, null, null)
-		GLOB.master_mode = href_list["c_mode2"]
-		log_admin("[key_name(usr)] set the mode as [GLOB.master_mode].")
-		message_admins(SPAN_NOTICE("[key_name_admin(usr)] set the mode as [GLOB.master_mode]."), 1)
-		to_chat(world, SPAN_BOLDNOTICE("The mode is now: [GLOB.master_mode]"))
-		Game() // updates the main game menu
-		world.save_mode(GLOB.master_mode)
-		.(href, list("c_mode"=1))
-
+		SSuser_verbs.invoke_verb(usr, /datum/user_verb/change_game_mode, href_list["c_mode2"])
 	else if(href_list["f_secret2"])
-		if(!check_rights(R_ADMIN|R_SERVER))	return
-
-		if(SSticker && SSticker.mode)
-			return alert(usr, "The game has already started.", null, null, null, null)
-		if(GLOB.master_mode != "secret")
-			return alert(usr, "The game mode has to be secret!", null, null, null, null)
-		GLOB.secret_force_mode = href_list["f_secret2"]
-		log_admin("[key_name(usr)] set the forced secret mode as [GLOB.secret_force_mode].")
-		message_admins(SPAN_NOTICE("[key_name_admin(usr)] set the forced secret mode as [GLOB.secret_force_mode]."), 1)
-		Game() // updates the main game menu
-		.(href, list("f_secret"=1))
-
+		SSuser_verbs.invoke_verb(usr, /datum/user_verb/force_secret_game_mode, href_list["f_secret2"])
 	else if(href_list["f_dynamic2"])
-		if(!check_rights(R_ADMIN|R_SERVER))	return
-
-		if(SSticker && SSticker.mode)
-			return alert(usr, "The game has already started.", null, null, null, null)
-		if(GLOB.master_mode != "dynamic" && !(GLOB.master_mode == "secret" && GLOB.secret_force_mode == "dynamic"))
-			return alert(usr, "The game mode has to be dynamic!", null, null, null, null)
-		if(href_list["f_dynamic2"] == "budget")
-			var/budget = input(usr, "Pick a budget for the dynamic gamemode (-1 to randomize)", "Gamemode Budget") as num|null
-			if(isnull(budget))
-				return
-			if(budget < 0)
-				GLOB.dynamic_forced_rulesets -= "budget"
-				log_admin("[key_name(usr)] set the ruleset budget to random.")
-				message_admins(SPAN_NOTICE("[key_name_admin(usr)] set the ruleset budget to random."))
-			else
-				GLOB.dynamic_forced_rulesets["budget"] = budget
-				log_admin("[key_name(usr)] set the ruleset budget to [budget]")
-				message_admins(SPAN_NOTICE("[key_name_admin(usr)] set the ruleset budget to [budget]."))
-			.(href, list("f_dynamic"=1))
-			return
-
-		var/datum/ruleset/ruleset = text2path(href_list["f_dynamic2"])
-		switch(GLOB.dynamic_forced_rulesets[ruleset])
-			if(DYNAMIC_RULESET_FORCED)
-				log_admin("[key_name(usr)] banned the [ruleset] ruleset.")
-				message_admins(SPAN_NOTICE("[key_name_admin(usr)] banned the [ruleset.name] ([ruleset.type]) ruleset."))
-				GLOB.dynamic_forced_rulesets[ruleset] = DYNAMIC_RULESET_BANNED
-			if(DYNAMIC_RULESET_BANNED)
-				log_admin("[key_name(usr)] set the [ruleset] ruleset to normal.")
-				message_admins(SPAN_NOTICE("[key_name_admin(usr)] set the [ruleset.name] ([ruleset.type]) ruleset to normal."))
-				GLOB.dynamic_forced_rulesets[ruleset] = DYNAMIC_RULESET_NORMAL
-			else // not set, and already at normal
-				log_admin("[key_name(usr)] forced the [ruleset] ruleset.")
-				message_admins(SPAN_NOTICE("[key_name_admin(usr)] forced the [ruleset.name] ([ruleset.type]) ruleset."))
-				GLOB.dynamic_forced_rulesets[ruleset] = DYNAMIC_RULESET_FORCED
-		.(href, list("f_dynamic"=1))
-
+		SSuser_verbs.invoke_verb(usr, /datum/user_verb/force_dynamic_rulesets, href_list["f_dynamic2"])
 	else if(href_list["monkeyone"])
 		if(!check_rights(R_SPAWN))	return
 
@@ -2198,69 +2089,10 @@
 					window_flash(M.client)
 
 	else if(href_list["FaxReplyTemplate"])
-		if(!check_rights(R_ADMIN))
-			return
 		var/mob/living/carbon/human/H = locateUID(href_list["FaxReplyTemplate"])
-		if(!istype(H))
-			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob/living/carbon/human"))
-			return
-		var/obj/item/paper/P = new /obj/item/paper(null)
-		var/obj/machinery/photocopier/faxmachine/fax = locate(href_list["originfax"])
-		P.name = "Central Command - paper"
-		var/stypes = list("Handle it yourselves!","Illegible fax","Fax not signed","Not Right Now","You are wasting our time", "Keep up the good work", "ERT Instructions")
-		var/stype = input(src.owner, "Which type of standard reply do you wish to send to [H]?","Choose your paperwork", "") as null|anything in stypes
-		var/tmsg = "<font face='Verdana' color='black'><center><img src = 'ntlogo.png'><br><br><br><font size='4'><b>[SSmapping.map_datum.fluff_name]</b></font><br><br><br><font size='4'>NAS Trurl Communications Department Report</font></center><br><br>"
-		if(stype == "Handle it yourselves!")
-			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>Please proceed in accordance with Standard Operating Procedure and/or Space Law. You are fully trained to handle this situation without Central Command intervention.<br><br><i><small>This is an automatic message.</small>"
-		else if(stype == "Illegible fax")
-			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>Your fax's grammar, syntax and/or typography are of a sub-par level and do not allow us to understand the contents of the message.<br><br>Please consult your nearest dictionary and/or thesaurus and try again.<br><br><i><small>This is an automatic message.</small>"
-		else if(stype == "Fax not signed")
-			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>Your fax has not been correctly signed and, as such, we cannot verify your identity.<br><br>Please sign your faxes before sending them so that we may verify your identity.<br><br><i><small>This is an automatic message.</small>"
-		else if(stype == "Not Right Now")
-			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>Due to pressing concerns of a matter above your current paygrade, we are unable to provide assistance in whatever matter your fax referenced.<br><br>This can be either due to a power outage, bureaucratic audit, pest infestation, Ascendance Event, corgi outbreak, or any other situation that would affect the proper functioning of the NAS Trurl.<br><br>Please try again later.<br><br><i><small>This is an automatic message.</small>"
-		else if(stype == "You are wasting our time")
-			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>In the interest of preventing further mismanagement of company resources, please avoid wasting our time with such petty drivel.<br><br>Do kindly remember that we expect our workforce to maintain at least a semi-decent level of professionalism. Do not test our patience.<br><br><i><small>This is an automatic message.</i></small>"
-		else if(stype == "Keep up the good work")
-			tmsg += "Greetings, esteemed crewmember. Your fax has been received successfully by NAS Trurl Fax Registration.<br><br>We at the NAS Trurl appreciate the good work that you have done here, and sincerely recommend that you continue such a display of dedication to the company.<br><br><i><small>This is absolutely not an automated message.</i></small>"
-		else if(stype == "ERT Instructions")
-			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>Please utilize the Card Swipers if you wish to call for an ERT.<br><br><i><small>This is an automated message.</i></small>"
-		else
-			return
-		tmsg += "</font>"
-		P.info = tmsg
-		P.x = rand(-2, 0)
-		P.y = rand(-1, 2)
-		P.offset_x += P.x
-		P.offset_y += P.y
-		P.update_icon()
-		var/stampvalue = "cent"
-		var/image/stampoverlay = image('icons/obj/bureaucracy.dmi')
-		stampoverlay.icon_state = "paper_stamp-[stampvalue]"
-		stampoverlay.pixel_x = P.x
-		stampoverlay.pixel_y = P.y
-		P.stamped = list()
-		P.stamped += /obj/item/stamp/centcom
-		if(!P.ico)
-			P.ico = new
-		P.ico += "paper_stamp-[stampvalue]"
-		P.stamp_overlays += stampoverlay
-		P.stamps += "<hr><img src='large_stamp-[stampvalue].png'>"
-		P.update_icon()
-
-		var/datum/fax/admin/sending = new /datum/fax/admin()
-		sending.name = P.name
-		sending.to_department = fax.department
-		sending.origin = "Administrator"
-		sending.message = P
-		sending.sent_by = usr
-		sending.sent_at = world.time
-
-		fax.receivefax(sending)
-		if(istype(H) && H.stat == CONSCIOUS && (istype(H.l_ear, /obj/item/radio/headset) || istype(H.r_ear, /obj/item/radio/headset)))
-			to_chat(H, "<span class='specialnotice bold'>Your headset pings, notifying you that a reply to your fax has arrived.</span>")
-		to_chat(src.owner, "You sent a standard '[stype]' fax to [H]")
-		log_admin("[key_name(src.owner)] sent [key_name(H)] a standard '[stype]' fax")
-		message_admins("[key_name_admin(src.owner)] replied to [key_name_admin(H)] with a standard '[stype]' fax")
+		var/obj/machinery/photocopier/faxmachine/fax_machine = locate(href_list["originfax"])
+		SSuser_verbs.invoke_verb(usr, /datum/user_verb/fax_reply_template, H, fax_machine)
+		return
 
 	else if(href_list["ErtReply"])
 		if(!check_rights(R_ADMIN))
@@ -2294,206 +2126,24 @@
 		else
 			SSuser_verbs.invoke_verb(owner, /datum/user_verb/dispatch_ert)
 
-
 	else if(href_list["AdminFaxView"])
-		if(!check_rights(R_ADMIN))
-			return
-
 		var/obj/item/fax = locate(href_list["AdminFaxView"])
-		if(istype(fax, /obj/item/paper))
-			var/obj/item/paper/P = fax
-			P.show_content(usr,1)
-		else if(istype(fax, /obj/item/photo))
-			var/obj/item/photo/H = fax
-			H.show(usr)
-		else if(istype(fax, /obj/item/paper_bundle))
-			//having multiple people turning pages on a paper_bundle can cause issues
-			//open a browse window listing the contents instead
-			var/data = "<!DOCTYPE html>"
-			var/obj/item/paper_bundle/B = fax
-
-			for(var/page = 1, page <= B.amount + 1, page++)
-				var/obj/pageobj = B.contents[page]
-				data += "<A href='byond://?src=[UID()];AdminFaxViewPage=[page];paper_bundle=\ref[B]'>Page [page] - [pageobj.name]</A><BR>"
-
-			usr << browse(data, "window=PaperBundle[B.UID()]")
-		else
-			to_chat(usr, SPAN_WARNING("The faxed item is not viewable. This is probably a bug, and should be reported on the tracker: [fax.type]"))
+		SSuser_verbs.invoke_verb(owner, /datum/user_verb/fax_view, fax)
+		return
 
 	else if(href_list["AdminFaxViewPage"])
-		if(!check_rights(R_ADMIN))
-			return
-
 		var/page = text2num(href_list["AdminFaxViewPage"])
 		var/obj/item/paper_bundle/bundle = locate(href_list["paper_bundle"])
-
-		if(!bundle) return
-
-		if(istype(bundle.contents[page], /obj/item/paper))
-			var/obj/item/paper/P = bundle.contents[page]
-			P.show_content(usr, 1)
-		else if(istype(bundle.contents[page], /obj/item/photo))
-			var/obj/item/photo/H = bundle.contents[page]
-			H.show(usr)
+		SSuser_verbs.invoke_verb(owner, /datum/user_verb/fax_view_page, page, bundle)
 		return
 
 	else if(href_list["AdminFaxCreate"])
-		if(!check_rights(R_ADMIN))
-			return
-
 		var/mob/sender = locate(href_list["AdminFaxCreate"])
 		var/obj/machinery/photocopier/faxmachine/fax = locate(href_list["originfax"])
 		var/faxtype = href_list["faxtype"]
 		var/reply_to = locate(href_list["replyto"])
-		var/destination
-		var/notify
-		var/obj/item/paper/P
 
-		if(sender)
-			message_admins("[key_name_admin(owner)] has started replying to a fax message from [key_name_admin(sender)]")
-
-		var/use_letterheard = alert("Use letterhead? If so, do not add your own header or a footer. Type and format only your actual message.", null,"Nanotrasen","Syndicate", "No")
-		switch(use_letterheard)
-			if("Nanotrasen")
-				P = new /obj/item/paper/central_command(null)
-			if("Syndicate")
-				P = new /obj/item/paper/syndicate(null)
-			if("No")
-				P = new /obj/item/paper(null)
-		if(!fax)
-			var/list/departmentoptions = GLOB.alldepartments + GLOB.hidden_departments + "All Departments"
-			destination = input(usr, "To which department?", "Choose a department", "") as null|anything in departmentoptions
-			if(!destination)
-				qdel(P)
-				return
-
-			for(var/obj/machinery/photocopier/faxmachine/F in GLOB.allfaxes)
-				if(destination != "All Departments" && F.department == destination)
-					fax = F
-
-
-		var/input = input(src.owner, "Please enter a message to send a fax via secure connection. Use <br> for line breaks. Both pencode and HTML work.", "Outgoing message from Centcomm", "") as message|null
-		if(!input)
-			qdel(P)
-			return
-		input = admin_pencode_to_html(input) // Encode everything from pencode to html
-
-		var/customname = clean_input("Pick a title for the fax.", "Fax Title", null, owner)
-		if(!customname)
-			customname = "paper"
-
-		var/stampname
-		var/stamptype
-		var/stampvalue
-		var/sendername
-		switch(faxtype)
-			if("Central Command")
-				stamptype = "icon"
-				stampvalue = "cent"
-				sendername = "NAS Trurl"
-			if("Syndicate")
-				stamptype = "icon"
-				stampvalue = "syndicate"
-				sendername = "UNKNOWN"
-			if("Administrator")
-				stamptype = input(src.owner, "Pick a stamp type.", "Stamp Type") as null|anything in list("icon","text","none")
-				if(stamptype == "icon")
-					stampname = input(src.owner, "Pick a stamp icon.", "Stamp Icon") as null|anything in list("centcom","syndicate","granted","denied","clown")
-					switch(stampname)
-						if("centcom")
-							stampvalue = "cent"
-						if("syndicate")
-							stampvalue = "syndicate"
-						if("granted")
-							stampvalue = "ok"
-						if("denied")
-							stampvalue = "deny"
-						if("clown")
-							stampvalue = "clown"
-				else if(stamptype == "text")
-					stampvalue = clean_input("What should the stamp say?", "Stamp Text", null, owner)
-				else if(stamptype == "none")
-					stamptype = ""
-				else
-					qdel(P)
-					return
-
-				sendername = clean_input("What organization does the fax come from? This determines the prefix of the paper (i.e. Central Command- Title). This is optional.", "Organization", null, owner)
-
-		if(sender)
-			notify = alert(src.owner, "Would you like to inform the original sender that a fax has arrived?","Notify Sender","Yes","No")
-
-		// Create the reply message
-		if(sendername)
-			P.name = "[sendername]- [customname]"
-		else
-			P.name = "[customname]"
-		P.info = input
-		P.update_icon()
-		P.x = rand(-2, 0)
-		P.y = rand(-1, 2)
-		P.offset_x += P.x
-		P.offset_y += P.y
-		if(stamptype)
-			var/image/stampoverlay = image('icons/obj/bureaucracy.dmi')
-			stampoverlay.pixel_x = P.x
-			stampoverlay.pixel_y = P.y
-
-			if(!P.ico)
-				P.ico = new
-			P.ico += "paper_stamp-[stampvalue]"
-			stampoverlay.icon_state = "paper_stamp-[stampvalue]"
-
-			if(stamptype == "icon")
-				if(!P.stamped)
-					P.stamped = new
-				P.stamped += /obj/item/stamp/centcom
-				P.stamp_overlays += stampoverlay
-				P.stamps += "<hr><img src='large_stamp-[stampvalue].png'>"
-
-			else if(stamptype == "text")
-				if(!P.stamped)
-					P.stamped = new
-				P.stamped += /obj/item/stamp
-				P.stamp_overlays += stampoverlay
-				P.stamps += "<hr><i>[stampvalue]</i>"
-
-		var/datum/fax/admin/sending = new /datum/fax/admin()
-		sending.name = P.name
-		sending.from_department = faxtype
-		if(destination != "All Departments")
-			sending.to_department = fax.department
-		else
-			sending.to_department = "All Departments"
-		sending.origin = "Administrator"
-		sending.message = P
-		sending.reply_to = reply_to
-		sending.sent_by = usr
-		sending.sent_at = world.time
-
-		if(destination != "All Departments")
-			if(!fax.receivefax(sending))
-				to_chat(src.owner, SPAN_WARNING("Message transmission failed."))
-				return
-		else
-			for(var/obj/machinery/photocopier/faxmachine/F in GLOB.allfaxes)
-				if(is_station_level(F.z))
-					spawn(0)
-						if(!F.receivefax(sending))
-							to_chat(src.owner, SPAN_WARNING("Message transmission to [F.department] failed."))
-
-
-		to_chat(src.owner, SPAN_NOTICE("Message transmitted successfully."))
-		if(notify == "Yes")
-			var/mob/living/carbon/human/H = sender
-			if(istype(H) && H.stat == CONSCIOUS && (istype(H.l_ear, /obj/item/radio/headset) || istype(H.r_ear, /obj/item/radio/headset)))
-				to_chat(sender, "<span class='specialnotice bold'>Your headset pings, notifying you that a reply to your fax has arrived.</span>")
-		if(sender)
-			log_admin("[key_name(src.owner)] replied to a fax message from [key_name(sender)]: [input]")
-			message_admins("[key_name_admin(src.owner)] replied to a fax message from [key_name_admin(sender)] (<a href='byond://?_src_=holder;AdminFaxView=\ref[P]'>VIEW</a>).", 1)
-		else
-			log_admin("[key_name(src.owner)] sent a fax message to [destination]: [input]")
-			message_admins("[key_name_admin(src.owner)] sent a fax message to [destination] (<a href='byond://?_src_=holder;AdminFaxView=\ref[P]'>VIEW</a>).", 1)
+		SSuser_verbs.invoke_verb(owner, /datum/user_verb/fax_create, sender, fax, faxtype, reply_to)
 		return
 
 	else if(href_list["refreshfaxpanel"])
