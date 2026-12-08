@@ -5133,6 +5133,16 @@
 /obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel,
 /area/station/security/lobby)
+"aPV" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/railing/cap/reversed{
+	dir = 8
+	},
+/turf/space,
+/area/station/hallway/spacebridge/serveng)
 "aPW" = (
 /obj/item/kirbyplants/large/plant4,
 /obj/effect/turf_decal/tiles/department/security/corner,
@@ -15528,6 +15538,39 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/supply/expedition)
+"ctk" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/machinery/button/windowtint{
+	id = "med1";
+	pixel_x = -24;
+	dir = 4
+	},
+/obj/machinery/light_switch{
+	dir = 4;
+	pixel_x = -24;
+	name = "west bump";
+	pixel_y = 7
+	},
+/obj/effect/turf_decal/tiles/department/medical/side{
+	dir = 8
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/machinery/light_switch/offset/west,
+/obj/effect/turf_decal/tiles/department/medical/side{
+	dir = 8
+	},
+/obj/machinery/button/windowtint/offset/southwest{
+	id = "med1"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/plasteel/white,
+/area/station/medical/patients_rooms1)
 "ctr" = (
 /obj/structure/closet/emcloset,
 /obj/structure/sign/public/pods{
@@ -16062,9 +16105,7 @@
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/firedoor,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 0
-	},
+/obj/effect/turf_decal/tiles/department/virology/side,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/service/aft_starboard)
 "cxx" = (
@@ -20608,6 +20649,50 @@
 	},
 /turf/simulated/wall,
 /area/station/security/checkpoint/secondary)
+"djp" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/machinery/door_control{
+	id = "ntrepofficedoor";
+	name = "Office Door";
+	normaldoorcontrol = 1;
+	pixel_x = 6;
+	pixel_y = -24;
+	req_access = list(73)
+	},
+/obj/machinery/button/windowtint{
+	dir = 1;
+	id = "ntr";
+	pixel_x = -5;
+	pixel_y = -23;
+	range = 10
+	},
+/obj/machinery/computer/secure_data{
+	dir = 1
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/machinery/door_control{
+	id = "ntrepofficedoor";
+	name = "Office Door";
+	normaldoorcontrol = 1;
+	pixel_x = 6;
+	pixel_y = -24;
+	req_access = list(73)
+	},
+/obj/machinery/computer/secure_data{
+	dir = 1
+	},
+/obj/machinery/button/windowtint/directional/south{
+	id = "ntr"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/wood,
+/area/station/command/office/ntrep)
 "djw" = (
 /obj/effect/turf_decal/tiles/neutral,
 /turf/simulated/floor/plasteel,
@@ -23557,9 +23642,7 @@
 "dOd" = (
 /obj/machinery/light/small,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 0
-	},
+/obj/effect/turf_decal/tiles/department/virology/side,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/service/aft_starboard)
 "dOe" = (
@@ -30251,33 +30334,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/break_room/secondary)
-"fmq" = (
-/obj/structure/table/glass,
-/obj/item/roller{
-	pixel_x = 4;
-	pixel_y = 6
-	},
-/obj/item/roller{
-	pixel_x = -2;
-	pixel_y = 10
-	},
-/obj/machinery/button/windowtint{
-	id = "genetics";
-	pixel_x = 24;
-	dir = 8
-	},
-/obj/machinery/door_control{
-	id = "genetics";
-	name = "Genetics Privacy Shutters";
-	pixel_y = 8;
-	req_access = list(9);
-	pixel_x = 24
-	},
-/obj/effect/turf_decal/tiles/department/science/side{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/science/genetics)
 "fmr" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -35384,9 +35440,7 @@
 /obj/structure/table,
 /obj/item/storage/toolbox/emergency,
 /obj/effect/spawner/random/glowstick,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 0
-	},
+/obj/effect/turf_decal/tiles/department/virology/side,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/service/fore_port)
 "gvY" = (
@@ -36217,6 +36271,28 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/test_chamber)
+"gGS" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/machinery/dye_generator,
+/obj/effect/turf_decal/tiles/department/medical/checker,
+/obj/machinery/light_switch{
+	dir = 8;
+	pixel_x = 24;
+	name = "east bump"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/machinery/economy/vending/dye_generator,
+/obj/effect/turf_decal/tiles/department/medical/checker,
+/obj/machinery/light_switch/directional/east,
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/plasteel/white,
+/area/station/service/barber)
 "gGZ" = (
 /obj/structure/table/wood,
 /obj/item/paper_bin,
@@ -40925,20 +41001,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/maintcentral)
-"hGi" = (
-/obj/machinery/button/windowtint{
-	dir = 8;
-	id = "Interrogation";
-	pixel_x = 24;
-	range = 3;
-	req_access = list(63)
-	},
-/obj/structure/chair{
-	dir = 8
-	},
-/obj/machinery/alarm/directional/north,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/interrogation)
 "hGq" = (
 /obj/structure/closet/emcloset,
 /obj/machinery/light/small{
@@ -50783,27 +50845,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft/west)
-"jGH" = (
-/obj/machinery/computer/crew{
-	dir = 1
-	},
-/obj/machinery/door_control{
-	id = "blueshieldofficedoor";
-	name = "Office Door";
-	normaldoorcontrol = 1;
-	pixel_x = 6;
-	pixel_y = -24;
-	req_access = list(67)
-	},
-/obj/machinery/button/windowtint{
-	dir = 1;
-	id = "bs";
-	pixel_x = -5;
-	pixel_y = -23;
-	range = 5
-	},
-/turf/simulated/floor/wood,
-/area/station/command/office/blueshield)
 "jGJ" = (
 /obj/effect/spawner/window/reinforced/grilled,
 /turf/simulated/floor/plating,
@@ -64119,6 +64160,64 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/storage)
+"mxU" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/structure/table/glass,
+/obj/item/roller{
+	pixel_x = 4;
+	pixel_y = 6
+	},
+/obj/item/roller{
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/obj/machinery/button/windowtint{
+	id = "genetics";
+	pixel_x = 24;
+	dir = 8
+	},
+/obj/machinery/door_control{
+	id = "genetics";
+	name = "Genetics Privacy Shutters";
+	pixel_y = 8;
+	req_access = list(9);
+	pixel_x = 24
+	},
+/obj/effect/turf_decal/tiles/department/science/side{
+	dir = 4
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/structure/table/glass,
+/obj/item/roller{
+	pixel_x = 4;
+	pixel_y = 6
+	},
+/obj/item/roller{
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/obj/machinery/door_control{
+	id = "genetics";
+	name = "Genetics Privacy Shutters";
+	pixel_y = 8;
+	req_access = list(9);
+	pixel_x = 24
+	},
+/obj/effect/turf_decal/tiles/department/science/side{
+	dir = 4
+	},
+/obj/machinery/button/windowtint/offset/east{
+	id = "genetics"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/science/genetics)
 "mxV" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -66210,6 +66309,39 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/service/fore_starboard)
+"mXW" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/machinery/button/windowtint{
+	dir = 8;
+	id = "med2";
+	pixel_x = 24
+	},
+/obj/machinery/light_switch{
+	dir = 8;
+	name = "east bump";
+	pixel_x = 24;
+	pixel_y = 7
+	},
+/obj/effect/turf_decal/tiles/department/medical/side{
+	dir = 4
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/machinery/light_switch/offset/northeast,
+/obj/effect/turf_decal/tiles/department/medical/side{
+	dir = 4
+	},
+/obj/machinery/button/windowtint/offset/east{
+	id = "med2"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/plasteel/white,
+/area/station/medical/patients_rooms_secondary)
 "mYc" = (
 /obj/structure/grille/broken,
 /turf/simulated/floor/plating/asteroid/ancient,
@@ -70220,6 +70352,36 @@
 "nTa" = (
 /turf/simulated/mineral/ancient,
 /area/station/hallway/primary/central/east)
+"nTb" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/machinery/button/windowtint{
+	dir = 8;
+	id = "Interrogation";
+	pixel_x = 24;
+	range = 3;
+	req_access = list(63)
+	},
+/obj/structure/chair{
+	dir = 8
+	},
+/obj/machinery/alarm/directional/north,
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/structure/chair{
+	dir = 8
+	},
+/obj/machinery/alarm/directional/north,
+/obj/machinery/button/windowtint/directional/east{
+	id = "interrogation"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/interrogation)
 "nTc" = (
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-8"
@@ -72763,6 +72925,55 @@
 /obj/effect/turf_decal/tiles/department/cargo/side,
 /turf/simulated/floor/plasteel/dark,
 /area/station/supply/office)
+"otv" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/machinery/button/windowtint{
+	id = "coroner";
+	pixel_y = 24
+	},
+/obj/machinery/light_switch{
+	name = "north bump";
+	pixel_y = 24;
+	pixel_x = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/machinery/light_switch/offset/north,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/button/windowtint/offset/northwest{
+	id = "coroner"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/medical/morgue)
 "otx" = (
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/wood,
@@ -73001,30 +73212,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prisonershuttle)
-"ovU" = (
-/obj/machinery/button/windowtint{
-	id = "coroner";
-	pixel_y = 24
-	},
-/obj/machinery/light_switch{
-	name = "north bump";
-	pixel_y = 24;
-	pixel_x = 10
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/obj/structure/cable{
-	icon_state = "2-4"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/medical/morgue)
 "ovW" = (
 /obj/structure/disposalpipe/segment/corner,
 /turf/simulated/floor/plating,
@@ -89106,16 +89293,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
-"rZl" = (
-/obj/machinery/dye_generator,
-/obj/effect/turf_decal/tiles/department/medical/checker,
-/obj/machinery/light_switch{
-	dir = 8;
-	pixel_x = 24;
-	name = "east bump"
-	},
-/turf/simulated/floor/plasteel/white,
-/area/station/service/barber)
 "rZm" = (
 /turf/simulated/mineral/ancient/outer,
 /area/station/hallway/secondary/entry)
@@ -92128,6 +92305,50 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
+"sHv" = (
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: <<<"
+	},
+/obj/machinery/computer/crew{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = "blueshieldofficedoor";
+	name = "Office Door";
+	normaldoorcontrol = 1;
+	pixel_x = 6;
+	pixel_y = -24;
+	req_access = list(67)
+	},
+/obj/machinery/button/windowtint{
+	dir = 1;
+	id = "bs";
+	pixel_x = -5;
+	pixel_y = -23;
+	range = 5
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: ---"
+	},
+/obj/machinery/computer/crew{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = "blueshieldofficedoor";
+	name = "Office Door";
+	normaldoorcontrol = 1;
+	pixel_x = 6;
+	pixel_y = -24;
+	req_access = list(67)
+	},
+/obj/machinery/button/windowtint/directional/south{
+	id = "bs"
+	},
+/obj/merge_conflict_marker{
+	name = "Merge Conflict Marker: >>>"
+	},
+/turf/simulated/floor/wood,
+/area/station/command/office/blueshield)
 "sHB" = (
 /obj/machinery/power/apc/reinforced/directional/north,
 /obj/structure/cable/extra_insulated{
@@ -93310,9 +93531,7 @@
 /area/station/maintenance/gambling_den)
 "sUD" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 0
-	},
+/obj/effect/turf_decal/tiles/department/virology/side,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/service/fore_port)
 "sUH" = (
@@ -97589,23 +97808,6 @@
 /obj/effect/turf_decal/tiles/neutral,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/west)
-"tSu" = (
-/obj/machinery/button/windowtint{
-	id = "med1";
-	pixel_x = -24;
-	dir = 4
-	},
-/obj/machinery/light_switch{
-	dir = 4;
-	pixel_x = -24;
-	name = "west bump";
-	pixel_y = 7
-	},
-/obj/effect/turf_decal/tiles/department/medical/side{
-	dir = 8
-	},
-/turf/simulated/floor/plasteel/white,
-/area/station/medical/patients_rooms1)
 "tSz" = (
 /obj/structure/statue/silver/monkey,
 /turf/simulated/floor/plating,
@@ -101426,27 +101628,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plating,
 /area/station/hallway/primary/fore/north)
-"uFY" = (
-/obj/machinery/door_control{
-	id = "ntrepofficedoor";
-	name = "Office Door";
-	normaldoorcontrol = 1;
-	pixel_x = 6;
-	pixel_y = -24;
-	req_access = list(73)
-	},
-/obj/machinery/button/windowtint{
-	dir = 1;
-	id = "ntr";
-	pixel_x = -5;
-	pixel_y = -23;
-	range = 10
-	},
-/obj/machinery/computer/secure_data{
-	dir = 1
-	},
-/turf/simulated/floor/wood,
-/area/station/command/office/ntrep)
 "uGf" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -106158,9 +106339,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/railing/cap/reversed{
-	dir = 8
-	},
 /obj/structure/lattice/catwalk,
 /turf/space,
 /area/station/hallway/spacebridge/serveng)
@@ -106596,23 +106774,6 @@
 	icon_state = "asteroidplating"
 	},
 /area/station/maintenance/maintcentral)
-"vKQ" = (
-/obj/machinery/button/windowtint{
-	dir = 8;
-	id = "med2";
-	pixel_x = 24
-	},
-/obj/machinery/light_switch{
-	dir = 8;
-	name = "east bump";
-	pixel_x = 24;
-	pixel_y = 7
-	},
-/obj/effect/turf_decal/tiles/department/medical/side{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/white,
-/area/station/medical/patients_rooms_secondary)
 "vKU" = (
 /turf/simulated/floor/catwalk,
 /area/station/maintenance/disposal/southwest)
@@ -133860,7 +134021,7 @@ jgc
 xOm
 jOt
 cGW
-fmq
+mxU
 oPZ
 cmL
 uUg
@@ -137590,7 +137751,7 @@ aGU
 gde
 tRI
 xrZ
-hGi
+nTb
 ich
 bCY
 rBv
@@ -139449,7 +139610,7 @@ tiv
 xsS
 mLd
 oOg
-rZl
+gGS
 rSN
 keG
 oOH
@@ -144590,7 +144751,7 @@ uay
 jwb
 yiS
 vFs
-qJG
+aBd
 qJG
 oZU
 oZU
@@ -144839,8 +145000,8 @@ rNK
 lzH
 qJG
 qJG
-aBd
-pVu
+qJG
+aPV
 dcw
 dPe
 bvp
@@ -154575,7 +154736,7 @@ hli
 gZI
 hVQ
 iJt
-jGH
+sHv
 gch
 ktn
 kLg
@@ -156635,7 +156796,7 @@ jJJ
 keE
 kwu
 ibP
-uFY
+djp
 gch
 rNK
 rNK
@@ -166950,7 +167111,7 @@ bJf
 vXr
 goU
 nYo
-tSu
+ctk
 bpt
 vXr
 dih
@@ -169520,7 +169681,7 @@ dPg
 owE
 vaY
 iTd
-vKQ
+mXW
 ttB
 owE
 eKK
@@ -171065,7 +171226,7 @@ eJI
 lOX
 jUR
 biN
-ovU
+otv
 jFh
 biN
 eRw

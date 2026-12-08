@@ -848,20 +848,12 @@
 	name = "straight jacket"
 	desc = "A suit that completely restrains the wearer."
 	icon_state = "straight_jacket"
+	clothing_traits = list(TRAIT_RESTRAINED)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS|HANDS
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
 	strip_delay = 60
 	breakouttime = 3000
 	insert_max = 0
-
-/obj/item/clothing/suit/straight_jacket/equipped(mob/living/carbon/human/user, slot)
-	. = ..()
-	if(slot == ITEM_SLOT_OUTER_SUIT)
-		ADD_TRAIT(user, TRAIT_RESTRAINED, "straight_jacket")
-
-/obj/item/clothing/suit/straight_jacket/dropped(mob/user, silent)
-	. = ..()
-	REMOVE_TRAIT(user, TRAIT_RESTRAINED, "straight_jacket")
 
 /obj/item/clothing/suit/ianshirt
 	name = "worn shirt"
@@ -1030,7 +1022,7 @@
 
 /obj/item/clothing/suit/jacket/varsity
 	name = "varsity jacket"
-	desc = "Stylish jacket for young and invincible."
+	desc = "Stylish jacket for the young and invincible."
 	icon_state = "varsity_classic"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',
@@ -1040,7 +1032,7 @@
 
 /obj/item/clothing/suit/jacket/varsity_sport
 	name = "sport varsity jacket"
-	desc = "Stylish jacket for fast and furious."
+	desc = "Stylish jacket for the fast and furious."
 	icon_state = "varsity_sport"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',
@@ -1050,7 +1042,7 @@
 
 /obj/item/clothing/suit/jacket/varsity_blood
 	name = "blood varsity jacket"
-	desc = "Stylish jacket for dangerous and violent."
+	desc = "Stylish jacket for the dangerous and violent."
 	icon_state = "varsity_blood"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',
@@ -1060,7 +1052,7 @@
 
 /obj/item/clothing/suit/jacket/driver
 	name = "driver jacket"
-	desc = "Whoever wears such jacket is literally me."
+	desc = "Whoever wears such a jacket is literally me."
 	icon_state = "driver_jacket"
 	sprite_sheets = list(
 		"Vox" = 'icons/mob/clothing/species/vox/suit.dmi',

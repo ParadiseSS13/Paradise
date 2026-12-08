@@ -1105,6 +1105,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	if(user.a_intent == INTENT_HARM)
 		return
 	. = TRUE
+	if(pry_barricade(user, I))
+		return
 	if(!I.use_tool(src, user, 0, volume = 0))
 		return
 	if(panel_open && security_level == AIRLOCK_SECURITY_PLASTEEL_I_S)
@@ -1452,6 +1454,11 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 /obj/machinery/door/airlock/ex_act(severity)
 	if(resistance_flags & INDESTRUCTIBLE)
 		return
+	// This skips /obj/machinery/door/ex_act(), so it repeats that proc's check that a 2-tile airlock is only hit once per blast.
+	if(width > 1)
+		if(!COOLDOWN_FINISHED(src, explosion_cooldown))
+			return
+		COOLDOWN_START(src, explosion_cooldown, 1 SECONDS)
 	switch(severity)
 		if(EXPLODE_DEVASTATE) //Destroy the airlock completely.
 			qdel(src)
