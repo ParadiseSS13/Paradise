@@ -273,10 +273,8 @@
 /obj/machinery/door/firedoor/update_icon_state()
 	if(density)
 		icon_state = "door_closed"
-
 	else
 		icon_state = "door_open"
-
 
 /obj/machinery/door/firedoor/update_overlays()
 	. = ..()
@@ -289,7 +287,6 @@
 		if(light && !operating)
 			. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]_lightmask")
 			. += image('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]")
-
 
 /obj/machinery/door/firedoor/proc/handle_underlay()
 	var/turf/north_turf = get_step(src, NORTH)
