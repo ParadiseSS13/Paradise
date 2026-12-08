@@ -647,12 +647,15 @@
 
 	QDEL_LIST_CONTENTS(fillers)
 
-	if(dir in list(EAST, WEST))
+	// Expand the bound box along turn(dir, 90) — the same axis the filler
+	// objects (update_bounds, below) and get_airlock_turfs() use. Otherwise
+	// the hitbox sits on a different tile than the airlock's actual body.
+	if(dir in list(NORTH, SOUTH))
 		bound_width = width * world.icon_size
 		bound_height = world.icon_size
 		bound_y = 0
 		pixel_y = 0
-		if(dir == WEST)
+		if(dir == NORTH)
 			bound_x = -(width - 1) * world.icon_size
 			pixel_x = -(width - 1) * world.icon_size
 		else
@@ -664,7 +667,7 @@
 		bound_height = width * world.icon_size
 		bound_x = 0
 		pixel_x = 0
-		if(dir == NORTH)
+		if(dir == WEST)
 			bound_y = -(width - 1) * world.icon_size
 			pixel_y = -(width - 1) * world.icon_size
 		else

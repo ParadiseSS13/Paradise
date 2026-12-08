@@ -19846,12 +19846,14 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/door/airlock/multi_tile/glass,
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/door/airlock/multi_tile/glass{
 	dir = 4
 	},
 /turf/simulated/floor/plasteel,
@@ -54895,9 +54897,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/carpet/arcade,
 /area/station/public/arcade)
@@ -62162,9 +62162,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/public/dorms)
 "lot" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/computer/guestpass{
 	pixel_y = 30
 	},
@@ -62178,20 +62175,6 @@
 	dir = 9
 	},
 /obj/machinery/r_n_d/circuit_imprinter/loaded,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/computer/guestpass/directional/north,
-/obj/effect/turf_decal/tiles/department/science/side{
-	dir = 9
-	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
-/obj/machinery/button/windowtint/offset/west{
-	id = "rnd"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "loS" = (
@@ -68019,33 +68002,13 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
 "nQL" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/structure/table/wood,
-/obj/machinery/door_control{
-	id = "heads_meeting";
-	name = "Privacy Shutters Control";
-	pixel_y = 24;
-	pixel_x = -6
-	},
 /obj/machinery/button/windowtint{
 	id = "conference";
 	pixel_x = 6;
 	pixel_y = 24
 	},
-/obj/machinery/door_control{
-	id = "conference";
-	name = "Door Bolt Control";
-	normaldoorcontrol = 1;
-	specialfunctions = 4;
-	pixel_y = 34
-	},
 /obj/item/lighter/zippo/engraved,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/structure/table/wood,
 /obj/machinery/door_control{
 	id = "heads_meeting";
 	name = "Privacy Shutters Control";
@@ -68058,13 +68021,6 @@
 	normaldoorcontrol = 1;
 	specialfunctions = 4;
 	pixel_y = 34
-	},
-/obj/item/lighter/zippo/engraved,
-/obj/machinery/button/windowtint/offset/northwest{
-	id = "conference"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/wood,
 /area/station/command/meeting_room)
@@ -68212,23 +68168,8 @@
 /turf/simulated/floor/plating,
 /area/station/security/prison/cell_block/a)
 "nXb" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/machinery/button/windowtint/directional/west{
-	id = "HoS"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/carpet,
 /area/station/command/office/hos)
@@ -78546,9 +78487,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft/south)
 "srP" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/camera{
 	c_tag = "Brig Prisoner Processing West";
 	dir = 4;
@@ -78564,23 +78502,6 @@
 	pixel_x = -24;
 	pixel_y = -8;
 	req_access = list(63)
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/camera{
-	c_tag = "Brig Prisoner Processing West";
-	dir = 4;
-	pixel_y = -22
-	},
-/obj/item/radio/intercom/department/security{
-	pixel_x = -28
-	},
-/obj/machinery/button/windowtint/offset/west{
-	id = "Processing"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/security/processing)
@@ -89766,9 +89687,7 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/effect/turf_decal/tiles/neutral/side{
 	dir = 8
@@ -91451,8 +91370,7 @@
 /area/station/maintenance/aft2)
 "xYG" = (
 /obj/machinery/door/airlock/multi_tile{
-	name = "maintenance access";
-	dir = 4
+	name = "maintenance access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/structure/disposalpipe/segment,
