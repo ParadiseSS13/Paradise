@@ -186,13 +186,6 @@ GLOBAL_LIST_EMPTY(flame_effects)
 				return
 		new /obj/effect/fire/anomaly(T)
 
-/obj/effect/fire/anomaly/water_act(volume, temperature, source, method)
-	. = ..()
-	duration -= 5 MINUTES
-	if(duration <= 0)
-		fizzle()
-	update_icon(UPDATE_ICON_STATE)
-
 /obj/effect/fire/anomaly/merge_flames(obj/effect/fire/merging_flame)
 	duration = min((duration + (merging_flame.duration / 4)), 15 MINUTES)
 	temperature = ((merging_flame.temperature + temperature) / 2) // No making a sun by just clicking 10 times on a turf
