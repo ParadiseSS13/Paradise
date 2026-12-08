@@ -1,3 +1,4 @@
+mod byond;
 mod jobs;
 mod logging;
 mod mapmanip;
