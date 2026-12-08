@@ -19,7 +19,7 @@
 /obj/structure/closet/crate/examine(mob/user)
 	. = ..()
 	if(opened)
-		. += SPAN_NOTICE("It looks like it can be <b>welded</b> down.")
+		. += SPAN_NOTICE("It looks like it can be <b>welded</b> apart.")
 
 /obj/structure/closet/crate/update_overlays()
 	. = ..()
