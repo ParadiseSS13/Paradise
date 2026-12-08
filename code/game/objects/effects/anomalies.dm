@@ -375,7 +375,6 @@
 	shuffle(turfs_in_range)
 	while(amount_of_fire > 0 && length(turfs_in_range) > 0)
 		var/turf/T = pick_n_take(turfs_in_range)
-		if(!istype(T) || T.density || isspaceturf(T)) // No fires in walls
 		if(!istype(T) || T.density || isspaceturf(T)) // No fires in walls.
 			continue
 		new /obj/effect/fire/anomaly(T)
