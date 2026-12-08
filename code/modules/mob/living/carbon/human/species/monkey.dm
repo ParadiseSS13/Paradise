@@ -169,6 +169,8 @@
 	default_language = "Tkachi"
 	butt_sprite = "nian"
 	dietflags = DIET_HERB
+	blood_color = "#b9ae9c"
+	exotic_blood = "hemolymph"
 	tox_mod = 3 // Die. Terrible creatures. Die.
 
 	has_organ = list(
