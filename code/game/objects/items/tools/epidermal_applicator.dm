@@ -57,7 +57,7 @@
 
 /obj/item/epidermal_applicator/AltClick(mob/user, modifiers)
 	var/list/tones = list(
-        "Default (White)" = 'icons/mob/human_races/r_human.dmi',
+		"Default (White)" = 'icons/mob/human_races/r_human.dmi',
 		"Pale" = 'icons/mob/human_races/human_skintones/r_human_pale.dmi',
 		"Classic" = 'icons/mob/human_races/human_skintones/r_human_classic.dmi',
 		"Olive" = 'icons/mob/human_races/human_skintones/r_human_Olive.dmi',
@@ -70,7 +70,7 @@
 		"Caramel" = 'icons/mob/human_races/human_skintones/r_human_caramel.dmi',
 		"Coffee" = 'icons/mob/human_races/human_skintones/r_human_Coffee.dmi',
 		"Chestnut" = 'icons/mob/human_races/human_skintones/r_human_chestnut.dmi',
-    )
+)
 
 	var/tone_name = tgui_input_list(user, "Select a skin tone (light-dark)", "Skin Tones", tones)
 	log_debug("SELECTED TONE IS [selected_tone]")
