@@ -1829,12 +1829,23 @@
 
 /obj/item/clothing/neck/necklace/reward/ptbf25
 	name = "suspicious amulet"
-	desc = "A suspicious red and black amulet attached to a golden chain. It has 'Paratoberfest 25' engraved on the back."
+	desc = "A suspicious red and black amulet attached to a golden chain."
 	icon = 'icons/obj/custom_items.dmi'
 	icon_state = "necklace_ptbf25"
 	sprite_sheets = list("Grey" = 'icons/mob/clothing/species/grey/neck.dmi',
 		"Kidan" = 'icons/mob/clothing/species/kidan/neck.dmi',
 		"Vox" = 'icons/mob/clothing/species/vox/neck.dmi')
+
+/obj/item/clothing/neck/necklace/reward/ptbf25/examine_more(mob/user)
+	. = ..()
+	. += "A lot of things got done during Paratoberfest 2025, thanks to the creative minds of the Paradise community."
+	. += "Vampires converting a coffin into a magic lair. Shady document trading. Traitors protecting the crew from other traitors. Mindflayers downloading objectives with an APC charger.\
+	illing a random station pet (you <i>monster</i>.) Incriminating crew members and getting them imprisoned. Infiltrating the NAPD to join security as a traitor."
+	. += "There were even hallucinations added to the list."
+	. += "A sniper from out of view. Different kinds of grenades being tossed at you. Medical scanners throwing spooky results. Something looking at you from inside a vent. \
+	Messages that make people look weird when you examine them. Wavy vision. The Backrooms. Seeing a fake blob."
+	. += "Best of all? You - yes, YOU, the one reading this - got a free shirt from it. Great Wave. Go check a wardrobe when you get the chance."
+	. += "<i>This is a Paratoberfest 2025 item!</i>"
 
 /obj/item/clothing/neck/necklace/reward/brass_watch
 	name = "brass pocketwatch"
