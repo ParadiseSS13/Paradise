@@ -23,6 +23,7 @@
 	blacklisted = TRUE
 	trait_to_apply = TRAIT_FOREIGNER
 	species_flags = QUIRK_PLASMAMAN_INCOMPATIBLE
+	conflicting_quirks = list(/datum/quirk/culturaldisconnect) // Characters should speak languages.
 
 /datum/quirk/foreigner/apply_quirk_effects(mob/living/quirky)
 	..()
@@ -172,3 +173,23 @@
 	cost = -2
 	trait_to_apply = TRAIT_EMP_WEAK
 	species_flags = QUIRK_ORGANIC_INCOMPATIBLE
+
+/datum/quirk/culturaldisconnect
+	name = "Culturally Disconnected"
+	desc = "For whatever reason, you do not know your species language. Grey, Plasmamen, and Slime People cannot take this."
+	cost = -1
+	trait_to_apply = TRAIT_NO_SPECIES_LANGUAGE
+	species_flags = QUIRK_SLIME_INCOMPATIBLE | QUIRK_PLASMAMAN_INCOMPATIBLE | QUIRK_GREY_INCOMPATIBLE
+	conflicting_quirks = list(/datum/quirk/foreigner) // Characters should speak languages.
+
+/datum/quirk/culturaldisconnect/apply_quirk_effects(mob/living/quirky)
+	..()
+	owner.remove_language(owner.dna.species.language)
+	if(!length(owner.languages))
+		log_admin("[owner] set up a character with no known languages.")
+		return
+	owner.set_default_language(quirky.languages[1]) // Set_default_language needs to be passed a direct reference to the user's language list.
+
+/datum/quirk/culturaldisconnect/remove_quirk_effects()
+	owner.add_language(owner.dna.species.language)
+	..()
