@@ -78,6 +78,12 @@ GLOBAL_VAR_INIT(smokes_active, 0)
 /// what xeno organs have been scanned today?
 GLOBAL_LIST_EMPTY(scanned_organs)
 
+// global list of all admin blessings
+GLOBAL_LIST_EMPTY(admin_blessings)
+
+// global list of all admin smites
+GLOBAL_LIST_EMPTY(admin_smites)
+
 /// A list of types of objects we want to record in admin logs when
 /// a player starts pulling them.
 GLOBAL_LIST_INIT(log_pulltypes, list(
