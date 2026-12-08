@@ -137,6 +137,8 @@
 	. = ..()
 
 /obj/structure/barricade/wooden/crowbar_act(mob/living/user, obj/item/I)
+	if(user.a_intent == INTENT_HARM)
+		return
 	. = TRUE
 	if(!I.tool_use_check(user, 0))
 		return

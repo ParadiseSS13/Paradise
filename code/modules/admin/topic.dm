@@ -2105,295 +2105,43 @@
 		if(!istype(M))
 			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob/living"))
 			return
-		var/btypes = list("To Arrivals", "Moderate Heal")
-		var/mob/living/carbon/human/H
-		if(ishuman(M))
-			H = M
-			btypes += "Heal Over Time"
-			btypes += "Permanent Regeneration"
-			btypes += "Super Powers"
-			btypes += "Scarab Guardian"
-			btypes += "Human Protector"
-			btypes += "Sentient Pet"
-			btypes += "All Access"
-		var/blessing = direct_input_list(owner, "How would you like to bless [M]?", "Its good to be good...", btypes)
-		if(!(blessing in btypes))
+		populate_admin_blessings()
+		var/list/choice_names = list()
+		var/list/choice_to_datum = list()
+		for(var/datum/admin_blessing/b in GLOB.admin_blessings)
+			if(!b.human_only || ishuman(M))
+				choice_names += b.display_name
+				choice_to_datum[b.display_name] = b
+		var/selected = tgui_input_list(usr, "It's good to be good...", "Bless", choice_names)
+		if(!selected)
 			return
-		var/logmsg = null
-		switch(blessing)
-			if("To Arrivals")
-				M.forceMove(pick(GLOB.latejoin))
-				to_chat(M, SPAN_USERDANGER("You are abruptly pulled through space!"))
-				logmsg = "a teleport to arrivals."
-			if("Moderate Heal")
-				M.adjustBruteLoss(-25)
-				M.adjustFireLoss(-25)
-				M.adjustToxLoss(-25)
-				M.adjustOxyLoss(-25)
-				to_chat(M,SPAN_USERDANGER("You feel invigorated!"))
-				logmsg = "a moderate heal."
-			if("Heal Over Time")
-				H.reagents.add_reagent("salglu_solution", 30)
-				H.reagents.add_reagent("salbutamol", 20)
-				H.reagents.add_reagent("spaceacillin", 20)
-				logmsg = "a heal over time."
-			if("Permanent Regeneration")
-				H.dna.SetSEState(GLOB.regenerateblock, 1)
-				singlemutcheck(H, GLOB.regenerateblock, MUTCHK_FORCED)
-				H.update_mutations()
-				H.gene_stability = 100
-				logmsg = "permanent regeneration."
-			if("Super Powers")
-				var/list/default_mutations = list(GLOB.regenerateblock, GLOB.breathlessblock, GLOB.coldblock)
-				for(var/mutation in default_mutations)
-					H.dna.SetSEState(mutation, 1)
-					singlemutcheck(H, mutation, MUTCHK_FORCED)
-					H.update_mutations()
-				H.gene_stability = 100
-				logmsg = "superpowers."
-			if("Scarab Guardian")
-				var/obj/item/guardiancreator/biological/scarab = new /obj/item/guardiancreator/biological(H)
-				var/list/possible_guardians = list("Chaos", "Standard", "Ranged", "Support", "Explosive", "Random")
-				var/typechoice = direct_input_list(usr, "Select Guardian Type", "Type", possible_guardians)
-				if(isnull(typechoice))
-					return
-				if(typechoice != "Random")
-					possible_guardians -= "Random"
-					scarab.possible_guardians = list()
-					scarab.possible_guardians += typechoice
-				scarab.activate_self(H)
-				spawn(700)
-					qdel(scarab)
-				logmsg = "scarab guardian."
-			if("Sentient Pet")
-				var/pets = subtypesof(/mob/living/simple_animal)
-				var/petchoice = direct_input_list(usr, "Select pet type", "Pets", pets)
-				if(isnull(petchoice))
-					return
-				var/list/mob/dead/observer/candidates = SSghost_spawns.poll_candidates("Play as the special event pet [H]?", poll_time = 20 SECONDS, min_hours = 10, source = petchoice)
-				var/mob/dead/observer/theghost = null
-				if(length(candidates))
-					var/mob/living/simple_animal/pet/P = new petchoice(H.loc)
-					theghost = pick(candidates)
-					P.key = theghost.key
-					dust_if_respawnable(theghost)
-					P.master_commander = H
-					P.universal_speak = TRUE
-					P.universal_understand = TRUE
-					P.AddElement(/datum/element/wears_collar)
-					P.faction = list("neutral")
-					var/obj/item/petcollar/C = new(P)
-					var/obj/item/card/id/I = H.wear_id
-					if(I)
-						var/obj/item/card/id/D = new /obj/item/card/id(C)
-						D.access = I.access
-						D.registered_name = P.name
-						D.assignment = "Pet"
-						C.access_id = D
-					spawn(30)
-						var/newname = stripped_input(P, "You are [P], special event pet of [H]. Change your name to something else?", "Name change", P.name, MAX_NAME_LEN)
-						if(newname && newname != P.name)
-							P.name = newname
-							if(P.mind)
-								P.mind.name = newname
-					logmsg = "pet ([P])."
-				else
-					to_chat(usr, SPAN_WARNING("WARNING: Nobody volunteered to play the special event pet."))
-					logmsg = "pet (no volunteers)."
-			if("Human Protector")
-				usr.client.create_eventmob_for(H, 0)
-				logmsg = "syndie protector."
-			if("All Access")
-				var/obj/item/card/id/I = H.wear_id
-				if(I)
-					var/list/access_to_give = get_all_accesses()
-					for(var/this_access in access_to_give)
-						if(!(this_access in I.access))
-							// don't have it - add it
-							I.access |= this_access
-				else
-					to_chat(usr, SPAN_WARNING("ERROR: [H] is not wearing an ID card."))
-				logmsg = "all access."
+		var/datum/admin_blessing/bless_datum = choice_to_datum[selected]
+		var/logmsg = bless_datum.apply(M)
 		if(logmsg)
-			log_admin("[key_name(owner)] answered [key_name(M)]'s prayer with a blessing: [logmsg]")
-			message_admins("[key_name_admin(owner)] answered [key_name_admin(M)]'s prayer with a blessing: [logmsg]")
+			log_admin("[key_name(usr)] answered [key_name(M)]'s prayer with a blessing: [logmsg]")
+			message_admins("[key_name_admin(usr)] answered [key_name_admin(M)]'s prayer with a blessing: [logmsg]")
 	else if(href_list["Smite"])
 		if(!check_rights(R_EVENT))
 			return
 		var/mob/living/M = locateUID(href_list["Smite"])
-		var/mob/living/carbon/human/H
 		if(!istype(M))
 			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob/living"))
 			return
-		var/ptypes = list("Lightning bolt", "Fire Death", "Gib", "Dust", "Plushify")
-		if(ishuman(M))
-			H = M
-			ptypes += "Brain Damage"
-			ptypes += "Honk Tumor"
-			ptypes += "Hallucinate"
-			ptypes += "Cold"
-			ptypes += "Hunger"
-			ptypes += "Cluwne"
-			ptypes += "Mutagen Cookie"
-			ptypes += "Hellwater Cookie"
-			ptypes += "Hunter"
-			ptypes += "Crew Traitor"
-			ptypes += "Floor Cluwne"
-			ptypes += "Shamebrero"
-			ptypes += "Nugget"
-			ptypes += "Bread"
-			ptypes += "Rod"
-		var/punishment = direct_input_list(owner, "How would you like to smite [M]?", "Its good to be baaaad...", ptypes)
-		if(!(punishment in ptypes))
+		populate_admin_smites()
+		var/list/choice_names = list()
+		var/list/choice_to_datum = list()
+		for(var/datum/admin_smite/s in GLOB.admin_smites)
+			if(!s.human_only || ishuman(M))
+				choice_names += s.display_name
+				choice_to_datum[s.display_name] = s
+		var/selected = tgui_input_list(usr, "It's good to be baaad...", "Smite", choice_names)
+		if(!selected)
 			return
-		var/logmsg = "UNSET LOG MESSAGE: [punishment]"
-		switch(punishment)
-			// These smiting types are valid for all living mobs
-			if("Lightning bolt")
-				M.electrocute_act(50, "Lightning Bolt", flags = SHOCK_NOGLOVES)
-				playsound(get_turf(M), 'sound/magic/lightningshock.ogg', 50, TRUE, -1)
-				var/turf/simulated/T = get_turf(M)
-				new /obj/effect/temp_visual/thunderbolt(T)
-				M.adjustFireLoss(30)
-				to_chat(M, SPAN_USERDANGER("The gods have punished you for your sins!"))
-				logmsg = "a lightning bolt."
-			if("Fire Death")
-				to_chat(M,SPAN_USERDANGER("You feel hotter than usual. Maybe you should lowe-wait, is that your hand melting?"))
-				var/turf/simulated/T = get_turf(M)
-				var/obj/effect/hotspot/hotspot = new /obj/effect/hotspot/fake(T)
-				hotspot.temperature = 1000
-				hotspot.recolor()
-				M.adjustFireLoss(150)
-				logmsg = "a firey death."
-			if("Gib")
-				M.gib(FALSE)
-				logmsg = "gibbed."
-			if("Dust")
-				M.dust()
-				logmsg = "dust"
-			if("Plushify")
-				M.plushify(curse_time = -1)
-				logmsg = "plushified"
-
-			// These smiting types are only valid for ishuman() mobs
-			if("Brain Damage")
-				H.adjustBrainLoss(75)
-				logmsg = "75 brain damage."
-			if("Honk Tumor")
-				if(!H.get_int_organ(/obj/item/organ/internal/honktumor))
-					var/obj/item/organ/internal/organ = new /obj/item/organ/internal/honktumor
-					to_chat(H, SPAN_USERDANGER("Life seems funnier, somehow."))
-					organ.insert(H)
-				logmsg = "a honk tumor."
-			if("Hallucinate")
-				H.Hallucinate(1000 SECONDS)
-				logmsg = "hallucinations."
-			if("Cold")
-				H.reagents.add_reagent("frostoil", 40)
-				H.reagents.add_reagent("ice", 40)
-				logmsg = "cold."
-			if("Hunger")
-				H.set_nutrition(NUTRITION_LEVEL_CURSED)
-				logmsg = "starvation."
-			if("Cluwne")
-				H.makeCluwne()
-				ADD_TRAIT(H, TRAIT_BADDNA, "smiting")
-				logmsg = "cluwned."
-			if("Mutagen Cookie")
-				var/obj/item/food/cookie/evilcookie = new /obj/item/food/cookie
-				evilcookie.reagents.add_reagent("mutagen", 10)
-				evilcookie.desc = "It has a faint green glow."
-				evilcookie.bitesize = 100
-				evilcookie.flags = NODROP | DROPDEL
-				H.drop_l_hand()
-				H.equip_to_slot_or_del(evilcookie, ITEM_SLOT_LEFT_HAND)
-				logmsg = "a mutagen cookie."
-			if("Hellwater Cookie")
-				var/obj/item/food/cookie/evilcookie = new /obj/item/food/cookie
-				evilcookie.reagents.add_reagent("hell_water", 25)
-				evilcookie.desc = "Sulphur-flavored."
-				evilcookie.bitesize = 100
-				evilcookie.flags = NODROP | DROPDEL
-				H.drop_l_hand()
-				H.equip_to_slot_or_del(evilcookie, ITEM_SLOT_LEFT_HAND)
-				logmsg = "a hellwater cookie."
-			if("Hunter")
-				ADD_TRAIT(H, TRAIT_BADDNA, "smiting")
-				usr.client.create_eventmob_for(H, 1)
-				logmsg = "hunter."
-			if("Crew Traitor")
-				if(!H.mind)
-					to_chat(usr, SPAN_WARNING("ERROR: This mob ([H]) has no mind!"))
-					return
-				var/list/possible_traitors = list()
-				for(var/mob/living/player in GLOB.alive_mob_list)
-					if(player.client && player.mind && player.stat != DEAD && player != H)
-						if(ishuman(player) && !player.mind.special_role)
-							if(player.client && (ROLE_TRAITOR in player.client.prefs.be_special) && !jobban_isbanned(player, ROLE_TRAITOR) && !jobban_isbanned(player, "Syndicate"))
-								possible_traitors += player.mind
-				for(var/datum/mind/player in possible_traitors)
-					if(player.current)
-						if(ismindshielded(player.current))
-							possible_traitors -= player
-				if(length(possible_traitors))
-					var/datum/mind/new_traitor_mind = pick(possible_traitors)
-
-					var/datum/objective/assassinate/kill_objective = new()
-					kill_objective.target = H.mind
-					kill_objective.explanation_text = "Assassinate [H.mind.name], the [H.mind.assigned_role]"
-					new_traitor_mind.add_mind_objective(kill_objective)
-
-					var/datum/antagonist/traitor/T = new()
-					T.give_objectives = FALSE
-					to_chat(new_traitor_mind.current, "[SPAN_DANGER("ATTENTION:")] It is time to pay your debt to the Syndicate...")
-					to_chat(new_traitor_mind.current, "<b>Goal: [SPAN_DANGER("KILL [H.real_name]")], currently in [get_area(H.loc)]</b>")
-					new_traitor_mind.add_antag_datum(T)
-					message_admins("[key_name_admin(new_traitor_mind)] was chosen to be the traitor for a smite!")
-					log_admin("[key_name(new_traitor_mind)] was made into a traitor to hunt [key_name(H)] for 'Crew Traitor' smite.")
-				else
-					to_chat(usr, SPAN_WARNING("ERROR: Unable to find any valid candidate to send after [H]."))
-					return
-				logmsg = "crew traitor."
-			if("Floor Cluwne")
-				var/turf/T = get_turf(M)
-				var/mob/living/simple_animal/hostile/floor_cluwne/FC = new /mob/living/simple_animal/hostile/floor_cluwne(T)
-				FC.smiting = TRUE
-				FC.Acquire_Victim(M)
-				logmsg = "floor cluwne"
-			if("Shamebrero")
-				if(H.head)
-					H.drop_item_to_ground(H.head, force = TRUE)
-				var/obj/item/clothing/head/sombrero/shamebrero/S = new(H.loc)
-				H.equip_to_slot_or_del(S, ITEM_SLOT_HEAD)
-				logmsg = "shamebrero"
-			if("Nugget")
-				H.Weaken(12 SECONDS, TRUE)
-				H.AdjustJitter(40 SECONDS)
-				to_chat(H, SPAN_DANGER("You feel as if your limbs are being ripped from your body!"))
-				addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, make_nugget)), 6 SECONDS)
-				logmsg = "nugget"
-			if("Bread")
-				var/mob/living/simple_animal/shade/sword/generic_item/breadshade = new(H.loc)
-				var/bready = pick(/obj/item/food/customizable/cook/bread, /obj/item/food/sliceable/meatbread, /obj/item/food/sliceable/xenomeatbread, /obj/item/food/sliceable/spidermeatbread, /obj/item/food/sliceable/bananabread, /obj/item/food/sliceable/tofubread, /obj/item/food/sliceable/bread, /obj/item/food/sliceable/creamcheesebread, /obj/item/food/sliceable/banarnarbread, /obj/item/food/flatbread, /obj/item/food/baguette)
-				var/obj/item/bread = new bready(get_turf(H))
-				breadshade.forceMove(bread)
-				breadshade.key = H.key
-				breadshade.name = "Bread spirit"
-				breadshade.RegisterSignal(bread, COMSIG_PARENT_QDELETING, TYPE_PROC_REF(/mob/living/simple_animal/shade/sword/generic_item, handle_item_deletion))
-				qdel(H)
-				logmsg = "baked"
-				to_chat(breadshade, SPAN_WARNING("Get bready for combat, you've been baked into a piece of bread! Before you break down and rye thinking that your life is over, people are after you waiting for a snack! If you'd rather not be toast, lunge away from any hungry crew else you bite the crust. At the yeast you may survive a little longer..."))
-			if("Rod")
-
-				var/starting_turf_x = M.x + rand(10, 15) * pick(1, -1)
-				var/starting_turf_y = M.y + rand(10, 15) * pick(1, -1)
-				var/turf/start = locate(starting_turf_x, starting_turf_y, M.z)
-
-				new /obj/effect/immovablerod/smite(start, M)
-				logmsg = "a rod"
+		var/datum/admin_smite/smite_datum = choice_to_datum[selected]
+		var/logmsg = smite_datum.apply(M)
 		if(logmsg)
-			log_admin("[key_name(owner)] smited [key_name(M)] with: [logmsg]")
-			message_admins("[key_name_admin(owner)] smited [key_name_admin(M)] with: [logmsg]")
+			log_admin("[key_name(usr)] smited [key_name(M)] with: [logmsg]")
+			message_admins("[key_name_admin(usr)] smited [key_name_admin(M)] with: [logmsg]")
 	else if(href_list["cryossd"])
 		if(!check_rights(R_ADMIN))
 			return
@@ -3764,7 +3512,7 @@
 	N.mode = 3 //MODE_ADV, not defined here
 	N.setting = 2 //SETTING_OBJECT, not defined here
 	N.target = H
-	N.point_at(N.target)
+	N.point_at_target(N.target)
 	N.modelocked = TRUE
 	if(!locate(/obj/item/bio_chip/dust, hunter_mob))
 		var/obj/item/bio_chip/dust/D = new /obj/item/bio_chip/dust(hunter_mob)
@@ -3809,3 +3557,4 @@
 			. += "|[ADMIN_FLW(O.mind.current,"BDY")]"
 	else if(ismob(target))
 		. += "|[ADMIN_OBS(target, "OBS")]"
+
