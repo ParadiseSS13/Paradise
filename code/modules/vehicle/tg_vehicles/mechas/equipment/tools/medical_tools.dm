@@ -38,7 +38,7 @@
 	equip_cooldown = 20
 	var/mob/living/carbon/patient = null
 	var/inject_amount = 10
-	salvageable = 0
+	salvageable = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/AllowDrop()
 	return FALSE
@@ -51,7 +51,7 @@
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/Exit(atom/movable/O)
 	return 0
 
-/obj/item/mecha_parts/mecha_equipment/medical/sleeper/action(mob/living/carbon/target)
+/obj/item/mecha_parts/mecha_equipment/medical/sleeper/action(mob/living/user, mob/living/carbon/target)
 	if(!action_checks(target))
 		return
 	if(!istype(target))
@@ -66,7 +66,6 @@
 		target.forceMove(src)
 		patient = target
 		START_PROCESSING(SSobj, src)
-		update_equip_info()
 		occupant_message(SPAN_NOTICE("[target] successfully loaded into [src]. Life support functions engaged."))
 		chassis.visible_message(SPAN_WARNING("[chassis] loads [target] into [src]."))
 		log_message("[target] loaded. Life support functions engaged.")
@@ -91,7 +90,6 @@
 	log_message("[patient] ejected. Life support functions disabled.")
 	STOP_PROCESSING(SSobj, src)
 	patient = null
-	update_equip_info()
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/detach()
 	if(patient)
@@ -108,6 +106,7 @@
 			temp = "<br />\[Occupant: [patient] ([patient.stat == DEAD ? "*DECEASED*" : "Health: [patient.health]%"])\]<br /><a href='byond://?src=[UID()];view_stats=1'>View stats</a>|<a href='byond://?src=[UID()];eject=1'>Eject</a>"
 		return "[output] [temp]"
 
+/*
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/Topic(href,href_list)
 	if(..())
 		return
@@ -116,11 +115,12 @@
 		go_out()
 	if(afilter.get("view_stats"))
 		chassis.occupant << browse(get_patient_stats(),"window=msleeper")
-		onclose(chassis.occupant, "msleeper")
+		onclose(, "msleeper")
 		return
 	if(afilter.get("inject"))
 		inject_reagent(afilter.getType("inject",/datum/reagent),afilter.getObj("source"))
 	return
+*/
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/proc/get_patient_stats()
 	if(!patient)
@@ -188,7 +188,7 @@
 				output += "<a href='byond://?src=[UID()];inject=\ref[R];source=\ref[SG]'>Inject [R.name]</a><br />"
 	return output
 
-
+/*
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/proc/inject_reagent(datum/reagent/R,obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/SG)
 	if(!R || !patient || !SG || !(SG in chassis.equipment))
 		return
@@ -196,16 +196,9 @@
 	if(to_inject && patient.reagents.get_reagent_amount(R.id) + to_inject <= inject_amount*2)
 		occupant_message("Injecting [patient] with [to_inject] units of [R.name].")
 		log_message("Injecting [patient] with [to_inject] units of [R.name].")
-		add_attack_logs(chassis.occupant, patient, "Injected with [name] containing [R], transferred [to_inject] units", R.harmless ? ATKLOG_ALMOSTALL : null)
+		add_attack_logs(user, patient, "Injected with [name] containing [R], transferred [to_inject] units", R.harmless ? ATKLOG_ALMOSTALL : null)
 		SG.reagents.trans_id_to(patient,R.id,to_inject)
-		update_equip_info()
-
-/obj/item/mecha_parts/mecha_equipment/medical/sleeper/update_equip_info()
-	if(..())
-		if(patient)
-			send_byjax(chassis.occupant,"msleeper.browser","lossinfo",get_patient_dam())
-			send_byjax(chassis.occupant,"msleeper.browser","reagents",get_patient_reagents())
-			send_byjax(chassis.occupant,"msleeper.browser","injectwith",get_available_reagents())
+*/
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/container_resist()
 	go_out()
@@ -217,7 +210,7 @@
 		STOP_PROCESSING(SSobj, src)
 		return
 	if(!chassis.has_charge(energy_drain))
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		log_message("Deactivated.")
 		occupant_message("[src] deactivated - no power.")
 		STOP_PROCESSING(SSobj, src)
@@ -232,7 +225,6 @@
 	if(M.reagents.get_reagent_amount("epinephrine") < 5)
 		M.reagents.add_reagent("epinephrine", 5)
 	chassis.use_power(energy_drain)
-	update_equip_info()
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/force_eject_occupant(mob/target)
 	go_out()
@@ -282,7 +274,7 @@
 	if(output)
 		return "[output] \[<a href='byond://?src=[UID()];toggle_mode=1'>[mode? "Analyze" : "Launch"]</a>\]<br />\[Syringes: [length(syringes)]/[max_syringes] | Reagents: [reagents.total_volume]/[reagents.maximum_volume]\]<br /><a href='byond://?src=[UID()];show_reagents=1'>Reagents list</a>"
 
-/obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/action(atom/movable/target)
+/obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/action(mob/living/user, atom/movable/target)
 	if(!action_checks(target))
 		return
 	if(istype(target,/obj/item/reagent_containers/syringe))
@@ -309,8 +301,8 @@
 	mechsyringe.icon_state = "syringeproj"
 	playsound(chassis, 'sound/items/syringeproj.ogg', 50, 1)
 	log_message("Launched [mechsyringe] from [src], targeting [target].")
-	var/mob/originaloccupant = chassis.occupant
-	var/original_target_zone = originaloccupant.zone_selected
+	var/mob/original_occupant = user
+	var/original_target_zone = original_occupant.zone_selected
 	spawn(0)
 		src = null //if src is deleted, still process the syringe
 		var/max_range = 6
@@ -327,12 +319,12 @@
 			if(M)
 				var/R
 				mechsyringe.visible_message(SPAN_ATTACK(" [M] was hit by the syringe!"))
-				if(M.can_inject(originaloccupant, TRUE, original_target_zone))
+				if(M.can_inject(original_occupant, TRUE, original_target_zone))
 					if(mechsyringe.reagents)
 						for(var/datum/reagent/A in mechsyringe.reagents.reagent_list)
 							R += A.id + " ("
 							R += num2text(A.volume) + "),"
-					add_attack_logs(originaloccupant, M, "Shot with [src] containing [R], transferred [mechsyringe.reagents.total_volume] units")
+					add_attack_logs(original_occupant, M, "Shot with [src] containing [R], transferred [mechsyringe.reagents.total_volume] units")
 					mechsyringe.reagents.reaction(M, REAGENT_INGEST)
 					mechsyringe.reagents.trans_to(M, mechsyringe.reagents.total_volume)
 					if(!mechsyringe.reagents.total_volume)
@@ -348,7 +340,7 @@
 			mechsyringe.icon = initial(mechsyringe.icon)
 			mechsyringe.update_icon()
 
-
+/*
 /obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/Topic(href,href_list)
 	if(..())
 		return
@@ -386,6 +378,7 @@
 	if(afilter.get("purge_all"))
 		reagents.clear_reagents()
 		return
+*/
 
 /obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/proc/get_reagents_page()
 	var/output = {"<html><meta charset='utf-8'>
@@ -463,7 +456,6 @@
 		S.forceMove(src)
 		syringes += S
 		occupant_message("Syringe loaded.")
-		update_equip_info()
 		return TRUE
 	occupant_message("[src] syringe chamber is full.")
 	return FALSE
@@ -482,7 +474,6 @@
 			return FALSE
 		if(add_known_reagent(R.id, R.name))
 			occupant_message("Reagent analyzed, identified as [R.name] and added to database.")
-			send_byjax(chassis.occupant,"msyringegun.browser","reagents_form",get_reagents_form())
 	occupant_message("Analysis complete.")
 	return TRUE
 
@@ -492,16 +483,6 @@
 		known_reagents[r_id] = r_name
 		return TRUE
 	return FALSE
-
-/obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/update_equip_info()
-	if(..())
-		send_byjax(chassis.occupant,"msyringegun.browser","reagents",get_current_reagents())
-		send_byjax(chassis.occupant,"msyringegun.browser","reagents_form",get_reagents_form())
-
-/obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/on_reagent_change()
-	..()
-	update_equip_info()
-
 
 /obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/process()
 	if(..())
@@ -526,17 +507,17 @@
 	var/dam_force = 20
 
 
-/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/action(mob/living/user, atom/target)
 	if(!action_checks(target))
 		return
 	if(isobj(target))
-		if(!isairlock(target))//early return if we're not trying to open a door
+		if(!isairlock(target))
 			return
-		var/obj/machinery/door/D = target	//the door we want to open
-		D.try_to_crowbar(chassis.occupant, src)//use the door's crowbar function
-	if(isliving(target))	//interact with living beings
+		var/obj/machinery/door/D = target
+		D.try_to_crowbar(user, src)
+	if(isliving(target))
 		var/mob/living/M = target
-		if(chassis.occupant.a_intent == INTENT_HARM)//the patented, medical rescue claw is incapable of doing harm. Worry not.
+		if(user.a_intent == INTENT_HARM) // The patented, medical rescue claw is incapable of doing harm. Worry not.
 			target.visible_message(
 				SPAN_NOTICE("[chassis] gently boops [target] on the nose, its hydraulics hissing as safety overrides slow a brutal punch down at the last second."),
 				SPAN_NOTICE("[chassis] gently boops [target] on the nose, its hydraulics hissing as safety overrides slow a brutal punch down at the last second.")
@@ -588,7 +569,7 @@
 		return
 	medigun.process()
 
-/obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam/action(mob/living/user, atom/target)
 	medigun.process_fire(target, loc)
 
 /obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam/detach()

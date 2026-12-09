@@ -65,6 +65,7 @@
 	var/list/equipment = list()
 	var/obj/item/mecha_parts/mecha_equipment/selected
 	var/max_equip = 3
+	var/list/select_actions = list()
 
 	// You need at least one of these access types to use the mech.
 	req_one_access = list()
@@ -526,13 +527,13 @@
 			if(user.mind?.martial_art?.no_guns)
 				to_chat(user, SPAN_WARNING("[user.mind.martial_art.no_guns_message]"))
 				return
-			selected.action(target, params)
+			selected.action(user, target, params)
 			return
 
 		do_melee_attack(target)
 
 	else if(selected && selected.is_melee())
-		selected.action(target, params)
+		selected.action(user, target, params)
 	else
 		do_melee_attack(target)
 
@@ -575,8 +576,13 @@
 		return
 	if(amount > cell.charge)
 		amount = cell.charge
-	cell.charge -= amount
+	cell.use(amount)
 	return amount
+
+/obj/tgvehicle/sealed/mecha/proc/give_power(amount)
+	if(!cell)
+		return
+	. = cell.give(amount)
 
 // MARK: Interactions
 /obj/tgvehicle/sealed/mecha/item_interaction(mob/living/user, obj/item/used, list/modifiers)
@@ -602,6 +608,22 @@
 				state = MECHA_MAINT_ON
 			else if(state == 1)
 				state = MECHA_MAINT_OFF
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/mecha_parts/mecha_equipment))
+		var/obj/item/mecha_parts/mecha_equipment/E = used
+		if(!E.can_attach(src))
+			to_chat(user, SPAN_WARNING("You were unable to attach [E] to [src]!"))
+			return ITEM_INTERACT_COMPLETE
+		if(!user.drop_item())
+			to_chat(user, SPAN_WARNING("[E] is stuck to your hand!"))
+			return ITEM_INTERACT_COMPLETE
+		E.attach(src)
+		user.visible_message(
+			SPAN_NOTICE("[user] attaches [E] to [src]."),
+			SPAN_NOTICE("You attach [E] to [src].")
+		)
+		add_fingerprint(user)
 		return ITEM_INTERACT_COMPLETE
 
 /obj/tgvehicle/sealed/mecha/wrench_act(mob/living/user, obj/item/I)

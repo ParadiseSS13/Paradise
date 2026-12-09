@@ -29,7 +29,7 @@
 	..()
 	cargo_holder = null
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/action(mob/living/user, atom/target)
 	if(!action_checks(target))
 		return
 	if(!cargo_holder)
@@ -40,7 +40,7 @@
 			var/obj/mecha/working/ripley/R = chassis
 			QDEL_LIST_CONTENTS(R.cargo) //We don't want to drop cargo that just spam hits the SM, let's delete it
 			occupant_message(SPAN_USERDANGER("You realise in horror what you have done as [chassis] starts warping around you!"))
-			chassis.occupant.dust()
+			user.dust()
 			target.Bumped(chassis)
 			return
 		if(istype(target, /obj/machinery/atmospherics/reactor_chamber))
@@ -93,7 +93,7 @@
 		var/mob/living/M = target
 		if(M.stat == DEAD)
 			return
-		if(chassis.occupant.a_intent == INTENT_HARM)
+		if(user.a_intent == INTENT_HARM)
 			M.take_overall_damage(dam_force)
 			if(!M)
 				return
@@ -101,7 +101,7 @@
 			target.visible_message(SPAN_DANGER("[chassis] squeezes [target]."), \
 								SPAN_USERDANGER("[chassis] squeezes [target]."),\
 								SPAN_ITALICS("You hear something crack."))
-			add_attack_logs(chassis.occupant, M, "Squeezed with [src] ([uppertext(chassis.occupant.a_intent)]) ([uppertext(damtype)])")
+			add_attack_logs(user, M, "Squeezed with [src] ([uppertext(user.a_intent)]) ([uppertext(damtype)])")
 			start_cooldown()
 			return
 		step_away(M, chassis)
@@ -115,7 +115,7 @@
 	desc = "They won't know what clamped them!"
 	energy_drain = 0
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill/action(mob/living/user, atom/target)
 	if(!action_checks(target)) return
 	if(!cargo_holder) return
 	if(isobj(target))
@@ -140,11 +140,11 @@
 	else if(isliving(target))
 		var/mob/living/M = target
 		if(M.stat == DEAD) return
-		if(chassis.occupant.a_intent == INTENT_HARM)
+		if(user.a_intent == INTENT_HARM)
 			target.visible_message(SPAN_DANGER("[chassis] destroys [target] in an unholy fury."),
 								SPAN_USERDANGER("[chassis] destroys [target] in an unholy fury."))
 			M.gib()
-		/*if(chassis.occupant.a_intent == INTENT_DISARM)
+		/*if(user.a_intent == INTENT_DISARM)
 			target.visible_message(SPAN_DANGER("[chassis] rips [target]'s arms off."),
 								SPAN_USERDANGER("[chassis] rips [target]'s arms off."))*/
 		else
@@ -165,7 +165,7 @@
 	create_reagents(1000)
 	reagents.add_reagent("water", 1000)
 
-/obj/item/mecha_parts/mecha_equipment/extinguisher/action(atom/target) //copypasted from extinguisher. TODO: Rewrite from scratch.
+/obj/item/mecha_parts/mecha_equipment/extinguisher/action(mob/living/user, atom/target) //copypasted from extinguisher. TODO: Rewrite from scratch.
 	if(!action_checks(target) || get_dist(chassis, target)>3)
 		return
 
@@ -242,7 +242,7 @@
 	GLOB.rcd_list -= src
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/rcd/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/rcd/action(mob/living/user, atom/target)
 	if(istype(target, /turf/space/transit))//>implying these are ever made -Sieve
 		return
 
@@ -337,7 +337,7 @@
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/mimercd/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/mimercd/action(mob/living/user, atom/target)
 	if(istype(target, /turf/space/transit))//>implying these are ever made -Sieve
 		return
 	if(!isturf(target))
@@ -380,7 +380,7 @@
 	UnregisterSignal(chassis, COMSIG_MOVABLE_MOVED)
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/cable_layer/action(obj/item/stack/cable_coil/target)
+/obj/item/mecha_parts/mecha_equipment/cable_layer/action(mob/living/user, obj/item/stack/cable_coil/target)
 	if(!action_checks(target))
 		return
 	if(istype(target) && target.amount)
@@ -394,13 +394,12 @@
 			cable.amount += to_load
 			target.use(to_load)
 			occupant_message(SPAN_NOTICE("[to_load] meters of cable successfully loaded."))
-			send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",src.get_equip_info())
 		else
 			occupant_message(SPAN_WARNING("Reel is full."))
 	else
 		occupant_message(SPAN_WARNING("Unable to load [target] - no cable found."))
 
-
+/*
 /obj/item/mecha_parts/mecha_equipment/cable_layer/Topic(href,href_list)
 	if(..())
 		return
@@ -419,6 +418,7 @@
 				CC.amount = m
 		else
 			occupant_message("There's no more cable on the reel.")
+*/
 
 /obj/item/mecha_parts/mecha_equipment/cable_layer/get_equip_info()
 	var/output = ..()
@@ -435,7 +435,6 @@
 		occupant_message("No enough cable to finish the task.")
 		return FALSE
 	cable.use(amount)
-	update_equip_info()
 	return TRUE
 
 /obj/item/mecha_parts/mecha_equipment/cable_layer/proc/reset()
@@ -522,19 +521,19 @@
 	QDEL_NULL(internal_crusher)
 	. = ..()
 
-/obj/item/mecha_parts/mecha_equipment/mech_crusher/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/mech_crusher/action(mob/living/user, atom/target)
 	if(!action_checks(target))
 		return
-	if(!chassis.occupant)
+	if(!user)
 		return
-	chassis.occupant.changeNext_click(equip_cooldown)
+	user.changeNext_click(equip_cooldown)
 	var/proximate = chassis.Adjacent(target)
 	if(proximate)
 		if(target.new_attack_chain)
-			target.attack_by(internal_crusher, chassis.occupant)
+			target.attack_by(internal_crusher, user)
 		else
-			target.attackby__legacy__attackchain(internal_crusher, chassis.occupant)
-	internal_crusher.afterattack__legacy__attackchain(target, chassis.occupant, proximate, null)
+			target.attackby__legacy__attackchain(internal_crusher, user)
+	internal_crusher.afterattack__legacy__attackchain(target, user, proximate, null)
 
 #undef MECH_RCD_MODE_DECONSTRUCT
 #undef MECH_RCD_MODE_WALL_OR_FLOOR

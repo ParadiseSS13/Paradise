@@ -4,10 +4,12 @@
 	origin_tech = "materials=3;combat=3"
 	var/projectile
 	var/fire_sound
-	var/size=0
+	var/size = 0
 	var/projectiles_per_shot = 1
+	/// Scatter between shots.
 	var/variance = 0
-	var/randomspread = 0 //use random spread for machineguns, instead of shotgun scatter
+	/// Useful for machine gun spread rather then scatter.
+	var/randomspread = 0
 	var/projectile_delay = 0
 	var/projectiles
 	var/projectile_energy_cost
@@ -26,9 +28,9 @@
 	return projectiles_per_shot
 
 /obj/item/mecha_parts/mecha_equipment/weapon/get_destroy_sound()
-	return chassis.weapdestrsound
+	return chassis.voice_kit.weapdestrsound
 
-/obj/item/mecha_parts/mecha_equipment/weapon/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/action(mob/living/user, target, params)
 	if(!action_checks(target))
 		return
 
@@ -39,10 +41,10 @@
 	if(targloc == curloc)
 		return
 
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	for(var/i=1 to get_shot_amount())
 		var/obj/projectile/A = new projectile(curloc)
-		A.firer = chassis.occupant
+		A.firer = user
 		A.firer_source_atom = src
 		A.original = target
 		A.current = curloc
@@ -53,7 +55,7 @@
 				spread = round((rand() - 0.5) * variance)
 			else
 				spread = round((i / projectiles_per_shot - 0.5) * variance)
-		A.preparePixelProjectile(target, chassis.occupant, params2list(params), spread)
+		A.preparePixelProjectile(target, user, params2list(params), spread)
 
 		chassis.use_power(energy_drain)
 		projectiles--
@@ -61,9 +63,9 @@
 		playsound(chassis, fire_sound, 50, 1)
 
 		sleep(max(0, projectile_delay))
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	log_message("Fired from [name], targeting [target].")
-	add_attack_logs(chassis.occupant, target, "fired a [src]")
+	add_attack_logs(user, target, "fired a [src]")
 	do_after_cooldown()
 /obj/item/mecha_parts/mecha_equipment/weapon/energy
 	name = "general energy weapon"
@@ -191,12 +193,10 @@
 	fire_sound = 'sound/weapons/marauder.ogg'
 	harmful = TRUE
 
-
 /obj/projectile/beam/pulse/hitscan/heavy
 	name = "heavy pulse laser"
 	icon_state = "pulse1_bl"
 	var/life = 20
-
 
 /obj/projectile/beam/pulse/hitscan/heavy/Bump(atom/A)
 	A.bullet_act(src, def_zone)
@@ -209,7 +209,6 @@
 			add_attack_logs(src, M, "Mecha-shot with <b>[src]</b> (no firer)")
 	if(life <= 0)
 		qdel(src)
-
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/taser
 	equip_cooldown = 0.8 SECONDS
@@ -235,7 +234,7 @@
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/weapon/honker/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/honker/action(mob/living/user, target, params)
 	if(!chassis)
 		return
 	if(energy_drain && chassis.get_charge() < energy_drain)
@@ -244,7 +243,7 @@
 		return
 
 	playsound(chassis, 'sound/items/airhorn.ogg', 100, 1)
-	chassis.occupant_message("<font color='red' size='5'>HONK</font>")
+	chassis.pilot_message("<font color='red' size='5'>HONK</font>")
 	for(var/mob/living/carbon/M in ohearers(6, chassis))
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = M
@@ -270,8 +269,8 @@
 	chassis.use_power(energy_drain)
 	log_message("Honked from [name]. HONK!")
 	var/turf/T = get_turf(src)
-	add_attack_logs(chassis.occupant, target, "used a Mecha Honker", ATKLOG_MOST)
-	log_game("[key_name(chassis.occupant)] used a Mecha Honker in [T.x], [T.y], [T.z]")
+	add_attack_logs(user, target, "used a Mecha Honker", ATKLOG_MOST)
+	log_game("[key_name(user)] used a Mecha Honker in [T.x], [T.y], [T.z]")
 	do_after_cooldown()
 	return
 
@@ -294,7 +293,6 @@
 			projectiles++
 			projectiles_to_add--
 			chassis.use_power(projectile_energy_cost)
-	send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
 	log_message("Rearmed [name].")
 	playsound(src, 'sound/weapons/gun_interactions/rearm.ogg', 50, 1)
 
@@ -396,10 +394,10 @@
 	projectile_energy_cost = 800
 	var/det_time = 20
 	size=1
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/flashbang/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/flashbang/action(mob/living/user, target, params)
 	if(!action_checks(target))
 		return
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	var/obj/item/grenade/flashbang/F = new projectile(chassis.loc)
 	playsound(chassis, fire_sound, 50, 1)
 	F.throw_at(target, missile_range, missile_speed)
@@ -438,16 +436,16 @@
 	/// Time until grenade detonates
 	var/det_time = 2 SECONDS
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/cleaner/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/cleaner/action(mob/living/user, target, params)
 	if(!action_checks(target))
 		return
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	var/obj/item/grenade/chem_grenade/cleaner/grenade = new projectile(chassis.loc)
 	playsound(chassis, fire_sound, 50, TRUE)
 	grenade.throw_at(target, missile_range, missile_speed)
 	projectiles--
 	log_message("Fired from [name], targeting [target].")
-	log_attack(chassis.occupant, target, "Cleaning grenade fired from [name], targeting [target].")
+	log_attack(user, target, "Cleaning grenade fired from [name], targeting [target].")
 	addtimer(CALLBACK(grenade, TYPE_PROC_REF(/obj/item/grenade/chem_grenade/cleaner, prime)), det_time)
 	do_after_cooldown()
 
@@ -478,10 +476,10 @@
 	projectiles = 4
 	size = 1
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/dropwall/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/dropwall/action(mob/living/user, target, params)
 	if(!action_checks(target))
 		return
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	var/obj/item/grenade/barrier/dropwall/DW = new projectile(chassis.loc)
 	playsound(chassis, fire_sound, 50, 1)
 	DW.mode = angle2dir_cardinal(get_angle(get_turf(src), get_turf(target)))
@@ -497,10 +495,10 @@
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/banana_mortar/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/banana_mortar/action(mob/living/user, target, params)
 	if(!action_checks(target))
 		return
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	var/obj/item/grown/bananapeel/B = new projectile(chassis.loc)
 	playsound(chassis, fire_sound, 60, 1)
 	B.throw_at(target, missile_range, missile_speed)
@@ -527,10 +525,10 @@
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/mousetrap_mortar/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/mousetrap_mortar/action(mob/living/user, target, params)
 	if(!action_checks(target))
 		return
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	var/obj/item/assembly/mousetrap/armed/M = new projectile(chassis.loc)
 	M.secured = TRUE
 	playsound(chassis, fire_sound, 60, TRUE)
@@ -557,10 +555,10 @@
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/bola/action(target, params)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/bola/action(mob/living/user, target, params)
 	if(!action_checks(target))
 		return
-	set_ready_state(0)
+	set_ready_state(FALSE)
 	var/obj/item/restraints/legcuffs/bola/M = new projectile(chassis.loc)
 	playsound(chassis, fire_sound, 50, 1)
 	M.throw_at(target, missile_range, missile_speed)
@@ -598,10 +596,10 @@
 	energy_drain = 150 // cost a lot, but powerful miner tool
 	equip_cooldown = 2 SECONDS
 
-/obj/item/mecha_parts/mecha_equipment/weapon/energy/mining_grenade/action()
+/obj/item/mecha_parts/mecha_equipment/weapon/energy/mining_grenade/action(mob/living/user)
 	if(!lavaland_equipment_pressure_check(get_turf(chassis)))
-		to_chat(chassis.occupant, SPAN_WARNING("ERROR, OVER PRESSURE!")) // no station terror(yet)
-		playsound(chassis.occupant, 'sound/weapons/gun_interactions/dry_fire.ogg', 25, TRUE)
+		to_chat(user, SPAN_WARNING("ERROR, OVER PRESSURE!")) // no station terror(yet)
+		playsound(user, 'sound/weapons/gun_interactions/dry_fire.ogg', 25, TRUE)
 		return FALSE
 	return ..()
 

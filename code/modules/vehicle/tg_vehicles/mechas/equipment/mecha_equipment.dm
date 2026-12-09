@@ -1,6 +1,3 @@
-//DO NOT ADD MECHA PARTS TO THE GAME WITH THE DEFAULT "SPRITE ME" SPRITE!
-//I'm annoyed I even have to tell you this! SPRITE FIRST, then commit.
-
 /obj/item/mecha_parts/mecha_equipment
 	name = "mecha equipment"
 	icon = 'icons/mecha/mecha_equipment.dmi'
@@ -21,45 +18,26 @@
 	/// Is this module potentially harmful? if so it cant be used by a pacifist.
 	var/harmful = FALSE
 
-/obj/item/mecha_parts/mecha_equipment/proc/update_chassis_page()
+/obj/item/mecha_parts/mecha_equipment/Destroy()
 	if(chassis)
-		send_byjax(chassis.occupant,"exosuit.browser","eq_list",chassis.get_equipment_list())
-		send_byjax(chassis.occupant,"exosuit.browser","equipment_menu",chassis.get_equipment_menu(),"dropdowns")
-		return
-
-/obj/item/mecha_parts/mecha_equipment/proc/update_equip_info()
-	if(chassis)
-		send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
-
-/obj/item/mecha_parts/mecha_equipment/Destroy()//missiles detonating, teleporter creating singularity?
-	if(chassis)
-		chassis.occupant_message(SPAN_DANGER("[src] is destroyed!"))
-		chassis.log_append_to_last("[src] is destroyed.",1)
-		SEND_SOUND(chassis.occupant, sound(get_destroy_sound(), volume = 50))
+		chassis.pilot_message(SPAN_DANGER("[src] is destroyed!"))
+		chassis.log_append_last("[src] is destroyed.",1)
+		chassis.pilot_sound(get_destroy_sound(), 50)
 		detach(chassis)
 	return ..()
 
 /obj/item/mecha_parts/mecha_equipment/proc/get_destroy_sound()
-	return chassis.critdestrsound
+	return chassis.voice_kit.critdestrsound
 
-/obj/item/mecha_parts/mecha_equipment/proc/get_equip_info()
-	if(!chassis)
-		return
-	var/txt = "<span style=\"color:[equip_ready?"#0f0":"#f00"];\">*</span>&nbsp;"
-	if(chassis.selected == src)
-		txt += "<b>[name]</b>"
-	else if(selectable)
-		txt += "<a href='byond://?src=[chassis.UID()];select_equip=\ref[src]'>[name]</a>"
-	else
-		txt += "[name]"
-
-	return txt
-
-/obj/item/mecha_parts/mecha_equipment/proc/is_ranged()//add a distance restricted equipment. Why not?
+/obj/item/mecha_parts/mecha_equipment/proc/is_ranged()
 	return range & MECHA_RANGED
 
 /obj/item/mecha_parts/mecha_equipment/proc/is_melee()
 	return range & MECHA_MELEE
+
+// Equipment can override to provide additional information, eg weapon ammo counter.
+/obj/item/mecha_parts/mecha_equipment/proc/get_equip_info()
+	return
 
 /obj/item/mecha_parts/mecha_equipment/proc/action_checks(atom/target)
 	if(!target)
@@ -74,7 +52,7 @@
 		return FALSE
 	return TRUE
 
-/obj/item/mecha_parts/mecha_equipment/proc/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/proc/action(mob/living/user, atom/target)
 	return
 
 /obj/item/mecha_parts/mecha_equipment/proc/on_unequip()
@@ -95,7 +73,11 @@
 	var/C = chassis.loc
 	set_ready_state(FALSE)
 	chassis.use_power(energy_drain)
-	. = do_after(chassis.occupant, equip_cooldown, target = target)
+	var/list/temp_drivers = chassis.return_drivers()
+	if(!length(temp_drivers))
+		return FALSE
+	var/mob/living/temp_pilot = temp_drivers[1] // It doesnt really matter who we pick
+	. = do_after(temp_pilot, equip_cooldown, target = target)
 	set_ready_state(TRUE)
 	if(!chassis || 	chassis.loc != C || src != chassis.selected || !(get_dir(chassis, target) & chassis.dir))
 		return FALSE
@@ -104,7 +86,11 @@
 	if(!chassis)
 		return FALSE
 	var/C = chassis.loc
-	. = do_after(chassis.occupant, delay, target = target)
+	var/list/temp_drivers = chassis.return_drivers()
+	if(!length(temp_drivers))
+		return FALSE
+	var/mob/living/temp_pilot = temp_drivers[1]
+	. = do_after(temp_pilot, delay, target = target)
 	if(!chassis || 	chassis.loc != C || src != chassis.selected || !(get_dir(chassis, target) & chassis.dir))
 		return FALSE
 
@@ -121,15 +107,16 @@
 	M.log_message("[src] initialized.")
 	if(!M.selected)
 		M.selected = src
-	update_chassis_page()
-	if(M.occupant)
+	if(length(M.driver_amount()))
 		give_targeted_action()
 
 /obj/item/mecha_parts/mecha_equipment/proc/give_targeted_action()
 	if(!selectable)
 		return
 	var/datum/action/innate/mecha/select_module/select_action = new()
-	select_action.Grant(chassis.occupant, chassis, src)
+	var/list/temp_drivers = chassis.return_drivers()
+	for(var/mob/living/L in temp_drivers)
+		select_action.Grant(L, chassis, src)
 	chassis.select_actions[src] = select_action
 
 /obj/item/mecha_parts/mecha_equipment/proc/detach(atom/moveto = null)
@@ -138,7 +125,6 @@
 		chassis.equipment -= src
 		if(chassis.selected == src)
 			chassis.selected = null
-		update_chassis_page()
 		remove_targeted_action()
 		chassis.log_message("[src] removed from equipment.")
 		chassis = null
@@ -149,8 +135,11 @@
 		return
 	if(chassis.select_actions[src])
 		var/datum/action/innate/mecha/select_module/select_action = chassis.select_actions[src]
-		select_action.Remove(chassis.occupant)
+		var/list/temp_drivers = chassis.return_drivers()
+		for(var/mob/living/L in temp_drivers)
+			select_action.Remove(L)
 
+/*
 /obj/item/mecha_parts/mecha_equipment/Topic(href,href_list)
 	if(!chassis)
 		return TRUE
@@ -158,16 +147,17 @@
 		return TRUE
 	if(href_list["detach"])
 		detach()
+*/
 
 /obj/item/mecha_parts/mecha_equipment/proc/set_ready_state(state)
 	equip_ready = state
-	if(chassis)
-		send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",src.get_equip_info())
 
 /obj/item/mecha_parts/mecha_equipment/proc/occupant_message(message)
-	if(chassis)
-		chassis.occupant_message("[bicon(src)] [message]")
+	if(!chassis || !message)
+		return
+	chassis.pilot_message(message)
 
 /obj/item/mecha_parts/mecha_equipment/proc/log_message(message)
-	if(chassis)
-		chassis.log_message("<i>[src]:</i> [message]")
+	if(!chassis || !message)
+		return
+	chassis.log_message(message)

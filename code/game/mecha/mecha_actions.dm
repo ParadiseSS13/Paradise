@@ -5,7 +5,7 @@
 	lights_action.Grant(user, src)
 	stats_action.Grant(user, src)
 	if(locate(/obj/item/mecha_parts/mecha_equipment/thrusters) in equipment)
-		add_thrusters()
+//		add_thrusters()
 	for(var/obj/item/mecha_parts/mecha_equipment/equipment_mod in equipment)
 		equipment_mod.give_targeted_action()
 

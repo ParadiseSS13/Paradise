@@ -16,7 +16,7 @@
 	var/drill_delay = 7
 	var/drill_level = DRILL_BASIC
 
-/obj/item/mecha_parts/mecha_equipment/drill/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/drill/action(mob/living/user, atom/target)
 	if(!action_checks(target))
 		return
 	if(isspaceturf(target))
@@ -43,7 +43,7 @@
 			return
 		while(do_after_mecha(target, drill_delay))
 			if(isliving(target))
-				drill_mob(target, chassis.occupant)
+				drill_mob(target, user)
 				playsound(src, 'sound/weapons/drill.ogg', 40, TRUE)
 			else if(isobj(target))
 				var/obj/O = target
