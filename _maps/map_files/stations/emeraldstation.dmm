@@ -52097,7 +52097,6 @@
 /obj/machinery/door/airlock/engineering{
 	name = "Aft Starboard Solar Access"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
 	},

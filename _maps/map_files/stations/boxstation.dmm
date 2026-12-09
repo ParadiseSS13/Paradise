@@ -25256,12 +25256,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/robotics/chargebay)
-"bSX" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/disposalpipe/segment,
-/turf/simulated/wall/r_wall,
-/area/station/ai_monitored/storage/eva)
 "bSY" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -46580,7 +46574,6 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/plating,
 /area/station/procedure/trainer_office)
 "eDZ" = (
@@ -48931,7 +48924,6 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/plating,
 /area/station/ai_monitored/storage/eva)
 "fCd" = (
@@ -49687,7 +49679,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/mapping_helpers/airlock/autoname,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -60913,7 +60904,6 @@
 /obj/machinery/door/airlock/engineering{
 	name = "Fore Starboard Solar Access"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/plating,
 /area/station/maintenance/solar_maintenance/fore_starboard)
@@ -73136,7 +73126,6 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/plating,
 /area/station/command/office/blueshield)
 "qcN" = (
@@ -82424,11 +82413,6 @@
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/carpet,
 /area/station/command/office/hop)
-"ucO" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/wall,
-/area/station/command/office/ntrep)
 "ucQ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -116792,7 +116776,7 @@ aRw
 aRw
 aRw
 eSD
-bSX
+aRw
 kIm
 hdm
 bpm
@@ -118848,7 +118832,7 @@ dfg
 jLr
 jKj
 bqF
-ucO
+cgW
 gfP
 aMv
 bkv

@@ -1474,9 +1474,6 @@
 /obj/effect/mapping_helpers/airlock/windoor/access/any/security/doors{
 	dir = 1
 	},
-/obj/machinery/door/window/classic/normal{
-	name = "Reception Window"
-	},
 /obj/machinery/door/poddoor/preopen{
 	id_tag = "Secure Gate";
 	name = "Security Lockdown Blast Doors"
@@ -30208,7 +30205,6 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/maintenance,
-/obj/effect/mapping_helpers/airlock/autoname,
 /obj/effect/mapping_helpers/airlock/access/any/service/crematorium,
 /turf/simulated/floor/plasteel/dark,
 /area/station/maintenance/aft)
@@ -34815,7 +34811,6 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/door/poddoor{
 	density = 0;
 	icon_state = "open";
@@ -43637,7 +43632,6 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
 	},
-/obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/solar_maintenance/aft_starboard)
@@ -66801,7 +66795,6 @@
 	},
 /obj/machinery/door/airlock/engineering,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/general,
-/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/solar_maintenance/aft_port)
 "pQM" = (
@@ -67925,10 +67918,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/supply/office)
-"qjF" = (
-/obj/effect/mapping_helpers/airlock/access/any/command/eva,
-/turf/simulated/floor/plating,
-/area/station/maintenance/asmaint)
 "qke" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -131436,7 +131425,7 @@ emj
 egq
 egq
 emj
-qjF
+emj
 lVp
 cQW
 cQW
