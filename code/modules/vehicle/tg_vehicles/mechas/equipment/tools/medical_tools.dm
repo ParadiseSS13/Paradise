@@ -60,7 +60,7 @@
 		return
 	occupant_message(SPAN_NOTICE("You start putting [target] into [src]..."))
 	chassis.visible_message(SPAN_WARNING("[chassis] starts putting [target] into \the [src]."))
-	if(do_after_cooldown(target))
+	if(do_after_cooldown(target, user))
 		if(!patient_insertion_check(target))
 			return
 		target.forceMove(src)

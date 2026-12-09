@@ -33,15 +33,15 @@
 					SPAN_USERDANGER("[chassis] starts to drill [target]..."),
 					SPAN_ITALICS("You hear drilling."))
 
-	if(do_after_cooldown(target))
+	if(do_after_cooldown(target, user))
 		set_ready_state(FALSE)
 		log_message("Started drilling [target]")
 		if(isturf(target))
 			var/turf/T = target
-			T.drill_act(src)
+			T.drill_act(src, user)
 			set_ready_state(TRUE)
 			return
-		while(do_after_mecha(target, drill_delay))
+		while(do_after_mecha(target, drill_delay, user))
 			if(isliving(target))
 				drill_mob(target, user)
 				playsound(src, 'sound/weapons/drill.ogg', 40, TRUE)
@@ -54,30 +54,30 @@
 				return
 		set_ready_state(TRUE)
 
-/turf/proc/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/proc/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	return
 
-/turf/simulated/wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
-	if(drill.do_after_mecha(src, 60 / drill.drill_level))
+/turf/simulated/wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
+	if(drill.do_after_mecha(src, 60 / drill.drill_level, user))
 		drill.log_message("Drilled through [src]")
 		dismantle_wall(TRUE, FALSE)
 
-/turf/simulated/wall/r_wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/simulated/wall/r_wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	if(drill.drill_level >= DRILL_HARDENED)
-		if(drill.do_after_mecha(src, 120 / drill.drill_level))
+		if(drill.do_after_mecha(src, 120 / drill.drill_level, user))
 			drill.log_message("Drilled through [src]")
 			dismantle_wall(TRUE, FALSE)
 	else
 		drill.occupant_message(SPAN_DANGER("[src] is too durable to drill through."))
 
-/turf/simulated/mineral/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/simulated/mineral/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	for(var/turf/simulated/mineral/M in range(drill.chassis, 1))
 		if(get_dir(drill.chassis, M) & drill.chassis.dir)
 			M.gets_drilled()
 	drill.log_message("Drilled through [src]")
 	drill.move_ores()
 
-/turf/simulated/floor/plating/asteroid/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/simulated/floor/plating/asteroid/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	for(var/turf/simulated/floor/plating/asteroid/M in range(1, drill.chassis))
 		if((get_dir(drill.chassis, M) & drill.chassis.dir) && !M.dug)
 			M.getDug()

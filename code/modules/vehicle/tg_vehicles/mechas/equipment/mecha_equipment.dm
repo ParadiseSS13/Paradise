@@ -67,30 +67,22 @@
 	chassis.use_power(energy_drain)
 	addtimer(CALLBACK(src, PROC_REF(set_ready_state), TRUE), equip_cooldown)
 
-/obj/item/mecha_parts/mecha_equipment/proc/do_after_cooldown(atom/target)
+/obj/item/mecha_parts/mecha_equipment/proc/do_after_cooldown(atom/target, mob/living/user)
 	if(!chassis)
 		return FALSE
 	var/C = chassis.loc
 	set_ready_state(FALSE)
 	chassis.use_power(energy_drain)
-	var/list/temp_drivers = chassis.return_drivers()
-	if(!length(temp_drivers))
-		return FALSE
-	var/mob/living/temp_pilot = temp_drivers[1] // It doesnt really matter who we pick
-	. = do_after(temp_pilot, equip_cooldown, target = target)
+	. = do_after(user, equip_cooldown, target = target)
 	set_ready_state(TRUE)
 	if(!chassis || 	chassis.loc != C || src != chassis.selected || !(get_dir(chassis, target) & chassis.dir))
 		return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/proc/do_after_mecha(atom/target, delay)
+/obj/item/mecha_parts/mecha_equipment/proc/do_after_mecha(atom/target, delay, mob/living/user)
 	if(!chassis)
 		return FALSE
 	var/C = chassis.loc
-	var/list/temp_drivers = chassis.return_drivers()
-	if(!length(temp_drivers))
-		return FALSE
-	var/mob/living/temp_pilot = temp_drivers[1]
-	. = do_after(temp_pilot, delay, target = target)
+	. = do_after(user, delay, target = target)
 	if(!chassis || 	chassis.loc != C || src != chassis.selected || !(get_dir(chassis, target) & chassis.dir))
 		return FALSE
 

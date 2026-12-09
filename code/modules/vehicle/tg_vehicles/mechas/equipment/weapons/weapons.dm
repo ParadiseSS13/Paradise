@@ -66,7 +66,8 @@
 	set_ready_state(FALSE)
 	log_message("Fired from [name], targeting [target].")
 	add_attack_logs(user, target, "fired a [src]")
-	do_after_cooldown()
+	do_after_cooldown(user = user)
+
 /obj/item/mecha_parts/mecha_equipment/weapon/energy
 	name = "general energy weapon"
 	size = 2
@@ -271,7 +272,7 @@
 	var/turf/T = get_turf(src)
 	add_attack_logs(user, target, "used a Mecha Honker", ATKLOG_MOST)
 	log_game("[key_name(user)] used a Mecha Honker in [T.x], [T.y], [T.z]")
-	do_after_cooldown()
+	do_after_cooldown(user = user)
 	return
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic
@@ -405,7 +406,7 @@
 	log_message("Fired from [name], targeting [target].")
 	spawn(det_time)
 		F.prime()
-	do_after_cooldown()
+	do_after_cooldown(user = user)
 
 //Because I am a heartless bastard -Sieve
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/flashbang/clusterbang
@@ -447,7 +448,7 @@
 	log_message("Fired from [name], targeting [target].")
 	log_attack(user, target, "Cleaning grenade fired from [name], targeting [target].")
 	addtimer(CALLBACK(grenade, TYPE_PROC_REF(/obj/item/grenade/chem_grenade/cleaner, prime)), det_time)
-	do_after_cooldown()
+	do_after_cooldown(user = user)
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/cleaner/can_attach(obj/mecha/nkarrdem/M as obj)
 	return istype(M) && length(M.equipment) < M.max_equip
@@ -487,7 +488,7 @@
 	DW.active = TRUE
 	projectiles--
 	log_message("Fired from [name], targeting [target].")
-	do_after_cooldown()
+	do_after_cooldown(user = user)
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/banana_mortar/can_attach(obj/mecha/combat/honker/M as obj)
 	if(..())
@@ -504,8 +505,7 @@
 	B.throw_at(target, missile_range, missile_speed)
 	projectiles--
 	log_message("Bananed from [name], targeting [target]. HONK!")
-	do_after_cooldown()
-
+	do_after_cooldown(user = user)
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/mousetrap_mortar
 	equip_cooldown = 1 SECONDS
@@ -535,7 +535,7 @@
 	M.throw_at(target, missile_range, missile_speed)
 	projectiles--
 	log_message("Launched a mouse-trap from [name], targeting [target]. HONK!")
-	do_after_cooldown()
+	do_after_cooldown(user = user)
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/bola
 	equip_cooldown = 1 SECONDS
@@ -564,7 +564,7 @@
 	M.throw_at(target, missile_range, missile_speed)
 	projectiles--
 	log_message("Fired from [name], targeting [target].")
-	do_after_cooldown()
+	do_after_cooldown(user = user)
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/plasma
 	name = "\improper 217-D Heavy Plasma Cutter"

@@ -79,7 +79,7 @@
 		chassis.visible_message(SPAN_NOTICE("[chassis] lifts [target] and starts to load it into cargo compartment."))
 		var/anchor_state_before_load = O.anchored
 		O.anchored = TRUE
-		if(!do_after_cooldown(target))
+		if(!do_after_cooldown(target, user))
 			O.anchored = anchor_state_before_load
 			return
 		cargo_holder.cargo += O
@@ -124,7 +124,7 @@
 			if(length(cargo_holder.cargo) < cargo_holder.cargo_capacity)
 				chassis.visible_message("[chassis] lifts [target] and starts to load it into cargo compartment.")
 				O.anchored = TRUE
-				if(do_after_cooldown(target))
+				if(do_after_cooldown(target, user))
 					cargo_holder.cargo += O
 					O.forceMove(chassis)
 					O.anchored = FALSE
@@ -260,21 +260,21 @@
 					return 0
 				var/turf/simulated/wall/W = target
 				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(W))
+				if(do_after_cooldown(W, user))
 					chassis.spark_system.start()
 					W.ChangeTurf(/turf/simulated/floor/plating)
 					playsound(W, usesound, 50, 1)
 			else if(isfloorturf(target))
 				var/turf/simulated/floor/F = target
 				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(F))
+				if(do_after_cooldown(F, user))
 					chassis.spark_system.start()
 					F.ChangeTurf(F.baseturf)
 					F.recalculate_atmos_connectivity()
 					playsound(F, usesound, 50, 1)
 			else if(istype(target, /obj/machinery/door/airlock))
 				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(target))
+				if(do_after_cooldown(target, user))
 					chassis.spark_system.start()
 					qdel(target)
 					playsound(target, usesound, 50, 1)
@@ -282,21 +282,21 @@
 			if(isspaceturf(target) || ischasm(target))
 				var/turf/space/S = target
 				occupant_message("Building Floor...")
-				if(do_after_cooldown(S))
+				if(do_after_cooldown(S, user))
 					S.ChangeTurf(/turf/simulated/floor/plating)
 					playsound(S, usesound, 50, 1)
 					chassis.spark_system.start()
 			else if(isfloorturf(target))
 				var/turf/simulated/floor/F = target
 				occupant_message("Building Wall...")
-				if(do_after_cooldown(F))
+				if(do_after_cooldown(F, user))
 					F.ChangeTurf(/turf/simulated/wall)
 					playsound(F, usesound, 50, 1)
 					chassis.spark_system.start()
 		if(MECH_RCD_MODE_AIRLOCK)
 			if(isfloorturf(target))
 				occupant_message("Building Airlock...")
-				if(do_after_cooldown(target))
+				if(do_after_cooldown(target, user))
 					chassis.spark_system.start()
 					var/obj/machinery/door/airlock/T = new /obj/machinery/door/airlock(target)
 					T.autoclose = TRUE
@@ -347,7 +347,7 @@
 
 	if(isfloorturf(target))
 		occupant_message("Building Wall...")
-		if(do_after_cooldown(target))
+		if(do_after_cooldown(target, user))
 			new /obj/structure/barricade/mime/mrcd(target)
 			chassis.spark_system.start()
 
