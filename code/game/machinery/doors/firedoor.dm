@@ -261,13 +261,11 @@
 				new /obj/effect/temp_visual/dir_setting/firedoor_back_opening(get_turf(src), dir)
 			flick("door_opening[obscured_animation ? "_obscured" : ""]", src)
 			playsound(src, 'sound/machines/airlock_ext_open.ogg', 30, 1)
-			addtimer(CALLBACK(src, PROC_REF(adjust_light)), 1 SECONDS)
 		if("closing")
 			if(obscured_animation)
 				new /obj/effect/temp_visual/dir_setting/firedoor_back_closing(get_turf(src), dir)
 			flick("door_closing[obscured_animation ? "_obscured" : ""]", src)
 			playsound(src, 'sound/machines/airlock_ext_close.ogg', 30, 1)
-			addtimer(CALLBACK(src, PROC_REF(adjust_light)), 1 SECONDS)
 
 /obj/machinery/door/firedoor/update_icon_state()
 	if(density)
@@ -338,9 +336,9 @@
 	var/direction = get_current_direction()
 	dir = direction ? direction : NORTH
 	update_icon(UPDATE_ICON_STATE)
+	update_icon(UPDATE_OVERLAYS)
 	. = ..()
 	latetoggle()
-	update_icon(UPDATE_OVERLAYS)
 	adjust_light()
 
 /obj/machinery/door/firedoor/autoclose()
