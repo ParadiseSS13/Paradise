@@ -193,13 +193,6 @@
 /obj/structure/fans/tiny/invisible,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
-"hy" = (
-/obj/structure/fans/tiny/invisible,
-/obj/machinery/door/airlock/external/glass{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/shuttle/escape)
 "ii" = (
 /obj/machinery/door/airlock/medical{
 	id_tag = "mental_health";
@@ -378,8 +371,7 @@
 	port_direction = 1
 	},
 /obj/machinery/door/airlock/external{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/structure/fans/tiny/invisible,
 /turf/simulated/floor/plasteel/dark,
@@ -815,14 +807,6 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/shuttle/escape)
-"IZ" = (
-/obj/machinery/door/airlock/external{
-	id_tag = "s_docking_airlock";
-	dir = 4
-	},
-/obj/structure/fans/tiny/invisible,
-/turf/simulated/floor/plasteel/dark,
-/area/shuttle/escape)
 "Jb" = (
 /obj/machinery/light/small,
 /obj/machinery/computer/operating{
@@ -994,9 +978,7 @@
 /turf/simulated/floor/mineral/silver,
 /area/shuttle/escape)
 "Qq" = (
-/obj/machinery/door/airlock/highsecurity{
-	dir = 4
-	},
+/obj/machinery/door/airlock/highsecurity,
 /obj/effect/turf_decal/tiles/department/command,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
@@ -2021,9 +2003,9 @@ cn
 Qs
 Qs
 pV
-hy
+gS
 Wo
-IZ
+hv
 ul
 ul
 ul

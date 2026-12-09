@@ -479,9 +479,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/wreck_cargoship)
 "qT" = (
-/obj/machinery/door/airlock/maintenance_hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance_hatch,
 /turf/simulated/floor/plating,
 /area/ruin/space/wreck_cargoship)
 "qY" = (
@@ -1035,9 +1033,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/wreck_cargoship)
 "PZ" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /turf/simulated/floor/pod/light,
 /area/ruin/space/wreck_cargoship)
 "QH" = (
@@ -1315,9 +1311,7 @@
 /obj/structure/barricade/wooden/crude{
 	layer = 4
 	},
-/obj/machinery/door/airlock/maintenance_hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance_hatch,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/wreck_cargoship)
 "XX" = (

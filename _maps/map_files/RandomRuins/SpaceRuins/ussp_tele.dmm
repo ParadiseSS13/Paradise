@@ -318,15 +318,12 @@
 /area/ruin/space/derelict/teleporter)
 "Mb" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "experimental teleporter access";
-	dir = 4
+	name = "experimental teleporter access"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/firedoor/closed{
-	dir = 4
-	},
+/obj/machinery/door/firedoor/closed,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/derelict/teleporter)
 "NU" = (

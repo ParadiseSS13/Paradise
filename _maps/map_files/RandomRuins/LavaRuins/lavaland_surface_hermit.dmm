@@ -163,9 +163,7 @@
 /obj/effect/decal/cleanable/blood/footprints{
 	dir = 1
 	},
-/obj/machinery/door/airlock/survival_pod/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/survival_pod/glass,
 /obj/structure/fans/tiny,
 /turf/simulated/floor/pod/dark,
 /area/ruin/powered)

@@ -53,8 +53,7 @@
 /area/ruin/space/unpowered)
 "Y" = (
 /obj/machinery/door/airlock/titanium{
-	name = "Escape Pod Airlock";
-	dir = 4
+	name = "Escape Pod Airlock"
 	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/ruin/space/unpowered)

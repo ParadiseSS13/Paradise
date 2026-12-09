@@ -316,9 +316,7 @@
 /turf/simulated/floor/mineral/plastitanium/red/nitrogen,
 /area/shuttle/administration)
 "pf" = (
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /obj/machinery/door/poddoor/shutters{
 	density = 0;
 	dir = 2;
@@ -437,13 +435,6 @@
 /obj/item/storage/firstaid/regular,
 /turf/simulated/floor/mineral/plastitanium/red/nitrogen,
 /area/shuttle/administration)
-"Hg" = (
-/obj/effect/mapping_helpers/airlock/access/all/shuttles/vox,
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
-/turf/simulated/floor/mineral/plastitanium/red/nitrogen,
-/area/shuttle/administration)
 "IH" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -475,8 +466,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/shuttles/vox,
 /obj/machinery/door/airlock/hatch{
 	id_tag = "voxeast_door_ext";
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/mineral/plastitanium/red/nitrogen,
@@ -485,8 +475,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/shuttles/vox,
 /obj/machinery/door/airlock/hatch{
 	id_tag = "voxeast_door_int";
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /turf/simulated/floor/mineral/plastitanium/red/nitrogen,
 /area/shuttle/administration)
@@ -494,8 +483,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/shuttles/vox,
 /obj/machinery/door/airlock/hatch{
 	id_tag = "voxwest_door_int";
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /turf/simulated/floor/mineral/plastitanium/red/nitrogen,
 /area/shuttle/administration)
@@ -521,8 +509,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/shuttles/vox,
 /obj/machinery/door/airlock/hatch{
 	id_tag = "voxwest_door_ext";
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/mineral/plastitanium/red/nitrogen,
@@ -710,7 +697,7 @@ jg
 jg
 ck
 jg
-Hg
+bb
 jg
 jg
 jg
@@ -718,7 +705,7 @@ jg
 jg
 jg
 jg
-Hg
+bb
 jg
 jg
 wk
@@ -730,7 +717,7 @@ jg
 bY
 cl
 cu
-Hg
+bb
 jg
 jg
 jg
@@ -738,7 +725,7 @@ jg
 jg
 jg
 jg
-Hg
+bb
 XK
 jg
 bR

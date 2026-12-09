@@ -80,12 +80,9 @@
 /area/ruin/unpowered/syndicate_space_base/storage)
 "aw" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Custodial Closet";
-	dir = 4
+	name = "Custodial Closet"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel/dark,
@@ -103,12 +100,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/arrivals)
 "ay" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/effect/mapping_helpers/airlock/autoname/syndie_base,
 /turf/simulated/floor/plating,
 /area/ruin/unpowered/syndicate_space_base/atmos)
@@ -362,16 +355,12 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/main)
 "cv" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/mapping_helpers/airlock/autoname/syndie_base,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/dormitories)
@@ -585,9 +574,7 @@
 /turf/simulated/floor/wood,
 /area/ruin/unpowered/syndicate_space_base/service)
 "dI" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/virology)
 "dK" = (
@@ -1184,9 +1171,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/toxlaunch)
 "gY" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
@@ -1285,12 +1270,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/arrivals)
 "hD" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/structure/disposalpipe/segment,
 /obj/effect/mapping_helpers/airlock/autoname/syndie_base,
 /turf/simulated/floor/plasteel/dark,
@@ -1539,9 +1520,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/main)
 "iL" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
@@ -1649,14 +1628,10 @@
 /turf/simulated/floor/carpet/grimey,
 /area/ruin/unpowered/syndicate_space_base/service)
 "js" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/mapping_helpers/airlock/autoname/syndie_base,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/dormitories)
@@ -2071,12 +2046,8 @@
 /turf/simulated/floor/engine,
 /area/ruin/unpowered/syndicate_space_base/testlab)
 "mN" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/mapping_helpers/airlock/autoname/syndie_base,
@@ -2758,12 +2729,8 @@
 /turf/simulated/floor/redgrid,
 /area/ruin/unpowered/syndicate_space_base/telecomms)
 "qQ" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
@@ -2855,9 +2822,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/main)
 "rn" = (
@@ -3911,12 +3876,6 @@
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel/white,
 /area/ruin/unpowered/syndicate_space_base/service)
-"xA" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/ruin/unpowered/syndicate_space_base/main)
 "xB" = (
 /obj/structure/sign/security/armory,
 /turf/simulated/wall/mineral/plastitanium/nodiagonal,
@@ -4653,12 +4612,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/dormitories)
 "CP" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/mapping_helpers/airlock/autoname/syndie_base,
@@ -4716,12 +4671,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/arrivals)
 "Df" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
@@ -5138,12 +5089,9 @@
 /area/ruin/unpowered/syndicate_space_base/engineering)
 "Fr" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Recycling";
-	dir = 4
+	name = "Recycling"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel/dark,
@@ -5268,12 +5216,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/main)
 "Gn" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
@@ -5868,12 +5812,8 @@
 /turf/simulated/floor/wood,
 /area/ruin/unpowered/syndicate_space_base/service)
 "JQ" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
@@ -5960,16 +5900,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/toxlaunch)
-"KE" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
-/obj/structure/fans/tiny,
-/turf/simulated/floor/plasteel/dark,
-/area/ruin/unpowered/syndicate_space_base/main)
 "KG" = (
 /obj/effect/spawner/window/reinforced,
 /turf/simulated/floor/plating,
@@ -6095,12 +6025,8 @@
 /turf/simulated/floor/engine/air,
 /area/ruin/unpowered/syndicate_space_base/atmos)
 "Ly" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
@@ -6326,9 +6252,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/arrivals)
 "Nc" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
 /turf/simulated/floor/plating,
 /area/ruin/unpowered/syndicate_space_base/virology)
 "Nf" = (
@@ -6387,12 +6311,8 @@
 /turf/simulated/floor/engine,
 /area/ruin/unpowered/syndicate_space_base/toxtest)
 "Nx" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
@@ -6400,12 +6320,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/control)
 "NG" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
@@ -7311,12 +7227,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/unpowered/syndicate_space_base/toxlaunch)
 "Ua" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/mapping_helpers/airlock/autoname/syndie_base,
@@ -7504,12 +7416,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/unpowered/syndicate_space_base/storage)
-"Vk" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
-/turf/simulated/floor/transparent/glass/reinforced,
-/area/ruin/unpowered/syndicate_space_base/service)
 "Vl" = (
 /turf/simulated/wall/indestructible/syndicate,
 /area/ruin/unpowered/syndicate_space_base/toxtest)
@@ -8021,12 +7927,8 @@
 /turf/simulated/floor/plasteel/white,
 /area/ruin/unpowered/syndicate_space_base/chemistry)
 "Yz" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/green{
@@ -8091,12 +7993,9 @@
 /area/ruin/unpowered/syndicate_space_base/service)
 "YT" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Teleporter Room";
-	dir = 4
+	name = "Teleporter Room"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel/dark,
@@ -9899,7 +9798,7 @@ Mf
 Mf
 AD
 Mf
-KE
+Lj
 iX
 mO
 Qr
@@ -9972,14 +9871,14 @@ Mf
 AD
 Mf
 AD
-KE
+Lj
 am
 LN
 am
 ZQ
 xZ
 Bi
-xA
+Gi
 GA
 sc
 xS
@@ -9987,7 +9886,7 @@ In
 am
 am
 Mw
-xA
+Gi
 yb
 am
 cK
@@ -10003,7 +9902,7 @@ am
 tW
 cK
 Fe
-xA
+Gi
 am
 hL
 YQ
@@ -10641,7 +10540,7 @@ oM
 oM
 oM
 oM
-Vk
+Dg
 am
 Mw
 IJ
@@ -10714,7 +10613,7 @@ oM
 oM
 oM
 oM
-Vk
+Dg
 am
 iK
 IJ
@@ -11301,7 +11200,7 @@ Dy
 Xh
 am
 Mw
-xA
+Gi
 Kw
 am
 am

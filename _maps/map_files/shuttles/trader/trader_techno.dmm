@@ -13,9 +13,7 @@
 /turf/simulated/floor/mineral/abductor,
 /area/shuttle/trade/sol)
 "d" = (
-/obj/machinery/door/airlock/abductor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/abductor,
 /obj/structure/fans/tiny,
 /turf/simulated/floor/mineral/abductor,
 /area/shuttle/trade/sol)
@@ -70,9 +68,7 @@
 /turf/simulated/floor/mineral/abductor,
 /area/shuttle/trade/sol)
 "k" = (
-/obj/machinery/door/airlock/abductor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/abductor,
 /obj/structure/fans/tiny,
 /obj/docking_port/mobile/trader{
 	height = 16;
@@ -310,13 +306,6 @@
 /obj/structure/shelf/science,
 /turf/simulated/floor/mineral/abductor,
 /area/shuttle/trade/sol)
-"Z" = (
-/obj/machinery/door/airlock/abductor{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
-/turf/simulated/floor/mineral/abductor,
-/area/shuttle/trade/sol)
 
 (1,1,1) = {"
 M
@@ -379,7 +368,7 @@ C
 q
 K
 q
-Z
+v
 q
 q
 q
@@ -438,7 +427,7 @@ P
 q
 q
 q
-Z
+v
 z
 q
 q
@@ -492,7 +481,7 @@ P
 q
 q
 q
-Z
+v
 K
 q
 q
@@ -541,7 +530,7 @@ C
 q
 z
 q
-Z
+v
 q
 q
 q

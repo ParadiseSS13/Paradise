@@ -727,8 +727,7 @@
 /area/shuttle/escape)
 "kg" = (
 /obj/machinery/door/airlock/medical/glass{
-	name = "Escape Shuttle Infirmary";
-	dir = 4
+	name = "Escape Shuttle Infirmary"
 	},
 /obj/effect/turf_decal/tiles/department/medical/checker,
 /turf/simulated/floor/plasteel/white,
@@ -758,8 +757,7 @@
 "nB" = (
 /obj/machinery/door/airlock/medical/glass{
 	name = "Escape Shuttle Medical Seating";
-	normalspeed = 0;
-	dir = 4
+	normalspeed = 0
 	},
 /obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /turf/simulated/floor/mineral/titanium/blue,
@@ -944,8 +942,7 @@
 "Em" = (
 /obj/machinery/door/airlock/command/glass{
 	name = "Escape Shuttle Cockpit";
-	normalspeed = 0;
-	dir = 4
+	normalspeed = 0
 	},
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/plasteel/dark,
@@ -965,8 +962,7 @@
 "Fa" = (
 /obj/machinery/door/airlock/security/glass{
 	name = "Escape Shuttle Cell";
-	normalspeed = 0;
-	dir = 4
+	normalspeed = 0
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/mineral/plastitanium/red/brig,
@@ -979,15 +975,6 @@
 	dir = 8
 	},
 /turf/simulated/floor/mineral/titanium,
-/area/shuttle/escape)
-"IK" = (
-/obj/machinery/door/airlock/security/glass{
-	name = "Escape Shuttle Brig";
-	normalspeed = 0;
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/access/all/security/doors,
-/turf/simulated/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "IN" = (
 /obj/structure/chair/comfy/shuttle{
@@ -1023,8 +1010,7 @@
 "Li" = (
 /obj/machinery/door/airlock/command/glass{
 	name = "Escape Shuttle Cockpit";
-	normalspeed = 0;
-	dir = 4
+	normalspeed = 0
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/doors,
 /turf/simulated/floor/mineral/plastitanium,
@@ -1047,8 +1033,7 @@
 "MU" = (
 /obj/machinery/door/airlock/command/glass{
 	name = "Escape Shuttle Cockpit";
-	normalspeed = 0;
-	dir = 4
+	normalspeed = 0
 	},
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/mineral/plastitanium,
@@ -1388,7 +1373,7 @@ aJ
 aH
 aH
 aH
-IK
+aW
 re
 re
 re
@@ -1419,7 +1404,7 @@ UN
 aG
 aH
 aH
-IK
+aW
 re
 SQ
 Hg

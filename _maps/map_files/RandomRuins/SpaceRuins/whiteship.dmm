@@ -44,7 +44,9 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/abandoned)
 "gq" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/abandoned)
 "hz" = (
@@ -248,9 +250,7 @@
 /area/shuttle/abandoned)
 "Vi" = (
 /obj/effect/spawner/random/dirt/often,
-/obj/machinery/door/airlock/titanium{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium,
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/plating,
 /area/shuttle/abandoned)
@@ -261,9 +261,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/abandoned)
 "Yu" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/abandoned)
 

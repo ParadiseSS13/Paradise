@@ -10,9 +10,7 @@
 /turf/simulated/floor/pod/dark,
 /area/shuttle/trade/sol)
 "ck" = (
-/obj/machinery/door/airlock/survival_pod/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/survival_pod/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/trade/sol)
@@ -178,8 +176,7 @@
 "vX" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/survival_pod/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /turf/simulated/floor/pod/dark,
 /area/shuttle/trade/sol)
@@ -441,8 +438,7 @@
 "ZW" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/survival_pod/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/trader{
 	height = 18;

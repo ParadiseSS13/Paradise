@@ -378,8 +378,7 @@
 /area/shuttle/escape)
 "bY" = (
 /obj/machinery/door/airlock{
-	name = "Unit 1";
-	dir = 4
+	name = "Unit 1"
 	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
@@ -448,8 +447,7 @@
 /area/shuttle/escape)
 "lu" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Escape Shuttle Cockpit";
-	dir = 4
+	name = "Escape Shuttle Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/mineral/titanium,
@@ -472,8 +470,7 @@
 /area/shuttle/escape)
 "mj" = (
 /obj/machinery/door/airlock/medical/glass{
-	name = "Escape Shuttle Infirmary";
-	dir = 4
+	name = "Escape Shuttle Infirmary"
 	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
@@ -588,8 +585,7 @@
 /area/shuttle/escape)
 "vu" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Escape Shuttle Cockpit";
-	dir = 4
+	name = "Escape Shuttle Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/doors,
 /turf/simulated/floor/mineral/titanium,
@@ -670,8 +666,7 @@
 /area/shuttle/escape)
 "As" = (
 /obj/machinery/door/airlock{
-	name = "Unit 3";
-	dir = 4
+	name = "Unit 3"
 	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
@@ -769,8 +764,7 @@
 /area/shuttle/escape)
 "EQ" = (
 /obj/machinery/door/airlock{
-	name = "Unit 2";
-	dir = 4
+	name = "Unit 2"
 	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
@@ -856,8 +850,7 @@
 /area/shuttle/escape)
 "KG" = (
 /obj/machinery/door/airlock{
-	name = "Toilet";
-	dir = 4
+	name = "Toilet"
 	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"

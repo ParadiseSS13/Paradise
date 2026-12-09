@@ -487,9 +487,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/powered)
 "xW" = (
-/obj/machinery/door/airlock/maintenance_hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance_hatch,
 /turf/simulated/floor/wood,
 /area/ruin/space/powered)
 "EZ" = (

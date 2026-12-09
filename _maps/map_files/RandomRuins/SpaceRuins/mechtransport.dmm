@@ -144,9 +144,7 @@
 /turf/template_noop,
 /area/template_noop)
 "mV" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "mechtransport_lockdown";
 	name = "lockdown blast door"
@@ -570,9 +568,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/mech_transport)
 "Ox" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "mechtransport_lockdown";
 	name = "lockdown blast door"
@@ -675,9 +671,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/mech_transport)
 "UX" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},

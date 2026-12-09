@@ -1,8 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aQ" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Telecommunications";
-	dir = 4
+	name = "Telecommunications"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/syndicate_listening_station)
@@ -84,8 +83,7 @@
 /area/ruin/space/syndicate_listening_station/asteroid)
 "hI" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Engineering";
-	dir = 4
+	name = "Engineering"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -175,8 +173,7 @@
 /area/ruin/space/syndicate_listening_station)
 "qD" = (
 /obj/machinery/door/airlock/silver{
-	name = "Bathroom";
-	dir = 4
+	name = "Bathroom"
 	},
 /turf/simulated/floor/mineral/silver,
 /area/ruin/space/syndicate_listening_station)
@@ -310,8 +307,7 @@
 /area/ruin/space/syndicate_listening_station/asteroid)
 "xG" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Cabin";
-	dir = 4
+	name = "Cabin"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/syndicate_listening_station)

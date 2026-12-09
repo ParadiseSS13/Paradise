@@ -159,13 +159,10 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms,
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Satellite";
-	dir = 4
+	name = "Telecoms Satellite"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms/tele)
 "dn" = (
@@ -840,12 +837,9 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms,
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Satellite";
-	dir = 4
+	name = "Telecoms Satellite"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/poddoor/preopen{
 	id = "dvorak";
 	id_tag = "dvorak"
@@ -889,13 +883,10 @@
 "qm" = (
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms,
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Lounge";
-	dir = 4
+	name = "Telecoms Lounge"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/poddoor{
 	id = "dvorak";
 	id_tag = "dvorak"
@@ -1382,12 +1373,9 @@
 /area/ruin/space/telecomms/powercontrol)
 "wQ" = (
 /obj/structure/fans/tiny/invisible,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Core Access";
-	dir = 4
+	name = "Core Access"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/telecomms/chamber)

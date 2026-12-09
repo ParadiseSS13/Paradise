@@ -982,8 +982,7 @@
 /area/shuttle/escape)
 "it" = (
 /obj/machinery/door/airlock/medical/glass{
-	name = "Escape Shuttle Infirmary";
-	dir = 4
+	name = "Escape Shuttle Infirmary"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
@@ -1115,8 +1114,7 @@
 /area/shuttle/escape)
 "uL" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Cockpit";
-	dir = 4
+	name = "Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/plasteel/dark,
@@ -1176,8 +1174,7 @@
 "zc" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/airlock/public/glass{
-	name = "Emergency Shuttle Seating";
-	dir = 4
+	name = "Emergency Shuttle Seating"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
@@ -1255,14 +1252,6 @@
 /obj/effect/turf_decal/raven/nine,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
-"Fh" = (
-/obj/machinery/door/airlock/security/glass{
-	name = "Holding Area";
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/access/all/security/general,
-/turf/simulated/floor/plasteel/dark,
-/area/shuttle/escape)
 "Ge" = (
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 1
@@ -1271,8 +1260,7 @@
 /area/shuttle/escape)
 "GJ" = (
 /obj/machinery/door/airlock/engineering{
-	name = "Emergency Shuttle Engineering";
-	dir = 4
+	name = "Emergency Shuttle Engineering"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
@@ -1315,8 +1303,7 @@
 /area/shuttle/escape)
 "IQ" = (
 /obj/machinery/door/airlock/public/glass{
-	name = "Emergency Shuttle Seating";
-	dir = 4
+	name = "Emergency Shuttle Seating"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
@@ -1465,8 +1452,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /obj/machinery/door/airlock/engineering{
-	name = "Emergency Shuttle Engineering";
-	dir = 4
+	name = "Emergency Shuttle Engineering"
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/escape)
@@ -1681,7 +1667,7 @@ aY
 aY
 aY
 bE
-Fh
+bk
 Ia
 Jx
 Jx

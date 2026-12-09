@@ -7,8 +7,7 @@
 "bu" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/hatch{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/trader{
 	height = 21;
@@ -175,8 +174,7 @@
 "lB" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/hatch{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/trade/sol)
@@ -482,9 +480,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/trade/sol)
 "Qp" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/trade/sol)

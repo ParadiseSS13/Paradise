@@ -112,9 +112,7 @@
 /area/ruin/space/powered/alien_cache_site/cache_room)
 "IP" = (
 /obj/structure/fans/tiny/invisible,
-/obj/machinery/door/airlock/abductor/secure{
-	dir = 4
-	},
+/obj/machinery/door/airlock/abductor/secure,
 /turf/simulated/floor/plating/abductor,
 /area/ruin/space/powered/alien_cache_site)
 "JC" = (
@@ -128,9 +126,7 @@
 	},
 /area/ruin/space/powered/alien_cache_site)
 "PB" = (
-/obj/machinery/door/airlock/abductor{
-	dir = 4
-	},
+/obj/machinery/door/airlock/abductor,
 /obj/structure/fans/tiny/invisible,
 /turf/simulated/floor/plating/abductor,
 /area/ruin/space/powered/alien_cache_site)

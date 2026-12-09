@@ -52,9 +52,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/public/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/public/glass,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/unpowered)
 "k" = (
@@ -261,8 +259,7 @@
 /area/ruin/space/unpowered)
 "T" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Bridge";
-	dir = 4
+	name = "Bridge"
 	},
 /turf/simulated/floor/wood,
 /area/ruin/space/unpowered)

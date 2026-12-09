@@ -174,8 +174,7 @@
 "um" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/survival_pod/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /turf/simulated/floor/pod/dark,
 /area/shuttle/trade/sol)
@@ -288,9 +287,7 @@
 /turf/simulated/wall/mineral/titanium/survival/pod,
 /area/shuttle/trade/sol)
 "IO" = (
-/obj/machinery/door/airlock/survival_pod/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/survival_pod/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/trade/sol)
@@ -327,9 +324,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/trade/sol)
 "Kq" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/plating,
 /area/shuttle/trade/sol)
@@ -367,9 +362,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/trade/sol)
 "Nh" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/trade/sol)
@@ -409,9 +402,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/trade/sol)
 "Qy" = (
-/obj/machinery/door/airlock/survival_pod/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/survival_pod/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/pod/dark,
 /area/shuttle/trade/sol)
@@ -437,8 +428,7 @@
 "SA" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/survival_pod/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/trader{
 	height = 18;

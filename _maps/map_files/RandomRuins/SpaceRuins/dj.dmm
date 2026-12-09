@@ -744,8 +744,7 @@
 /area/ruin/space/djstation)
 "ib" = (
 /obj/machinery/door/airlock{
-	name = "Restroom";
-	dir = 4
+	name = "Restroom"
 	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
@@ -914,8 +913,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/engineering{
-	name = "Engineering";
-	dir = 4
+	name = "Engineering"
 	},
 /turf/simulated/floor/plasteel/fakestairs{
 	dir = 1

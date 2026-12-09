@@ -97,8 +97,7 @@
 "gH" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/trader{
 	height = 19;
@@ -335,9 +334,7 @@
 /turf/simulated/floor/plating,
 /area/shuttle/trade/sol)
 "Bm" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/plasteel,
 /area/shuttle/trade/sol)
@@ -499,9 +496,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/trade/sol)
 "NN" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/plating,
 /area/shuttle/trade/sol)
@@ -535,8 +530,7 @@
 "OP" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /turf/simulated/floor/plasteel,
 /area/shuttle/trade/sol)

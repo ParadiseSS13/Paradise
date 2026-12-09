@@ -94,8 +94,7 @@
 /area/shuttle/escape)
 "p" = (
 /obj/machinery/door/airlock/titanium/glass{
-	name = "Cockpit";
-	dir = 4
+	name = "Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/doors,
 /turf/simulated/floor/plating,

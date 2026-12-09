@@ -53,9 +53,7 @@
 /area/shuttle/trade/sol)
 "ht" = (
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
 "hu" = (
@@ -118,8 +116,7 @@
 "rN" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/trader{
 	height = 21;
@@ -154,9 +151,7 @@
 /turf/simulated/floor/plating/airless,
 /area/shuttle/trade/sol)
 "vz" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
@@ -405,8 +400,7 @@
 "UJ" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)

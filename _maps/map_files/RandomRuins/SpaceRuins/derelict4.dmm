@@ -143,9 +143,7 @@
 /turf/simulated/floor/mineral/titanium/airless,
 /area/ruin/space/unpowered)
 "I" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /turf/simulated/floor/mineral/titanium/airless,
 /area/ruin/space/unpowered)
 "J" = (

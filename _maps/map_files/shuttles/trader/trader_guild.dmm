@@ -38,8 +38,7 @@
 "ci" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
@@ -457,8 +456,7 @@
 "BL" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/trader{
 	height = 20;
@@ -628,9 +626,7 @@
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
 "QG" = (
-/obj/machinery/door/airlock/titanium{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
@@ -752,13 +748,6 @@
 	},
 /turf/simulated/floor/carpet/purple,
 /area/shuttle/trade/sol)
-"ZW" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
-/turf/simulated/floor/wood,
-/area/shuttle/trade/sol)
 
 (1,1,1) = {"
 sI
@@ -838,7 +827,7 @@ Pl
 pK
 Hi
 Hi
-ZW
+mT
 sp
 xH
 qR
@@ -900,7 +889,7 @@ nR
 hy
 AX
 mk
-ZW
+mT
 Hi
 rr
 Be
@@ -966,7 +955,7 @@ nR
 BJ
 xS
 ea
-ZW
+mT
 Hi
 jC
 mP
@@ -1036,7 +1025,7 @@ Pl
 pK
 Hi
 Hi
-ZW
+mT
 ly
 pF
 eD

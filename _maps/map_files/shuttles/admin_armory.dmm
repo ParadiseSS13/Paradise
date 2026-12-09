@@ -8,9 +8,7 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/administration)
 "at" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/administration)
 "aI" = (
@@ -294,9 +292,7 @@
 /area/shuttle/administration)
 "um" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /obj/machinery/door/poddoor{
 	density = 0;
 	icon_state = "open";
@@ -429,9 +425,7 @@
 /area/shuttle/administration)
 "zk" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /obj/effect/mapping_helpers/airlock/access/any/command/general,
 /obj/effect/mapping_helpers/airlock/access/any/security/brig,
 /obj/machinery/door/poddoor{
@@ -782,9 +776,7 @@
 /area/shuttle/administration)
 "So" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /obj/docking_port/mobile/admin{
 	dwidth = 9;
 	height = 18;

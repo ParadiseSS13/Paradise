@@ -855,19 +855,11 @@
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_depot/core)
 "rv" = (
-/obj/machinery/door/airlock/silver{
-	dir = 4
-	},
+/obj/machinery/door/airlock/silver,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_depot/core)
 "rJ" = (
 /obj/structure/sign/poster/contraband/tools/directional/south,
-/turf/simulated/floor/plasteel/dark,
-/area/syndicate_depot/core)
-"tu" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_depot/core)
 "tB" = (
@@ -878,8 +870,7 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/syndicate,
 /obj/machinery/door/airlock/external{
-	id_tag = "sst_away";
-	dir = 4
+	id_tag = "sst_away"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_depot/outer)
@@ -931,9 +922,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_depot/core)
 "YZ" = (
-/obj/machinery/door/airlock/silver{
-	dir = 4
-	},
+/obj/machinery/door/airlock/silver,
 /obj/effect/mapping_helpers/airlock/access/all/syndicate,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_depot/core)
@@ -2645,7 +2634,7 @@ aE
 aD
 aD
 aD
-tu
+aF
 aD
 aD
 aQ

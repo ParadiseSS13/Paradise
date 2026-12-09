@@ -2017,9 +2017,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/titanium{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium,
 /turf/simulated/floor/carpet,
 /area/ruin/unpowered/bmp_ship/fore)
 "uK" = (
@@ -2031,9 +2029,7 @@
 /turf/simulated/mineral/random/high_chance/space,
 /area/ruin/powered)
 "xB" = (
-/obj/machinery/door/airlock/titanium{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -2048,9 +2044,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/unpowered/bmp_ship/midship)
 "Df" = (
-/obj/machinery/door/airlock/titanium{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium,
 /turf/simulated/floor/carpet,
 /area/ruin/unpowered/bmp_ship/fore)
 "Ht" = (
@@ -2070,16 +2064,14 @@
 /area/ruin/unpowered/bmp_ship/delta)
 "IO" = (
 /obj/machinery/door/airlock/silver{
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /obj/effect/mapping_helpers/turfs/burn,
 /turf/simulated/floor/plating/airless,
 /area/ruin/unpowered/bmp_ship/delta)
 "Kd" = (
 /obj/machinery/door/airlock/silver{
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -2100,22 +2092,17 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/silver{
-	dir = 4
-	},
+/obj/machinery/door/airlock/silver,
 /turf/simulated/floor/plating/airless,
 /area/ruin/unpowered/bmp_ship/fore)
 "Qt" = (
 /obj/machinery/door/airlock/silver{
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/unpowered/bmp_ship/aft)
 "RW" = (
-/obj/machinery/door/airlock/silver{
-	dir = 4
-	},
+/obj/machinery/door/airlock/silver,
 /turf/simulated/floor/carpet,
 /area/ruin/unpowered/bmp_ship/fore)
 

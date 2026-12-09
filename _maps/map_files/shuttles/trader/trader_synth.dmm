@@ -168,8 +168,7 @@
 /area/shuttle/trade/sol)
 "B" = (
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/mineral/titanium/blue,
@@ -210,9 +209,7 @@
 /turf/simulated/floor/plating/airless,
 /area/shuttle/trade/sol)
 "I" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/trade/sol)
@@ -330,8 +327,7 @@
 /area/shuttle/trade/sol)
 "V" = (
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/structure/fans/tiny,
 /obj/docking_port/mobile/trader{

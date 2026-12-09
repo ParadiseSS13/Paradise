@@ -458,9 +458,7 @@
 /turf/space,
 /area/ruin/drakehound_mine/solars)
 "lY" = (
-/obj/machinery/door/airlock/maintenance/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance/external,
 /obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/ruin/drakehound_mine/hallway_south)
@@ -676,9 +674,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/bar)
 "rb" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/hallway_north)
 "re" = (
@@ -998,7 +994,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
@@ -1168,9 +1166,7 @@
 /area/ruin/drakehound_mine/hallway_south)
 "Gs" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/airlock/command/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/command/glass,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -1284,15 +1280,11 @@
 /area/ruin/drakehound_mine/ship)
 "Lj" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/hallway_south)
 "Lk" = (
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
@@ -1471,8 +1463,7 @@
 /area/ruin/space/unpowered)
 "QO" = (
 /obj/machinery/door/airlock/survival_pod{
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /obj/machinery/door/poddoor,
 /turf/simulated/floor/plasteel/dark,
@@ -1547,9 +1538,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/mechbay)
 "TS" = (
-/obj/machinery/door/airlock/command/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/command/glass,
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/bridge)
 "TZ" = (
@@ -1719,9 +1708,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/bar)
 "Zg" = (
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/hallway_south)

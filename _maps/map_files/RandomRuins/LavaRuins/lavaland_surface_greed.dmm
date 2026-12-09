@@ -117,9 +117,7 @@
 /turf/simulated/floor/engine/cult,
 /area/ruin/powered/greed)
 "D" = (
-/obj/machinery/door/airlock/gold{
-	dir = 4
-	},
+/obj/machinery/door/airlock/gold,
 /obj/structure/fans/tiny/invisible,
 /turf/simulated/floor/engine/cult,
 /area/ruin/powered/greed)

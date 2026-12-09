@@ -1675,9 +1675,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/deepstorage)
 "kn" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/fans/tiny,
 /obj/structure/railing/cap{
 	dir = 4
@@ -1775,8 +1773,7 @@
 "kQ" = (
 /obj/machinery/door/airlock/freezer{
 	locked = 1;
-	name = "Medical Storage";
-	dir = 4
+	name = "Medical Storage"
 	},
 /turf/simulated/floor/plasteel/white,
 /area/ruin/space/deepstorage)
@@ -1927,8 +1924,7 @@
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
 /obj/machinery/door/airlock/vault{
-	name = "Auxiliary Power Room";
-	dir = 4
+	name = "Auxiliary Power Room"
 	},
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "DS_Engineering"
@@ -2130,9 +2126,7 @@
 /area/ruin/space/deepstorage)
 "nK" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/poddoor/multi_tile/impassable/triple{
 	id_tag = "DS_BossStorage";
 	name = "warehouse blast doors"
@@ -2169,9 +2163,7 @@
 	layer = 4
 	},
 /obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/centcom{
-	dir = 4
-	},
+/obj/machinery/door/airlock/centcom,
 /turf/simulated/floor/catwalk,
 /area/ruin/space/deepstorage)
 "nQ" = (
@@ -2397,9 +2389,7 @@
 /area/ruin/space/deepstorage)
 "pS" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "DS_Tram"
 	},
@@ -2447,9 +2437,7 @@
 /area/ruin/space/unpowered)
 "qe" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/railing,
 /turf/simulated/floor/catwalk,
 /area/ruin/space/deepstorage)
@@ -2659,9 +2647,7 @@
 /obj/structure/railing/corner{
 	dir = 1
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/fans/tiny,
 /turf/simulated/floor/catwalk,
 /area/ruin/space/deepstorage)
@@ -3016,13 +3002,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/deepstorage)
-"uP" = (
-/obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/ruin/space/deepstorage)
 "uV" = (
 /obj/structure/railing{
 	dir = 8
@@ -3261,9 +3240,7 @@
 /area/ruin/space/deepstorage)
 "wK" = (
 /obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/centcom{
-	dir = 4
-	},
+/obj/machinery/door/airlock/centcom,
 /turf/simulated/floor/catwalk,
 /area/ruin/space/deepstorage)
 "wV" = (
@@ -3543,8 +3520,7 @@
 "ze" = (
 /obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
 /obj/machinery/door/airlock/command/glass{
-	name = "Floor Administrator's Office";
-	dir = 4
+	name = "Floor Administrator's Office"
 	},
 /obj/effect/mapping_helpers/airlock/polarized{
 	id = "DScmoffice"
@@ -3556,9 +3532,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/deepstorage)
 "zf" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/fans/tiny,
 /obj/structure/railing{
 	dir = 9
@@ -3688,9 +3662,7 @@
 /area/ruin/space/deepstorage)
 "zP" = (
 /obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /obj/machinery/door/poddoor/shutters/preopen{
 	dir = 2;
 	id_tag = "DS_Quartermaster"
@@ -3905,9 +3877,7 @@
 /turf/simulated/floor/catwalk,
 /area/ruin/space/deepstorage)
 "Bl" = (
-/obj/machinery/door/airlock/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/glass,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/deepstorage)
 "Bm" = (
@@ -4336,9 +4306,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/ruin/space/deepstorage)
 "El" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/fans/tiny,
 /obj/structure/railing{
 	dir = 1
@@ -4395,9 +4363,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/deepstorage)
 "EC" = (
-/obj/machinery/door/airlock{
-	dir = 4
-	},
+/obj/machinery/door/airlock,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -4458,16 +4424,6 @@
 	dir = 1
 	},
 /area/ruin/space/deepstorage)
-"Fh" = (
-/obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/highsecurity{
-	dir = 4
-	},
-/obj/machinery/door/poddoor/impassable{
-	id_tag = "DS_Storage"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/ruin/space/deepstorage)
 "Fk" = (
 /turf/simulated/floor/chasm/space_ruin,
 /area/ruin/space/deepstorage)
@@ -4527,9 +4483,7 @@
 /area/ruin/space/deepstorage)
 "FO" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/railing/cap{
 	dir = 8
 	},
@@ -5022,13 +4976,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/ruin/space/deepstorage)
-"KF" = (
-/obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/highsecurity{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/ruin/space/deepstorage)
 "KI" = (
 /obj/structure/railing/cap{
 	dir = 1
@@ -5237,19 +5184,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/deepstorage)
-"Ms" = (
-/obj/structure/fans/tiny,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
-/turf/simulated/floor/catwalk,
-/area/ruin/space/deepstorage)
 "MI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /turf/simulated/floor/plasteel{
 	dir = 4;
 	icon_state = "podfloor"
@@ -5422,16 +5360,6 @@
 "Ol" = (
 /obj/structure/blob/normal/deepstorage,
 /turf/simulated/floor/plating/asteroid/basalt/lowpressure,
-/area/ruin/space/deepstorage)
-"On" = (
-/obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel{
-	dir = 4;
-	icon_state = "podfloor"
-	},
 /area/ruin/space/deepstorage)
 "Oo" = (
 /obj/item/trash/chips,
@@ -5877,9 +5805,7 @@
 /area/ruin/space/deepstorage)
 "Sb" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/railing/cap{
 	dir = 6
 	},
@@ -5903,9 +5829,7 @@
 	layer = 4
 	},
 /obj/effect/mapping_helpers/airlock/access/all/ruins/deepstorage,
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/deepstorage)
 "Sl" = (
@@ -5941,9 +5865,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/deepstorage)
 "SH" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -6084,9 +6006,7 @@
 /turf/simulated/floor/plasteel/dark/airless,
 /area/ruin/space/deepstorage)
 "TZ" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/fans/tiny,
 /obj/structure/railing/cap{
 	dir = 9
@@ -8651,7 +8571,7 @@ BE
 ri
 Ik
 No
-Ms
+na
 FN
 eB
 eB
@@ -8722,7 +8642,7 @@ yQ
 BE
 Ik
 No
-Ms
+na
 FN
 eB
 eB
@@ -11361,7 +11281,7 @@ jB
 cU
 vL
 bP
-uP
+Hx
 wh
 bU
 RB
@@ -11374,7 +11294,7 @@ Zy
 bU
 Zy
 wh
-uP
+Hx
 dO
 TE
 bl
@@ -11658,7 +11578,7 @@ jB
 wh
 bU
 wh
-uP
+Hx
 UR
 UR
 UR
@@ -11854,7 +11774,7 @@ bU
 Lq
 bU
 wh
-Fh
+TK
 aK
 Lq
 aK
@@ -11871,7 +11791,7 @@ Lq
 Lq
 bU
 bP
-uP
+Hx
 TE
 bl
 JK
@@ -12138,7 +12058,7 @@ bP
 jB
 fN
 ew
-On
+ZW
 wh
 bU
 Wo
@@ -12733,11 +12653,11 @@ jB
 jB
 uo
 bP
-KF
+aR
 wh
 Rl
 bP
-KF
+aR
 Rx
 Lo
 WY

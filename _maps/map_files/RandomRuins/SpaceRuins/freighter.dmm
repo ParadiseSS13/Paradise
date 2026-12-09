@@ -6,13 +6,6 @@
 /obj/item/reagent_containers/spray/cleaner/advanced,
 /turf/simulated/floor/mineral/plastitanium,
 /area/ruin/space/powered)
-"cU" = (
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
-/obj/structure/fans/tiny,
-/turf/simulated/floor/pod/dark,
-/area/ruin/space/powered)
 "dC" = (
 /turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/space/powered)
@@ -167,9 +160,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered)
 "nj" = (
-/obj/machinery/door/airlock/medical{
-	dir = 4
-	},
+/obj/machinery/door/airlock/medical,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/powered)
 "nq" = (
@@ -730,7 +721,9 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered)
 "ZH" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered)
 
@@ -821,7 +814,7 @@ LW
 lx
 xB
 lx
-cU
+WF
 Kh
 Kh
 Kh

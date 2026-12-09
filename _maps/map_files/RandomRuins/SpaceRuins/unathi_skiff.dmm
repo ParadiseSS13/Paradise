@@ -270,8 +270,7 @@
 "vK" = (
 /obj/machinery/door/poddoor,
 /obj/machinery/door/airlock/survival_pod{
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/unathi_breacher/dorms)
@@ -480,8 +479,7 @@
 "NQ" = (
 /obj/machinery/door/poddoor,
 /obj/machinery/door/airlock/survival_pod{
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/unathi_breacher/bar)
@@ -560,9 +558,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/unathi_breacher/dorms)
 "Rl" = (
-/obj/machinery/door/airlock/maintenance_hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance_hatch,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
