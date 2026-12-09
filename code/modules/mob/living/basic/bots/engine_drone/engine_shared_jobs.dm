@@ -118,7 +118,7 @@
 /// Returns a tank dispenser in the engine room that still has plasma tanks
 /datum/engine_job/collectors/find_source(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/rad_collector/target)
 	if(length(drone.carried))
-		return null
+		return
 	var/any_tanks = FALSE
 	for(var/obj/structure/dispenser/dispenser as anything in checklist.in_reach(/obj/structure/dispenser))
 		if(!length(dispenser.stored_plasma_tanks))
@@ -128,7 +128,6 @@
 			return dispenser
 	if(!any_tanks)
 		drone.report("[capitalize(checklist.name)]: no plasma tanks left in the engine room for the collectors.", once = TRUE)
-	return null
 
 /datum/engine_job/collectors/is_source(atom/thing)
 	return istype(thing, /obj/structure/dispenser)
@@ -367,7 +366,6 @@
 	for(var/obj/machinery/power/emitter/emitter as anything in in_reach(/obj/machinery/power/emitter))
 		if(emitter.anchored && emitter.powernet)
 			return emitter.powernet
-	return null
 
 /// Returns the PACMAN bolted down on the emitters' grid, if there is one
 /datum/engine_checklist/proc/spare_generator()
@@ -375,7 +373,6 @@
 	for(var/obj/machinery/power/port_gen/pacman/pacman in grid?.nodes)
 		if(pacman.anchored)
 			return pacman
-	return null
 
 /// Returns the PACMAN in engineering nearest the engine that nobody is running
 /datum/engine_checklist/proc/find_spare_generator(mob/living/basic/bot/engine_drone/drone)
@@ -396,7 +393,7 @@
 	spare_route = null
 	var/datum/regional_powernet/grid = emitter_grid()
 	if(!grid || !scope_center())
-		return null
+		return
 	var/best_distance = INFINITY
 	for(var/obj/structure/cable/cable as anything in grid.cables)
 		var/turf/spot = get_turf(cable)
@@ -447,7 +444,6 @@
 					route.Insert(1, came_from[route[1]])
 				return route
 			queue += next
-	return null
 
 /// Returns TRUE if a spare PACMAN may go on this tile
 /datum/engine_checklist/proc/spare_spot_allowed(turf/spot)
@@ -518,7 +514,7 @@
 /datum/engine_job/spare_generator/find_source(mob/living/basic/bot/engine_drone/drone, turf/target)
 	var/obj/machinery/power/port_gen/pacman/best = checklist.find_spare_generator(drone)
 	if(!best)
-		return null
+		return
 	drone.report("[capitalize(checklist.name)]: the emitters have no power. Bringing over the PACMAN from [get_area_name(best, TRUE)].", once = TRUE)
 	return best
 
@@ -558,13 +554,12 @@
 	for(var/obj/structure/cable/cable in spot)
 		if(cable.powernet == grid)
 			return cable
-	return null
 
 /// Ties a cable knot into the emitters' cable on this tile. Returns the knot
 /datum/engine_job/spare_generator/proc/tie_knot(turf/spot)
 	var/obj/structure/cable/old_cable = grid_cable(spot)
 	if(!old_cable)
-		return null
+		return
 	return lay_piece(spot, NO_DIRECTION, old_cable.d1 || old_cable.d2, old_cable)
 
 /// Runs a new cable along the route from the emitters' grid, ending in a knot for the PACMAN. Returns TRUE if it worked
@@ -635,7 +630,7 @@
 /datum/engine_job/spare_generator_fuel/find_source(mob/living/basic/bot/engine_drone/drone, obj/machinery/power/port_gen/pacman/target)
 	shut_room = null
 	if(length(drone.carried))
-		return null
+		return
 	var/atom/best
 	for(var/area/station/engineering/room in GLOB.all_areas)
 		if(room.z != drone.z)
@@ -652,7 +647,7 @@
 				best = box
 	if(!best)
 		drone.report("[capitalize(checklist.name)]: no plasma sheets in engineering for the spare PACMAN.", once = TRUE)
-		return null
+		return
 	var/obj/machinery/door_control/button = blast_door_button(drone, best)
 	if(button)
 		shut_room = get_area(best)
@@ -668,20 +663,19 @@
 			continue
 		if(istype(door, /obj/machinery/door/poddoor))
 			if(!door.density || door.operating)
-				return null
+				return
 			shut_door = door
 			continue
 		var/obj/machinery/door/airlock/airlock = door
 		if(istype(airlock) && !airlock.locked && !airlock.welded && airlock.check_access_list(drone.access_card.access))
-			return null
+			return
 	if(!shut_door)
-		return null
+		return
 	for(var/obj/machinery/door_control/button as anything in SSmachines.get_by_type(/obj/machinery/door_control))
 		if(button.z != source.z || button.id != shut_door.id_tag || button.normaldoorcontrol || (button.stat & (NOPOWER|BROKEN)))
 			continue
 		if(button.allowed(drone) && !drone.ignores(button))
 			return button
-	return null
 
 /// Returns TRUE if the door is in the room or next to it
 /datum/engine_job/spare_generator_fuel/proc/on_edge(obj/machinery/door/door, area/room)

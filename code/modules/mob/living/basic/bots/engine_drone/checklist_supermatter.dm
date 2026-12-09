@@ -58,14 +58,13 @@
 /datum/engine_checklist/supermatter/in_trouble()
 	var/obj/machinery/atmospherics/supermatter_crystal/crystal = crystal()
 	if(!crystal)
-		return null
+		return
 	if(crystal.damage > 0)
 		return "the crystal is taking damage"
 	var/turf/crystal_turf = get_turf(crystal)
 	var/datum/gas_mixture/air = crystal_turf.get_readonly_air()
 	if(air?.temperature() > ENGINE_DRONE_SM_HOT)
 		return "the crystal is too hot"
-	return null
 
 /// Reports when the emitters are on but have no power to fire
 /datum/engine_checklist/supermatter/report_stall(mob/living/basic/bot/engine_drone/drone)

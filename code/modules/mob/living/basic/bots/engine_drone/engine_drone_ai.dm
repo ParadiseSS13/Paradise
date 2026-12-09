@@ -63,7 +63,6 @@
 		var/datum/engine_job/job = checklist.next_job(drone, checklist.trouble_job_types)
 		if(job)
 			return job
-	return null
 
 /// Returns the next setup job, going through the engines in order
 /datum/ai_planning_subtree/engine_drone_work/proc/find_build_job(mob/living/basic/bot/engine_drone/drone)
@@ -72,7 +71,6 @@
 		if(job)
 			return job
 		checklist.report_stall(drone)
-	return null
 
 /// Queues up a job. Returns FALSE and blacklists the target if there's no free tile next to it
 /datum/ai_planning_subtree/engine_drone_work/proc/queue_job(datum/ai_controller/basic_controller/bot/controller, mob/living/basic/bot/engine_drone/drone, datum/engine_job/job)

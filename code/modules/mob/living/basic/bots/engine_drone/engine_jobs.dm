@@ -59,7 +59,7 @@
 
 /// Returns where to get what this machine needs, like a tank dispenser. Null if there's nowhere
 /datum/engine_job/proc/find_source(mob/living/basic/bot/engine_drone/drone, atom/target)
-	return null
+	return
 
 /// Returns TRUE if this is somewhere the drone picks things up from
 /datum/engine_job/proc/is_source(atom/thing)
@@ -100,7 +100,6 @@
 			first_needing_fetch = candidate
 	if(first_needing_fetch)
 		return find_source(drone, first_needing_fetch)
-	return null
 
 /// Returns TRUE if any machine still needs this job, even one the drone can't reach right now
 /datum/engine_job/proc/has_work(mob/living/basic/bot/engine_drone/drone)
@@ -167,7 +166,7 @@
 
 /// Returns the engine object, like the supermatter crystal. Machines get searched for around it
 /datum/engine_checklist/proc/scope_center()
-	return null
+	return
 
 /// Drops our references when the engine object gets deleted
 /datum/engine_checklist/proc/track_center(atom/center)
@@ -212,11 +211,11 @@
 
 /// Returns why the engine is in trouble, like "the crystal is too hot", or null if it is fine
 /datum/engine_checklist/proc/in_trouble()
-	return null
+	return
 
 /// Returns where the drone waits while it watches this engine
 /datum/engine_checklist/proc/watch_spot()
-	return null
+	return
 
 /// Returns TRUE if the drone may stand on this floor tile to do one of this checklist's jobs
 /datum/engine_checklist/proc/spot_allowed(turf/spot, datum/engine_job/job)
@@ -234,7 +233,6 @@
 				return job
 		if(!earlier_job_unfinished && job.has_work(drone))
 			earlier_job_unfinished = TRUE
-	return null
 
 /// Returns TRUE if any job in the list still has a machine to set up
 /datum/engine_checklist/proc/has_work(mob/living/basic/bot/engine_drone/drone, list/job_type_list)

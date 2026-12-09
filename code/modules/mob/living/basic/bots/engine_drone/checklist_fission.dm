@@ -90,7 +90,7 @@
 
 /datum/engine_checklist/fission/in_trouble()
 	if(!reactor)
-		return null
+		return
 	// Damage never heals by itself. Only count it as trouble while it's still going up
 	if(reactor.damage > last_damage)
 		damaged_at = world.time
@@ -99,7 +99,6 @@
 		return "the reactor is taking damage"
 	if(too_hot())
 		return "the reactor is too hot"
-	return null
 
 /datum/engine_checklist/fission/watch_spot()
 	return reactor
@@ -131,7 +130,7 @@
 /// Returns a loose rod in the reactor room of the kind this chamber wants
 /datum/engine_job/fission_rods/find_source(mob/living/basic/bot/engine_drone/drone, obj/machinery/atmospherics/reactor_chamber/target)
 	if(length(drone.carried))
-		return null
+		return
 	var/obj/item/nuclear_rod/wanted = wanted_rod(target)
 	var/any_rods = FALSE
 	for(var/obj/item/nuclear_rod/rod as anything in checklist.in_reach(/obj/item/nuclear_rod))
@@ -142,7 +141,6 @@
 			return rod
 	if(!any_rods)
 		drone.report("Fission reactor: no [initial(wanted.name)] left in the reactor room to load.", once = TRUE)
-	return null
 
 /datum/engine_job/fission_rods/is_source(atom/thing)
 	return istype(thing, /obj/item/nuclear_rod)
@@ -203,7 +201,7 @@
 	name = "Filling the reactor with nitrogen"
 
 /datum/engine_job/fission_reactor/charge/find_target(mob/living/basic/bot/engine_drone/drone)
-	return null
+	return
 
 /datum/engine_job/fission_reactor/charge/is_done(obj/machinery/atmospherics/fission_reactor/target)
 	return target.air_contents.total_moles() >= ENGINE_DRONE_FISSION_GAS

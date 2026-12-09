@@ -106,7 +106,7 @@
 /datum/engine_checklist/singularity_room/proc/ring_gap()
 	var/list/generators = ring_generators()
 	if(!length(generators))
-		return null
+		return
 	var/list/bounds = ring_bounds(generators)
 	var/turf/corner = locate(bounds["min_x"], bounds["min_y"], control_box.z)
 	var/turf/opposite_corner = locate(bounds["max_x"], bounds["max_y"], control_box.z)
@@ -115,7 +115,6 @@
 			continue
 		if(!(locate(/obj/machinery/field/generator) in edge) && !(locate(/obj/machinery/field/containment) in edge))
 			return edge
-	return null
 
 /// Returns TRUE if a turf is inside the ring or on its edge
 /datum/engine_checklist/singularity_room/proc/inside_ring(turf/spot)
@@ -129,7 +128,7 @@
 /datum/engine_checklist/singularity_room/proc/ring_center()
 	var/list/generators = ring_generators()
 	if(!length(generators))
-		return null
+		return
 	var/x_total = 0
 	var/y_total = 0
 	for(var/obj/machinery/field/generator/generator as anything in generators)
@@ -208,7 +207,7 @@
 	if(!drone.engine_pick && !(drone.bot_access_flags & BOT_COVER_EMAGGED))
 		drone.update_bot_mode(BOT_ENGINE_PICK)
 		drone.report("Pick singularity or tesla on my panel to start the engine room.", once = TRUE)
-		return null
+		return
 	. = ..()
 	if(. && !istype(., /datum/engine_job/room_shutters) && shutters_shut())
 		var/datum/engine_job/opener = jobs[/datum/engine_job/room_shutters/singularity_room/open]
@@ -245,13 +244,12 @@
 	for(var/obj/machinery/field/generator/generator as anything in ring_generators())
 		if(generator.active == FG_ONLINE && generator.energy < ENGINE_DRONE_FG_LOW)
 			return "a field generator is running low"
-	return null
 
 /// Waits by the PA. No watch spot while the field generators warm up
 /datum/engine_checklist/singularity_room/watch_spot()
 	for(var/obj/machinery/field/generator/generator as anything in in_reach(/obj/machinery/field/generator))
 		if(generator.active == FG_CHARGING)
-			return null
+			return
 	return control_box
 
 /// Tows the picked generator to the middle of the field ring and bolts it down
@@ -290,7 +288,7 @@
 /datum/engine_job/room_place_generator/find_source(mob/living/basic/bot/engine_drone/drone, turf/target)
 	var/obj/machinery/the_singularitygen/generator = picked_generator(drone)
 	if(!generator || drone.ignores(generator))
-		return null
+		return
 	return generator
 
 /datum/engine_job/room_place_generator/is_source(atom/thing)

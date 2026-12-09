@@ -79,7 +79,6 @@
 	for(var/obj/item/item as anything in carried)
 		if(istype(item, item_type))
 			return item
-	return null
 
 /// Moves the first carried item of item_type into new_loc, a turf or a machine, and returns it
 /mob/living/basic/bot/engine_drone/proc/drop_carried(atom/new_loc, item_type = /obj/item)
