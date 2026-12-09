@@ -52,6 +52,7 @@
 	name = "Communicate"
 	desc = "Communicate telepathically with your gestalt clone."
 	button_icon_state = "communicate"
+	check_flags = AB_CHECK_CONSCIOUS
 	/// Our gestalt clone
 	var/mob/living/carbon/human/diona/gestalt
 
