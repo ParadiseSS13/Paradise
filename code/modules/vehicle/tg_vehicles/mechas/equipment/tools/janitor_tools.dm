@@ -6,7 +6,7 @@
 	if(..() && istype(M))
 		return TRUE
 
-// Mop
+// MARK: Mop
 //! How many seconds before the mopping sound triggers again
 #define MOP_SOUND_CD 2 SECONDS
 
@@ -117,7 +117,7 @@
 
 #undef MOP_SOUND_CD
 
-// Light Replacer
+// MARK: Light Replacer
 /obj/item/mecha_parts/mecha_equipment/janitor/light_replacer
 	name = "\improper NT-12 illuminator"
 	desc = "A modified light replacer fit for an exosuit that zaps lights into place."
@@ -139,7 +139,7 @@
 		playsound(src, 'sound/items/pshoom.ogg', 40, 1)
 		bulb.fix(user, src, emagged)
 
-// Mecha spray
+// MARK: Mega Spray
 /obj/item/mecha_parts/mecha_equipment/janitor/mega_spray
 	name = "\improper JS-33 super spray"
 	desc = "A spray bottle, upscaled for an exosuit. Capable of mass sanitation."
@@ -219,7 +219,7 @@
 		else
 			STOP_PROCESSING(SSobj, src)
 
-// Garbage Magnet
+// MARK: Garbage Magnet
 /obj/item/mecha_parts/mecha_equipment/janitor/garbage_magnet
 	name = "\improper WA1E Garbage Magnet"
 	desc = "An industrial vaccuum cleaner integrated with an oversized garbage bag and heavy duty magnets allows this device to pick up all manner of litter. \

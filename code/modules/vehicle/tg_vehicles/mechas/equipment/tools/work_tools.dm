@@ -1,9 +1,8 @@
-
-//Hydraulic clamp, Kill clamp, Extinguisher, RCD, Mime RCD, Cable layer.
-
 #define MECH_RCD_MODE_DECONSTRUCT 0
 #define MECH_RCD_MODE_WALL_OR_FLOOR 1
 #define MECH_RCD_MODE_AIRLOCK 2
+
+// MARK: Clamp
 
 /obj/item/mecha_parts/mecha_equipment/hydraulic_clamp
 	name = "hydraulic clamp"
@@ -109,7 +108,6 @@
 		chassis.visible_message(SPAN_NOTICE("[chassis] pushes [target] out of the way."))
 
 
-//This is pretty much just for the death-ripley
 /obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill
 	name = "\improper KILL CLAMP"
 	desc = "They won't know what clamped them!"
@@ -152,6 +150,7 @@
 			target.visible_message("[chassis] tosses [target] like a piece of paper.")
 			return
 
+// MARK: Extinguisher
 
 /obj/item/mecha_parts/mecha_equipment/extinguisher
 	name = "exosuit extinguisher"
@@ -220,6 +219,7 @@
 			return TRUE
 	return FALSE
 
+// MARK: RCD
 
 /obj/item/mecha_parts/mecha_equipment/rcd
 	name = "mounted RCD"
@@ -320,6 +320,7 @@
 /obj/item/mecha_parts/mecha_equipment/rcd/get_equip_info()
 	return "[..()] \[<a href='byond://?src=[UID()];mode=0'>D</a>|<a href='byond://?src=[UID()];mode=1'>C</a>|<a href='byond://?src=[UID()];mode=2'>A</a>\]"
 
+// MARK: Mime RCD
 
 /obj/item/mecha_parts/mecha_equipment/mimercd
 	name = "mounted MRCD"
@@ -351,7 +352,7 @@
 			new /obj/structure/barricade/mime/mrcd(target)
 			chassis.spark_system.start()
 
-
+// MARK: Cable Layer
 
 /obj/item/mecha_parts/mecha_equipment/cable_layer
 	name = "cable layer"
@@ -481,6 +482,8 @@
 	//NC.mergeConnectedNetworksOnTurf()
 	last_piece = NC
 	return TRUE
+
+// MARK: Crusher
 
 /obj/item/mecha_parts/mecha_equipment/mech_crusher
 	name = "exosuit crusher"

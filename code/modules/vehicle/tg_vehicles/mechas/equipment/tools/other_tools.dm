@@ -4,7 +4,7 @@
 #define MECH_GRAVCAT_MODE_GRAVSLING 1
 #define MECH_GRAVCAT_MODE_GRAVPUSH 2
 
-////////////////////////////////////////////// TELEPORTER ///////////////////////////////////////////////
+// MARK: Teleporter
 
 /obj/item/mecha_parts/mecha_equipment/teleporter
 	name = "mounted teleporter"
@@ -32,7 +32,7 @@
 	energy_drain = 1000
 	tele_precision = 1
 
-/////////////////////////////////////// GRAVITATIONAL CATAPULT ///////////////////////////////////////////
+// MARK: Grav Catapult
 
 /obj/item/mecha_parts/mecha_equipment/gravcatapult
 	name = "mounted gravitational catapult"
@@ -97,7 +97,7 @@
 	if(href_list["mode"])
 		mode = text2num(href_list["mode"])
 
-//////////////////////////// ARMOR BOOSTER MODULES //////////////////////////////////////////////////////////
+// MARK: Shields / Boosters
 
 /// what is that noise? A BAWWW from TK mutants.
 /obj/item/mecha_parts/mecha_equipment/anticcw_armor_booster
@@ -159,7 +159,7 @@
 		start_cooldown()
 		return TRUE
 
-////////////////////////////////// REPAIR DROID //////////////////////////////////////////////////
+// MARK: Repair Droid
 
 /obj/item/mecha_parts/mecha_equipment/repair_droid
 	name = "repair droid"
@@ -245,7 +245,7 @@
 		droid_overlay = new(icon, icon_state = "repair_droid_off")
 		chassis.overlays += droid_overlay
 
-/////////////////////////////////// TESLA ENERGY RELAY ////////////////////////////////////////////////
+// MARK: Tesla Energy Relay
 
 /obj/item/mecha_parts/mecha_equipment/tesla_energy_relay
 	name = "exosuit energy relay"
@@ -329,7 +329,7 @@
 				chassis.give_power(delta)
 				A.powernet.use_active_power(pow_chan, delta * coeff)
 
-/////////////////////////////////////////// GENERATOR /////////////////////////////////////////////
+// MARK: Generators
 
 /obj/item/mecha_parts/mecha_equipment/generator
 	name = "exosuit plasma generator"
@@ -458,6 +458,7 @@
 	if(..())
 		radiation_pulse(get_turf(src), rad_per_cycle, BETA_RAD)
 
+// MARK: Thruster
 
 /obj/item/mecha_parts/mecha_equipment/thrusters
 	name = "exosuit ion thrusters"

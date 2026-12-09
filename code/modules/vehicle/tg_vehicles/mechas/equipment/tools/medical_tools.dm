@@ -1,5 +1,3 @@
-// Sleeper, and Syringe gun
-
 /obj/item/mecha_parts/mecha_equipment/medical
 
 /obj/item/mecha_parts/mecha_equipment/medical/Initialize(mapload)
@@ -26,6 +24,8 @@
 /obj/item/mecha_parts/mecha_equipment/medical/detach()
 	STOP_PROCESSING(SSobj, src)
 	return ..()
+
+// MARK: Sleeper
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper
 	name = "mounted sleeper"
@@ -228,6 +228,8 @@
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper/force_eject_occupant(mob/target)
 	go_out()
+
+// MARK: Syringe Gun
 
 /obj/item/mecha_parts/mecha_equipment/medical/syringe_gun
 	name = "exosuit syringe gun"
@@ -545,6 +547,8 @@
 		if(length(M.equipment) < M.max_equip)
 			return TRUE
 	return FALSE
+
+// MARK: Beamgun
 
 /obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam
 	name = "exosuit medical beamgun"
