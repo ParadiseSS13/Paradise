@@ -982,12 +982,16 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	set name = "Ghost Zoom"
 	set category = "Ghost"
 
+	if(SSticker.cinematic)
+		to_chat(src, SPAN_WARNING("You can't zoom while the cinematic is playing."))
+		return
 	var/height = tgui_input_list(src, "Choose how many tiles tall the view should be.", "Ghost Zoom", list(15, 17, 19, 21))
 	if(client && height)
 		set_ghost_zoom(height)
 
 /mob/dead/observer/proc/set_ghost_zoom(height)
-	if(!client || !(height in list(15, 17, 19, 21)))
+	// No zooming while the nuke cinematic plays
+	if(!client || SSticker.cinematic || !(height in list(15, 17, 19, 21)))
 		return
 	var/list/usual = getviewsize(client.prefs.viewrange)
 	var/width = 2 * round(height * usual[1] / usual[2] / 2) + 1
