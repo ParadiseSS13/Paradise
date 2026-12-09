@@ -130,7 +130,8 @@
 	if(!(T && L) || (T.z != L.z))
 		icon_state = icon_null
 	else
-		dir = get_dir(L, T)
+		// get_dir() would point the arrow diagonally at anything that isn't in a straight line.
+		dir = angle2dir(get_angle(L, T))
 		switch(get_dist(L, T))
 			if(-1)
 				icon_state = icon_direct
