@@ -804,7 +804,7 @@
 	new /obj/item/circuitboard/machine/reactor_chamber(src)
 	new /obj/item/circuitboard/machine/reactor_chamber(src)
 	new /obj/item/circuitboard/machine/reactor_chamber(src)
-	new /obj/item/stack/sheet/metal/twenty(src)
+	new /obj/item/stack/sheet/metal(src, 20)
 	new /obj/item/stack/cable_coil(src)
 
 //////////////////
