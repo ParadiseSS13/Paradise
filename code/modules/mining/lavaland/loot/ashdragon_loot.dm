@@ -179,18 +179,21 @@
 	desc = "You're not actually going to drink this, are you?"
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "vial"
+	new_attack_chain = TRUE
 
-/obj/item/dragons_blood/attack_self__legacy__attackchain(mob/living/carbon/human/user)
+/obj/item/dragons_blood/activate_self(mob/living/carbon/human/user)
+	if(..())
+		return ITEM_INTERACT_COMPLETE
+
 	if(!istype(user))
 		return
 
-	var/mob/living/carbon/human/H = user
 	var/random = rand(1, 3)
 
 	switch(random)
 		if(1)
 			to_chat(user, SPAN_DANGER("Your flesh begins to melt! Miraculously, you seem fine otherwise."))
-			H.set_species(/datum/species/skeleton)
+			user.set_species(/datum/species/skeleton)
 		if(2)
 			to_chat(user, SPAN_DANGER("Power courses through you! You can now shift your form at will."))
 			if(user.mind)
@@ -198,10 +201,11 @@
 				user.mind.AddSpell(D)
 		if(3)
 			to_chat(user, SPAN_DANGER("You feel like you could walk straight through lava now."))
-			H.weather_immunities |= "lava"
+			user.weather_immunities |= "lava"
 
 	playsound(user.loc, 'sound/items/drink.ogg', rand(10, 50), 1)
 	qdel(src)
+	return ITEM_INTERACT_COMPLETE
 
 /datum/disease/transformation/dragon
 	name = "dragon transformation"
@@ -210,8 +214,8 @@
 	agent = "dragon's blood"
 	desc = "What do dragons have to do with Space Station 13?"
 	stage_prob = 20
-	stage1	= list("Your bones ache.")
-	stage2	= list("Your skin feels scaley.")
+	stage1	= list(SPAN_WARNING("Your bones ache."))
+	stage2	= list(SPAN_WARNING("Your skin feels scaley."))
 	stage3	= list(SPAN_DANGER("You have an overwhelming urge to terrorize some peasants."), SPAN_DANGER("Your teeth feel sharper."))
 	stage4	= list(SPAN_DANGER("Your blood burns."))
 	stage5	= list(SPAN_DANGER("You're a fucking dragon. However, any previous allegiances you held still apply. It'd be incredibly rude to eat your still human friends for no reason."))
@@ -233,6 +237,7 @@
 	hitsound = 'sound/weapons/sear.ogg'
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	needs_permit = TRUE
+	new_attack_chain = TRUE
 	var/turf_type = /turf/simulated/floor/lava
 	var/transform_string = "lava"
 	var/reset_turf_type = /turf/simulated/floor/plating/asteroid/basalt
@@ -247,9 +252,19 @@
 	. = ..()
 	banned_turfs = typecacheof(list(/turf/space/transit, /turf/simulated/wall, /turf/simulated/mineral))
 
-/obj/item/lava_staff/attack__legacy__attackchain(mob/target, mob/living/user)
-	if(!cigarette_lighter_act(user, target))
-		return ..()
+/obj/item/lava_staff/interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	if(cigarette_lighter_act(user, target))
+		return ITEM_INTERACT_COMPLETE
+
+	if(is_surface(target) || isstorage(target))
+		return NONE
+
+	make_floor_lava(target, user)
+	return ITEM_INTERACT_COMPLETE
+
+/obj/item/lava_staff/ranged_interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	make_floor_lava(target, user)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/lava_staff/cigarette_lighter_act(mob/living/user, mob/living/target, obj/item/direct_attackby_item)
 	var/obj/item/clothing/mask/cigarette/cig = ..()
@@ -269,8 +284,7 @@
 	cig.light(user, target)
 	return TRUE
 
-/obj/item/lava_staff/afterattack__legacy__attackchain(atom/target, mob/user, proximity_flag, click_parameters)
-	..()
+/obj/item/lava_staff/proc/make_floor_lava(atom/target, mob/user)
 	if(timer > world.time)
 		return
 
@@ -283,33 +297,37 @@
 		do_sparks(5, FALSE, user)
 		return
 
-	if(target in view(user.client.maxview(), get_turf(user)))
+	if(!(target in view(user.client.maxview(), get_turf(user))))
+		return
 
-		var/turf/simulated/T = get_turf(target)
-		if(!istype(T))
-			return
-		if(!istype(T, turf_type))
-			var/obj/effect/temp_visual/lavastaff/L = new /obj/effect/temp_visual/lavastaff(T)
-			L.alpha = 0
-			animate(L, alpha = 255, time = create_delay)
-			user.visible_message(SPAN_DANGER("[user] points [src] at [T]!"))
-			timer = world.time + create_delay + 1
-			if(do_after(user, create_delay, target = T))
-				user.visible_message(SPAN_DANGER("[user] turns \the [T] into [transform_string]!"))
-				message_admins("[key_name_admin(user)] fired the lava staff at [get_area(target)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[T.x];Y=[T.y];Z=[T.z]'>JMP</a>).")
-				log_game("[key_name(user)] fired the lava staff at [get_area(target)] ([T.x], [T.y], [T.z]).")
-				T.TerraformTurf(turf_type, keep_icon = FALSE)
-				timer = world.time + create_cooldown
-				qdel(L)
-			else
-				timer = world.time
-				qdel(L)
-				return
-		else
-			user.visible_message(SPAN_DANGER("[user] turns \the [T] into [reset_string]!"))
-			T.TerraformTurf(reset_turf_type, keep_icon = FALSE)
-			timer = world.time + reset_cooldown
+	var/turf/simulated/T = get_turf(target)
+	if(!istype(T))
+		return
+
+	if(istype(T, turf_type))
+		user.visible_message(SPAN_DANGER("[user] turns \the [T] into [reset_string]!"))
+		T.TerraformTurf(reset_turf_type, keep_icon = FALSE)
+		timer = world.time + reset_cooldown
 		playsound(T,'sound/magic/fireball.ogg', 200, 1)
+		return
+
+	var/obj/effect/temp_visual/lavastaff/L = new /obj/effect/temp_visual/lavastaff(T)
+	L.alpha = 0
+	animate(L, alpha = 255, time = create_delay)
+	user.visible_message(SPAN_DANGER("[user] points [src] at [T]!"))
+	timer = world.time + create_delay + 1
+	if(!do_after(user, create_delay, target = T))
+		timer = world.time
+		qdel(L)
+		return
+
+	user.visible_message(SPAN_DANGER("[user] turns \the [T] into [transform_string]!"))
+	message_admins("[key_name_admin(user)] fired the lava staff at [get_area(target)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[T.x];Y=[T.y];Z=[T.z]'>JMP</a>).")
+	log_game("[key_name(user)] fired the lava staff at [get_area(target)] ([T.x], [T.y], [T.z]).")
+	T.TerraformTurf(turf_type, keep_icon = FALSE)
+	timer = world.time + create_cooldown
+	qdel(L)
+	playsound(T,'sound/magic/fireball.ogg', 200, 1)
 
 /obj/effect/temp_visual/lavastaff
 	icon_state = "lavastaff_warn"

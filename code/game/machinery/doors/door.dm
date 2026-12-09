@@ -65,7 +65,7 @@
 
 /obj/machinery/door/examine(mob/user)
 	. = ..()
-	. += SPAN_NOTICE("<b>Alt-Click</b> to knock on it.")
+	. += SPAN_NOTICE("<b>Alt-Shift-Click</b> to knock on it.")
 
 /obj/machinery/door/Initialize(mapload)
 	. = ..()
@@ -82,13 +82,20 @@
 	real_explosion_block = explosion_block
 	explosion_block = EXPLOSION_BLOCK_PROC
 
+	update_nearby_icons()
+	update_icon()
+	recalculate_atmos_connectivity()
+
+/obj/machinery/door/proc/update_nearby_icons()
 	if(manual_dir == FALSE)
 		for(var/d in GLOB.cardinal)
 			var/turf/T = get_step(src, d)
-			if(iswallturf(T) || locate(/obj/structure/window/full) in T)
+			if(iswallturf(T))
 				QUEUE_SMOOTH(T)
-	update_icon()
-	recalculate_atmos_connectivity()
+			else
+				var/obj/structure/window/full/W = locate(/obj/structure/window/full) in T
+				if(W)
+					QUEUE_SMOOTH(W)
 
 /obj/machinery/door/proc/set_init_door_layer()
 	if(density)
@@ -97,8 +104,14 @@
 		layer = initial(layer)
 
 /obj/machinery/door/setDir(newdir)
+	var/list/old_locs = width > 1 ? locs.Copy() : null
 	..()
 	update_bounds()
+	// Wide doors cover different tiles after turning.
+	if(old_locs)
+		for(var/turf/T as anything in old_locs)
+			T.recalculate_atmos_connectivity()
+		recalculate_atmos_connectivity()
 
 /obj/machinery/door/power_change()
 	if(!..())
@@ -198,9 +211,6 @@
 				cmag_switch(FALSE, user)
 				return
 			open()
-			if(isbot(user))
-				var/mob/living/simple_animal/bot/B = user
-				B.door_opened(src)
 		else
 			if(pry_open_check(user))
 				return
@@ -257,11 +267,11 @@
 		return
 	..()
 
-/obj/machinery/door/AltClick(mob/user)
+/obj/machinery/door/AltShiftClick(mob/user)
 	if(user.stat || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED) || !Adjacent(user))
 		return
 	user.changeNext_move(CLICK_CD_MELEE)
-	playsound(src, 'sound/magic/hereticknock.ogg', 50, 1)
+	playsound(src, 'sound/magic/hereticknock.ogg', 100, 1)
 	user.visible_message(
 		SPAN_NOTICE("[user] knocks on [src]."),
 		SPAN_NOTICE("You knock on [src]."),
@@ -305,6 +315,16 @@
 /obj/machinery/door/proc/try_to_crowbar(mob/user, obj/item/I)
 	return
 
+/// Pries off the boards nailed over this door. Returns TRUE if there were boards to pry.
+/obj/machinery/door/proc/pry_barricade(mob/user, obj/item/I)
+	if(!barricaded)
+		return FALSE
+	var/obj/structure/barricade/wooden/boards = locate() in loc
+	if(!boards)
+		return FALSE
+	boards.crowbar_act(user, I)
+	return TRUE
+
 /obj/machinery/door/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(istype(used, /obj/item/stack/sheet/wood))
 		build_barricade(user, used)
@@ -324,6 +344,8 @@
 		return
 
 	. = TRUE
+	if(pry_barricade(user, I))
+		return
 	if(operating)
 		return
 	if(!I.use_tool(src, user, 0, volume = 0))
@@ -351,18 +373,23 @@
 /obj/machinery/door/emag_act(mob/user)
 	if(density)
 		flick("door_spark", src)
-		sleep(6)
-		open()
-		emagged = TRUE
+		addtimer(CALLBACK(src, PROC_REF(finish_emag_act)), 0.6 SECONDS)
 		return TRUE
+
+/obj/machinery/door/proc/finish_emag_act()
+	open()
+	emagged = TRUE
 
 /obj/machinery/door/cmag_act(mob/user)
 	if(!density)
 		return FALSE
 	flick("door_spark", src)
-	sleep(6) //The cmag doesn't automatically open doors. It inverts access, not provides it!
-	ADD_TRAIT(src, TRAIT_CMAGGED, CLOWN_EMAG)
+	// The cmag doesn't automatically open doors. It inverts access, not provides it!
+	addtimer(CALLBACK(src, PROC_REF(finish_cmag_act)), 0.6 SECONDS)
 	return TRUE
+
+/obj/machinery/door/proc/finish_cmag_act()
+	ADD_TRAIT(src, TRAIT_CMAGGED, CLOWN_EMAG)
 
 //Proc for inverting access on cmagged doors."canopen" should always return the OPPOSITE of the normal result.
 /obj/machinery/door/proc/cmag_switch(canopen, mob/living/user)
@@ -531,11 +558,18 @@
 		if(iswallturf(get_step(src, direction)))
 			return direction
 	for(var/direction in GLOB.cardinal)
+		var/obj/effect/spawner/window/W = locate(/obj/effect/spawner/window) in get_step(src, direction)
+		if(W?.useFull)
+			return direction
+	for(var/direction in GLOB.cardinal)
 		if((locate(/obj/structure/window/full) in get_step(src, direction)))
 			return direction
 	for(var/direction in GLOB.cardinal)
-		if((locate(/obj/machinery/door) in get_step(src, direction)))
-			return direction
+		var/turf/T = get_step(src, direction)
+		for(var/obj/machinery/door/airlock/A in T.contents)
+			if(A != src)
+				return direction
+	return dir // Fallback from mapping.
 
 /obj/machinery/door/proc/get_airlock_turfs()
 	var/list/airlock_turfs = list(get_turf(src))

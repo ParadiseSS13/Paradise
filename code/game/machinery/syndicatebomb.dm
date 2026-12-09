@@ -74,10 +74,18 @@
 		active = FALSE
 		timer_set = initial(timer_set)
 		update_icon(UPDATE_ICON_STATE)
+		// Reset the wire-dependent vars, so that the bomb doesn't become unusuable if it's currently empty
+		if(!wires.is_cut(WIRE_BOMB_PROCEED))
+			explode_now = FALSE
+		if(!wires.is_cut(WIRE_BOMB_DELAY))
+			delayedbig = FALSE
+		if(!wires.is_cut(WIRE_BOMB_ACTIVATE))
+			delayedlittle = FALSE
 		try_detonate(TRUE)
-	//Counter terrorists win
+	// Counter-terrorists win
 	else if(defused)
 		active = FALSE
+		update_icon(UPDATE_ICON_STATE)
 		if(payload in src)
 			payload.defuse()
 
@@ -115,17 +123,20 @@
 	if(istype(used, /obj/item/assembly/signaler))
 		if(panel_open)
 			wires.Interact(user)
-
 		return ITEM_INTERACT_COMPLETE
-	else if(istype(used, /obj/item/bombcore))
-		if(!payload)
-			if(!user.drop_item())
-				return ITEM_INTERACT_COMPLETE
-			payload = used
-			to_chat(user, SPAN_NOTICE("You place [payload] into [src]."))
-			payload.forceMove(src)
-		else
+
+	if(istype(used, /obj/item/bombcore))
+		if(payload)
 			to_chat(user, SPAN_NOTICE("[payload] is already loaded into [src], you'll have to remove it first."))
+			return ITEM_INTERACT_COMPLETE
+
+		if(!user.drop_item())
+			to_chat(user, SPAN_WARNING("[used] is stuck to your hand!"))
+			return ITEM_INTERACT_COMPLETE
+
+		payload = used
+		to_chat(user, SPAN_NOTICE("You place [payload] into [src]."))
+		payload.forceMove(src)
 		return ITEM_INTERACT_COMPLETE
 
 	return ..()
@@ -340,7 +351,8 @@
 	lefthand_file = 'icons/mob/inhands/weapons_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons_righthand.dmi'
 	origin_tech = "syndicate=5;combat=6"
-	resistance_flags = FLAMMABLE //Burnable (but the casing isn't)
+	resistance_flags = FLAMMABLE // Burnable (but the casing isn't).
+	new_attack_chain = TRUE
 	var/adminlog = null
 	var/range_heavy = 5
 	var/range_medium = 10
@@ -520,8 +532,15 @@
 			RC.reagents.trans_to(reactants, RC.reagents.total_volume*fraction, 1, 1, 1)
 		chem_splash(get_turf(src), spread_range, list(reactants), temp_boost)
 
+		// Clearing adminlog means only the first release messages the admins.
+		if(adminlog)
+			message_admins(adminlog)
+			log_game(adminlog)
+			adminlog = null
+
 		// Detonate it again in one second, until it's out of juice.
 		addtimer(CALLBACK(src, PROC_REF(detonate)), 10)
+		return
 
 	// If it's not a time release bomb, do normal explosion
 
@@ -552,19 +571,23 @@
 		qdel(loc)
 	qdel(src)
 
-/obj/item/bombcore/chemical/attackby__legacy__attackchain(obj/item/I, mob/user, params)
-	if(istype(I, /obj/item/reagent_containers/glass/beaker) || istype(I, /obj/item/reagent_containers/glass/bottle))
-		if(length(beakers) < max_beakers)
-			if(!user.drop_item())
-				return
-			beakers += I
-			to_chat(user, SPAN_NOTICE("You load [src] with [I]."))
-			I.loc = src
-		else
-			to_chat(user, SPAN_WARNING("[I] won't fit! [src] can only hold up to [max_beakers] containers."))
-			return
-	else
+/obj/item/bombcore/chemical/item_interaction(mob/user, obj/item/used, list/modifiers)
+	if(!(istype(used, /obj/item/reagent_containers/glass/beaker) || istype(used, /obj/item/reagent_containers/glass/bottle)))
 		return ..()
+
+	if(length(beakers) >= max_beakers)
+		to_chat(user, SPAN_WARNING("[used] won't fit! [src] can only hold up to [max_beakers] containers!"))
+		return ITEM_INTERACT_COMPLETE
+
+	if(!user.drop_item())
+		to_chat(user, SPAN_WARNING("[used] is stuck to your hand!"))
+		return ITEM_INTERACT_COMPLETE
+
+	beakers += used
+	to_chat(user, SPAN_NOTICE("You load [src] with [used]."))
+	used.forceMove(src)
+	add_fingerprint(user)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/bombcore/chemical/crowbar_act(mob/user, obj/item/I)
 	. = TRUE
@@ -623,20 +646,27 @@
 	icon_state = "chemcore"
 	var/obj/item/transfer_valve/ttv = null
 
-/obj/item/bombcore/toxins/attackby__legacy__attackchain(obj/item/I, mob/user)
-	if(istype(I, /obj/item/transfer_valve))
-		if(!ttv && !check_attached(I))
-			if(!user.drop_item())
-				return
-			to_chat(user, SPAN_NOTICE("You load [src] with [I]."))
-			ttv = I
-			I.forceMove(src)
-		else if(ttv)
-			to_chat(user, SPAN_WARNING("Another tank transfer valve is already loaded."))
-		else
-			to_chat(user, SPAN_WARNING("Remove the attached assembly component first."))
-	else
+/obj/item/bombcore/toxins/item_interaction(mob/user, obj/item/used, list/modifiers)
+	if(!istype(used, /obj/item/transfer_valve))
 		return ..()
+
+	if(ttv)
+		to_chat(user, SPAN_WARNING("Another tank transfer valve is already loaded!"))
+		return ITEM_INTERACT_COMPLETE
+
+	if(check_attached(used))
+		to_chat(user, SPAN_WARNING("Remove the attached assembly component from [used] first!"))
+		return ITEM_INTERACT_COMPLETE
+
+	if(!user.drop_item())
+		to_chat(user, SPAN_WARNING("[used] is stuck to your hand!"))
+		return ITEM_INTERACT_COMPLETE
+
+	to_chat(user, SPAN_NOTICE("You load [src] with [used]."))
+	ttv = used
+	used.forceMove(src)
+	add_fingerprint(user)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/bombcore/toxins/crowbar_act(mob/user, obj/item/I)
 	if(!ttv)

@@ -1123,6 +1123,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	if(user.a_intent == INTENT_HARM)
 		return
 	. = TRUE
+	if(pry_barricade(user, I))
+		return
 	if(!I.use_tool(src, user, 0, volume = 0))
 		return
 	if(panel_open && security_level == AIRLOCK_SECURITY_PLASTEEL_I_S)
@@ -1431,28 +1433,32 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	if(!operating && density && arePowerSystemsOn() && !emagged)
 		operating = DOOR_MALF
 		update_icon(AIRLOCK_EMAG, 1)
-		sleep(6)
-		if(QDELETED(src))
-			return
-		electronics = new /obj/item/airlock_electronics/destroyed()
-		operating = NONE
-		if(!open())
-			update_icon(AIRLOCK_CLOSED, 1)
-		emagged = TRUE
+		addtimer(CALLBACK(src, PROC_REF(finish_emag_act)), 0.6 SECONDS)
 		return TRUE
+
+/obj/machinery/door/airlock/finish_emag_act()
+	if(QDELETED(src))
+		return
+	electronics = new /obj/item/airlock_electronics/destroyed()
+	operating = NONE
+	if(!open())
+		update_icon(AIRLOCK_CLOSED, 1)
+	emagged = TRUE
 
 /obj/machinery/door/airlock/cmag_act(mob/user)
 	if(operating || HAS_TRAIT(src, TRAIT_CMAGGED) || !density || !arePowerSystemsOn())
 		return FALSE
 	operating = DOOR_MALF
 	update_icon(AIRLOCK_EMAG, 1)
-	sleep(6)
+	addtimer(CALLBACK(src, PROC_REF(finish_cmag_act)), 0.6 SECONDS)
+	return TRUE
+
+/obj/machinery/door/airlock/finish_cmag_act()
 	if(QDELETED(src))
-		return FALSE
+		return
 	operating = NONE
 	update_icon(AIRLOCK_CLOSED, 1)
 	ADD_TRAIT(src, TRAIT_CMAGGED, CLOWN_EMAG)
-	return TRUE
 
 /obj/machinery/door/airlock/emp_act(severity)
 	. = ..()
@@ -1466,6 +1472,11 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 /obj/machinery/door/airlock/ex_act(severity)
 	if(resistance_flags & INDESTRUCTIBLE)
 		return
+	// This skips /obj/machinery/door/ex_act(), so it repeats that proc's check that a 2-tile airlock is only hit once per blast.
+	if(width > 1)
+		if(!COOLDOWN_FINISHED(src, explosion_cooldown))
+			return
+		COOLDOWN_START(src, explosion_cooldown, 1 SECONDS)
 	switch(severity)
 		if(EXPLODE_DEVASTATE) //Destroy the airlock completely.
 			qdel(src)

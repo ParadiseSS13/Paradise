@@ -131,7 +131,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	var/can_shunt = TRUE
 	var/last_announcement = ""
 	var/datum/announcer/announcer
-	var/mob/living/simple_animal/bot/Bot
+	var/mob/living/Bot
 	var/turf/waypoint //Holds the turf of the currently selected waypoint.
 	var/waypoint_mode = FALSE //Waypoint mode is for selecting a turf via clicking.
 	var/apc_override = FALSE	//hack for letting the AI use its APC even when visionless
@@ -247,6 +247,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	add_language("Sol Common", 1)
 	add_language("Tradeband", 1)
 	add_language("Cygni Standard", 1)
+	add_language("Voidfarer", 1)
 	add_language("Gutter", 1)
 	add_language("Sinta'unathi", 1)
 	add_language("Siik'tajr", 1)
@@ -352,7 +353,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	status_tab_data = show_borg_info(status_tab_data)
 
 /mob/living/silicon/ai/proc/ai_alerts()
-	var/list/dat = list("<!DOCTYPE html><meta charset='utf-8'><head><title>Current Station Alerts</title><meta http-equiv='Refresh' content='10'></head><body>\n")
+	var/list/dat = list("<!DOCTYPE html><meta charset='utf-8'><head><title>Current Station Alerts</title></head><body>\n")
 	dat += "<a href='byond://?src=[UID()];mach_close=aialerts'>Close</a><br><br>"
 	var/list/list/temp_alarm_list = GLOB.alarm_manager.alarms.Copy()
 	for(var/cat in temp_alarm_list)
@@ -389,7 +390,8 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 
 	viewalerts = TRUE
 	var/dat_text = dat.Join("")
-	src << browse(dat_text, "window=aialerts&can_close=0")
+	src << browse(dat_text, "window=aialerts")
+	onclose(src, "aialerts", UID())
 
 /mob/living/silicon/ai/proc/deploy_to_shell(mob/living/silicon/robot/target)
 	if(stat || lacks_power() || control_disabled)
@@ -913,6 +915,8 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(usr != src)
 		return
 	..()
+	if(href_list["close"]) // The alerts window was closed with its X button.
+		viewalerts = FALSE
 	if(href_list["mach_close"])
 		if(href_list["mach_close"] == "aialerts")
 			viewalerts = FALSE
@@ -948,7 +952,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	if(href_list["trackbot"])
-		var/mob/living/simple_animal/bot/target = locate(href_list["trackbot"]) in GLOB.bots_list
+		var/mob/living/target = locate(href_list["trackbot"]) in GLOB.bots_list
 		if(istype(target))
 			ai_actual_track(target)
 		else
@@ -1043,11 +1047,23 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!Bot)
 		return
 
-	if(Bot.calling_ai && Bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
+	// MULEbots are still the older kind of bot and take calls their own way.
+	if(istype(Bot, /mob/living/simple_animal/bot))
+		var/mob/living/simple_animal/bot/old_bot = Bot
+		if(old_bot.calling_ai && old_bot.calling_ai != src)
+			to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
+			return
+		old_bot.call_bot(src, waypoint)
+		return
+
+	var/mob/living/basic/bot/basic_bot = Bot
+	if(!istype(basic_bot))
+		return
+	if(basic_bot.calling_ai && basic_bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
 		to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
 		return
 
-	Bot.call_bot(src, waypoint)
+	basic_bot.summon_bot(src, waypoint)
 
 /mob/living/silicon/ai/alarm_triggered(source, class, area/A, list/O, obj/alarmsource)
 	if(!(class in alarms_listened_for))
@@ -1543,30 +1559,35 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 /mob/living/silicon/ai/transfer_ai(interaction, mob/user, mob/living/silicon/ai/AI, obj/item/aicard/card)
 	if(!..())
 		return
-	if(interaction == AI_TRANS_TO_CARD)//The only possible interaction. Upload AI mob to a card.
-		disconnect_shell() // If the AI is controlling a borg, force the player back to core.
-		if(!mind)
-			to_chat(user, SPAN_WARNING("No intelligence patterns detected."))//No more magical carding of empty cores, AI RETURN TO BODY!!!11
+
+	if(interaction != AI_TRANS_TO_CARD) // The only possible interaction. Upload AI mob to a card.
+		return
+
+	disconnect_shell()
+
+	if(!mind)
+		to_chat(user, SPAN_WARNING("No intelligence patterns detected.")) // No more magical carding of empty cores, AI RETURN TO BODY!!!11
+		return
+
+	if(stat != DEAD)
+		to_chat(user, SPAN_NOTICE("Beginning active intelligence transfer: please wait."))
+
+		if(!do_after_once(user, 5 SECONDS, target = src) || !Adjacent(user))
+			to_chat(user, SPAN_WARNING("Intelligence transfer aborted."))
 			return
 
-		if(stat != DEAD)
-			to_chat(user, SPAN_NOTICE("Beginning active intelligence transfer: please wait."))
-
-			if(!do_after_once(user, 5 SECONDS, target = src) || !Adjacent(user))
-				to_chat(user, SPAN_WARNING("Intelligence transfer aborted."))
-				return
-
-		new /obj/structure/ai_core/deactivated(loc)//Spawns a deactivated terminal at AI location.
-		aiRestorePowerRoutine = 0//So the AI initially has power.
-		control_disabled = TRUE //Can't control things remotely if you're stuck in a card!
-		aiRadio.disabledAi = TRUE //No talking on the built-in radio for you either!
-		if(GetComponent(/datum/component/ducttape))
-			QDEL_NULL(builtInCamera)
-		if(program_picker)
-			program_picker.reset_programs()
-		forceMove(card) //Throw AI into the card.
-		to_chat(src, "You have been downloaded to a mobile storage device. Remote device connection severed.")
-		to_chat(user, "[SPAN_BOLDNOTICE("Transfer successful")]: [name] ([rand(1000,9999)].exe) removed from host terminal and stored within local memory.")
+	new /obj/structure/ai_core/deactivated(loc) // Spawns a deactivated terminal at AI location.
+	aiRestorePowerRoutine = 0 // So the AI initially has power.
+	control_disabled = TRUE // Can't control things remotely if you're stuck in a card!
+	aiRadio.disabledAi = TRUE // No talking on the built-in radio for you either!
+	if(GetComponent(/datum/component/ducttape))
+		QDEL_NULL(builtInCamera)
+	if(program_picker)
+		program_picker.reset_programs()
+	forceMove(card) // Throw AI into the card.
+	card.held_ai = src
+	to_chat(src, "You have been downloaded to a mobile storage device. Remote device connection severed.")
+	to_chat(user, "[SPAN_BOLDNOTICE("Transfer successful")]: [name] ([rand(1000,9999)].exe) removed from host terminal and stored within local memory.")
 
 /mob/living/silicon/ai/can_buckle()
 	return FALSE

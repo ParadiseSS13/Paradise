@@ -93,6 +93,15 @@
 /proc/get_tracked_pressure_tiles()
 	return RUSTLIB_CALL(milla_get_tracked_pressure_tiles)
 
+/proc/milla_watch_tile(turf/T)
+	return RUSTLIB_CALL(milla_watch_tile, T)
+
+/proc/milla_unwatch_tile(slot)
+	return RUSTLIB_CALL(milla_unwatch_tile, slot)
+
+/proc/get_watched_atmos_tiles()
+	return RUSTLIB_CALL(milla_get_watched_tiles)
+
 /proc/reduce_superconductivity(turf/T, list/superconductivity)
 	var/north = superconductivity[1]
 	var/east = superconductivity[2]
@@ -153,6 +162,12 @@
 
 /proc/rustlibs_generate_uuid()
 	return RUSTLIB_CALL(misc_new_uuid)
+
+/proc/rustlibs_unix_timestamp()
+	return RUSTLIB_CALL(misc_unix_timestamp)
+
+/proc/rustlibs_ed25519_sign(key, message)
+	return RUSTLIB_CALL(misc_ed25519_sign, key, message)
 
 // MARK: TOML
 /proc/rustlibs_read_toml_file(path)
@@ -271,6 +286,28 @@
 /proc/rustlibs_sql_check_query(datum/db_query/query)
 	return RUSTLIB_CALL(sql_check_query, query)
 
+// MARK: Radiation
+/// Starts a radiation wave from a tile. Returns the wave's number.
+/proc/rustlibs_rad_wave_start(x, y, z, intensity, emission_type, weight)
+	return RUSTLIB_CALL(rad_wave_start, x, y, z, intensity, emission_type, weight)
+
+/// Works out every wave's next step. Returns the ended waves, then the tiles to look at.
+/proc/rustlibs_rad_waves_begin(max_x, max_y)
+	return RUSTLIB_CALL(rad_waves_begin, max_x, max_y)
+
+/// Takes whether each tile from rustlibs_rad_waves_begin() has anything radiation acts on.
+/// Returns the wave, tile and strength for each wave reaching one of those.
+/proc/rustlibs_rad_waves_resolve(list/occupied)
+	return RUSTLIB_CALL(rad_waves_resolve, occupied)
+
+/// Takes how much got through on each, and moves every wave on a step.
+/proc/rustlibs_rad_waves_finish(list/passed)
+	return RUSTLIB_CALL(rad_waves_finish, passed)
+
+/// Forgets every wave.
+/proc/rustlibs_rad_waves_reset()
+	return RUSTLIB_CALL(rad_waves_reset)
+
 #undef RUSTLIB_CALL
 
 // Indexes for Tiles and InterestingTiles
@@ -316,6 +353,29 @@
 #define MILLA_INTERESTING_REASON_HOT		(1 << 1)
 /// Interesting because it has wind that can push stuff around.
 #define MILLA_INTERESTING_REASON_WIND		(1 << 2)
+/// Interesting because water condensed on it this tick.
+#define MILLA_INTERESTING_REASON_WET		(1 << 3)
+/// Interesting because water condensed on it this tick and froze.
+#define MILLA_INTERESTING_REASON_ICY		(1 << 4)
+
+// Indexes for watched tiles, from get_watched_atmos_tiles()
+// Must match the order in milla/src/api.rs
+#define MILLA_WATCHED_PRESSURE				1
+#define MILLA_WATCHED_GASES					2
+
+/// The number of values per watched tile.
+#define MILLA_WATCHED_TILE_SIZE				MILLA_WATCHED_GASES
+
+// Bits of MILLA_WATCHED_GASES, set when the tile has enough of that gas for a scrubber to care
+// Must match the gas order in milla/src/constants.rs
+#define MILLA_WATCHED_GAS_OXYGEN			(1 << 0)
+#define MILLA_WATCHED_GAS_CARBON_DIOXIDE	(1 << 1)
+#define MILLA_WATCHED_GAS_NITROGEN			(1 << 2)
+#define MILLA_WATCHED_GAS_TOXINS			(1 << 3)
+#define MILLA_WATCHED_GAS_SLEEPING_AGENT	(1 << 4)
+#define MILLA_WATCHED_GAS_AGENT_B			(1 << 5)
+#define MILLA_WATCHED_GAS_HYDROGEN			(1 << 6)
+#define MILLA_WATCHED_GAS_WATER_VAPOR		(1 << 7)
 
 #define MILLA_NORTH	(1 << 0)
 #define MILLA_EAST	(1 << 1)

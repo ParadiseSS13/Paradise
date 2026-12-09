@@ -29,6 +29,7 @@
 
 /datum/gear/uniform/turtleneck/job
 	main_typepath = /datum/gear/uniform/turtleneck/job
+	subtype_selection_cost = FALSE
 
 //there's a lot more colors than I thought there were @_@
 
@@ -212,6 +213,26 @@
 	display_name = "Checkered Suit"
 	path = /obj/item/clothing/under/suit/checkered
 
+/datum/gear/uniform/suit/waiter
+	display_name = "Waiter's outfit"
+	path = /obj/item/clothing/under/misc/waiter
+
+/datum/gear/uniform/suit/dress_shirt
+	display_name = "Dress shirt"
+	path = /obj/item/clothing/under/suit/dress_shirt
+
+/datum/gear/uniform/suit/victsuit
+	display_name = "Victorian suit, black"
+	path = /obj/item/clothing/under/suit/victsuit
+
+/datum/gear/uniform/suit/victsuit_redblk
+	display_name = "Victorian suit, red and black"
+	path = /obj/item/clothing/under/suit/victsuit/redblk
+
+/datum/gear/uniform/suit/victsuit_red
+	display_name = "Victorian suit, red"
+	path = /obj/item/clothing/under/suit/victsuit/red
+
 /datum/gear/uniform/skirt
 	main_typepath = /datum/gear/uniform/skirt
 
@@ -230,6 +251,18 @@
 /datum/gear/uniform/skirt/black
 	display_name = "Skirt, black"
 	path = /obj/item/clothing/under/dress/blackskirt
+
+/datum/gear/uniform/skirt/striped
+	display_name = "Dress, striped"
+	path = /obj/item/clothing/under/dress/stripeddress
+
+/datum/gear/uniform/skirt/sailor
+	display_name = "Dress, sailor"
+	path = /obj/item/clothing/under/dress/sailordress
+
+/datum/gear/uniform/skirt/schoolgirl
+	display_name = "Uniform, schoolgirl"
+	path = /obj/item/clothing/under/dress/schoolgirl
 
 /datum/gear/uniform/skirt/black_tango
 	display_name = "black tango dress"
@@ -376,7 +409,7 @@
 	allowed_roles = list("Chief Medical Officer")
 
 /datum/gear/uniform/turtleneck/job/cmo
-	display_name = "Skirt, cmo"
+	display_name = "Turtleneck, cmo"
 	path = /obj/item/clothing/under/rank/medical/cmo/turtleneck
 	allowed_roles = list("Chief Medical Officer")
 
@@ -447,6 +480,11 @@
 /datum/gear/uniform/skirt/job/mime
 	display_name = "Skirt, mime"
 	path = /obj/item/clothing/under/rank/civilian/mime/skirt
+	allowed_roles = list("Mime")
+
+/datum/gear/uniform/skirt/job/mime/long
+	display_name = "Long skirt, mime"
+	path = /obj/item/clothing/under/rank/civilian/mime/skirt/long
 	allowed_roles = list("Mime")
 
 /datum/gear/uniform/skirt/job/janitor
@@ -543,6 +581,10 @@
 
 /datum/gear/uniform/overalls
 	main_typepath = /datum/gear/uniform/overalls
+
+/datum/gear/uniform/overalls/laborers
+	display_name = "Overalls, laborer's"
+	path = /obj/item/clothing/under/misc/overalls
 
 /datum/gear/uniform/overalls/job
 	main_typepath = /datum/gear/uniform/overalls/job
@@ -722,6 +764,10 @@
 	display_name = "Orange Hawaiian T-Shirt"
 	description = "A nice t-shirt to remind about warm beaches. This one is orange."
 	path = /obj/item/clothing/under/misc/orangehawaiianshirt
+
+/datum/gear/uniform/suit/cuban
+	display_name = "Rhumba outfit"
+	path = /obj/item/clothing/under/costume/cuban_suit
 
 /datum/gear/uniform/suit/baseball
 	display_name = "Baseball Uniform, Generic"

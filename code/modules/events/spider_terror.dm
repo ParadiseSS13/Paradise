@@ -1,4 +1,5 @@
 #define TS_HIGHPOP_TRIGGER 80
+#define TS_MIDPOP_TRIGGER 45
 
 /datum/event/spider_terror
 	name = "terror spiders"
@@ -6,7 +7,7 @@
 	noAutoEnd = TRUE
 	nominal_severity = EVENT_LEVEL_DISASTER
 	role_weights = list(ASSIGNMENT_SECURITY = 2, ASSIGNMENT_CREW = 0.8, ASSIGNMENT_MEDICAL = 2.5)
-	role_requirements = list(ASSIGNMENT_SECURITY = 3, ASSIGNMENT_CREW = 45, ASSIGNMENT_MEDICAL = 4)
+	role_requirements = list(ASSIGNMENT_SECURITY = 3, ASSIGNMENT_CREW = 30, ASSIGNMENT_MEDICAL = 4)
 	var/spawncount = 1
 	var/successSpawn = FALSE	//So we don't make a command report if nothing gets spawned.
 	/// Specific type of terror spawn
@@ -39,7 +40,9 @@
 /datum/event/spider_terror/proc/wrappedstart()
 	var/spider_type
 	if(!infestation_type)
-		if((length(GLOB.clients)) < TS_HIGHPOP_TRIGGER)
+		if((length(GLOB.clients)) < TS_MIDPOP_TRIGGER)
+			infestation_type = pick(TS_INFESTATION_WHITE_SPIDER, TS_INFESTATION_PRINCESS_SPIDER)
+		else if((length(GLOB.clients)) < TS_HIGHPOP_TRIGGER)
 			infestation_type = pick(TS_INFESTATION_PRINCE_SPIDER, TS_INFESTATION_WHITE_SPIDER, TS_INFESTATION_PRINCESS_SPIDER)
 		else
 			infestation_type = pick(TS_INFESTATION_PRINCE_SPIDER, TS_INFESTATION_WHITE_SPIDER, TS_INFESTATION_PRINCESS_SPIDER, TS_INFESTATION_QUEEN_SPIDER)
@@ -61,6 +64,10 @@
 			spider_type = /mob/living/simple_animal/hostile/poison/terror_spider/queen
 			spawncount = 1
 	var/list/candidates = SSghost_spawns.poll_candidates("Do you want to play as a terror spider?", null, TRUE, source = spider_type)
+	// The poll has no role so it doesn't check bans, do the same check as taking over a spider
+	for(var/mob/candidate as anything in candidates)
+		if(jobban_isbanned(candidate, ROLE_SYNDICATE) || jobban_isbanned(candidate, ROLE_TSPIDER))
+			candidates -= candidate
 	if(length(candidates) < spawncount)
 		message_admins("Warning: not enough players volunteered to be terrors. Could only spawn [length(candidates)] out of [spawncount]!")
 	var/list/vents = get_valid_vent_spawns(exclude_mobs_nearby = TRUE)
@@ -101,3 +108,4 @@
 	infestation_type = TS_INFESTATION_QUEEN_SPIDER
 
 #undef TS_HIGHPOP_TRIGGER
+#undef TS_MIDPOP_TRIGGER
