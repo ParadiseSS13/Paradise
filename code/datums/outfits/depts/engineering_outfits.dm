@@ -79,3 +79,37 @@
 		final_icon.Blend(worn_item.color, ICON_MULTIPLY)
 	qdel(worn_item)
 	return final_icon
+
+/datum/outfit/job/shipwright
+	name = "Shipwright"
+	jobtype = /datum/job/shipwright
+
+	uniform = /obj/item/clothing/under/rank/engineering/engineer
+	belt = /obj/item/storage/belt/utility/full
+	shoes = /obj/item/clothing/shoes/workboots
+	l_ear = /obj/item/radio/headset/headset_eng
+	gloves = /obj/item/clothing/gloves/color/black
+	satchel = /obj/item/storage/backpack/satchel_eng
+	dufflebag = /obj/item/storage/backpack/duffel/engineering
+	r_pocket = /obj/item/storage/bag/construction
+	id = /obj/item/card/id/shipwright
+	pda = /obj/item/pda/engineering
+	box = /obj/item/storage/box/engineer
+
+/datum/outfit/job/shipwright/preview_layered_icon(species, body_parts, backpack_choice = GBACKPACK, monitor_head = FALSE)
+	var/list/icon/icon_layers = ..()
+	if(prob(1))
+		icon_layers[GLASSES_LAYER] = preview_glasses_icon(species, body_parts, null, monitor_head, joke_item = TRUE)
+	return icon_layers
+
+/datum/outfit/job/shipwright/preview_glasses_icon(species, list/body_parts, datum/outfit/species_outfit = null, monitor_head = FALSE, joke_item = FALSE)
+	if(!joke_item && prob(99))
+		return ..()
+	var/obj/item/clothing/glasses/goggles/worn_item = new()
+	var/worn_icon_state = worn_item.worn_icon_state ? worn_item.worn_icon_state : worn_item.icon_state
+	var/worn_icon = (monitor_head ? worn_item.icon_monitor : FALSE) || listgetindex(worn_item.sprite_sheets, species) || worn_item.worn_icon || 'icons/mob/clothing/eyes.dmi'
+	var/icon/final_icon = new /icon(worn_icon, worn_icon_state)
+	if(worn_item.color)
+		final_icon.Blend(worn_item.color, ICON_MULTIPLY)
+	qdel(worn_item)
+	return final_icon

@@ -154,3 +154,46 @@
 		final_icon.Blend(worn_item.color, ICON_MULTIPLY)
 	qdel(worn_item)
 	return final_icon
+
+/datum/outfit/job/brig_pilot
+	name = "Brig Pilot"
+	jobtype = /datum/job/brig_pilot
+	uniform = /obj/item/clothing/under/rank/security/officer
+	suit = /obj/item/clothing/suit/armor/vest/security
+	suit_store = /obj/item/gun/energy/disabler
+	backpack_contents = list(
+		/obj/item/evidencebag = 1,
+	)
+	id = /obj/item/card/id/brig_pilot
+	pda = /obj/item/pda/security
+	l_ear = /obj/item/radio/headset/headset_sec
+	gloves = /obj/item/clothing/gloves/color/black
+	head = /obj/item/clothing/head/helmet
+	shoes = /obj/item/clothing/shoes/jackboots
+	backpack = /obj/item/storage/backpack/security
+	satchel = /obj/item/storage/backpack/satchel_sec
+	dufflebag = /obj/item/storage/backpack/duffel/security
+	chameleon_extras = list(
+		/obj/item/clothing/glasses/hud/security/sunglasses,
+		/obj/item/clothing/head/helmet,
+		/obj/item/gun/energy/disabler,
+	)
+	bio_chips = list(/obj/item/bio_chip/mindshield)
+
+/datum/outfit/job/brig_pilot/preview_layered_icon(species, body_parts, backpack_choice = GBACKPACK, monitor_head = FALSE)
+	var/list/icon/icon_layers = ..()
+	if(prob(1))
+		icon_layers[GLASSES_LAYER] = preview_glasses_icon(species, body_parts, null, monitor_head, joke_item = TRUE)
+	return icon_layers
+
+/datum/outfit/job/brig_pilot/preview_glasses_icon(species, list/body_parts, datum/outfit/species_outfit = null, monitor_head = FALSE, joke_item = FALSE)
+	if(!joke_item && prob(99))
+		return ..()
+	var/obj/item/clothing/glasses/hud/security/goggles/worn_item = new()
+	var/worn_icon_state = worn_item.worn_icon_state ? worn_item.worn_icon_state : worn_item.icon_state
+	var/worn_icon = (monitor_head ? worn_item.icon_monitor : FALSE) || listgetindex(worn_item.sprite_sheets, species) || worn_item.worn_icon || 'icons/mob/clothing/eyes.dmi'
+	var/icon/final_icon = new /icon(worn_icon, worn_icon_state)
+	if(worn_item.color)
+		final_icon.Blend(worn_item.color, ICON_MULTIPLY)
+	qdel(worn_item)
+	return final_icon
