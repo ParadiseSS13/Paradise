@@ -59399,12 +59399,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/plasteel/dark,
 /area/station/supply/qm)
-"lTR" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/wall,
-/area/station/security/permabrig)
 "lTY" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
@@ -169422,7 +169416,7 @@ hfE
 hfE
 hfE
 eTx
-lTR
+eTx
 eTx
 kuo
 jZP

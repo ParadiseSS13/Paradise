@@ -66591,12 +66591,6 @@
 /obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison)
-"liq" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/disposalpipe/segment,
-/turf/simulated/wall,
-/area/station/command/office/captain)
 "liE" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -142847,7 +142841,7 @@ aos
 bCy
 aZe
 vsb
-liq
+bWX
 bJl
 bLa
 bNc

@@ -28612,9 +28612,6 @@
 	},
 /obj/effect/turf_decal/delivery,
 /obj/structure/disposalpipe/segment,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/tiles/department/medical/corner{
 	dir = 1
 	},
@@ -35678,6 +35675,14 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/west)
+"gyC" = (
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/obj/machinery/door/airlock/engineering{
+	name = "Cargo/Medical Asteroid Substation";
+	dir = 4
+	},
+/turf/simulated/floor/plasteel,
+/area/station/maintenance/starboard)
 "gyU" = (
 /obj/structure/table/wood,
 /obj/item/flashlight/lamp{
@@ -39705,9 +39710,6 @@
 	},
 /obj/effect/turf_decal/delivery,
 /obj/effect/turf_decal/delivery,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
@@ -53272,9 +53274,6 @@
 	pixel_x = -32
 	},
 /obj/machinery/door/firedoor,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard/south)
 "kja" = (
@@ -54392,9 +54391,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/spacebridge/dockmed)
 "kwQ" = (
@@ -57550,9 +57546,6 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/spacebridge/comeng)
 "led" = (
@@ -168424,7 +168417,7 @@ jxd
 cey
 jxd
 kme
-ygb
+gyC
 iHj
 jdY
 jdY
