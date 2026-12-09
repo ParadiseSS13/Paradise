@@ -59964,9 +59964,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
 "nBW" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/effect/mapping_helpers/airlock/autoname,
-/obj/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/machinery/door/airlock/maintenance{
 	dir = 4
 	},

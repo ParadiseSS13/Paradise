@@ -64763,7 +64763,6 @@
 /area/station/medical/patients_rooms1)
 "mFB" = (
 /obj/effect/mapping_helpers/airlock/access/all/science/xenobio,
-/obj/machinery/atmospherics/pipe/simple/visible,
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
