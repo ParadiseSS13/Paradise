@@ -3780,7 +3780,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "KO" = (
-/obj/machinery/atmospherics/supermatter_crystal,
+/obj/machinery/atmospherics/supermatter_crystal/engine,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
 "KP" = (
