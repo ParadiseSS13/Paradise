@@ -55,6 +55,8 @@
 			user.take_organ_damage(force * 2)
 		return FINISH_ATTACK | MELEE_COOLDOWN_PREATTACK
 
+	if(!ismob(target))
+		return CONTINUE_ATTACK
 	if(user.a_intent == INTENT_HARM)
 		return CONTINUE_ATTACK
 	if(on_cooldown)

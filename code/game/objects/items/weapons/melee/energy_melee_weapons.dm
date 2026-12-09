@@ -120,7 +120,7 @@
 /obj/item/melee/energy/activate_self(mob/living/carbon/user)
 	if(..())
 		return ITEM_INTERACT_COMPLETE
-	toggle_blade()
+	toggle_blade(user)
 	return ITEM_INTERACT_COMPLETE
 
 /obj/item/melee/energy/proc/toggle_blade(mob/living/carbon/user, supress_message_text = FALSE)
