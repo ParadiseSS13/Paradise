@@ -21,24 +21,25 @@
 	var/list/banned_jobs = list("Cyborg")
 	/// These roles can't be antagonists because mindshielding or are command staff (this can be disabled via config)
 	var/list/protected_jobs = list(
-		"Security Officer",
-		"Warden",
-		"Detective",
-		"Head of Security",
-		"Captain",
 		"Blueshield",
-		"Nanotrasen Representative",
-		"Magistrate",
+		"Brig Pilot",
+		"Captain",
+		"Chief Engineer",
+		"Chief Medical Officer",
+		"Detective",
+		"Head of Personnel",
+		"Head of Security",
 		"Internal Affairs Agent",
+		"Magistrate",
 		"Nanotrasen Career Trainer",
 		"Nanotrasen Navy Officer",
+		"Nanotrasen Representative",
+		"Quartermaster",
+		"Research Director",
+		"Security Officer",
 		"Special Operations Officer",
 		"Trans-Solar Federation General",
-		"Research Director",
-		"Head of Personnel",
-		"Chief Medical Officer",
-		"Chief Engineer",
-		"Quartermaster"
+		"Warden",
 	)
 	/// Roles that shouldn't be an antag if hijack isn't allowed.
 	var/list/hijack_only_jobs = list(
@@ -197,6 +198,8 @@
 	for(var/mob/living/carbon/human/player as anything in possible_antags)
 		if(antag_amount <= 0)
 			break
+		if(!is_valid_candidate(player))
+			continue
 		// This check needs to be here so that we can signal the implied ruleset. Yes, this is jank.
 		if(EXCLUSIVE_OR(player.dna.species.name in banned_species, banned_species_only))
 			SEND_SIGNAL(src, COMSIG_RULESET_FAILED_SPECIES)
@@ -270,6 +273,16 @@
 	if(ruleset_budget > 1)
 		return ..()
 	return RULESET_FAILURE_SECONDARY_RULESET
+
+/datum/ruleset/changeling/is_valid_candidate(mob/living/carbon/human/player)
+	. = ..()
+	if(!.)
+		return
+
+	// Changelings can't be debrained. Don't make debrain targets into changelings.
+	for(var/datum/objective/debrain/debrain in GLOB.all_objectives)
+		if(istype(debrain) && debrain.target == player.mind && debrain.holder && !QDELETED(debrain))
+			return FALSE
 
 /datum/ruleset/acolyte
 	name = "Acolyte"

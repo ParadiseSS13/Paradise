@@ -1,3 +1,4 @@
+use crate::byond;
 use crate::logging;
 use crate::milla::constants::*;
 use crate::milla::conversion;
@@ -55,15 +56,15 @@ fn milla_create_environment(
 ) -> eyre::Result<ByondValue> {
     logging::setup_panic_handler();
     Ok(ByondValue::from(internal_create_environment(
-        conversion::byond_to_option_f32(oxygen)?,
-        conversion::byond_to_option_f32(carbon_dioxide)?,
-        conversion::byond_to_option_f32(nitrogen)?,
-        conversion::byond_to_option_f32(toxins)?,
-        conversion::byond_to_option_f32(sleeping_agent)?,
-        conversion::byond_to_option_f32(agent_b)?,
-        conversion::byond_to_option_f32(hydrogen)?,
-        conversion::byond_to_option_f32(water_vapor)?,
-        conversion::byond_to_option_f32(temperature)?,
+        conversion::byond_to_option_f32(&oxygen)?,
+        conversion::byond_to_option_f32(&carbon_dioxide)?,
+        conversion::byond_to_option_f32(&nitrogen)?,
+        conversion::byond_to_option_f32(&toxins)?,
+        conversion::byond_to_option_f32(&sleeping_agent)?,
+        conversion::byond_to_option_f32(&agent_b)?,
+        conversion::byond_to_option_f32(&hydrogen)?,
+        conversion::byond_to_option_f32(&water_vapor)?,
+        conversion::byond_to_option_f32(&temperature)?,
     ) as f32))
 }
 
@@ -122,9 +123,8 @@ fn milla_load_turfs(
     let property_ref = data_property.get_strid()?;
     for turf in byond_block(byond_xyz(&low_corner)?, byond_xyz(&high_corner)?)? {
         let (x, y, z) = byond_xyz(&turf)?.coordinates();
-        let mut property = turf.read_var_id(property_ref)?;
+        let property = turf.read_var_id(property_ref)?;
         let data = property.get_list_values()?;
-        property.decrement_tempref();
 
         if data.len() != 19 {
             return Err(eyre!(
@@ -138,21 +138,21 @@ fn milla_load_turfs(
             x as i32 - 1,
             y as i32 - 1,
             z as i32 - 1,
-            conversion::byond_to_option_f32(data[0])?,
-            conversion::byond_to_option_f32(data[1])?,
-            conversion::byond_to_option_f32(data[2])?,
-            conversion::byond_to_option_f32(data[3])?,
-            conversion::byond_to_option_f32(data[4])?,
-            conversion::byond_to_option_f32(data[5])?,
-            conversion::bounded_byond_to_option_f32(data[6], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[7], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[8], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[9], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[10], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[11], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[12], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[13], 0.0, f32::INFINITY)?,
-            conversion::bounded_byond_to_option_f32(data[14], 0.0, f32::INFINITY)?,
+            conversion::byond_to_option_f32(&data[0])?,
+            conversion::byond_to_option_f32(&data[1])?,
+            conversion::byond_to_option_f32(&data[2])?,
+            conversion::byond_to_option_f32(&data[3])?,
+            conversion::byond_to_option_f32(&data[4])?,
+            conversion::byond_to_option_f32(&data[5])?,
+            conversion::bounded_byond_to_option_f32(&data[6], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[7], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[8], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[9], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[10], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[11], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[12], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[13], 0.0, f32::INFINITY)?,
+            conversion::bounded_byond_to_option_f32(&data[14], 0.0, f32::INFINITY)?,
             None,
             Some(0.0),
             Some(0.0),
@@ -164,10 +164,10 @@ fn milla_load_turfs(
             x as i32 - 1,
             y as i32 - 1,
             z as i32 - 1,
-            conversion::bounded_byond_to_option_f32(data[15], 0.0, 1.0)?,
-            conversion::bounded_byond_to_option_f32(data[16], 0.0, 1.0)?,
-            conversion::bounded_byond_to_option_f32(data[17], 0.0, 1.0)?,
-            conversion::bounded_byond_to_option_f32(data[18], 0.0, 1.0)?,
+            conversion::bounded_byond_to_option_f32(&data[15], 0.0, 1.0)?,
+            conversion::bounded_byond_to_option_f32(&data[16], 0.0, 1.0)?,
+            conversion::bounded_byond_to_option_f32(&data[17], 0.0, 1.0)?,
+            conversion::bounded_byond_to_option_f32(&data[18], 0.0, 1.0)?,
         )?;
     }
     Ok(ByondValue::null())
@@ -202,27 +202,27 @@ fn milla_set_tile(
         x as i32 - 1,
         y as i32 - 1,
         z as i32 - 1,
-        conversion::byond_to_option_f32(airtight_north)?,
-        conversion::byond_to_option_f32(airtight_east)?,
-        conversion::byond_to_option_f32(airtight_south)?,
-        conversion::byond_to_option_f32(airtight_west)?,
-        conversion::byond_to_option_f32(atmos_mode)?,
-        conversion::byond_to_option_f32(environment)?,
-        conversion::bounded_byond_to_option_f32(oxygen, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(carbon_dioxide, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(nitrogen, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(toxins, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(sleeping_agent, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(agent_b, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(hydrogen, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(water_vapor, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(temperature, 0.0, f32::INFINITY)?,
+        conversion::byond_to_option_f32(&airtight_north)?,
+        conversion::byond_to_option_f32(&airtight_east)?,
+        conversion::byond_to_option_f32(&airtight_south)?,
+        conversion::byond_to_option_f32(&airtight_west)?,
+        conversion::byond_to_option_f32(&atmos_mode)?,
+        conversion::byond_to_option_f32(&environment)?,
+        conversion::bounded_byond_to_option_f32(&oxygen, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&carbon_dioxide, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&nitrogen, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&toxins, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&sleeping_agent, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&agent_b, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&hydrogen, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&water_vapor, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&temperature, 0.0, f32::INFINITY)?,
         None,
         // Temporarily disabled to better match the existing system.
         //bounded_byond_to_option_f32(innate_heat_capacity, 0.0, f32::INFINITY)?,
         Some(0.0),
-        conversion::bounded_byond_to_option_f32(hotspot_temperature, 0.0, f32::INFINITY)?,
-        conversion::bounded_byond_to_option_f32(hotspot_volume, 0.0, 1.0)?,
+        conversion::bounded_byond_to_option_f32(&hotspot_temperature, 0.0, f32::INFINITY)?,
+        conversion::bounded_byond_to_option_f32(&hotspot_volume, 0.0, 1.0)?,
     )?;
     Ok(ByondValue::null())
 }
@@ -243,10 +243,10 @@ fn milla_set_tile_airtight(
         x as i32 - 1,
         y as i32 - 1,
         z as i32 - 1,
-        conversion::byond_to_option_f32(airtight_north)?,
-        conversion::byond_to_option_f32(airtight_east)?,
-        conversion::byond_to_option_f32(airtight_south)?,
-        conversion::byond_to_option_f32(airtight_west)?,
+        conversion::byond_to_option_f32(&airtight_north)?,
+        conversion::byond_to_option_f32(&airtight_east)?,
+        conversion::byond_to_option_f32(&airtight_south)?,
+        conversion::byond_to_option_f32(&airtight_west)?,
         None,
         None,
         None,
@@ -400,7 +400,7 @@ fn milla_get_tile(turf: ByondValue, list: ByondValue) -> eyre::Result<ByondValue
         air.thermal_energy = air.heat_capacity() * T20C;
         vec = (&air).into();
     }
-    list.write_list(vec.as_slice())?;
+    byond::write_plain_list(&list, vec)?;
     Ok(ByondValue::null())
 }
 
@@ -436,7 +436,7 @@ fn milla_get_interesting_tiles() -> eyre::Result<ByondValue> {
         .iter()
         .flat_map(|v| Vec::from(v))
         .collect::<Vec<ByondValue>>();
-    Ok(byond_interesting_tiles.as_slice().try_into()?)
+    Ok(byond::new_plain_list(byond_interesting_tiles)?)
 }
 
 /// BYOND API for getting a single random interesting tile.
@@ -450,9 +450,9 @@ fn milla_get_random_interesting_tile() -> eyre::Result<ByondValue> {
     }
     let random: f32 = rand::random();
     let chosen = (random * length) as usize;
-    Ok(Vec::from(&interesting_tiles[chosen])
-        .as_slice()
-        .try_into()?)
+    Ok(byond::new_plain_list(Vec::from(
+        &interesting_tiles[chosen],
+    ))?)
 }
 
 /// BYOND API for capping the superconductivity of a tile.
@@ -466,10 +466,10 @@ fn milla_reduce_superconductivity(
 ) -> eyre::Result<ByondValue> {
     logging::setup_panic_handler();
     let (x, y, z) = byond_xyz(&turf)?.coordinates();
-    let rust_north = conversion::bounded_byond_to_option_f32(north, 0.0, 1.0)?;
-    let rust_east = conversion::bounded_byond_to_option_f32(east, 0.0, 1.0)?;
-    let rust_south = conversion::bounded_byond_to_option_f32(south, 0.0, 1.0)?;
-    let rust_west = conversion::bounded_byond_to_option_f32(west, 0.0, 1.0)?;
+    let rust_north = conversion::bounded_byond_to_option_f32(&north, 0.0, 1.0)?;
+    let rust_east = conversion::bounded_byond_to_option_f32(&east, 0.0, 1.0)?;
+    let rust_south = conversion::bounded_byond_to_option_f32(&south, 0.0, 1.0)?;
+    let rust_west = conversion::bounded_byond_to_option_f32(&west, 0.0, 1.0)?;
     internal_reduce_superconductivity(
         x as i32 - 1,
         y as i32 - 1,
@@ -567,9 +567,9 @@ fn milla_create_hotspot(
     logging::setup_panic_handler();
     let (x, y, z) = byond_xyz(&turf)?.coordinates();
     let rust_temperature =
-        conversion::bounded_byond_to_option_f32(temperature, 0.0, f32::INFINITY)?
+        conversion::bounded_byond_to_option_f32(&temperature, 0.0, f32::INFINITY)?
             .ok_or(eyre!("Hotspot temperature is required.."))?;
-    let rust_volume = conversion::bounded_byond_to_option_f32(volume, 0.0, TILE_VOLUME)?
+    let rust_volume = conversion::bounded_byond_to_option_f32(&volume, 0.0, TILE_VOLUME)?
         .ok_or(eyre!("Hotspot volume is required.."))?;
 
     internal_create_hotspot(
@@ -665,7 +665,7 @@ fn milla_track_pressure_tiles(
 ) -> eyre::Result<ByondValue> {
     logging::setup_panic_handler();
     let (x, y, z) = byond_xyz(&turf)?.coordinates();
-    let radius = conversion::bounded_byond_to_option_f32(byond_radius, 0.0, MAP_SIZE as f32)?
+    let radius = conversion::bounded_byond_to_option_f32(&byond_radius, 0.0, MAP_SIZE as f32)?
         .ok_or(eyre!("Invalid radius: {:#?}", byond_radius))? as i32;
 
     internal_track_pressure_tiles(x as i32 - 1, y as i32 - 1, z as i32 - 1, radius)?;
@@ -702,9 +702,9 @@ fn milla_get_tracked_pressure_tiles() -> eyre::Result<ByondValue> {
     logging::setup_panic_handler();
     let tracked_pressures = internal_get_tracked_pressure_tiles()?
         .iter()
-        .map(|v: &f32| ByondValue::from(*v))
+        .map(|v: &f32| byond::num(*v))
         .collect::<Vec<ByondValue>>();
-    Ok(tracked_pressures.as_slice().try_into()?)
+    Ok(byond::new_plain_list(tracked_pressures)?)
 }
 
 /// Rust version of getting the tracked pressure tiles.
@@ -782,9 +782,9 @@ fn milla_get_watched_tiles() -> eyre::Result<ByondValue> {
     logging::setup_panic_handler();
     let watched = internal_get_watched_tiles()?
         .iter()
-        .map(|v: &f32| ByondValue::from(*v))
+        .map(|v: &f32| byond::num(*v))
         .collect::<Vec<ByondValue>>();
-    Ok(watched.as_slice().try_into()?)
+    Ok(byond::new_plain_list(watched)?)
 }
 
 /// Rust version of getting the summary of every watched tile.

@@ -603,7 +603,7 @@
 	f_style			= sanitize_inlist(f_style, GLOB.facial_hair_styles_list, initial(f_style))
 
 	for(var/marking_location in m_styles)
-		m_styles[marking_location] = sanitize_inlist(m_styles[marking_location], GLOB.marking_styles_list, DEFAULT_MARKING_STYLES[marking_location])
+		m_styles[marking_location] = sanitize_inlist(m_styles[marking_location], GLOB.marking_styles_full_list, DEFAULT_MARKING_STYLES[marking_location])
 
 	ha_style		= sanitize_inlist(ha_style, GLOB.head_accessory_styles_list, initial(ha_style))
 	alt_head		= sanitize_inlist(alt_head, GLOB.alt_heads_list, initial(alt_head))
@@ -621,9 +621,9 @@
 	job_medsci_high = sanitize_integer(job_medsci_high, 0, 65535, initial(job_medsci_high))
 	job_medsci_med = sanitize_integer(job_medsci_med, 0, 65535, initial(job_medsci_med))
 	job_medsci_low = sanitize_integer(job_medsci_low, 0, 65535, initial(job_medsci_low))
-	job_engsec_high = sanitize_integer(job_engsec_high, 0, 65535, initial(job_engsec_high))
-	job_engsec_med = sanitize_integer(job_engsec_med, 0, 65535, initial(job_engsec_med))
-	job_engsec_low = sanitize_integer(job_engsec_low, 0, 65535, initial(job_engsec_low))
+	job_engsec_high = sanitize_integer(job_engsec_high, 0, 262143, initial(job_engsec_high))
+	job_engsec_med = sanitize_integer(job_engsec_med, 0, 262143, initial(job_engsec_med))
+	job_engsec_low = sanitize_integer(job_engsec_low, 0, 262143, initial(job_engsec_low))
 	disabilities = sanitize_integer(disabilities, 0, 65535, initial(disabilities))
 
 	socks			= sanitize_text(socks, initial(socks))
@@ -806,7 +806,7 @@
 				temp.Blend(s_colour, blend_mode)
 			if(current_species.bodyflags & HAS_TAIL_MARKINGS)
 				var/tail_marking = m_styles["tail"]
-				var/datum/sprite_accessory/body_markings/BM = GLOB.marking_styles_list[tail_marking]
+				var/datum/sprite_accessory/body_markings/BM = GLOB.marking_styles_full_list[tail_marking]
 				if(BM)
 					var/icon/t_marking_s = new(BM.icon, "[BM.icon_state]_s")
 					t_marking_s.Blend(m_colours["tail"], ICON_ADD)
@@ -818,20 +818,23 @@
 				preview_icon.Blend(underlay, ICON_UNDERLAY)
 
 			ICON_SHIFT_XY(temp, offset_x, offset_y)
-			preview_icon.Blend(temp, ICON_OVERLAY)
+			if(istype(current_species, /datum/species/vox))  // Fixes vox 'front-tail' in preview
+				preview_icon.Blend(temp, ICON_UNDERLAY)
+			else
+				preview_icon.Blend(temp, ICON_OVERLAY)
 
 	//Markings
 	if(current_species && ((current_species.bodyflags & HAS_HEAD_MARKINGS) || (current_species.bodyflags & HAS_BODY_MARKINGS)))
 		if(current_species.bodyflags & HAS_BODY_MARKINGS) //Body markings.
 			var/body_marking = m_styles["body"]
-			var/datum/sprite_accessory/body_marking_style = GLOB.marking_styles_list[body_marking]
+			var/datum/sprite_accessory/body_marking_style = GLOB.marking_styles_full_list[body_marking]
 			if(body_marking_style && body_marking_style.species_allowed)
 				var/icon/b_marking_s = new/icon("icon" = body_marking_style.icon, "icon_state" = "[body_marking_style.icon_state]_s")
 				b_marking_s.Blend(m_colours["body"], ICON_ADD)
 				preview_icon.Blend(b_marking_s, ICON_OVERLAY)
 		if(current_species.bodyflags & HAS_HEAD_MARKINGS) //Head markings.
 			var/head_marking = m_styles["head"]
-			var/datum/sprite_accessory/head_marking_style = GLOB.marking_styles_list[head_marking]
+			var/datum/sprite_accessory/head_marking_style = GLOB.marking_styles_full_list[head_marking]
 			if(head_marking_style && head_marking_style.species_allowed)
 				var/icon/h_marking_s = new/icon("icon" = head_marking_style.icon, "icon_state" = "[head_marking_style.icon_state]_s")
 				h_marking_s.Blend(m_colours["head"], ICON_ADD)
@@ -1351,7 +1354,7 @@
 						clothes_s.Blend(new /icon('icons/mob/clothing/back.dmi', "satchel-norm"), ICON_OVERLAY)
 					if(4)
 						clothes_s.Blend(new /icon('icons/mob/clothing/back.dmi', "satchel"), ICON_OVERLAY)
-			if(JOB_OFFICER)
+			if(JOB_OFFICER, JOB_SEC_POD_PILOT)
 				clothes_s = new /icon('icons/mob/clothing/under/security.dmi', "security")
 				clothes_s.Blend(new /icon('icons/mob/clothing/feet.dmi', "jackboots"), ICON_UNDERLAY)
 				if(prob(1))
@@ -1379,7 +1382,7 @@
 						clothes_s.Blend(new /icon('icons/mob/clothing/back.dmi', "satchel-eng"), ICON_OVERLAY)
 					if(4)
 						clothes_s.Blend(new /icon('icons/mob/clothing/back.dmi', "satchel"), ICON_OVERLAY)
-			if(JOB_ENGINEER)
+			if(JOB_ENGINEER, JOB_SHIPWRIGHT)
 				clothes_s = new /icon('icons/mob/clothing/under/engineering.dmi', "engineer")
 				clothes_s.Blend(new /icon('icons/mob/clothing/feet.dmi', "workboots"), ICON_OVERLAY)
 				clothes_s.Blend(new /icon('icons/mob/clothing/belt.dmi', "utility"), ICON_OVERLAY)
@@ -1987,7 +1990,7 @@
 /// height - Screen's height.
 /// 1366x768 is a common screen resolution, and increasing widthPerColumn or height to above 400 and 700,
 /// will result in the window being placed outside the screen for these users. If we get more jobs than limit x 3, increase limit.
-/datum/character_save/proc/SetChoices(mob/user, limit = 17, list/splitJobs = list("Head of Security", "Quartermaster"), widthPerColumn = 400, height = 700)
+/datum/character_save/proc/SetChoices(mob/user, limit = 17, list/splitJobs = list("Head of Security", "Quartermaster"), widthPerColumn = 425, height = 750)
 	if(!SSjobs)
 		return
 
