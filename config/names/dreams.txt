@@ -1,4 +1,25 @@
+a diona
+a drask
+a grey
+a human
+an IPC
+a kidan
+a plasmaman
+a skkulakin
+a skrell
+a slime
+a tajaran
+a unathi
+a vox
+a vulpkanin
+the AI core
+a maintenance drone
+a cyborg
+Nanotrasen
 an ID card
+a mouse
+an ally
+light
 a bottle
 a familiar face
 a crewmember
@@ -6,9 +27,6 @@ a toolbox
 voices from all around
 deep space
 the engine
-an ally
-darkness
-light
 a monkey
 a catastrophe
 a loved one
@@ -16,6 +34,7 @@ a gun
 warmth
 freezing
 the sun
+the moon
 the stars
 a hat
 the Trurl
@@ -34,9 +53,6 @@ the bridge
 blinking lights
 a blue light
 an abandoned laboratory
-Nanotrasen
-The Syndicate
-blood
 healing
 power
 respect
@@ -50,46 +66,49 @@ water
 flames
 ice
 melons
+cigarettes
+cigars
 flying
 the eggs
 money
+a Special Operations Officer
+a Nanotrasen Navy Officer
+an ERT member
 the captain
-the head of personnel
-the head of security
-the chief engineer
-the research director
-the chief medical officer
-the quartermaster
-a security officer
-a doctor
-a scientist
-the detective
+the blueshield
+the Nanotrasen representative
+the magistrate
+a member of Internal Affairs
+the Head of Security
 the warden
-a member of internal affairs
-a station engineer
+the detective
+the pod pilot
+the brig physician
+a security officer
+the Head of Personnel
 the janitor
-an atmospheric technician
-the botanist
-a shaft miner
-a cargo technician
-the psychologist
-the chemist
-the geneticist
-the virologist
-the roboticist
+a botanist
+the chaplain
 the chef
 the bartender
-the chaplain
 the librarian
-the brig physician
-the pod pilot
 the barber
+the Chief Engineer
 the mechanic
-the magistrate
-the Nanotrasen Representative
-the blueshield
-a mouse
-an ERT member
+an atmospheric technician
+a station engineer
+the Research Director
+a geneticist
+a roboticist
+a scientist
+the Chief Medical Officer
+the virologist
+the psychologist
+a chemist
+a doctor
+the quartermaster
+a shaft miner
+a cargo technician
 a beach
 the holodeck
 a smokey room
@@ -97,22 +116,6 @@ the cold
 an operating table
 the bar
 the rain
-a cyborg
-a diona
-a drask
-a grey
-a human
-an IPC
-a kidan
-a plasmaman
-a skkulakin
-a skrell
-a slime
-a tajaran
-a unathi
-a vox
-a vulpkanin
-the AI core
 the mining station
 the research station
 a beaker of strange liquid
