@@ -144,7 +144,10 @@ SUBSYSTEM_DEF(statpanels)
 		var/alike = "[turf_content.name]|[turf_content.icon]|[turf_content.icon_state]|[turf_content.dir]"
 		// Overlays count too, so a charged energy gun and an empty one get their own rows
 		for(var/image/overlay as anything in turf_content.overlays)
-			alike += "|[overlay.icon]|[overlay.icon_state]"
+			// Airlocks leave empty spots in their overlays
+			if(!overlay)
+				continue
+			alike +="|[overlay.icon]|[overlay.icon_state]"
 		var/atom/movable/first = first_of_alike[alike]
 		if(first)
 			alike_counts[first]++
