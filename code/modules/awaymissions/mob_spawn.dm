@@ -264,6 +264,12 @@
 		mob_name = id_job
 	return ..()
 
+/obj/effect/mob_spawn/human/make_mob()
+	if(!mob_species)
+		return ..()
+	// Makes the body as the right species. A human body would get every organ swapped out in equip().
+	return new mob_type(get_turf(src), mob_species)
+
 /obj/effect/mob_spawn/human/species_prompt(mob/user)
 	if(allow_species_pick)
 		var/selected_species = tgui_input_list(user, "Select a species", "Species Selection", pickable_species)
