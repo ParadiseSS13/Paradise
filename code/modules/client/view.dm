@@ -60,6 +60,9 @@
 		void?.UpdateGreed(size[1], size[2])
 		debug_text_overlay?.update_view(src)
 		mob?.hud_used?.screentip_text?.update_view()
+		mob?.reload_fullscreen()
+		for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers)
+			layer.update_o(view)
 	queue_viewport_fit(fit_now)
 
 /// Ends ghost zoom and puts the map's icon size back.

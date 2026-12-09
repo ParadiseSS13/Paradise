@@ -31,6 +31,7 @@
 */
 /atom/Click(location,control,params)
 	usr.ClickOn(src, params)
+
 /atom/MouseWheel(delta_x, delta_y, location, control, params)
 	if(isobserver(usr) && delta_y && params2list(params)["shift"])
 		var/mob/dead/observer/ghost = usr

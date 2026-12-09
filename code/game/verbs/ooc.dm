@@ -278,6 +278,7 @@ GLOBAL_VAR_INIT(admin_ooc_colour, "#b82e00")
 /client/verb/set_map_icon_size(size as num)
 	set hidden = TRUE
 
+	// The pixel sizes in the Icons menu of skin.dmf. 0 is "Stretch to fit"
 	if(size in list(0, 32, 48, 64, 80, 96, 112, 128))
 		ViewPreferedIconSize = size
 		winset(src, "paramapwindow.map", "icon-size=[size]")
