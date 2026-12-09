@@ -5555,23 +5555,6 @@
 "sd" = (
 /turf/simulated/floor/backrooms_carpet,
 /area/backrooms)
-"se" = (
-/obj/structure/fans/tiny,
-/obj/machinery/door/airlock/external/glass{
-	name = "Escape Pod Retrieval Airlock";
-	id_tag = "emergency_away";
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/locked,
-/obj/machinery/door/airlock/external{
-	aiControlDisabled = 1;
-	hackProof = 1;
-	id_tag = "emergency_away";
-	name = "Arrival Airlock"
-	},
-/obj/structure/fans/tiny,
-/turf/simulated/floor/plasteel,
-/area/centcom/evac)
 "sf" = (
 /turf/simulated/floor/light,
 /area/centcom/specops)
@@ -47178,7 +47161,7 @@ Ny
 Ny
 Ny
 bs
-se
+hI
 FC
 aN
 aN
