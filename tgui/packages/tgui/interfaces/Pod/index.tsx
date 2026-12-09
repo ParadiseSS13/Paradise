@@ -35,6 +35,8 @@ export const Content = () => {
                   <LabeledList>
                     <IntegrityBar />
                     <PowerBar />
+                    <CabinBar />
+                    <InternalsBar />
                     <LightsBar />
                     <DNALock />
                   </LabeledList>
@@ -45,6 +47,40 @@ export const Content = () => {
         </Stack>
       </Stack.Item>
     </Stack>
+  );
+};
+
+const InternalsBar = () => {
+  const { data } = useBackend<MainData>();
+  const { internals_pressure } = data;
+  return (
+    <LabeledList.Item label="Internals">
+      {internals_pressure === null ? 'No tank inserted' : `${internals_pressure} kPa`}
+    </LabeledList.Item>
+  );
+};
+
+const CabinBar = () => {
+  const { data } = useBackend<MainData>();
+  const { cabin_pressure, cabin_pressure_target, cabin_pressure_warning, cabin_pressure_hazard } = data;
+  return (
+    <LabeledList.Item label="Cabin">
+      <ProgressBar
+        value={cabin_pressure}
+        minValue={0}
+        maxValue={cabin_pressure_target}
+        ranges={{
+          good: [cabin_pressure_warning, Infinity],
+          average: [cabin_pressure_hazard, cabin_pressure_warning],
+          bad: [-Infinity, cabin_pressure_hazard],
+        }}
+        style={{
+          textShadow: '1px 1px 0 black',
+        }}
+      >
+        {`${cabin_pressure} kPa`}
+      </ProgressBar>
+    </LabeledList.Item>
   );
 };
 

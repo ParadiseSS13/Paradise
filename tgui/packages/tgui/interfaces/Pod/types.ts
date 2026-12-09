@@ -9,5 +9,10 @@ export type MainData = {
   power_max: number;
   mecha_flags: number;
   mechflag_keys: string[];
+  internals_pressure: number | null;
+  cabin_pressure: number;
+  cabin_pressure_target: number;
+  cabin_pressure_warning: number;
+  cabin_pressure_hazard: number;
   dna_lock: string | null;
 };
