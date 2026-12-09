@@ -84191,7 +84191,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/public/locker)
 "qMC" = (
-/obj/structure/chair/comfy/brown,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -84201,13 +84200,13 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/chair/comfy/brown,
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/chair/comfy/brown,
 /turf/simulated/floor/carpet,
 /area/station/legal/courtroom)
 "qMH" = (

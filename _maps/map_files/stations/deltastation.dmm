@@ -50717,9 +50717,6 @@
 	dir = 5
 	},
 /obj/item/flash,
-/obj/effect/turf_decal/tiles/department/science/side{
-	dir = 5
-	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/robotics)
 "eVp" = (

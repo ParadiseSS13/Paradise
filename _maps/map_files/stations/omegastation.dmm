@@ -215,10 +215,6 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/keycard_auth{
-	pixel_x = 27;
-	pixel_y = -26
-	},
 /turf/simulated/floor/plasteel,
 /area/station/supply/qm)
 "abq" = (
@@ -373,9 +369,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "qm"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/supply/qm)
 "acA" = (
@@ -8739,9 +8733,7 @@
 /area/station/maintenance/service/starboard)
 "aLb" = (
 /obj/structure/cable,
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "law"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/legal/legaloffice)
 "aLc" = (
@@ -13069,9 +13061,7 @@
 /turf/simulated/floor/engine,
 /area/station/science/xenobiology)
 "bja" = (
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "old_bar"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/maintenance/abandonedbar)
 "bje" = (
@@ -13179,9 +13169,6 @@
 	dir = 8
 	},
 /obj/effect/landmark/start/head_of_security,
-/obj/machinery/button/windowtint/directional/east{
-	id = "HoS"
-	},
 /turf/simulated/floor/wood,
 /area/station/command/office/hos)
 "bjI" = (
@@ -13794,8 +13781,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/security/hos,
 /obj/structure/disposalpipe/segment,
 /obj/machinery/door/airlock/command{
-	dir = 4;
-	id = "HoS"
+	dir = 4
 	},
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/structure/cable{
@@ -13810,9 +13796,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "HoS"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/hos)
 "bsV" = (
@@ -13826,9 +13810,7 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "HoS"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/hos)
 "bsZ" = (
@@ -15260,9 +15242,7 @@
 /area/station/hallway/primary/port)
 "ceM" = (
 /obj/structure/cable,
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "NTR"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/dignitary)
 "ceN" = (
@@ -19994,9 +19974,7 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "law"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/legal/legaloffice)
 "exw" = (
@@ -20245,12 +20223,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard/north)
-"eFt" = (
-/obj/effect/spawner/window/reinforced/polarized{
-	id = "virology_bedroom_1"
-	},
-/turf/simulated/floor/plating,
-/area/station/medical/virology)
 "eFw" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -22254,26 +22226,12 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/xenobiology)
 "fHP" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/effect/decal/cleanable/cobweb2,
 /obj/machinery/button/windowtint{
 	id = "CE";
 	pixel_x = 8;
 	pixel_y = 24;
 	req_access = list(56)
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/effect/decal/cleanable/cobweb2,
-/obj/machinery/button/windowtint/offset/north{
-	id = "gambling";
-	req_access = list(56)
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/wood,
 /area/station/maintenance/gambling_den)
@@ -22932,9 +22890,6 @@
 "gaL" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
-	},
-/obj/machinery/button/windowtint/directional/west{
-	id = "NCT"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/procedure/trainer_office)
@@ -25588,7 +25543,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/mapping_helpers/airlock/polarized{
-	id = "virology_bedroom_1"
+	id = "virology_bedroom_2"
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/virology)
@@ -28100,9 +28055,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "HoS"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/hos)
 "iKz" = (
@@ -29750,9 +29703,6 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
 "jGZ" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/computer/card/minor/qm{
 	dir = 1
 	},
@@ -29762,39 +29712,12 @@
 /obj/effect/turf_decal/tiles/department/cargo/corner,
 /obj/effect/turf_decal/tiles/department/cargo/corner{
 	dir = 8
-	},
-/obj/machinery/button/windowtint{
-	pixel_x = 24;
-	id = "qm";
-	dir = 8;
-	pixel_y = 5;
-	req_access = list(41)
 	},
 /obj/machinery/button/windowtint{
 	dir = 8;
 	id = "viro_1";
 	pixel_x = 24;
 	pixel_y = -5
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/computer/card/minor/qm{
-	dir = 1
-	},
-/obj/effect/turf_decal/tiles/department/cargo/corner{
-	dir = 4
-	},
-/obj/effect/turf_decal/tiles/department/cargo/corner,
-/obj/effect/turf_decal/tiles/department/cargo/corner{
-	dir = 8
-	},
-/obj/machinery/button/windowtint/offset/northeast{
-	id = "qm";
-	req_access = list(41)
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/supply/qm)
@@ -34769,9 +34692,6 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/virology)
 "mzY" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/structure/closet/secure_closet/personal/patient,
 /obj/machinery/light/small{
 	dir = 4
@@ -34786,25 +34706,6 @@
 	id = "virology_bedroom_2";
 	pixel_y = -24;
 	dir = 1
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/structure/closet/secure_closet/personal/patient,
-/obj/machinery/light/small{
-	dir = 4
-	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 6
-	},
-/obj/machinery/button/windowtint/directional/south{
-	id = "virology_bedroom_1"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/virology)
@@ -35324,9 +35225,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/brig_pilot)
 "mOI" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/structure/table/wood,
 /obj/item/folder/blue{
 	pixel_y = -3;
@@ -35353,30 +35251,6 @@
 /obj/item/paper_bin/nanotrasen{
 	pixel_x = -6;
 	pixel_y = -5
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/structure/table/wood,
-/obj/item/folder/blue{
-	pixel_y = -3;
-	pixel_x = 8
-	},
-/obj/item/flashlight/lamp{
-	pixel_y = 10;
-	pixel_x = 1
-	},
-/obj/machinery/light_switch/offset/southeast,
-/obj/machinery/button/windowtint/offset/south{
-	id = "NTR"
-	},
-/obj/effect/turf_decal/tiles/department/command/checker,
-/obj/item/paper_bin/nanotrasen{
-	pixel_x = -6;
-	pixel_y = -5
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/office/dignitary)
@@ -36491,9 +36365,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
 "nsB" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/computer/operating{
 	dir = 1
 	},
@@ -36518,28 +36389,11 @@
 /obj/machinery/defibrillator_mount/loaded{
 	pixel_y = -30
 	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/computer/operating{
-	dir = 1
-	},
-/obj/effect/turf_decal/tiles/department/medical,
-/obj/machinery/light_switch/offset/southwest,
 /obj/machinery/holosign_switch{
 	id = "surgery1";
 	pixel_x = -32;
 	dir = 8;
 	pixel_y = -15
-	},
-/obj/machinery/button/windowtint/offset/west{
-	id = "Surgery 1"
-	},
-/obj/machinery/defibrillator_mount/loaded{
-	pixel_y = -30
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
@@ -36786,9 +36640,6 @@
 /turf/simulated/floor/plating/asteroid,
 /area/station/maintenance/fsmaint)
 "nyJ" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_y = -32
 	},
@@ -36802,23 +36653,6 @@
 	dir = 8;
 	pixel_y = 5;
 	req_access = list(41)
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/computer/security/telescreen/entertainment{
-	pixel_y = -32
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/structure/closet/secure_closet/psychiatrist,
-/obj/machinery/button/windowtint/offset/northeast{
-	id = "psych";
-	req_access = list(41)
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/carpet,
 /area/station/medical/psych)
@@ -38963,9 +38797,6 @@
 /turf/simulated/floor/plating,
 /area/shuttle/pod_2)
 "oJZ" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -38976,21 +38807,6 @@
 	id = "psychoffice";
 	pixel_x = 24;
 	dir = 8
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/computer/station_alert{
-	dir = 8
-	},
-/obj/machinery/button/windowtint/directional/east{
-	id = "CE"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/office/ce)
@@ -39526,9 +39342,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "paJ" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/phone{
 	pixel_y = 8;
 	pixel_x = -7
@@ -39554,29 +39367,6 @@
 /obj/item/megaphone{
 	pixel_y = -5;
 	pixel_x = -5
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/phone{
-	pixel_y = 8;
-	pixel_x = -7
-	},
-/obj/structure/table/wood,
-/obj/machinery/button/windowtint/offset/south{
-	id = "rd"
-	},
-/obj/machinery/light_switch/offset/southeast,
-/obj/item/stamp/rd{
-	pixel_x = 10;
-	pixel_y = 4
-	},
-/obj/item/megaphone{
-	pixel_y = -5;
-	pixel_x = -5
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/wood,
 /area/station/command/office/rd)
@@ -40455,9 +40245,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "pwb" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/machinery/computer/card/minor/cmo{
 	dir = 1
 	},
@@ -40484,36 +40271,6 @@
 	pixel_x = 31;
 	req_access = list(40);
 	pixel_y = 6
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/computer/card/minor/cmo{
-	dir = 1
-	},
-/obj/machinery/door_control{
-	id = "chemistbot";
-	name = "Chemistry Shutter Control";
-	pixel_x = 38;
-	pixel_y = -5
-	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
-/obj/effect/turf_decal/tiles/department/medical/checker,
-/obj/machinery/button/windowtint/offset/east{
-	id = "CMO"
-	},
-/obj/machinery/door_control{
-	id = "Biohazard_medi";
-	name = "Medical Quarantine";
-	pixel_x = 31;
-	req_access = list(40);
-	pixel_y = 6
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/command/office/cmo)
@@ -41210,9 +40967,7 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "CMO"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/cmo)
 "pPA" = (
@@ -41721,9 +41476,7 @@
 /turf/space,
 /area/space/nearstation)
 "qeJ" = (
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "gambling"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/maintenance/gambling_den)
 "qeO" = (
@@ -42074,9 +41827,7 @@
 /turf/simulated/floor/carpet/arcade,
 /area/station/public/dorms)
 "qoj" = (
-/obj/effect/spawner/window/reinforced/polarized{
-	id = "psych"
-	},
+/obj/effect/spawner/window/reinforced/polarized,
 /obj/machinery/door/poddoor/preopen{
 	id_tag = "Biohazard_medi";
 	name = "Quarantine Lockdown"
@@ -45735,18 +45486,14 @@
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "qm"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/supply/qm)
 "swK" = (
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "qm"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/supply/qm)
 "sxy" = (
@@ -46392,9 +46139,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central)
 "sJG" = (
-/obj/effect/spawner/window/reinforced/polarized{
-	id = "psych"
-	},
+/obj/effect/spawner/window/reinforced/polarized,
 /turf/simulated/floor/plating,
 /area/station/medical/psych)
 "sJJ" = (
@@ -48450,9 +48195,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "CMO"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/cmo)
 "tsT" = (
@@ -50673,9 +50416,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "CE"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/ce)
 "uHr" = (
@@ -51310,9 +51051,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prisonlockers)
 "uXl" = (
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "CE"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /obj/structure/cable,
 /turf/simulated/floor/plating,
 /area/station/command/office/ce)
@@ -53901,9 +53640,7 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "NTR"
-	},
+/obj/effect/spawner/window/reinforced/polarized/grilled,
 /turf/simulated/floor/plating,
 /area/station/command/office/dignitary)
 "wqP" = (
@@ -56545,13 +56282,13 @@
 /turf/simulated/floor/wood,
 /area/station/command/office/hop)
 "xHn" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
 /obj/structure/table/wood,
 /obj/item/paper_bin,
 /obj/item/pen,
-/obj/item/book/manual/wiki/security_space_law,
+/obj/item/book/manual/wiki/security_space_law{
+	pixel_x = -12;
+	pixel_y = -6
+	},
 /obj/item/toy/figure/crew/iaa{
 	pixel_x = 9;
 	pixel_y = 13
@@ -56576,31 +56313,8 @@
 /obj/item/toy/figure/crew/iaa{
 	pixel_x = 8
 	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/structure/table/wood,
 /obj/item/paper_bin,
 /obj/item/pen,
-/obj/item/book/manual/wiki/security_space_law,
-/obj/item/toy/figure/crew/iaa{
-	pixel_x = 9;
-	pixel_y = 13
-	},
-/obj/machinery/light_switch/offset/southeast,
-/obj/machinery/button/windowtint/offset/south{
-	id = "law"
-	},
-/obj/item/stamp/law{
-	pixel_x = -6;
-	pixel_y = 12
-	},
-/obj/item/toy/figure/crew/iaa{
-	pixel_x = 8
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
 /turf/simulated/floor/carpet,
 /area/station/legal/legaloffice)
 "xHp" = (
@@ -84828,7 +84542,7 @@ vQT
 afh
 hxS
 pVw
-eFt
+tTe
 mYs
 mzY
 bAg
