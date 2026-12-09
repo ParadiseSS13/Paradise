@@ -149,6 +149,18 @@
 	diag_hud_set_mechstat()
 	diag_hud_set_mechtracking()
 
+/obj/tgvehicle/sealed/mecha/generate_action_type()
+	var/datum/action/vehicle/sealed/mecha/M = ..()
+	. = M
+	if(istype(M))
+		M.chassis = src
+
+/obj/tgvehicle/sealed/mecha/generate_actions()
+	initialize_passenger_action_type(/datum/action/vehicle/sealed/mecha/eject)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/internals, VEHICLE_CONTROL_EQUIPMENT)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/headlights, VEHICLE_CONTROL_EQUIPMENT)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/diagnostics, VEHICLE_CONTROL_SETTINGS)
+
 // MARK: General
 /obj/tgvehicle/sealed/mecha/examine(mob/user)
 	. = ..()
@@ -208,6 +220,7 @@
 /obj/tgvehicle/sealed/mecha/after_add_occupant(mob/M)
 	playsound(src, 'sound/machines/windowdoor.ogg', 50, 1)
 	auto_assign_occupant_flags(M)
+	M.dir = dir
 	update_icon()
 
 /obj/tgvehicle/sealed/mecha/after_remove_occupant(mob/M)
@@ -613,7 +626,7 @@
 	if(istype(used, /obj/item/mecha_parts/mecha_equipment))
 		var/obj/item/mecha_parts/mecha_equipment/E = used
 		if(!E.can_attach(src))
-			to_chat(user, SPAN_WARNING("You were unable to attach [E] to [src]!"))
+			to_chat(user, SPAN_WARNING("You were unable to attach [E] to [src]!")) // MIXTODO - give better feedback on why we cant attach
 			return ITEM_INTERACT_COMPLETE
 		if(!user.drop_item())
 			to_chat(user, SPAN_WARNING("[E] is stuck to your hand!"))

@@ -1,5 +1,5 @@
 /datum/action/vehicle/sealed/mecha
-	var/obj/tgvehicle/sealed/mecha/chassis
+	var/obj/tgvehicle/sealed/mecha/chassis = null
 	button_icon = 'icons/mob/actions/actions_mecha.dmi' // Resprite these button icons.
 
 /datum/action/vehicle/sealed/mecha/eject
@@ -28,7 +28,6 @@
 	name = "Toggle Lights"
 	desc = "High-power lights mounted on the mech."
 	button_icon_state = "mech_lights_off"
-
 
 /datum/action/vehicle/sealed/mecha/headlights/Trigger(left_click)
 	chassis.headlights_toggle = !chassis.headlights_toggle
