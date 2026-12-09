@@ -11886,7 +11886,6 @@
 	dir = 4
 	},
 /obj/effect/mapping_helpers/airlock/autoname,
-/obj/machinery/door/airlock/maintenance,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plasteel,
 /area/station/public/construction)
@@ -50992,9 +50991,6 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
 "fbF" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/effect/mapping_helpers/airlock/access/all/command/ntrep,
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/door/airlock/command{

@@ -4871,10 +4871,6 @@
 /obj/machinery/status_display{
 	layer = 4
 	},
-/obj/machinery/door/airlock/engineering{
-	name = "Aft Starboard Solar Access";
-	dir = 4
-	},
 /turf/simulated/wall,
 /area/station/command/bridge)
 "aOi" = (
@@ -15101,9 +15097,6 @@
 	name = "Command Asteroid Solar Array";
 	dir = 4
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
@@ -18780,9 +18773,6 @@
 "cSX" = (
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/effect/turf_decal/delivery,
 /obj/machinery/door/airlock/command/glass,
 /obj/machinery/door/firedoor,
@@ -22559,9 +22549,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/service/aft_starboard)
 "dAX" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/structure/cable/extra_insulated/pre_connect{
 	icon_state = "1-2"
 	},
@@ -28601,7 +28588,6 @@
 /area/station/maintenance/security/fore_starboard)
 "eRv" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/airlock/public/glass{
 	name = "Central Access";
@@ -54376,9 +54362,6 @@
 	name = "Walkway";
 	dir = 4
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/effect/turf_decal/delivery,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 1
@@ -68680,9 +68663,6 @@
 	dir = 4
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/general,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
 	},
@@ -107109,7 +107089,6 @@
 	},
 /obj/effect/turf_decal/delivery,
 /obj/structure/disposalpipe/segment,
-/obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
 "vRO" = (

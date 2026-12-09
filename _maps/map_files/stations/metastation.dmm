@@ -1474,7 +1474,6 @@
 /obj/effect/mapping_helpers/airlock/windoor/access/any/security/doors{
 	dir = 1
 	},
-/obj/structure/table/reinforced,
 /obj/machinery/door/window/classic/normal{
 	name = "Reception Window"
 	},
@@ -1770,7 +1769,6 @@
 /turf/simulated/floor/catwalk/grey,
 /area/station/maintenance/port)
 "asu" = (
-/obj/structure/disposalpipe/segment,
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/effect/mapping_helpers/airlock/access/all/medical/general,
 /obj/machinery/door/poddoor{
@@ -17243,9 +17241,6 @@
 "bXs" = (
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/mapping_helpers/airlock/autoname,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
@@ -43638,9 +43633,6 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /obj/effect/mapping_helpers/airlock/autoname,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/universal,
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
@@ -45657,7 +45649,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard)
 "iTw" = (
-/obj/structure/disposalpipe/segment,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/door/airlock/maintenance{
@@ -49781,9 +49772,6 @@
 /obj/machinery/door/airlock/atmos{
 	name = "Port Atmospherics Maintenance";
 	dir = 4
-	},
-/obj/machinery/door/airlock/atmos{
-	name = "Atmospherics Maintenance"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
@@ -75109,9 +75097,6 @@
 	dir = 4
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
@@ -78462,7 +78447,6 @@
 /obj/effect/mapping_helpers/airlock/polarized{
 	id = "psychoffice"
 	},
-/obj/structure/disposalpipe/segment,
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -88601,9 +88585,6 @@
 /obj/effect/mapping_helpers/airlock/access/all/medical/chemistry,
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/door/airlock/medical/glass{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment,
