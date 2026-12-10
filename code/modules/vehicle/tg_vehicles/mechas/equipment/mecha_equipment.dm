@@ -99,15 +99,14 @@
 	M.log_message("[src] initialized.")
 	if(!M.selected)
 		M.selected = src
-	if(length(M.driver_amount()))
-		give_targeted_action()
+	give_targeted_action()
 
 /obj/item/mecha_parts/mecha_equipment/proc/give_targeted_action()
 	if(!selectable)
 		return
-	var/datum/action/innate/mecha/select_module/select_action = new()
-	var/list/temp_drivers = chassis.return_drivers()
-	for(var/mob/living/L in temp_drivers)
+	var/datum/action/vehicle/sealed/mecha/equipment/select_action = new()
+	var/list/operators = chassis.return_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT)
+	for(var/mob/living/L in operators)
 		select_action.Grant(L, chassis, src)
 	chassis.select_actions[src] = select_action
 
@@ -120,15 +119,15 @@
 		remove_targeted_action()
 		chassis.log_message("[src] removed from equipment.")
 		chassis = null
-		set_ready_state(1)
+		set_ready_state(TRUE)
 
 /obj/item/mecha_parts/mecha_equipment/proc/remove_targeted_action()
 	if(!selectable)
 		return
 	if(chassis.select_actions[src])
-		var/datum/action/innate/mecha/select_module/select_action = chassis.select_actions[src]
-		var/list/temp_drivers = chassis.return_drivers()
-		for(var/mob/living/L in temp_drivers)
+		var/datum/action/vehicle/sealed/mecha/equipment/select_action = chassis.select_actions[src]
+		var/list/operators = chassis.return_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT)
+		for(var/mob/living/L in operators)
 			select_action.Remove(L)
 
 /*

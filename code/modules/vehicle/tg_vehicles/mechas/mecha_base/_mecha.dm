@@ -155,12 +155,6 @@
 	if(istype(M))
 		M.chassis = src
 
-/obj/tgvehicle/sealed/mecha/generate_actions()
-	initialize_passenger_action_type(/datum/action/vehicle/sealed/mecha/eject)
-	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/internals, VEHICLE_CONTROL_EQUIPMENT)
-	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/headlights, VEHICLE_CONTROL_EQUIPMENT)
-	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/diagnostics, VEHICLE_CONTROL_SETTINGS)
-
 // MARK: General
 /obj/tgvehicle/sealed/mecha/examine(mob/user)
 	. = ..()
@@ -222,6 +216,13 @@
 	auto_assign_occupant_flags(M)
 	M.dir = dir
 	update_icon()
+	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
+		ME.give_targeted_action()
+
+/obj/tgvehicle/sealed/mecha/remove_occupant(mob/M)
+	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
+		ME.remove_targeted_action()
+	. = ..()
 
 /obj/tgvehicle/sealed/mecha/after_remove_occupant(mob/M)
 	update_icon()

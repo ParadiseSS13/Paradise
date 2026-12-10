@@ -1,3 +1,9 @@
+/obj/tgvehicle/sealed/mecha/generate_actions()
+	initialize_passenger_action_type(/datum/action/vehicle/sealed/mecha/eject)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/internals, VEHICLE_CONTROL_SETTINGS)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/headlights, VEHICLE_CONTROL_SETTINGS)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/diagnostics, VEHICLE_CONTROL_SETTINGS)
+
 /datum/action/vehicle/sealed/mecha
 	var/obj/tgvehicle/sealed/mecha/chassis = null
 	button_icon = 'icons/mob/actions/actions_mecha.dmi' // Resprite these button icons.
@@ -40,8 +46,32 @@
 	build_all_button_icons()
 	playsound(owner, chassis.headlights_toggle ? 'sound/weapons/gun_interactions/pistol_magin.ogg' : 'sound/weapons/gun_interactions/pistol_magout.ogg', 40, TRUE)
 
-
 /datum/action/vehicle/sealed/mecha/diagnostics // MIXTODO - TGUI Mech panel
 	name = "Open Diagnostics Computer"
 	desc = "Bring up a detailed control and diagnostics panel for your mech."
 	button_icon_state = "mech_view_stats"
+
+/datum/action/vehicle/sealed/mecha/equipment
+	name = "you shouldnt see this."
+	desc = "make a bug report!"
+	var/obj/item/mecha_parts/mecha_equipment/equipment
+
+/datum/action/vehicle/sealed/mecha/equipment/Grant(mob/living/L, obj/tgvehicle/sealed/mecha/M, obj/item/mecha_parts/mecha_equipment/_equipment)
+	if(!istype(_equipment) || !istype(M))
+		return
+	chassis = M
+	equipment = _equipment
+	button_icon = equipment.icon
+	button_icon_state = equipment.icon_state
+	name = "Switch module to [equipment.name]"
+	..()
+
+/datum/action/vehicle/sealed/mecha/equipment/Trigger(left_click)
+	if(!owner || !chassis || !chassis.return_amount_of_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT))
+		return
+	if(chassis.selected)
+		chassis.selected.on_unequip()
+	chassis.selected = equipment
+	chassis.selected.on_equip()
+	chassis.pilot_message(SPAN_NOTICE("You switch to [equipment.name]."))
+	chassis.visible_message("[chassis] raises [equipment.name]")
