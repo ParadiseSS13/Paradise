@@ -277,7 +277,7 @@
 	if(account.credit_balance == 0)
 		to_chat(usr, SPAN_WARNING("ID Card lacks any funds. No pay to dock."))
 		return null
-	var/new_cost = input(usr, "How much pay are we docking? Current balance: [account.credit_balance] credits.", "BUDGET CUTS") as num|null
+	var/new_cost = direct_input_number(usr, "How much pay are we docking? Current balance: [account.credit_balance] credits.", "BUDGET CUTS")
 	if(!new_cost)
 		return null
 	if(!(GLOB.station_money_database.charge_account(account, new_cost, "Docked Pay", usr)))
