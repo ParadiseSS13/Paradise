@@ -118,6 +118,8 @@
 
 	hud_possible = list (DIAG_STAT_HUD, DIAG_BATT_HUD, DIAG_MECH_HUD, DIAG_TRACK_HUD)
 
+// MARK: Initialization
+
 /obj/tgvehicle/sealed/mecha/Initialize(mapload)
 	. = ..()
 	update_icon()
@@ -151,13 +153,14 @@
 	diag_hud_set_mechstat()
 	diag_hud_set_mechtracking()
 
+// MARK: General
+
 /obj/tgvehicle/sealed/mecha/generate_action_type()
 	var/datum/action/vehicle/sealed/mecha/M = ..()
 	. = M
 	if(istype(M))
 		M.chassis = src
 
-// MARK: General
 /obj/tgvehicle/sealed/mecha/examine(mob/user)
 	. = ..()
 	if(length(equipment))
@@ -623,7 +626,7 @@
 	if(istype(used, /obj/item/card/id))
 		var/obj/item/card/id/card = used
 		var/list/maint_options = list("Toggle Maintenance Mode : [state ? "Enabled" : "Disabled"]")
-		var/choice = tgui_input_list(user, "Select an option", "Maintenance Panel", maint_options)
+		var/choice = tgui_input_list(user, "Select an option", "Maintenance Panel", maint_options) // Temp UI
 		if(choice == "Toggle Maintenance Mode : Enabled" || choice == "Toggle Maintenance Mode : Disabled")
 			if(!state)
 				state = MECHA_MAINT_ON
