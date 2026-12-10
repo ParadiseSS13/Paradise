@@ -4,6 +4,8 @@
 ///// Construction datums //////
 ////////////////////////////////
 
+// Holy fuck this is so unbelievably cursed
+
 /datum/construction/mecha/custom_action(step, atom/used_atom, mob/user)
 	if(istype(used_atom, /obj/item/stack/cable_coil))
 		var/obj/item/stack/cable_coil/C = used_atom
