@@ -1,7 +1,7 @@
 /obj/tgvehicle/sealed/mecha
 	name = "generic mecha"
 	icon = 'icons/mecha/mecha.dmi'
-	icon_state = "ripley"
+	icon_state = "earth" // So we know something is up.
 	layer = MOB_LAYER
 	move_resist = MOVE_FORCE_VERY_STRONG
 	move_force = MOVE_FORCE_VERY_STRONG // This is additionally used inplace of throw force, though modified for specific cases.
