@@ -36,10 +36,10 @@
 
 /obj/item/mecha_modkit/voice/install(obj/tgvehicle/sealed/mecha/mech, mob/living/carbon/user)
 	if(..())
-		if(istype(mech, /obj/mecha/combat/reticence) && user)
+		if(istype(mech, /obj/tgvehicle/sealed/mecha/combat/reticence) && user)
 			to_chat(user, SPAN_WARNING("You attempt to install [src] into [mech], but an invisible barrier prevents you from doing so!"))
 			return FALSE
-		if(istype(mech, /obj/mecha/combat/honker) && user)
+		if(istype(mech, /obj/tgvehicle/sealed/mecha/combat/honker) && user)
 			to_chat(user, SPAN_WARNING("You attempt to install [src] into [mech], but you somehow trip before you get it in!"))
 			user.slip("your own foot", 16 SECONDS, 0, 0, 1, "trip")
 			return FALSE

@@ -12,3 +12,19 @@
 /obj/tgvehicle/sealed/mecha/combat/after_remove_occupant(mob/M)
 	. = ..()
 	M.remove_mousepointer(MP_MECHA_PRIORITY)
+
+/obj/tgvehicle/sealed/mecha/combat/gygax
+	name = "test gygax"
+	icon_state = "gygax"
+
+/obj/tgvehicle/sealed/mecha/combat/durand
+	name = "test durand"
+	icon_state = "durand"
+
+/obj/tgvehicle/sealed/mecha/combat/honker
+	name = "test honk"
+	icon_state = "honker"
+
+/obj/tgvehicle/sealed/mecha/combat/reticence
+	name = "test reticence"
+	icon_state = "reticence"

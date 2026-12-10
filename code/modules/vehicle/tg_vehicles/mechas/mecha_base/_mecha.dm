@@ -56,6 +56,8 @@
 	/// Internal damage bitflags.
 	var/internal_damage = 0
 
+	/// Can maints protocols be toggled?
+	var/maint_access = TRUE
 	var/state = MECHA_MAINT_OFF
 
 	/// Are we currently being repaired?
