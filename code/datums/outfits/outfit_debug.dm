@@ -308,6 +308,7 @@
 	new /obj/item/storage/box/centcomofficer(src)
 	new /obj/item/radio/uplink/admin(src)
 	new /obj/item/paper/debug_research(src)
+	new /obj/item/port_generator/admin(src)
 
 /obj/item/storage/box/debug/material
 	name = "box of materials"
