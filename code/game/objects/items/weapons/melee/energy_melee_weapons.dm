@@ -51,8 +51,6 @@
 		"purple" = LIGHT_COLOR_PURPLE,
 		"rainbow" = LIGHT_COLOR_WHITE
 	)
-	/// Used to mark the item as a cleaving saw so that cigarette_lighter_act() will perform an early return.
-	var/is_a_cleaving_saw = FALSE
 
 /obj/item/melee/energy/Initialize(mapload)
 	. = ..()
@@ -69,6 +67,9 @@
 		return ITEM_INTERACT_COMPLETE
 
 /obj/item/melee/energy/pre_attack(mob/living/target, mob/living/carbon/human/user, params)
+	if(!istype(target))
+		return ..()
+
 	var/nemesis_faction = FALSE
 	if(LAZYLEN(nemesis_factions))
 		for(var/F in target.faction)
@@ -82,9 +83,6 @@
 	return ..()
 
 /obj/item/melee/energy/cigarette_lighter_act(mob/living/user, mob/living/target, obj/item/direct_attackby_item)
-	if(is_a_cleaving_saw)
-		return FALSE
-
 	var/obj/item/clothing/mask/cigarette/cig = ..()
 	if(!cig)
 		return !isnull(cig)
@@ -417,7 +415,6 @@
 	icon_state = "cleaving_saw"
 	icon_state_on = "cleaving_saw_open"
 	slot_flags = ITEM_SLOT_BELT
-	is_a_cleaving_saw = TRUE
 	var/attack_verb_off = list("attacked", "sawed", "sliced", "torn", "ripped", "diced", "cut")
 	attack_verb_on = list("cleaved", "swiped", "slashed", "chopped")
 	hitsound = 'sound/weapons/bladeslice.ogg'
@@ -427,6 +424,12 @@
 	nemesis_factions = list("mining", "boss")
 	var/transform_cooldown
 	var/swiping = FALSE
+
+/obj/item/melee/energy/cleaving_saw/cigarette_lighter_act(mob/living/user, mob/living/target, obj/item/direct_attackby_item)
+	return FALSE
+
+/obj/item/melee/energy/cleaving_saw/get_heat()
+	return 0
 
 /obj/item/melee/energy/cleaving_saw/nemesis_effects(mob/living/user, mob/living/target)
 	if(istype(target, /mob/living/simple_animal/hostile/asteroid/elite)) // you get the bonus damage, but the bleed buildup is too much.
