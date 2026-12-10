@@ -224,7 +224,7 @@
 	range = MECHA_MELEE | MECHA_RANGED
 	materials = list(MAT_METAL = 20000, MAT_BANANIUM = 10000)
 
-/obj/item/mecha_parts/mecha_equipment/weapon/honker/can_attach(obj/mecha/combat/honker/M as obj)
+/obj/item/mecha_parts/mecha_equipment/weapon/honker/can_attach(obj/tgvehicle/sealed/mecha/combat/honker/M as obj)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -258,7 +258,7 @@
 				var/thingy = H.shoes
 				H.drop_item_to_ground(thingy)
 				GLOB.move_manager.move_away(thingy, chassis, 15, 2, timeout=20)
-	for(var/obj/mecha/combat/reticence/R in oview(6, chassis))
+	for(var/obj/tgvehicle/sealed/mecha/combat/reticence/R in oview(6, chassis))
 		R.occupant_message("\The [R] has protected you from [chassis]'s HONK at the cost of some power.")
 		R.use_power(R.get_charge() / 4)
 
@@ -319,7 +319,7 @@
 	projectile_energy_cost = 50
 	materials = list(MAT_METAL = 20000, MAT_TRANQUILLITE = 10000)
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/carbine/silenced/can_attach(obj/mecha/combat/reticence/M as obj)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/carbine/silenced/can_attach(obj/tgvehicle/sealed/mecha/combat/reticence/M as obj)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -444,7 +444,7 @@
 	addtimer(CALLBACK(grenade, TYPE_PROC_REF(/obj/item/grenade/chem_grenade/cleaner, prime)), det_time)
 	do_after_cooldown(user = user)
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/cleaner/can_attach(obj/mecha/nkarrdem/M as obj)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/cleaner/can_attach(obj/tgvehicle/sealed/mecha/nkarrdem/M as obj)
 	return istype(M) && length(M.equipment) < M.max_equip
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/banana_mortar
@@ -483,7 +483,7 @@
 	log_message("Fired from [name], targeting [target].")
 	do_after_cooldown(user = user)
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/banana_mortar/can_attach(obj/mecha/combat/honker/M as obj)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/banana_mortar/can_attach(obj/tgvehicle/sealed/mecha/combat/honker/M as obj)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -512,7 +512,7 @@
 	harmful = FALSE
 	materials = list(MAT_METAL = 20000, MAT_BANANIUM = 5000)
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/mousetrap_mortar/can_attach(obj/mecha/combat/honker/M as obj)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/mousetrap_mortar/can_attach(obj/tgvehicle/sealed/mecha/combat/honker/M as obj)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -542,7 +542,7 @@
 	projectile_energy_cost = 50
 	harmful = FALSE
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/bola/can_attach(obj/mecha/combat/gygax/M as obj)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/bola/can_attach(obj/tgvehicle/sealed/mecha/combat/gygax/M as obj)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -574,8 +574,8 @@
 	harmful = TRUE
 	equip_cooldown = 1 SECONDS
 
-/obj/item/mecha_parts/mecha_equipment/weapon/energy/plasma/can_attach(obj/mecha/M)
-	if(istype(M, /obj/mecha/working))
+/obj/item/mecha_parts/mecha_equipment/weapon/energy/plasma/can_attach(obj/tgvehicle/sealed/mecha/M)
+	if(istype(M, /obj/tgvehicle/sealed/mecha/working))
 		if(length(M.equipment)<M.max_equip)
 			return TRUE
 	return FALSE
@@ -596,8 +596,8 @@
 		return FALSE
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/weapon/energy/mining_grenade/can_attach(obj/mecha/M)
-	if(istype(M, /obj/mecha/working))
+/obj/item/mecha_parts/mecha_equipment/weapon/energy/mining_grenade/can_attach(obj/tgvehicle/sealed/mecha/M)
+	if(istype(M, /obj/tgvehicle/sealed/mecha/working))
 		if(length(M.equipment) < M.max_equip)
 			return TRUE
 	return FALSE

@@ -11,16 +11,16 @@
 	equip_cooldown = 15
 	energy_drain = 10
 	var/dam_force = 20
-	var/obj/mecha/working/ripley/cargo_holder
+	var/obj/tgvehicle/sealed/mecha/working/ripley/cargo_holder
 	harmful = TRUE
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/can_attach(obj/mecha/working/ripley/M)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/can_attach(obj/tgvehicle/sealed/mecha/working/ripley/M)
 	if(..())
 		if(istype(M))
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/attach(obj/tgvehicle/sealed/mecha/M)
 	..()
 	cargo_holder = M
 
@@ -36,7 +36,7 @@
 	if(isobj(target))
 		var/obj/O = target
 		if(istype(target, /obj/machinery/atmospherics/supermatter_crystal)) //No, you can't pick up the SM with this you moron, did you think you were clever?
-			var/obj/mecha/working/ripley/R = chassis
+			var/obj/tgvehicle/sealed/mecha/working/ripley/R = chassis
 			QDEL_LIST_CONTENTS(R.cargo) //We don't want to drop cargo that just spam hits the SM, let's delete it
 			occupant_message(SPAN_USERDANGER("You realise in horror what you have done as [chassis] starts warping around you!"))
 			user.dust()
@@ -213,7 +213,7 @@
 /obj/item/mecha_parts/mecha_equipment/extinguisher/on_reagent_change()
 	return
 
-/obj/item/mecha_parts/mecha_equipment/extinguisher/can_attach(obj/mecha/working/M)
+/obj/item/mecha_parts/mecha_equipment/extinguisher/can_attach(obj/tgvehicle/sealed/mecha/working/M)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -332,7 +332,7 @@
 	range = MECHA_MELEE | MECHA_RANGED
 	materials = list(MAT_METAL = 30000, MAT_TRANQUILLITE = 10000)
 
-/obj/item/mecha_parts/mecha_equipment/mimercd/can_attach(obj/mecha/combat/reticence/M)
+/obj/item/mecha_parts/mecha_equipment/mimercd/can_attach(obj/tgvehicle/sealed/mecha/combat/reticence/M)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -367,7 +367,7 @@
 	cable = new(src)
 	cable.amount = 0
 
-/obj/item/mecha_parts/mecha_equipment/cable_layer/can_attach(obj/mecha/working/M)
+/obj/item/mecha_parts/mecha_equipment/cable_layer/can_attach(obj/tgvehicle/sealed/mecha/working/M)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -450,7 +450,7 @@
 			T.make_plating()
 	return !new_turf.intact
 
-/obj/item/mecha_parts/mecha_equipment/cable_layer/proc/layCable(obj/mecha/M, atom/OldLoc, Dir, Forced = FALSE)
+/obj/item/mecha_parts/mecha_equipment/cable_layer/proc/layCable(obj/tgvehicle/sealed/mecha/M, atom/OldLoc, Dir, Forced = FALSE)
 	var/turf/new_turf = get_turf(M)
 	if(equip_ready || !istype(new_turf) || !dismantleFloor(new_turf))
 		return reset()

@@ -85,13 +85,13 @@
 	drill.move_ores()
 
 /obj/item/mecha_parts/mecha_equipment/drill/proc/move_ores()
-	if((locate(/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp) in chassis.equipment) && istype(chassis, /obj/mecha/working/ripley))
-		var/obj/mecha/working/ripley/R = chassis //we could assume that it's a ripley because it has a clamp, but that's ~unsafe~ and ~bad practice~
+	if((locate(/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp) in chassis.equipment) && istype(chassis, /obj/tgvehicle/sealed/mecha/working/ripley))
+		var/obj/tgvehicle/sealed/mecha/working/ripley/R = chassis //we could assume that it's a ripley because it has a clamp, but that's ~unsafe~ and ~bad practice~
 		R.collect_ore()
 
-/obj/item/mecha_parts/mecha_equipment/drill/can_attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/drill/can_attach(obj/tgvehicle/sealed/mecha/M)
 	if(..())
-		if(istype(M, /obj/mecha/working) || istype(M, /obj/mecha/combat))
+		if(istype(M, /obj/tgvehicle/sealed/mecha/working) || istype(M, /obj/tgvehicle/sealed/mecha/combat))
 			return TRUE
 	return FALSE
 
@@ -154,8 +154,8 @@
 	if(!loc)
 		STOP_PROCESSING(SSfastprocess, src)
 		qdel(src)
-	if(istype(loc, /obj/mecha/working) && scanning_time <= world.time)
-		var/obj/mecha/working/mecha = loc
+	if(istype(loc, /obj/tgvehicle/sealed/mecha/working) && scanning_time <= world.time)
+		var/obj/tgvehicle/sealed/mecha/working/mecha = loc
 		if(!mecha.occupant)
 			return
 		scanning_time = world.time + equip_cooldown

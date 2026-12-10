@@ -181,7 +181,7 @@
 		chassis.overlays -= droid_overlay
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/repair_droid/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/repair_droid/attach(obj/tgvehicle/sealed/mecha/M)
 	..()
 	droid_overlay = new(icon, icon_state = "repair_droid_off")
 	M.overlays += droid_overlay
@@ -470,7 +470,7 @@
 	energy_drain = 20
 	selectable = FALSE
 /*
-/obj/item/mecha_parts/mecha_equipment/thrusters/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/thrusters/attach(obj/tgvehicle/sealed/mecha/M)
 	. = ..()
 	START_PROCESSING(SSobj, src)
 	M.add_thrusters()
@@ -489,11 +489,11 @@
 		return
 	chassis.use_power(energy_drain)
 
-/obj/mecha/proc/add_thrusters()
+/obj/tgvehicle/sealed/mecha/proc/add_thrusters()
 	if(occupant)
 		thrusters_action.Grant(occupant, src)
 
-/obj/mecha/proc/remove_thrusters()
+/obj/tgvehicle/sealed/mecha/proc/remove_thrusters()
 	if(occupant && !thruster_count)
 		thrusters_action.Remove(occupant)
 */

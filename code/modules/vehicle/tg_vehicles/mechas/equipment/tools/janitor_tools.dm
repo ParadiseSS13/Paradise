@@ -2,7 +2,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/janitor
 
-/obj/item/mecha_parts/mecha_equipment/janitor/can_attach(obj/mecha/nkarrdem/M)
+/obj/item/mecha_parts/mecha_equipment/janitor/can_attach(obj/tgvehicle/sealed/mecha/janitorial/M)
 	if(..() && istype(M))
 		return TRUE
 

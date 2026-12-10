@@ -5,11 +5,11 @@
 	START_PROCESSING(SSobj, src)
 
 
-/obj/item/mecha_parts/mecha_equipment/medical/can_attach(obj/mecha/medical/M)
+/obj/item/mecha_parts/mecha_equipment/medical/can_attach(obj/tgvehicle/sealed/mecha/medical/M)
 	if(..() && istype(M))
 		return TRUE
 
-/obj/item/mecha_parts/mecha_equipment/medical/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/medical/attach(obj/tgvehicle/sealed/mecha/M)
 	..()
 	START_PROCESSING(SSobj, src)
 
@@ -265,7 +265,7 @@
 	STOP_PROCESSING(SSobj, src)
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/can_attach(obj/mecha/medical/M)
+/obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/can_attach(obj/tgvehicle/sealed/mecha/medical/M)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -529,7 +529,7 @@
 			occupant_message(SPAN_NOTICE("You gently push [target] out of the way."))
 			chassis.visible_message(SPAN_NOTICE("[chassis] gently pushes [target] out of the way."))
 
-/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/proc/push_aside(obj/mecha/M, mob/living/L)
+/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/proc/push_aside(obj/tgvehicle/sealed/mecha/M, mob/living/L)
 	switch(get_dir(M, L))
 		if(NORTH, SOUTH)
 			if(prob(50))
@@ -542,8 +542,8 @@
 			else
 				step(L, SOUTH)
 
-/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/can_attach(obj/mecha/M)
-	if(istype(M, /obj/mecha/medical) || istype(M, /obj/mecha/working/ripley/firefighter))	//Odys or firefighters
+/obj/item/mecha_parts/mecha_equipment/medical/rescue_jaw/can_attach(obj/tgvehicle/sealed/mecha/M)
+	if(istype(M, /obj/tgvehicle/sealed/mecha/medical) || istype(M, /obj/tgvehicle/sealed/mecha/working/ripley/firefighter))	//Odys or firefighters
 		if(length(M.equipment) < M.max_equip)
 			return TRUE
 	return FALSE
@@ -582,7 +582,7 @@
 	STOP_PROCESSING(SSobj, src)
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam/can_attach(obj/mecha/medical/M)
+/obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam/can_attach(obj/tgvehicle/sealed/mecha/medical/M)
 	if(..())
 		for(var/obj/item/beamgun in M)
 			if(istype(beamgun, /obj/item/mecha_parts/mecha_equipment/medical/mechmedbeam))
