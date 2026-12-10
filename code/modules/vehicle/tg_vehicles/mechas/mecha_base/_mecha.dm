@@ -10,6 +10,9 @@
 	dump_ais = FALSE // AIs controlling mecha get trapped and die if mecha is destroyed.
 	enter_delay = 1 // MIXTODO - Value 1 for testing, change back to 4 SECONDS
 
+	/// Have we been activated before?
+	var/activated = FALSE
+
 	/// Did we get a bit too silly?
 	var/afrozen = FALSE
 	/// Are we able to walk through objects
@@ -131,7 +134,6 @@
 
 	var/obj/item/mecha_modkit/voice/V = new default_voice_kit(src)
 	V.install(src)
-	qdel(V)
 
 	START_PROCESSING(SSobj, src)
 
@@ -213,6 +215,11 @@
 
 /obj/tgvehicle/sealed/mecha/after_add_occupant(mob/M)
 	playsound(src, 'sound/machines/windowdoor.ogg', 50, 1)
+	if(!activated)
+		SEND_SOUND(M, sound(voice_kit.longactivationsound, volume = 50))
+		activated = TRUE
+	else
+		SEND_SOUND(M, sound(voice_kit.nominalsound))
 	auto_assign_occupant_flags(M)
 	M.dir = dir
 	update_icon()
@@ -637,6 +644,23 @@
 			SPAN_NOTICE("[user] attaches [E] to [src]."),
 			SPAN_NOTICE("You attach [E] to [src].")
 		)
+		add_fingerprint(user)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/mecha_modkit))
+		var/obj/item/mecha_modkit/K = used
+		if(!user.drop_item())
+			to_chat(user, SPAN_WARNING("[K] is stuck to your hand!"))
+			return ITEM_INTERACT_COMPLETE
+		if(istype(used, /obj/item/mecha_modkit/voice) && voice_kit)
+			voice_kit.uninstall(user)
+		if(K.install(src, user))
+			user.visible_message(
+				SPAN_NOTICE("[user] inserts [K] into [src]."),
+				SPAN_NOTICE("You insert [K] to [src]."),
+			)
+		else
+			to_chat(user, SPAN_WARNING("[src] rejected [K]"))
 		add_fingerprint(user)
 		return ITEM_INTERACT_COMPLETE
 
