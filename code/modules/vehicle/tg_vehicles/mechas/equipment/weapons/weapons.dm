@@ -4,7 +4,6 @@
 	origin_tech = "materials=3;combat=3"
 	var/projectile
 	var/fire_sound
-	var/size = 0
 	var/projectiles_per_shot = 1
 	/// Scatter between shots.
 	var/variance = 0
@@ -14,11 +13,9 @@
 	var/projectiles
 	var/projectile_energy_cost
 
-/obj/item/mecha_parts/mecha_equipment/weapon/can_attach(obj/mecha/combat/M as obj)
+/obj/item/mecha_parts/mecha_equipment/weapon/can_attach(obj/tgvehicle/sealed/mecha/combat/M as obj)
 	if(..())
 		if(istype(M))
-			if(size > M.maxsize)
-				return FALSE
 			return TRUE
 		else if(M.emagged)
 			return TRUE
@@ -70,7 +67,6 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy
 	name = "general energy weapon"
-	size = 2
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/laser
 	equip_cooldown = 0.8 SECONDS
@@ -219,7 +215,6 @@
 	energy_drain = 20
 	projectile = /obj/projectile/energy/electrode
 	fire_sound = 'sound/weapons/taser.ogg'
-	size = 1
 
 /obj/item/mecha_parts/mecha_equipment/weapon/honker
 	equip_cooldown = 15 SECONDS
@@ -277,7 +272,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic
 	name = "general ballistic weapon"
-	size = 2
+
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/action_checks(atom/target)
 	if(..())
 		if(projectiles > 0)
@@ -433,7 +428,6 @@
 	materials = list(MAT_METAL = 5000, MAT_GLASS = 3000, MAT_SILVER = 4000, MAT_GOLD = 6000)
 	projectile = /obj/item/grenade/chem_grenade/cleaner
 	missile_speed = 1.5
-	size = 1
 	/// Time until grenade detonates
 	var/det_time = 2 SECONDS
 
@@ -475,7 +469,6 @@
 	missile_speed = 1.5
 	projectile_energy_cost = 750
 	projectiles = 4
-	size = 1
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/dropwall/action(mob/living/user, target, params)
 	if(!action_checks(target))
