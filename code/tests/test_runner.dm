@@ -100,7 +100,8 @@
 	log_world("Test runner: finalizing.")
 	var/time = world.timeofday
 
-	#ifdef LOCAL_GAME_TESTS
+	// tools/ci/map_problem_pictures.py reads the results file in CI
+	#if defined(LOCAL_GAME_TESTS) || defined(CIBUILDING)
 	emit_failures = TRUE
 	#endif
 
