@@ -103,8 +103,6 @@
 	var/original_eye_color = "#000000"
 
 	var/list/overlays_standing[TOTAL_LAYERS]
-	/// Stores what the body last looked like. Prevents updating the body when we don't need to
-	var/previous_damage_appearance
 
 	var/list/bodyparts = list()
 	/// map organ names to organs

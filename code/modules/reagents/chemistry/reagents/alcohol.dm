@@ -1579,13 +1579,13 @@
 		M.AdjustConfused(-10 SECONDS)
 	for(var/datum/reagent/R in M.reagents.reagent_list)
 		if(R == src)
-			M.reagents.remove_reagent(R.id, 2)
+			M.reagents.remove_reagent(R.id, 2, safety = TRUE)
 			continue
 		if(R.id == "ultralube" || R.id == "lube")
 			// Flushes lube and ultra-lube even faster than other chems
-			M.reagents.remove_reagent(R.id, 10)
+			M.reagents.remove_reagent(R.id, 10, safety = TRUE)
 		else
-			M.reagents.remove_reagent(R.id, 4)
+			M.reagents.remove_reagent(R.id, 4, safety = TRUE)
 	return ..()
 
 /datum/reagent/consumable/ethanol/synthanol/overclock_somewhere

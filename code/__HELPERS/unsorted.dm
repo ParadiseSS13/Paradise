@@ -672,6 +672,9 @@ Returns 1 if the chain up to the area contains the given typepath
 	var/steps = 1
 
 	if(current != target_turf)
+		// Don't bother stepping if target_turf is on another z-level or past length + 1 tiles
+		if(current && target_turf && (current.z != target_turf.z || get_dist(current, target_turf) > length + 1))
+			return FALSE
 		current = get_step_towards(current, target_turf)
 		while(current != target_turf)
 			if(steps > length)

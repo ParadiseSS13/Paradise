@@ -667,7 +667,6 @@ emp_act
 			L.amount_grown = min(L.amount_grown + damage, L.max_grown)
 			var/obj/item/organ/external/affecting = get_organ(ran_zone(L.zone_selected))
 			apply_damage(damage, BRUTE, affecting, run_armor_check(affecting, MELEE))
-			updatehealth("larva attack")
 
 /mob/living/carbon/human/attack_alien(mob/living/carbon/alien/humanoid/M)
 	if(check_shields(M, 0, M.name))
@@ -687,7 +686,6 @@ emp_act
 
 			apply_damage(M.alien_slash_damage, BRUTE, affecting, armor_block)
 			add_attack_logs(M, src, "Alien attacked")
-			updatehealth("alien attack")
 
 		if(M.a_intent == INTENT_DISARM) //If not absorbed, you get disarmed, knocked down, and hit with stamina damage.
 			if(absorb_stun(0))
@@ -715,7 +713,6 @@ emp_act
 		affecting.add_autopsy_data(M.name, damage) // Add the mob's name to the autopsy data
 		var/armor = run_armor_check(affecting, MELEE, armor_penetration_flat = M.armor_penetration_flat, armor_penetration_percentage = M.armor_penetration_percentage)
 		apply_damage(damage, M.melee_damage_type, affecting, armor)
-		updatehealth("animal attack")
 
 /mob/living/carbon/human/handle_basic_attack(mob/living/basic/attacker, modifiers)
 	. = ..()
@@ -730,7 +727,6 @@ emp_act
 		affecting.add_autopsy_data(attacker.name, damage) // Add the mob's name to the autopsy data
 		var/armor = run_armor_check(affecting, MELEE, armor_penetration_flat = attacker.armor_penetration_flat, armor_penetration_percentage = attacker.armor_penetration_percentage)
 		apply_damage(damage, attacker.melee_damage_type, affecting, armor)
-		updatehealth("basicmob attack")
 
 /mob/living/carbon/human/attack_slime(mob/living/simple_animal/slime/M)
 	if(..()) //successful slime attack

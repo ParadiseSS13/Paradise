@@ -963,17 +963,16 @@ GLOBAL_LIST_EMPTY(station_turfs)
 		if(is_ai(movable_content))
 			return TRUE
 
-		// don't consider ignored atoms or their types
-		if(length(ignore_atoms))
-			if(!type_list && (movable_content in ignore_atoms))
-				continue
-			else if(type_list && is_type_in_list(movable_content, ignore_atoms))
-				continue
-
 		// If the thing is dense AND we're including mobs or the thing isn't a
 		// mob AND if there's a source atom and it cannot pass through the thing
 		// on the turf, we consider the turf blocked.
 		if(movable_content.density && (!exclude_mobs || !ismob(movable_content)))
+			// don't consider ignored atoms or their types. Only dense things can block us anyway.
+			if(length(ignore_atoms))
+				if(!type_list && (movable_content in ignore_atoms))
+					continue
+				else if(type_list && is_type_in_list(movable_content, ignore_atoms))
+					continue
 			if(source_atom && movable_content.CanPass(source_atom, get_dir(src, source_atom)))
 				continue
 			return TRUE

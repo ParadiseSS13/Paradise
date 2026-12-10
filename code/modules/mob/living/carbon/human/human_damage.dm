@@ -263,6 +263,9 @@
 //Heal MANY external organs, in random order
 /mob/living/carbon/human/heal_overall_damage(brute, burn, updating_health = TRUE, internal=0, robotic=0)
 	var/list/obj/item/organ/external/parts = get_damaged_organs(brute,burn)
+	// No hurt limbs means health can't change. Diona heal like this every Life while in light.
+	if(!length(parts))
+		return
 
 	var/update = 0
 	while(length(parts) && ( brute > 0 || burn > 0))
@@ -290,8 +293,10 @@
 	var/list/obj/item/organ/external/parts = get_damageable_organs()
 
 	var/update = 0
+	var/hurt_a_limb = FALSE
 	while(length(parts) && (brute>0 || burn>0))
 		var/obj/item/organ/external/picked = pick(parts)
+		hurt_a_limb = TRUE
 		var/brute_per_part = brute / length(parts)
 		var/burn_per_part = burn / length(parts)
 
@@ -306,7 +311,8 @@
 
 		parts -= picked
 
-	if(updating_health)
+	// Callers often pass updating_health = FALSE and skip updatehealth() after. Update once if we hurt a limb.
+	if(updating_health || hurt_a_limb)
 		updatehealth("take overall damage")
 
 	if(update)
