@@ -83,6 +83,9 @@
 	add_attack_logs(user, A, "Used a spray bottle. Contents: [contents_log] - Temperature: [reagents.chem_temp]K", attack_log_type)
 	return
 
+/obj/item/reagent_containers/spray/mob_act(atom/A, mob/living/user)
+	return normal_act(A, user)
+
 
 /obj/item/reagent_containers/spray/proc/spray(atom/A)
 	var/spray_divisor = 1 / clamp(round(get_dist_euclidian(get_turf(A), get_turf(src))), 1, spray_currentrange)
