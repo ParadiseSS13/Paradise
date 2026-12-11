@@ -261,11 +261,11 @@
 			log_admin("[key_name(usr)] attempted to edit the admin permissions without sufficient rights.")
 			return
 
-		var/rank = input("Please select a rank", "Rank to edit", null, null) as null|anything in (get_db_ranks() | "*New Rank*")
+		var/rank = direct_input_list(usr, "Please select a rank", "Rank to edit", (get_db_ranks() | "*New Rank*"))
 		if(!rank)
 			return
 		if(rank == "*New Rank*")
-			rank = input("Please input a new rank", "New custom rank", null, null) as null|text
+			rank = clean_input("Please input a new rank", "New custom rank")
 			if(!rank)
 				return
 			var/rank_id = create_db_rank(rank)
@@ -274,7 +274,7 @@
 				return
 
 		while(TRUE)
-			var/action = input("What do you want to do to [rank]?", "Editing rank [rank]", null, null) as null|anything in list("List Permissions", "Toggle Permission", "Delete Rank (must be unused)")
+			var/action = direct_input_list(usr, "What do you want to do to [rank]?", "Editing rank [rank]", list("List Permissions", "Toggle Permission", "Delete Rank (must be unused)"))
 			if(!action)
 				return
 			if(action == "List Permissions")
@@ -284,7 +284,7 @@
 				var/list/permissionlist = list()
 				for(var/i=1, i<=R_MAXPERMISSION, i<<=1)		//that <<= is shorthand for i = i << 1. Which is a left bitshift
 					permissionlist[rights2text(i)] = i
-				var/permission = input("Select a permission to turn on/off", "Editing rank [rank]", null, null) as null|anything in permissionlist
+				var/permission = direct_input_list(usr, "Select a permission to turn on/off", "Editing rank [rank]", permissionlist)
 				if(!permission)
 					continue
 				toggle_db_rank_permission(rank, permissionlist[permission])
@@ -341,11 +341,11 @@
 			var/new_rank
 			var/display_rank
 			if(GLOB.configuration.admin.use_database_admins)
-				new_rank = input("Please select a rank", "New rank", null, null) as null|anything in (get_db_ranks() | "*New Rank*")
+				new_rank = direct_input_list(usr, "Please select a rank", "New rank", (get_db_ranks() | "*New Rank*"))
 			else if(length(GLOB.admin_ranks))
-				new_rank = input("Please select a rank", "New rank", null, null) as null|anything in (GLOB.admin_ranks | "*New Rank*")
+				new_rank = direct_input_list(usr, "Please select a rank", "New rank", (GLOB.admin_ranks | "*New Rank*"))
 			else
-				new_rank = input("Please select a rank", "New rank", null, null) as null|anything in list("Mentor", "Trial Admin", "Game Admin", "Developer", "*New Rank*")
+				new_rank = direct_input_list(usr, "Please select a rank", "New rank", list("Mentor", "Trial Admin", "Game Admin", "Developer", "*New Rank*"))
 
 			var/rights = 0
 			if(D)
@@ -354,7 +354,7 @@
 			switch(new_rank)
 				if(null,"") return
 				if("*New Rank*")
-					new_rank = input("Please input a new rank", "Admin rank for [adm_ckey]", null, null) as null|text
+					new_rank = clean_input("Please input a new rank", "Admin rank for [adm_ckey]")
 					if(!GLOB.configuration.admin.use_database_admins)
 						new_rank = ckeyEx(new_rank)
 					if(!new_rank)
@@ -365,7 +365,7 @@
 						if(!rank_id)
 							to_chat(usr, SPAN_WARNING("A rank named [new_rank] already esists."))
 							return
-						display_rank = input("Give them a custom title?", "Admin rank for [adm_ckey]", null, null) as null|text
+						display_rank = clean_input("Give them a custom title?", "Admin rank for [adm_ckey]")
 					else
 						if(length(GLOB.admin_ranks))
 							if(new_rank in GLOB.admin_ranks)
@@ -378,7 +378,7 @@
 						if(!rank_id)
 							to_chat(usr, SPAN_WARNING("Rank '[new_rank] not found."))
 							return
-						display_rank = input("Give them a custom title?", "Admin rank for [adm_ckey]", null, null) as null|text
+						display_rank = clean_input("Give them a custom title?", "Admin rank for [adm_ckey]")
 					else
 						new_rank = ckeyEx(new_rank)
 						rights = GLOB.admin_ranks[new_rank]				//we input an existing rank, use its rights
@@ -409,7 +409,7 @@
 				var/list/permissionlist = list()
 				for(var/i=1, i<=R_MAXPERMISSION, i<<=1)		//that <<= is shorthand for i = i << 1. Which is a left bitshift
 					permissionlist[rights2text(i)] = i
-				var/new_permission = input("Select a permission to turn on/off", adm_ckey + "'s Permissions", null, null) as null|anything in permissionlist
+				var/new_permission = direct_input_list(usr, "Select a permission to turn on/off", "[adm_ckey]'s Permissions", permissionlist)
 				if(!new_permission)
 					return
 				if(GLOB.configuration.admin.use_database_admins)
@@ -459,7 +459,7 @@
 	else if(href_list["edit_shuttle_time"])
 		if(!check_rights(R_SERVER))	return
 
-		var/timer = input("Enter new shuttle duration (minutes):","Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft(600)) as num
+		var/timer = direct_input_number(usr, "Enter new shuttle duration (minutes):", "Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft(600))
 		SSshuttle.emergency.setTimer(timer MINUTES)
 		log_admin("[key_name(usr)] edited the Emergency Shuttle's timeleft to [timer] minutes")
 		GLOB.minor_announcement.Announce("The emergency shuttle will reach its destination in [round(SSshuttle.emergency.timeLeft(600))] minutes.")
@@ -863,10 +863,10 @@
 		if(length(notbannedlist)) //at least 1 unbanned job exists in joblist so we have stuff to ban.
 			switch(alert("Temporary Ban of [M.last_known_ckey]?", null,"Yes","No", "Cancel"))
 				if("Yes")
-					var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+					var/mins = direct_input_number(usr, "How long (in minutes)?", "Ban time", 1440)
 					if(!mins)
 						return
-					var/reason = input(usr,"Please state the reason","Reason","") as message|null
+					var/reason = clean_input("Please state the reason","Reason", "", usr)
 					if(!reason)
 						return
 
@@ -891,7 +891,7 @@
 					href_list["jobban2"] = 1 // lets it fall through and refresh
 					return 1
 				if("No")
-					var/reason = input(usr,"Please state the reason","Reason","") as message|null
+					var/reason = clean_input("Please state the reason", "Reason", "", usr)
 					if(reason)
 						var/msg
 						M = admin_ban_mobsearch(M, ban_ckey_param, usr)
@@ -1015,11 +1015,11 @@
 
 		switch(alert("Temporary Ban of [M.last_known_ckey] / [ban_ckey_param]?", null,"Yes","No", "Cancel"))
 			if("Yes")
-				var/mins = input(usr,"How long (in minutes)?","Ban time",1440) as num|null
+				var/mins = direct_input_number(usr, "How long (in minutes)?", "Ban time", 1440)
 				if(!mins)
 					return
 				if(mins >= 525600) mins = 525599
-				var/reason = input(usr,"Please state the reason","Reason") as message|null
+				var/reason = clean_input("Please state the reason", "Reason", "", usr)
 				if(!reason)
 					return
 				M = admin_ban_mobsearch(M, ban_ckey_param, usr)
@@ -1036,7 +1036,7 @@
 
 				qdel(M.client)
 			if("No")
-				var/reason = input(usr,"Please state the reason","Reason") as message|null
+				var/reason = clean_input("Please state the reason", "Reason", "", usr)
 				if(!reason)
 					return
 				to_chat(M, SPAN_WARNING("<big><b>You have been banned by [usr.client.ckey].\nReason: [reason].</b></big>"))
@@ -1192,7 +1192,7 @@
 		if(GLOB.master_mode != "dynamic" && !(GLOB.master_mode == "secret" && GLOB.secret_force_mode == "dynamic"))
 			return alert(usr, "The game mode has to be dynamic!", null, null, null, null)
 		if(href_list["f_dynamic2"] == "budget")
-			var/budget = input(usr, "Pick a budget for the dynamic gamemode (-1 to randomize)", "Gamemode Budget") as num|null
+			var/budget = direct_input_number(usr, "Pick a budget for the dynamic gamemode (-1 to randomize)", "Gamemode Budget")
 			if(isnull(budget))
 				return
 			if(budget < 0)
@@ -1265,9 +1265,9 @@
 		var/painame = "Default"
 		var/name = ""
 		if(alert(usr, "Do you want to set their name or let them choose their own name?", "Name Choice", "Set Name", "Let them choose") == "Set Name")
-			name = sanitize(copytext_char(input(usr, "Enter a name for the new pAI. Default name is [painame].", "pAI Name", painame), 1, MAX_NAME_LEN))
+			name = stripped_input(usr, "Enter a name for the new pAI. Default name is [painame].", "pAI Name", painame, MAX_NAME_LEN)
 		else
-			name = sanitize(copytext_char(input(H, "An admin wants to make you into a pAI. Choose a name. Default is [painame].", "pAI Name", painame), 1, MAX_NAME_LEN))
+			name = stripped_input(H, "An admin wants to make you into a pAI. Choose a name. Default is [painame].", "pAI Name", painame, MAX_NAME_LEN)
 
 		if(!name)
 			name = painame
@@ -1284,7 +1284,7 @@
 			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob"))
 			return
 
-		var/speech = input("What will [key_name(M)] say?.", "Force speech", "")// Don't need to sanitize, since it does that in say(), we also trust our admins.
+		var/speech = stripped_input(usr, "What will [key_name(M)] say?.", "Force speech", "")// Don't need to sanitize, since it does that in say(), we also trust our admins. - no we fucking dont -aa07
 		if(!speech)	return
 		M.say(speech)
 		speech = sanitize(speech) // Nah, we don't trust them
@@ -1596,7 +1596,7 @@
 			to_chat(usr, SPAN_WARNING("[M] is already scheduled to return from the Syndicate Jail."))
 			return
 
-		var/time_seconds = input(usr, "Enter the jail time in seconds:", "Start Syndicate Jail Timer") as num|null
+		var/time_seconds = direct_input_number(usr, "Enter the jail time in seconds:", "Start Syndicate Jail Timer")
 		time_seconds = text2num(time_seconds)
 		if(time_seconds < 0)
 			return
@@ -1843,7 +1843,7 @@
 			for(var/datum/team/team_path as anything in typesof(/datum/team))
 				possible_teams[initial(team_path.name)] = team_path
 
-			var/chosen_team_name = input("Select a team type: (Creating a duplicate of a non-generic team may produce runtimes!)", "Team Type") as null|anything in possible_teams
+			var/chosen_team_name = direct_input_list(usr, "Select a team type: (Creating a duplicate of a non-generic team may produce runtimes!)", "Team Type", possible_teams)
 			if(!chosen_team_name)
 				return
 
@@ -2062,7 +2062,7 @@
 			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob/living/carbon/human"))
 			return
 		var/etypes = list("Borgification", "Corgification", "Death By Fire", "Total Brain Death", "Honk Tumor", "Cluwne", "Demote", "Demote with Bot", "Revoke Fax Access", "Angry Fax Machine")
-		var/eviltype = input(src.owner, "Which type of evil fax do you wish to send [H]?","Its good to be baaaad...", "") as null|anything in etypes
+		var/eviltype = direct_input_list(src.owner, "Which type of evil fax do you wish to send [H]?","Its good to be baaaad...", etypes)
 		if(!(eviltype in etypes))
 			return
 		var/customname = clean_input("Pick a title for the evil fax.", "Fax Title", null, owner)
@@ -2109,295 +2109,43 @@
 		if(!istype(M))
 			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob/living"))
 			return
-		var/btypes = list("To Arrivals", "Moderate Heal")
-		var/mob/living/carbon/human/H
-		if(ishuman(M))
-			H = M
-			btypes += "Heal Over Time"
-			btypes += "Permanent Regeneration"
-			btypes += "Super Powers"
-			btypes += "Scarab Guardian"
-			btypes += "Human Protector"
-			btypes += "Sentient Pet"
-			btypes += "All Access"
-		var/blessing = input(owner, "How would you like to bless [M]?", "Its good to be good...", "") as null|anything in btypes
-		if(!(blessing in btypes))
+		populate_admin_blessings()
+		var/list/choice_names = list()
+		var/list/choice_to_datum = list()
+		for(var/datum/admin_blessing/b in GLOB.admin_blessings)
+			if(!b.human_only || ishuman(M))
+				choice_names += b.display_name
+				choice_to_datum[b.display_name] = b
+		var/selected = tgui_input_list(usr, "It's good to be good...", "Bless", choice_names)
+		if(!selected)
 			return
-		var/logmsg = null
-		switch(blessing)
-			if("To Arrivals")
-				M.forceMove(pick(GLOB.latejoin))
-				to_chat(M, SPAN_USERDANGER("You are abruptly pulled through space!"))
-				logmsg = "a teleport to arrivals."
-			if("Moderate Heal")
-				M.adjustBruteLoss(-25)
-				M.adjustFireLoss(-25)
-				M.adjustToxLoss(-25)
-				M.adjustOxyLoss(-25)
-				to_chat(M,SPAN_USERDANGER("You feel invigorated!"))
-				logmsg = "a moderate heal."
-			if("Heal Over Time")
-				H.reagents.add_reagent("salglu_solution", 30)
-				H.reagents.add_reagent("salbutamol", 20)
-				H.reagents.add_reagent("spaceacillin", 20)
-				logmsg = "a heal over time."
-			if("Permanent Regeneration")
-				H.dna.SetSEState(GLOB.regenerateblock, 1)
-				singlemutcheck(H, GLOB.regenerateblock, MUTCHK_FORCED)
-				H.update_mutations()
-				H.gene_stability = 100
-				logmsg = "permanent regeneration."
-			if("Super Powers")
-				var/list/default_mutations = list(GLOB.regenerateblock, GLOB.breathlessblock, GLOB.coldblock)
-				for(var/mutation in default_mutations)
-					H.dna.SetSEState(mutation, 1)
-					singlemutcheck(H, mutation, MUTCHK_FORCED)
-					H.update_mutations()
-				H.gene_stability = 100
-				logmsg = "superpowers."
-			if("Scarab Guardian")
-				var/obj/item/guardiancreator/biological/scarab = new /obj/item/guardiancreator/biological(H)
-				var/list/possible_guardians = list("Chaos", "Standard", "Ranged", "Support", "Explosive", "Random")
-				var/typechoice = input("Select Guardian Type", "Type") as null|anything in possible_guardians
-				if(isnull(typechoice))
-					return
-				if(typechoice != "Random")
-					possible_guardians -= "Random"
-					scarab.possible_guardians = list()
-					scarab.possible_guardians += typechoice
-				scarab.activate_self(H)
-				spawn(700)
-					qdel(scarab)
-				logmsg = "scarab guardian."
-			if("Sentient Pet")
-				var/pets = subtypesof(/mob/living/simple_animal)
-				var/petchoice = input("Select pet type", "Pets") as null|anything in pets
-				if(isnull(petchoice))
-					return
-				var/list/mob/dead/observer/candidates = SSghost_spawns.poll_candidates("Play as the special event pet [H]?", poll_time = 20 SECONDS, min_hours = 10, source = petchoice)
-				var/mob/dead/observer/theghost = null
-				if(length(candidates))
-					var/mob/living/simple_animal/pet/P = new petchoice(H.loc)
-					theghost = pick(candidates)
-					P.key = theghost.key
-					dust_if_respawnable(theghost)
-					P.master_commander = H
-					P.universal_speak = TRUE
-					P.universal_understand = TRUE
-					P.AddElement(/datum/element/wears_collar)
-					P.faction = list("neutral")
-					var/obj/item/petcollar/C = new(P)
-					var/obj/item/card/id/I = H.wear_id
-					if(I)
-						var/obj/item/card/id/D = new /obj/item/card/id(C)
-						D.access = I.access
-						D.registered_name = P.name
-						D.assignment = "Pet"
-						C.access_id = D
-					spawn(30)
-						var/newname = sanitize(copytext_char(input(P, "You are [P], special event pet of [H]. Change your name to something else?", "Name change", P.name) as null|text, 1, MAX_NAME_LEN))
-						if(newname && newname != P.name)
-							P.name = newname
-							if(P.mind)
-								P.mind.name = newname
-					logmsg = "pet ([P])."
-				else
-					to_chat(usr, SPAN_WARNING("WARNING: Nobody volunteered to play the special event pet."))
-					logmsg = "pet (no volunteers)."
-			if("Human Protector")
-				usr.client.create_eventmob_for(H, 0)
-				logmsg = "syndie protector."
-			if("All Access")
-				var/obj/item/card/id/I = H.wear_id
-				if(I)
-					var/list/access_to_give = get_all_accesses()
-					for(var/this_access in access_to_give)
-						if(!(this_access in I.access))
-							// don't have it - add it
-							I.access |= this_access
-				else
-					to_chat(usr, SPAN_WARNING("ERROR: [H] is not wearing an ID card."))
-				logmsg = "all access."
+		var/datum/admin_blessing/bless_datum = choice_to_datum[selected]
+		var/logmsg = bless_datum.apply(M)
 		if(logmsg)
-			log_admin("[key_name(owner)] answered [key_name(M)]'s prayer with a blessing: [logmsg]")
-			message_admins("[key_name_admin(owner)] answered [key_name_admin(M)]'s prayer with a blessing: [logmsg]")
+			log_admin("[key_name(usr)] answered [key_name(M)]'s prayer with a blessing: [logmsg]")
+			message_admins("[key_name_admin(usr)] answered [key_name_admin(M)]'s prayer with a blessing: [logmsg]")
 	else if(href_list["Smite"])
 		if(!check_rights(R_EVENT))
 			return
 		var/mob/living/M = locateUID(href_list["Smite"])
-		var/mob/living/carbon/human/H
 		if(!istype(M))
 			to_chat(usr, SPAN_WARNING("This can only be used on instances of type /mob/living"))
 			return
-		var/ptypes = list("Lightning bolt", "Fire Death", "Gib", "Dust", "Plushify")
-		if(ishuman(M))
-			H = M
-			ptypes += "Brain Damage"
-			ptypes += "Honk Tumor"
-			ptypes += "Hallucinate"
-			ptypes += "Cold"
-			ptypes += "Hunger"
-			ptypes += "Cluwne"
-			ptypes += "Mutagen Cookie"
-			ptypes += "Hellwater Cookie"
-			ptypes += "Hunter"
-			ptypes += "Crew Traitor"
-			ptypes += "Floor Cluwne"
-			ptypes += "Shamebrero"
-			ptypes += "Nugget"
-			ptypes += "Bread"
-			ptypes += "Rod"
-		var/punishment = input(owner, "How would you like to smite [M]?", "Its good to be baaaad...", "") as null|anything in ptypes
-		if(!(punishment in ptypes))
+		populate_admin_smites()
+		var/list/choice_names = list()
+		var/list/choice_to_datum = list()
+		for(var/datum/admin_smite/s in GLOB.admin_smites)
+			if(!s.human_only || ishuman(M))
+				choice_names += s.display_name
+				choice_to_datum[s.display_name] = s
+		var/selected = tgui_input_list(usr, "It's good to be baaad...", "Smite", choice_names)
+		if(!selected)
 			return
-		var/logmsg = "UNSET LOG MESSAGE: [punishment]"
-		switch(punishment)
-			// These smiting types are valid for all living mobs
-			if("Lightning bolt")
-				M.electrocute_act(50, "Lightning Bolt", flags = SHOCK_NOGLOVES)
-				playsound(get_turf(M), 'sound/magic/lightningshock.ogg', 50, TRUE, -1)
-				var/turf/simulated/T = get_turf(M)
-				new /obj/effect/temp_visual/thunderbolt(T)
-				M.adjustFireLoss(30)
-				to_chat(M, SPAN_USERDANGER("The gods have punished you for your sins!"))
-				logmsg = "a lightning bolt."
-			if("Fire Death")
-				to_chat(M,SPAN_USERDANGER("You feel hotter than usual. Maybe you should lowe-wait, is that your hand melting?"))
-				var/turf/simulated/T = get_turf(M)
-				var/obj/effect/hotspot/hotspot = new /obj/effect/hotspot/fake(T)
-				hotspot.temperature = 1000
-				hotspot.recolor()
-				M.adjustFireLoss(150)
-				logmsg = "a firey death."
-			if("Gib")
-				M.gib(FALSE)
-				logmsg = "gibbed."
-			if("Dust")
-				M.dust()
-				logmsg = "dust"
-			if("Plushify")
-				M.plushify(curse_time = -1)
-				logmsg = "plushified"
-
-			// These smiting types are only valid for ishuman() mobs
-			if("Brain Damage")
-				H.adjustBrainLoss(75)
-				logmsg = "75 brain damage."
-			if("Honk Tumor")
-				if(!H.get_int_organ(/obj/item/organ/internal/honktumor))
-					var/obj/item/organ/internal/organ = new /obj/item/organ/internal/honktumor
-					to_chat(H, SPAN_USERDANGER("Life seems funnier, somehow."))
-					organ.insert(H)
-				logmsg = "a honk tumor."
-			if("Hallucinate")
-				H.Hallucinate(1000 SECONDS)
-				logmsg = "hallucinations."
-			if("Cold")
-				H.reagents.add_reagent("frostoil", 40)
-				H.reagents.add_reagent("ice", 40)
-				logmsg = "cold."
-			if("Hunger")
-				H.set_nutrition(NUTRITION_LEVEL_CURSED)
-				logmsg = "starvation."
-			if("Cluwne")
-				H.makeCluwne()
-				ADD_TRAIT(H, TRAIT_BADDNA, "smiting")
-				logmsg = "cluwned."
-			if("Mutagen Cookie")
-				var/obj/item/food/cookie/evilcookie = new /obj/item/food/cookie
-				evilcookie.reagents.add_reagent("mutagen", 10)
-				evilcookie.desc = "It has a faint green glow."
-				evilcookie.bitesize = 100
-				evilcookie.flags = NODROP | DROPDEL
-				H.drop_l_hand()
-				H.equip_to_slot_or_del(evilcookie, ITEM_SLOT_LEFT_HAND)
-				logmsg = "a mutagen cookie."
-			if("Hellwater Cookie")
-				var/obj/item/food/cookie/evilcookie = new /obj/item/food/cookie
-				evilcookie.reagents.add_reagent("hell_water", 25)
-				evilcookie.desc = "Sulphur-flavored."
-				evilcookie.bitesize = 100
-				evilcookie.flags = NODROP | DROPDEL
-				H.drop_l_hand()
-				H.equip_to_slot_or_del(evilcookie, ITEM_SLOT_LEFT_HAND)
-				logmsg = "a hellwater cookie."
-			if("Hunter")
-				ADD_TRAIT(H, TRAIT_BADDNA, "smiting")
-				usr.client.create_eventmob_for(H, 1)
-				logmsg = "hunter."
-			if("Crew Traitor")
-				if(!H.mind)
-					to_chat(usr, SPAN_WARNING("ERROR: This mob ([H]) has no mind!"))
-					return
-				var/list/possible_traitors = list()
-				for(var/mob/living/player in GLOB.alive_mob_list)
-					if(player.client && player.mind && player.stat != DEAD && player != H)
-						if(ishuman(player) && !player.mind.special_role)
-							if(player.client && (ROLE_TRAITOR in player.client.prefs.be_special) && !jobban_isbanned(player, ROLE_TRAITOR) && !jobban_isbanned(player, "Syndicate"))
-								possible_traitors += player.mind
-				for(var/datum/mind/player in possible_traitors)
-					if(player.current)
-						if(ismindshielded(player.current))
-							possible_traitors -= player
-				if(length(possible_traitors))
-					var/datum/mind/new_traitor_mind = pick(possible_traitors)
-
-					var/datum/objective/assassinate/kill_objective = new()
-					kill_objective.target = H.mind
-					kill_objective.explanation_text = "Assassinate [H.mind.name], the [H.mind.assigned_role]"
-					new_traitor_mind.add_mind_objective(kill_objective)
-
-					var/datum/antagonist/traitor/T = new()
-					T.give_objectives = FALSE
-					to_chat(new_traitor_mind.current, "[SPAN_DANGER("ATTENTION:")] It is time to pay your debt to the Syndicate...")
-					to_chat(new_traitor_mind.current, "<b>Goal: [SPAN_DANGER("KILL [H.real_name]")], currently in [get_area(H.loc)]</b>")
-					new_traitor_mind.add_antag_datum(T)
-					message_admins("[key_name_admin(new_traitor_mind)] was chosen to be the traitor for a smite!")
-					log_admin("[key_name(new_traitor_mind)] was made into a traitor to hunt [key_name(H)] for 'Crew Traitor' smite.")
-				else
-					to_chat(usr, SPAN_WARNING("ERROR: Unable to find any valid candidate to send after [H]."))
-					return
-				logmsg = "crew traitor."
-			if("Floor Cluwne")
-				var/turf/T = get_turf(M)
-				var/mob/living/simple_animal/hostile/floor_cluwne/FC = new /mob/living/simple_animal/hostile/floor_cluwne(T)
-				FC.smiting = TRUE
-				FC.Acquire_Victim(M)
-				logmsg = "floor cluwne"
-			if("Shamebrero")
-				if(H.head)
-					H.drop_item_to_ground(H.head, force = TRUE)
-				var/obj/item/clothing/head/sombrero/shamebrero/S = new(H.loc)
-				H.equip_to_slot_or_del(S, ITEM_SLOT_HEAD)
-				logmsg = "shamebrero"
-			if("Nugget")
-				H.Weaken(12 SECONDS, TRUE)
-				H.AdjustJitter(40 SECONDS)
-				to_chat(H, SPAN_DANGER("You feel as if your limbs are being ripped from your body!"))
-				addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, make_nugget)), 6 SECONDS)
-				logmsg = "nugget"
-			if("Bread")
-				var/mob/living/simple_animal/shade/sword/generic_item/breadshade = new(H.loc)
-				var/bready = pick(/obj/item/food/customizable/cook/bread, /obj/item/food/sliceable/meatbread, /obj/item/food/sliceable/xenomeatbread, /obj/item/food/sliceable/spidermeatbread, /obj/item/food/sliceable/bananabread, /obj/item/food/sliceable/tofubread, /obj/item/food/sliceable/bread, /obj/item/food/sliceable/creamcheesebread, /obj/item/food/sliceable/banarnarbread, /obj/item/food/flatbread, /obj/item/food/baguette)
-				var/obj/item/bread = new bready(get_turf(H))
-				breadshade.forceMove(bread)
-				breadshade.key = H.key
-				breadshade.name = "Bread spirit"
-				breadshade.RegisterSignal(bread, COMSIG_PARENT_QDELETING, TYPE_PROC_REF(/mob/living/simple_animal/shade/sword/generic_item, handle_item_deletion))
-				qdel(H)
-				logmsg = "baked"
-				to_chat(breadshade, SPAN_WARNING("Get bready for combat, you've been baked into a piece of bread! Before you break down and rye thinking that your life is over, people are after you waiting for a snack! If you'd rather not be toast, lunge away from any hungry crew else you bite the crust. At the yeast you may survive a little longer..."))
-			if("Rod")
-
-				var/starting_turf_x = M.x + rand(10, 15) * pick(1, -1)
-				var/starting_turf_y = M.y + rand(10, 15) * pick(1, -1)
-				var/turf/start = locate(starting_turf_x, starting_turf_y, M.z)
-
-				new /obj/effect/immovablerod/smite(start, M)
-				logmsg = "a rod"
+		var/datum/admin_smite/smite_datum = choice_to_datum[selected]
+		var/logmsg = smite_datum.apply(M)
 		if(logmsg)
-			log_admin("[key_name(owner)] smited [key_name(M)] with: [logmsg]")
-			message_admins("[key_name_admin(owner)] smited [key_name_admin(M)] with: [logmsg]")
+			log_admin("[key_name(usr)] smited [key_name(M)] with: [logmsg]")
+			message_admins("[key_name_admin(usr)] smited [key_name_admin(M)] with: [logmsg]")
 	else if(href_list["cryossd"])
 		if(!check_rights(R_ADMIN))
 			return
@@ -2464,7 +2212,7 @@
 		var/obj/machinery/photocopier/faxmachine/fax = locate(href_list["originfax"])
 		P.name = "Central Command - paper"
 		var/stypes = list("Handle it yourselves!","Illegible fax","Fax not signed","Not Right Now","You are wasting our time", "Keep up the good work", "ERT Instructions")
-		var/stype = input(src.owner, "Which type of standard reply do you wish to send to [H]?","Choose your paperwork", "") as null|anything in stypes
+		var/stype = direct_input_list(src.owner, "Which type of standard reply do you wish to send to [H]?","Choose your paperwork", stypes)
 		var/tmsg = "<font face='Verdana' color='black'><center><img src = 'ntlogo.png'><br><br><br><font size='4'><b>[SSmapping.map_datum.fluff_name]</b></font><br><br><br><font size='4'>NAS Trurl Communications Department Report</font></center><br><br>"
 		if(stype == "Handle it yourselves!")
 			tmsg += "Greetings, esteemed crewmember. Your fax has been <b><i>DECLINED</i></b> automatically by NAS Trurl Fax Registration.<br><br>Please proceed in accordance with Standard Operating Procedure and/or Space Law. You are fully trained to handle this situation without Central Command intervention.<br><br><i><small>This is an automatic message.</small>"
@@ -2528,7 +2276,7 @@
 				to_chat(owner, SPAN_WARNING("This can only be used on instances of type /mob/living/carbon/human"))
 				return
 
-			var/reason = input(owner, "Please enter a reason for denying [key_name(H)]'s ERT request.", "Outgoing message from CentComm") as null|message
+			var/reason = stripped_multiline_input(owner, "Please enter a reason for denying [key_name(H)]'s ERT request.", "Outgoing message from CentComm")
 			if(!reason)
 				return
 			var/announce_to_crew = alert(owner, "Announce ERT request denial to crew or only to the sender [key_name(H)]?", "Send reason to who", "Crew", "Sender") == "Crew"
@@ -2618,7 +2366,7 @@
 				P = new /obj/item/paper(null)
 		if(!fax)
 			var/list/departmentoptions = GLOB.alldepartments + GLOB.hidden_departments + "All Departments"
-			destination = input(usr, "To which department?", "Choose a department", "") as null|anything in departmentoptions
+			destination = direct_input_list(usr, "To which department?", "Choose a department", departmentoptions)
 			if(!destination)
 				qdel(P)
 				return
@@ -2628,11 +2376,11 @@
 					fax = F
 
 
-		var/input = input(src.owner, "Please enter a message to send a fax via secure connection. Use <br> for line breaks. Both pencode and HTML work.", "Outgoing message from Centcomm", "") as message|null
-		if(!input)
+		var/input_value = clean_input("Please enter a message to send a fax via secure connection. Use extended pencode.", "Outgoing message from Centcomm")
+		if(!input_value)
 			qdel(P)
 			return
-		input = admin_pencode_to_html(input) // Encode everything from pencode to html
+		input_value = admin_pencode_to_html(input_value) // Encode everything from pencode to html
 
 		var/customname = clean_input("Pick a title for the fax.", "Fax Title", null, owner)
 		if(!customname)
@@ -2652,9 +2400,9 @@
 				stampvalue = "syndicate"
 				sendername = "UNKNOWN"
 			if("Administrator")
-				stamptype = input(src.owner, "Pick a stamp type.", "Stamp Type") as null|anything in list("icon","text","none")
+				stamptype = direct_input_list(src.owner, "Pick a stamp type.", "Stamp Type", list("icon","text","none"))
 				if(stamptype == "icon")
-					stampname = input(src.owner, "Pick a stamp icon.", "Stamp Icon") as null|anything in list("centcom","syndicate","granted","denied","clown")
+					stampname = direct_input_list(src.owner, "Pick a stamp icon.", "Stamp Icon", list("centcom","syndicate","granted","denied","clown"))
 					switch(stampname)
 						if("centcom")
 							stampvalue = "cent"
@@ -2684,7 +2432,7 @@
 			P.name = "[sendername]- [customname]"
 		else
 			P.name = "[customname]"
-		P.info = input
+		P.info = input_value
 		P.update_icon()
 		P.x = rand(-2, 0)
 		P.y = rand(-1, 2)
@@ -2745,10 +2493,10 @@
 			if(istype(H) && H.stat == CONSCIOUS && (istype(H.l_ear, /obj/item/radio/headset) || istype(H.r_ear, /obj/item/radio/headset)))
 				to_chat(sender, "<span class='specialnotice bold'>Your headset pings, notifying you that a reply to your fax has arrived.</span>")
 		if(sender)
-			log_admin("[key_name(src.owner)] replied to a fax message from [key_name(sender)]: [input]")
+			log_admin("[key_name(src.owner)] replied to a fax message from [key_name(sender)]: [input_value]")
 			message_admins("[key_name_admin(src.owner)] replied to a fax message from [key_name_admin(sender)] (<a href='byond://?_src_=holder;AdminFaxView=\ref[P]'>VIEW</a>).", 1)
 		else
-			log_admin("[key_name(src.owner)] sent a fax message to [destination]: [input]")
+			log_admin("[key_name(src.owner)] sent a fax message to [destination]: [input_value]")
 			message_admins("[key_name_admin(src.owner)] sent a fax message to [destination] (<a href='byond://?_src_=holder;AdminFaxView=\ref[P]'>VIEW</a>).", 1)
 		return
 
@@ -2822,10 +2570,6 @@
 	else if(href_list["create_object"])
 		if(!check_rights(R_SPAWN))	return
 		return create_object(usr)
-
-	else if(href_list["quick_create_object"])
-		if(!check_rights(R_SPAWN))	return
-		return quick_create_object(usr)
 
 	else if(href_list["create_turf"])
 		if(!check_rights(R_SPAWN))	return
@@ -3133,7 +2877,7 @@
 					return
 				var/custom_objective_expl
 				if(alert(usr, "Do you want to add a custom objective?", "Confirmation", "Yes", "No") == "Yes")
-					custom_objective_expl = sanitize(copytext_char(input("Enter an objective"), 1, MAX_MESSAGE_LEN))
+					custom_objective_expl = stripped_input(usr, "Enter an objective", "Objective", "", MAX_MESSAGE_LEN)
 					if(!custom_objective_expl)
 						return
 
@@ -3164,7 +2908,7 @@
 			if("togglebombcap")
 				SSblackbox.record_feedback("tally", "admin_secrets_fun_used", 1, "Bomb Cap")
 
-				var/newBombCap = input(usr,"What would you like the new bomb cap to be. (entered as the light damage range (the 3rd number in common (1,2,3) notation)) Must be between 4 and 128)", "New Bomb Cap", GLOB.configuration.general.bomb_cap) as num|null
+				var/newBombCap = direct_input_number(usr,"What would you like the new bomb cap to be. (entered as the light damage range (the 3rd number in common (1,2,3) notation)) Must be between 4 and 128)", "New Bomb Cap", GLOB.configuration.general.bomb_cap)
 				if(newBombCap < 4)
 					return
 				if(newBombCap > 128)
@@ -3519,7 +3263,7 @@
 		if(!check_rights(R_EVENT))
 			return
 		var/list/type_choices = typesof(/datum/station_goal) - typesof(/datum/station_goal/secondary)
-		var/picked = input("Choose goal type") as null|anything in type_choices
+		var/picked = direct_input_list(usr, "Choose goal type", "Goal", type_choices)
 		if(!picked)
 			return
 		var/datum/station_goal/G = new picked()
@@ -3528,7 +3272,7 @@
 			if(!newname)
 				return
 			G.name = newname
-			var/description = input("Enter NAS Trurl message contents:") as null|message
+			var/description = stripped_multiline_input(usr, "Enter NAS Trurl message contents:")
 			if(!description)
 				return
 			G.report_message = description
@@ -3556,18 +3300,18 @@
 			if(!newname)
 				return
 			G.name = newname
-			var/description = input("Enter A.L.I.C.E message contents:") as message|null
+			var/description = stripped_multiline_input(usr, "Enter A.L.I.C.E message contents:")
 			if(!description)
 				return
 			G.report_message = description
-			var/admin_description = input("Enter description for admins:") as message|null
+			var/admin_description = stripped_multiline_input(usr, "Enter description for admins:")
 			if(!admin_description)
 				return
 			G.admin_desc = admin_description
 			var/department_choices = list()
 			for(var/obj/machinery/requests_console/RC in GLOB.allRequestConsoles)
 				department_choices |= RC.department
-			var/department = input("Choose goal department") as null|anything in department_choices
+			var/department = direct_input_list(usr, "Choose goal department", "Department", department_choices)
 			if(!department)
 				return
 			G.department = department
@@ -3619,7 +3363,7 @@
 		if(answer == "yes")
 			log_sql("[usr.key] | Reported a server hang")
 			if(alert(usr, "Had you just pressed any admin buttons which could lag the server?", "Query server hang report", "Yes", "No") == "Yes")
-				var/response = input(usr,"What were you just doing?","Query server hang report") as null|text
+				var/response = clean_input("What were you just doing?","Query server hang report")
 				if(response)
 					log_sql("[usr.key] | [response]")
 		else if(answer == "no")
@@ -3746,7 +3490,7 @@
 	for(var/type in admin_outfits)
 		var/datum/outfit/admin/O = type
 		hunter_outfits[initial(O.name)] = type
-	var/dresscode = input("Select type", "Contracted Agents") as null|anything in hunter_outfits
+	var/dresscode = direct_input_list(usr, "Select type", "Contracted Agents", hunter_outfits)
 	if(isnull(dresscode))
 		return
 	var/datum/outfit/O = hunter_outfits[dresscode]
@@ -3772,7 +3516,7 @@
 	N.mode = 3 //MODE_ADV, not defined here
 	N.setting = 2 //SETTING_OBJECT, not defined here
 	N.target = H
-	N.point_at(N.target)
+	N.point_at_target(N.target)
 	N.modelocked = TRUE
 	if(!locate(/obj/item/bio_chip/dust, hunter_mob))
 		var/obj/item/bio_chip/dust/D = new /obj/item/bio_chip/dust(hunter_mob)
@@ -3817,3 +3561,4 @@
 			. += "|[ADMIN_FLW(O.mind.current,"BDY")]"
 	else if(ismob(target))
 		. += "|[ADMIN_OBS(target, "OBS")]"
+
