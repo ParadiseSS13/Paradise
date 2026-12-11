@@ -1222,7 +1222,6 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/item/storage/firstaid/adv,
 /obj/item/storage/firstaid/adv{
 	pixel_x = -8;
@@ -10303,6 +10302,15 @@
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
+/obj/item/flashlight/seclite{
+	pixel_x = 0;
+	pixel_y = 10
+	},
+/obj/item/flashlight/seclite{
+	pixel_x = 0;
+	pixel_y = 4
+	},
+/obj/item/flashlight/seclite,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/pirx)
 "CT" = (
