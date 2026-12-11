@@ -32,7 +32,7 @@
 	melee_attack_cooldown_min = 1.5 SECONDS
 	melee_attack_cooldown_max = 2.5 SECONDS
 	attack_sound = null // Stings are quiet
-	faction = list("hostile")
+	faction = list("hostile", "jungle")
 	pass_flags = PASSTABLE | PASSGRILLE | PASSMOB
 	ventcrawler = VENTCRAWLER_ALWAYS
 	mob_size = MOB_SIZE_TINY
@@ -261,7 +261,7 @@
 	melee_damage_upper = 5
 	maxHealth = 25
 	health = 25
-	faction = list("hostile", "syndicate")
+	faction = list("hostile", "jungle", "syndicate")
 	bee_syndicate = TRUE
 	mouse_opacity = MOUSE_OPACITY_OPAQUE
 	ai_controller = /datum/ai_controller/basic_controller/syndibee
