@@ -84,6 +84,8 @@
 
 #define ismecha(A) (istype(A, /obj/mecha))
 
+#define isspacepod(A) (istype(A, /obj/tgvehicle/sealed/vectorcraft/spacepod))
+
 #define isclowncar(A) (istype(A, /obj/tgvehicle/sealed/car/clowncar))
 
 #define iseffect(A) (istype(A, /obj/effect))
