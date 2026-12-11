@@ -409,10 +409,11 @@
 		return
 	if(istype(O, /obj/structure/closet))
 		return
-	step_towards(O, loc)
-	if(user != O)
+	if(user != O) // should prevent a movement exploit
 		user.visible_message(SPAN_DANGER("[user] stuffs [O] into [src]!"), SPAN_DANGER("You stuff [O] into [src]!"))
 	add_fingerprint(user)
+	if(user != O) // should prevent a movement exploit
+		step_towards(O, loc)
 	return TRUE
 
 /obj/structure/closet/attack_ai(mob/user)
