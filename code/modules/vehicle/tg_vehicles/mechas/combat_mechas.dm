@@ -27,4 +27,4 @@
 
 /obj/tgvehicle/sealed/mecha/combat/reticence
 	name = "test reticence"
-	icon_state = "reticence"
+	icon_state = "mime"

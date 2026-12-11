@@ -4,6 +4,8 @@
 /obj/tgvehicle/sealed/mecha/working/ripley
 	name = "test ripley"
 	icon_state = "ripley"
+	var/list/cargo = list()
+	var/cargo_capacity = 15
 
 /obj/tgvehicle/sealed/mecha/working/ripley/firefighter
 	name = "test firefighter"

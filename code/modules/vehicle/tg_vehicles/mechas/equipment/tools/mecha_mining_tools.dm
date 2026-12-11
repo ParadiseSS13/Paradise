@@ -87,7 +87,7 @@
 /obj/item/mecha_parts/mecha_equipment/drill/proc/move_ores()
 	if((locate(/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp) in chassis.equipment) && istype(chassis, /obj/tgvehicle/sealed/mecha/working/ripley))
 		var/obj/tgvehicle/sealed/mecha/working/ripley/R = chassis //we could assume that it's a ripley because it has a clamp, but that's ~unsafe~ and ~bad practice~
-		R.collect_ore()
+//		R.collect_ore() MIXTODO - Fix
 
 /obj/item/mecha_parts/mecha_equipment/drill/can_attach(obj/tgvehicle/sealed/mecha/M)
 	if(..())
@@ -156,7 +156,7 @@
 		qdel(src)
 	if(istype(loc, /obj/tgvehicle/sealed/mecha/working) && scanning_time <= world.time)
 		var/obj/tgvehicle/sealed/mecha/working/mecha = loc
-		if(!mecha.occupant)
+		if(!mecha.return_drivers())
 			return
 		scanning_time = world.time + equip_cooldown
 		mineral_scan_pulse(get_turf(src))

@@ -45,13 +45,13 @@
 		if(istype(target, /obj/machinery/atmospherics/reactor_chamber))
 			var/obj/machinery/atmospherics/reactor_chamber/chamber = target
 			if(chamber.chamber_state != CHAMBER_OPEN) // we need to handle this a bit special
-				chamber.attack_hand(cargo_holder.occupant)
+				chamber.attack_hand(user)
 				return
 			if(chamber.held_rod)
 				if(length(cargo_holder.cargo) >= cargo_holder.cargo_capacity)
 					occupant_message(SPAN_WARNING("Not enough room in the cargo compartment!"))
 					return
-				chamber.held_rod.add_hiddenprint(cargo_holder.occupant)
+				chamber.held_rod.add_hiddenprint(user)
 				chassis.visible_message(SPAN_NOTICE("[chassis] lifts [target] and starts to load it into the cargo compartment."))
 				cargo_holder.cargo += chamber.held_rod
 				chamber.held_rod.forceMove(chassis)
@@ -61,7 +61,7 @@
 				return
 
 			for(var/obj/item/nuclear_rod/rod in cargo_holder.cargo)
-				rod.add_hiddenprint(cargo_holder.occupant)
+				rod.add_hiddenprint(user)
 				chamber.held_rod = rod
 				rod.forceMove(chamber)
 				cargo_holder.cargo -= rod

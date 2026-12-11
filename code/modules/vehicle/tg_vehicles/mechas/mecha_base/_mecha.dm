@@ -20,6 +20,7 @@
 
 	/// DMI containing greyscale emissive overlays, responsible for what parts of the mech glow in the dark
 	var/emissive_appearance_icon = 'icons/mecha/mecha_emissive.dmi'
+	blocks_emissive = FALSE
 
 	max_integrity = 300
 	armor = list(MELEE = 20, BULLET = 10, LASER = 0, ENERGY = 0, BOMB = 0, RAD = 0, FIRE = 100, ACID = 75)
@@ -124,8 +125,6 @@
 
 /obj/tgvehicle/sealed/mecha/Initialize(mapload)
 	. = ..()
-	update_icon()
-
 	add_radio()
 	add_cabin()
 	add_airtank()
@@ -154,6 +153,7 @@
 	diag_hud_set_mechcell()
 	diag_hud_set_mechstat()
 	diag_hud_set_mechtracking()
+	update_icon()
 
 // MARK: General
 
