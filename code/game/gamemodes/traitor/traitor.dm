@@ -1,7 +1,7 @@
 /datum/game_mode/traitor
 	name = "traitor"
 	config_tag = "traitor"
-	restricted_jobs = list("Cyborg". "AI") // AIs can only be malf, cyborgs cannot be antagonists besides being linked to a malf AI.
+	restricted_jobs = list("Cyborg", "AI") // AIs can only be malf, cyborgs cannot be antagonists besides being linked to a malf AI.
 	protected_jobs = list(
 		"Blueshield",
 		"Brig Pilot",
