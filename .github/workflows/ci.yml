@@ -46,11 +46,24 @@ jobs:
           python tools/ci/define_sanity.py
           python tools/ci/restrict_file_types.py
           python tools/ci/no_duplicate_definitions.py
-          python -m tools.maplint.source --github
+
+      - name: Run Map Linter
+        id: maplint
+        run: python -m tools.maplint.source --github
 
       - name: Run DreamChecker
         shell: bash
         run: ~/dreamchecker 2>&1 | bash tools/ci/annotate_dm.sh
+
+      - name: Draw Map Problems
+        if: failure() && steps.maplint.outcome == 'failure'
+        run: docker run --rm -v "$PWD:/w" -w /w python:3.13-slim-trixie sh -c "pip install -q Pillow==13.0.0 PyYaml==6.0.2 && python -m tools.ci.map_problem_pictures -o data/maplint_problems.html"
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure() && hashFiles('data/maplint_problems.html') != ''
+        with:
+          path: data/maplint_problems.html
+          archive: false
 
   odlint:
     name: Lint with OpenDream
@@ -173,6 +186,16 @@ jobs:
           mkdir -p data
           echo '/datum/map/${{ matrix.station }}' > data/next_map.txt
           tools/ci/run_server.sh
+
+      - name: Draw Map Problems
+        if: failure()
+        run: docker run --rm -v "$PWD:/w" -w /w python:3.13-slim-trixie sh -c "pip install -q Pillow==13.0.0 PyYaml==6.0.2 && python -m tools.ci.map_problem_pictures --station ${{ matrix.station }} -o data/map_problems_${{ matrix.station }}.html"
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure() && hashFiles('data/map_problems_*.html') != ''
+        with:
+          path: data/map_problems_${{ matrix.station }}.html
+          archive: false
 
   unit_tests_and_sql:
     name: Unit Tests + SQL Validation
