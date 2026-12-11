@@ -202,7 +202,7 @@
 	. = ..()
 	update_hand_missing()
 
-/obj/item/organ/external/hand/receive_damage(brute, burn, sharp, used_weapon, list/forbidden_limbs, ignore_resists, updating_health)
+/obj/item/organ/external/hand/receive_damage(brute, burn, sharp, used_weapon, list/forbidden_limbs, ignore_resists, updating_health = TRUE)
 	. = ..()
 	update_hand_missing()
 

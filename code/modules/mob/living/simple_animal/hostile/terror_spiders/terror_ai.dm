@@ -6,7 +6,9 @@
 	var/list/targets1 = list()
 	var/list/targets2 = list()
 	var/list/targets3 = list()
-	for(var/mob/living/H in view(src, vision_range))
+	// One view() for both the mob and the mech loops
+	var/list/seen = view(src, vision_range)
+	for(var/mob/living/H in seen)
 		if(H.stat == DEAD)
 			continue
 		if(H.flags & GODMODE)
@@ -63,7 +65,7 @@
 				targets2 += H
 			else
 				targets3 += H
-	for(var/obj/mecha/M in view(src, vision_range))
+	for(var/obj/mecha/M in seen)
 		if(get_dist(M, src) <= 2)
 			targets2 += M
 		else

@@ -94,7 +94,7 @@
 			current_list_element = 1
 		var/datum/reagent/current_reagent = cached_reagents[current_list_element]
 
-		remove_reagent(current_reagent.id, min(1, amount - total_transfered))
+		remove_reagent(current_reagent.id, min(1, amount - total_transfered), safety = TRUE)
 
 		current_list_element++
 		total_transfered++
@@ -108,7 +108,7 @@
 		var/part = amount / total_volume
 		for(var/A in reagent_list)
 			var/datum/reagent/R = A
-			remove_reagent(R.id, R.volume * part)
+			remove_reagent(R.id, R.volume * part, safety = TRUE)
 
 		update_total()
 		handle_reactions()
@@ -194,7 +194,8 @@
 			trans_data = copy_data(current_reagent)
 
 		R.add_reagent(current_reagent.id, (current_reagent_transfer * multiplier), trans_data, chem_temp, no_react = TRUE)
-		remove_reagent(current_reagent.id, current_reagent_transfer)
+		// Unless no_react is set we check reactions once after the loop.
+		remove_reagent(current_reagent.id, current_reagent_transfer, safety = !no_react)
 
 	update_total()
 	R.update_total()
@@ -341,12 +342,13 @@
 			//If the mob can't process it, remove the reagent at it's normal rate without doing any addictions, overdoses, or on_mob_life() for the reagent
 			if(!can_process)
 				if(!species_handled)
-					R.holder.remove_reagent(R.id, R.metabolization_rate)
+					// Pass safety = TRUE since draining a reagent can't trigger a reaction
+					R.holder.remove_reagent(R.id, R.metabolization_rate, safety = TRUE)
 				continue
 		//We'll assume that non-human mobs lack the ability to process synthetic-oriented reagents (adjust this if we need to change that assumption)
 		else
 			if(R.process_flags == SYNTHETIC)
-				R.holder.remove_reagent(R.id, R.metabolization_rate)
+				R.holder.remove_reagent(R.id, R.metabolization_rate, safety = TRUE)
 				continue
 		//If you got this far, that means we can process whatever reagent this iteration is for. Handle things normally from here.
 		if(M && R)
@@ -470,14 +472,19 @@
 				var/total_matching_catalysts = 0
 				var/matching_container = FALSE
 				var/matching_other = FALSE
-				var/list/multipliers = list()
+				var/lowest_multiplier
 				var/min_temp = C.min_temp			//Minimum temperature required for the reaction to occur (heat to/above this)
 				var/max_temp = C.max_temp			//Maximum temperature allowed for the reaction to occur (cool to/below this)
 				for(var/B in C.required_reagents)
 					if(!has_reagent(B, C.required_reagents[B]))
 						break
 					total_matching_reagents++
-					multipliers += round(get_reagent_amount(B) / C.required_reagents[B])
+					var/reagent_multiplier = round(get_reagent_amount(B) / C.required_reagents[B])
+					if(isnull(lowest_multiplier) || reagent_multiplier < lowest_multiplier)
+						lowest_multiplier = reagent_multiplier
+				// Missing an ingredient. None of the checks below can change that.
+				if(total_matching_reagents != total_required_reagents)
+					continue
 				for(var/B in C.required_catalysts)
 					if(!has_reagent(B, C.required_catalysts[B]))
 						break
@@ -505,7 +512,7 @@
 				if(total_matching_reagents == total_required_reagents && total_matching_catalysts == total_required_catalysts && matching_container && matching_other && chem_temp <= max_temp && chem_temp >= min_temp)
 					if(!C.last_can_react_check(src))
 						continue
-					var/multiplier = min(multipliers)
+					var/multiplier = lowest_multiplier
 					var/preserved_data = null
 					for(var/B in C.required_reagents)
 						if(!preserved_data)

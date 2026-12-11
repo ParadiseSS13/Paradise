@@ -500,6 +500,7 @@
 
 	var/total_armour = blocked + armor
 
+	// Limbs, toxin and oxygen damage skip their own health update here. The updatehealth() at the end covers them.
 	switch(damagetype)
 		if(BRUTE)
 			var/damage_amount = ARMOUR_EQUATION(damage, total_armour, brute_mod * H.physiology.brute_mod)
@@ -510,7 +511,7 @@
 					do_sparks(1, 0, H)
 
 			if(organ)
-				if(organ.receive_damage(damage_amount, 0, sharp, used_weapon))
+				if(organ.receive_damage(damage_amount, 0, sharp, used_weapon, updating_health = FALSE))
 					H.UpdateDamageIcon()
 			else //no bodypart, we deal damage with a more general method.
 				H.adjustBruteLoss(damage_amount)
@@ -520,16 +521,16 @@
 				H.damageoverlaytemp = 20
 
 			if(organ)
-				if(organ.receive_damage(0, damage_amount, sharp, used_weapon))
+				if(organ.receive_damage(0, damage_amount, sharp, used_weapon, updating_health = FALSE))
 					H.UpdateDamageIcon()
 			else
 				H.adjustFireLoss(damage_amount)
 		if(TOX)
 			var/damage_amount = ARMOUR_EQUATION(damage, total_armour, H.physiology.tox_mod)
-			H.adjustToxLoss(damage_amount)
+			H.adjustToxLoss(damage_amount, FALSE)
 		if(OXY)
 			var/damage_amount = ARMOUR_EQUATION(damage, total_armour, H.physiology.oxy_mod)
-			H.adjustOxyLoss(damage_amount)
+			H.adjustOxyLoss(damage_amount, FALSE)
 		if(CLONE)
 			var/damage_amount = ARMOUR_EQUATION(damage, total_armour, H.physiology.clone_mod)
 			H.adjustCloneLoss(damage_amount)

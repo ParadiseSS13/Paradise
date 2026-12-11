@@ -42,9 +42,6 @@
 	if(aggro_range && get_dist(living_mob, the_target) > aggro_range)
 		return FALSE
 
-	if(!ignore_sight && !can_see(living_mob, the_target, vision_range)) //Target has moved behind cover and we have lost line of sight to it
-		return FALSE
-
 	if(living_mob.see_invisible < the_target.invisibility) //Target's invisible to us, forget it
 		return FALSE
 
@@ -53,6 +50,7 @@
 	if(isturf(the_target.loc) && living_mob.z != the_target.z || iseffect(the_target.loc)) // z check will always fail if target is in a mech or pawn is shapeshifted or jaunting
 		return FALSE
 
+	// can_see() walks every tile to the target. It runs after the cheap checks.
 	if(isliving(the_target)) //Targeting vs living mobs
 		var/mob/living/living_target = the_target
 		if(faction_check(our_controller, living_mob, living_target))
@@ -61,8 +59,13 @@
 			return FALSE
 		if(target_wounded_key && our_controller.blackboard[target_wounded_key] && living_target.health == living_target.maxHealth)
 			return FALSE
+		if(!ignore_sight && !can_see(living_mob, the_target, vision_range)) //Target has moved behind cover and we have lost line of sight to it
+			return FALSE
 
 		return TRUE
+
+	if(!ignore_sight && !can_see(living_mob, the_target, vision_range))
+		return FALSE
 
 	if(ismecha(the_target)) //Targeting vs mechas
 		var/obj/mecha/M = the_target

@@ -422,8 +422,8 @@ RESTRICT_TYPE(/datum/ai_controller)
 
 		/// Stops pawns from performing such actions that should require the target to be adjacent.
 		var/atom/movable/moving_pawn = pawn
-		var/can_reach = !(current_behavior.behavior_flags & AI_BEHAVIOR_REQUIRE_REACH) || moving_pawn.can_reach(current_movement_target)
-		if(can_reach && current_behavior.required_distance >= get_dist(moving_pawn, current_movement_target)) // Are we close enough to engage?
+		// get_dist() is cheap. can_reach() only runs once we're close enough.
+		if(current_behavior.required_distance >= get_dist(moving_pawn, current_movement_target) && (!(current_behavior.behavior_flags & AI_BEHAVIOR_REQUIRE_REACH) || moving_pawn.can_reach(current_movement_target))) // Are we close enough to engage?
 			if(ai_movement.moving_controllers[src] == current_movement_target) // We are close enough, if we're moving stop.
 				ai_movement.stop_moving_towards(src)
 
