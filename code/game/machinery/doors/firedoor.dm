@@ -120,7 +120,7 @@
 	update_icon()
 
 /obj/machinery/door/firedoor/proc/adjust_light()
-	if(stat & (NOPOWER|BROKEN))
+	if(stat & (NOPOWER|BROKEN) || operating)
 		set_light(0)
 		return
 	if(active_alarm)
@@ -330,14 +330,16 @@
 	if(active_alarm)
 		layer = closingLayer // Active firedoors take precedence and remain visible over closed airlocks.
 	update_icon(UPDATE_OVERLAYS)
+	adjust_light()
 
 /obj/machinery/door/firedoor/close()
 	var/direction = get_current_direction()
 	dir = direction ? direction : NORTH
 	update_icon(UPDATE_ICON_STATE)
+	update_icon(UPDATE_OVERLAYS)
 	. = ..()
 	latetoggle()
-	update_icon(UPDATE_OVERLAYS)
+	adjust_light()
 
 /obj/machinery/door/firedoor/autoclose()
 	if(active_alarm)
