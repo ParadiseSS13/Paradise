@@ -28,3 +28,5 @@
 /obj/tgvehicle/sealed/mecha/combat/reticence
 	name = "test reticence"
 	icon_state = "mime"
+
+/obj/tgvehicle/sealed/mecha/combat/phazon
