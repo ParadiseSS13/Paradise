@@ -28,6 +28,12 @@
 /obj/structure/spacevine,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"bA" = (
+/obj/structure/glowshroom{
+	icon_state = "glowshroom"
+	},
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "bP" = (
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/spawner/random/blood/often,
@@ -971,7 +977,7 @@ bZ
 au
 au
 au
-au
+Bj
 bZ
 bZ
 bZ
@@ -1072,7 +1078,7 @@ DC
 Ug
 DC
 DC
-uq
+bA
 uq
 uq
 uq
@@ -1880,6 +1886,7 @@ bZ
 bZ
 bZ
 bZ
+bA
 uq
 uq
 uq
@@ -1888,8 +1895,7 @@ uq
 uq
 uq
 uq
-uq
-uq
+bA
 bZ
 bZ
 bZ
