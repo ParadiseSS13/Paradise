@@ -379,7 +379,7 @@
 	var/list/mob/living/carbon/human/candidates = list()
 	var/mob/living/silicon/ai/H = null
 
-	var/antnum = input(owner, "How many malfs do you want to create? Enter 0 to cancel.","Amount:", 0) as num
+	var/antnum = direct_input_list(owner, "How many malfs do you want to create? Enter 0 to cancel.","Amount:", 0) as num
 	if(!antnum || antnum <= 0)
 		return
 	log_admin("[key_name(owner)] tried making [antnum] malfs with One-Click-Antag")
