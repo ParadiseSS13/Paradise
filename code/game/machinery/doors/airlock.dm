@@ -460,6 +460,7 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	var/image/damag_overlay
 	var/image/sparks_overlay
 	var/image/note_overlay
+	var/image/stripes_underlay
 	var/image/lit_stripes_underlay
 	var/image/north_wall_underlay
 	var/notetype = note_type()
@@ -493,8 +494,9 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 			buttons_underlay = get_airlock_emissive_underlay("closed_lightmask", overlays_file)
 			if(fire_door)
 				if(!fire_door.density && !fire_door.operating && fire_door.active_alarm)
+					stripes_underlay = get_airlock_overlay("door_open_hidden", 'icons/obj/doors/doorfire.dmi')
 					lit_stripes_underlay = get_airlock_overlay("alarm_closed", overlays_file)
-					lit_stripes_underlay = get_airlock_emissive_underlay("alarm_closed_lightmask", overlays_file)
+					lit_stripes_lightmask_underlay = get_airlock_emissive_underlay("alarm_closed_lightmask", overlays_file)
 			if(smooth_with_north)
 				north_wall_underlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
@@ -532,8 +534,9 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 			frame_overlay = get_airlock_overlay(closed_icon_state, icon)
 			if(fire_door)
 				if(!fire_door.density && !fire_door.operating && fire_door.active_alarm)
+					stripes_underlay = get_airlock_overlay("door_open_hidden", 'icons/obj/doors/doorfire.dmi')
 					lit_stripes_underlay = get_airlock_overlay("alarm_closed", overlays_file)
-					lit_stripes_underlay = get_airlock_emissive_underlay("alarm_closed_lightmask", overlays_file)
+					lit_stripes_lightmask_underlay = get_airlock_emissive_underlay("alarm_closed_lightmask", overlays_file)
 			if(smooth_with_north)
 				north_wall_underlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
@@ -566,6 +569,7 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 			sparks_underlay = get_airlock_emissive_underlay("sparks_lightmask", overlays_file)
 			if(fire_door)
 				if(!fire_door.density && !fire_door.operating && fire_door.active_alarm)
+					stripes_underlay = get_airlock_overlay("door_open_hidden", 'icons/obj/doors/doorfire.dmi')
 					lit_stripes_underlay = get_airlock_overlay("alarm_open", overlays_file)
 					lit_stripes_underlay = get_airlock_emissive_underlay("alarm_open_lightmask", overlays_file)
 			if(smooth_with_north)
@@ -616,6 +620,7 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 			frame_overlay = get_airlock_overlay(open_icon_state, icon)
 			if(fire_door)
 				if(!fire_door.density && !fire_door.operating && fire_door.active_alarm)
+					stripes_underlay = get_airlock_overlay("door_open_hidden", 'icons/obj/doors/doorfire.dmi')
 					lit_stripes_underlay = get_airlock_overlay("alarm_open", overlays_file)
 					lit_stripes_underlay = get_airlock_emissive_underlay("alarm_open_lightmask", overlays_file)
 			if(smooth_with_north)
@@ -663,6 +668,7 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 
 	cut_overlays()
 
+	overlays += stripes_underlay
 	overlays += frame_overlay
 	overlays += filling_overlay
 	overlays += lights_overlay

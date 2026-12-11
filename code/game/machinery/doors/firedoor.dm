@@ -253,8 +253,10 @@
 /obj/machinery/door/firedoor/do_animate(animation)
 	// Do we play the animation with no back door?
 	var/obscured_animation = FALSE
-	if(locate(/obj/machinery/door/airlock) in loc.contents)
+	var/obj/machinery/door/airlock/same_turf_airlock = locate() in loc
+	if(same_turf_airlock)
 		obscured_animation = TRUE
+		same_turf_airlock.update_icon()
 	switch(animation)
 		if("opening")
 			if(obscured_animation)
@@ -270,6 +272,8 @@
 /obj/machinery/door/firedoor/update_icon_state()
 	if(density)
 		icon_state = "door_closed"
+	else if(active_alarm &&(locate(/obj/machinery/door/airlock) in loc))
+		icon_state = "door_open_obscured"
 	else
 		icon_state = "door_open"
 
@@ -284,6 +288,9 @@
 		if(light && !operating)
 			. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]_lightmask")
 			. += image('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]")
+			if(!density && (!locate(/obj/machinery/door/airlock) in loc))
+				. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlight_underlay_lightmask")
+				. += image('icons/obj/doors/doorfire.dmi', "alarmlight_underlay")
 
 /obj/machinery/door/firedoor/proc/handle_underlay()
 	var/turf/north_turf = get_step(src, NORTH)
