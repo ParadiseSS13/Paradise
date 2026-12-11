@@ -249,11 +249,11 @@
 	desc = "A flow of liquid plasma chilled by snow."
 	baseturf = /turf/simulated/floor/lava/plasma/snow
 	canSmoothWith = list(SMOOTH_GROUP_FLOOR_LAVA, SMOOTH_GROUP_FLOOR_SNOW)
-	temperature = 270
+	temperature = 230
 	oxygen = 0
 
 /turf/simulated/floor/snow/nitrogen
-	temperature = TCMB
+	temperature = 230
 	oxygen = 0
 
 /obj/structure/lightable/bonfire/pirx

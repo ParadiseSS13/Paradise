@@ -3695,6 +3695,26 @@
 "kV" = (
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 3;
+	pixel_y = 1
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 0;
+	pixel_y = 3
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = -5;
+	pixel_y = 8
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = -9;
+	pixel_y = 12
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/pirx)
 "kW" = (
@@ -5014,6 +5034,26 @@
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 3;
+	pixel_y = 1
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = 0;
+	pixel_y = 3
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = -5;
+	pixel_y = 8
+	},
+/obj/item/tank/internals/emergency_oxygen/double{
+	pixel_x = -9;
+	pixel_y = 12
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/pirx)
 "ot" = (
