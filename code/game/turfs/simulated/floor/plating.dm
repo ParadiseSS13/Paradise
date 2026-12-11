@@ -400,6 +400,7 @@
 	footstep = FOOTSTEP_SAND
 	barefootstep = FOOTSTEP_SAND
 	clawfootstep = FOOTSTEP_SAND
+	smoothing_groups = list(SMOOTH_GROUP_FLOOR_SNOW)
 
 /turf/simulated/floor/snow/ex_act(severity)
 	return

@@ -8781,6 +8781,9 @@
 	timid = 1;
 	width = 19
 	},
+/obj/docking_port/stationary/pirx_home{
+	dir = 8
+	},
 /turf/space,
 /area/space)
 "biJ" = (
