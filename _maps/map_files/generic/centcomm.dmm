@@ -652,7 +652,7 @@
 	dir = 10;
 	c_tag = "NSV Pirx Aft Starboard"
 	},
-/turf/space,
+/turf/simulated/floor/plating,
 /area/shuttle/pirx)
 "bZ" = (
 /obj/structure/chair/sofa/right,
@@ -2959,7 +2959,7 @@
 	network = list("pirx");
 	c_tag = "NSV Pirx Fore Port"
 	},
-/turf/space,
+/turf/simulated/floor/plating,
 /area/shuttle/pirx)
 "iS" = (
 /obj/structure/chair/comfy/shuttle{
@@ -7762,7 +7762,7 @@
 	network = list("pirx");
 	c_tag = "NSV Pirx Central Port"
 	},
-/turf/space,
+/turf/simulated/floor/plating,
 /area/shuttle/pirx)
 "vF" = (
 /obj/effect/turf_decal/tiles/department/cargo/corner{
@@ -8639,7 +8639,7 @@
 	dir = 10;
 	c_tag = "NSV Pirx Central Starboard"
 	},
-/turf/space,
+/turf/simulated/floor/plating,
 /area/shuttle/pirx)
 "yc" = (
 /obj/structure/table/reinforced,
@@ -12692,7 +12692,7 @@
 	network = list("pirx");
 	c_tag = "NSV Pirx Aft Port"
 	},
-/turf/space,
+/turf/simulated/floor/plating,
 /area/shuttle/pirx)
 "JM" = (
 /obj/machinery/computer/shuttle/ferry,
@@ -17554,7 +17554,7 @@
 	dir = 10;
 	c_tag = "NSV Pirx Fore Starboard"
 	},
-/turf/space,
+/turf/simulated/floor/plating,
 /area/shuttle/pirx)
 "Xx" = (
 /obj/effect/turf_decal/tiles/white/corner{

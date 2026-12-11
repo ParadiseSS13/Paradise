@@ -81,7 +81,6 @@
 	name = "Strange Teal Crystal"
 	icon_state = "teal_crystal"
 	desc = "A strange, teal crystal recovered from an unknown ice planet. It crackles with potential energy."
-	w_class = WEIGHT_CLASS_NORMAL
 	resistance_flags = INDESTRUCTIBLE
 	new_attack_chain = TRUE
 	var/cooldown_timer = 0
@@ -252,17 +251,13 @@
 	canSmoothWith = list(SMOOTH_GROUP_FLOOR_LAVA, SMOOTH_GROUP_FLOOR_SNOW)
 	temperature = 270
 	oxygen = 0
-	nitrogen = MOLES_N2STANDARD
 
 /turf/simulated/floor/snow/nitrogen
 	temperature = TCMB
 	oxygen = 0
-	nitrogen = MOLES_N2STANDARD
 
 /obj/structure/lightable/bonfire/pirx
-	name = "bonfire"
 	desc = "For grilling, broiling, charring, smoking, heating, roasting, toasting, simmering, searing, melting, and occasionally burning things. All without oxygen!"
-	anchored = TRUE
 
 /obj/structure/lightable/bonfire/pirx/CheckOxygen()
 	return TRUE
@@ -272,11 +267,8 @@
 	StartBurning()
 
 /obj/structure/lightable/torch/pirx
-	name = "torch"
 	desc = "A standing torch, somehow burning with oxygen. Don't think about it too much."
-	light_strength = 4
 	light_color = "#660099"
-	anchored = TRUE
 
 /obj/structure/lightable/torch/pirx/CheckOxygen()
 	return TRUE
