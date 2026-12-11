@@ -195,6 +195,9 @@
 	update_visuals(TRUE)
 
 /turf/proc/recalculate_atmos_connectivity()
+	// Atmos works this out for every turf when it starts
+	if(!SSair.initialized)
+		return
 	var/datum/milla_safe/recalculate_atmos_connectivity/milla = new()
 	milla.invoke_async(src)
 
