@@ -62,9 +62,7 @@
 /turf/simulated/floor/mineral/silver/lavaland_air,
 /area/ruin/powered/pride)
 "o" = (
-/obj/machinery/door/airlock/diamond{
-	dir = 4
-	},
+/obj/machinery/door/airlock/diamond,
 /obj/structure/fans/tiny/invisible,
 /turf/simulated/floor/mineral/silver/lavaland_air,
 /area/ruin/powered/pride)

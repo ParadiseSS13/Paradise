@@ -15,7 +15,7 @@
 /area/space/nearstation)
 "af" = (
 /obj/effect/spawner/airlock,
-/turf/simulated/wall/mineral/titanium,
+/turf/simulated/wall/mineral/titanium/nodiagonal,
 /area/ruin/space/djstation)
 "ag" = (
 /obj/machinery/atmospherics/pipe/simple/hidden{
@@ -203,7 +203,7 @@
 /area/ruin/space/djstation)
 "aH" = (
 /obj/effect/spawner/airlock/s_to_n,
-/turf/simulated/wall/mineral/titanium,
+/turf/simulated/wall/mineral/titanium/nodiagonal,
 /area/ruin/space/djstation)
 "aJ" = (
 /obj/item/clothing/head/ushanka,
@@ -277,7 +277,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/djstation)
 "aS" = (
-/turf/simulated/wall/mineral/titanium,
+/turf/simulated/wall/mineral/titanium/nodiagonal,
 /area/ruin/space/djstation)
 "aT" = (
 /obj/structure/lattice/catwalk,
@@ -744,8 +744,7 @@
 /area/ruin/space/djstation)
 "ib" = (
 /obj/machinery/door/airlock{
-	name = "Restroom";
-	dir = 4
+	name = "Restroom"
 	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
@@ -914,8 +913,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/engineering{
-	name = "Engineering";
-	dir = 4
+	name = "Engineering"
 	},
 /turf/simulated/floor/plasteel/fakestairs{
 	dir = 1

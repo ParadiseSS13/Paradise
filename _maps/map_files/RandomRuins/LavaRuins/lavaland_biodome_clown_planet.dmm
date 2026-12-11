@@ -1085,9 +1085,7 @@
 /turf/simulated/wall/r_wall,
 /area/ruin/powered/clownplanet)
 "JO" = (
-/obj/machinery/door/airlock/bananium{
-	dir = 4
-	},
+/obj/machinery/door/airlock/bananium,
 /turf/simulated/floor/mineral/bananium/lubed/lavaland_air,
 /area/ruin/powered/clownplanet)
 "KX" = (

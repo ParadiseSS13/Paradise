@@ -237,9 +237,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/powered)
 "Z" = (
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/powered)
