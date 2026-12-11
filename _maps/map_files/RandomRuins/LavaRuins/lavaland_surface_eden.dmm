@@ -10,6 +10,15 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"bd" = (
+/obj/structure/table/wood,
+/obj/effect/spawner/random/library_book,
+/obj/item/flashlight/lantern{
+	pixel_x = 8;
+	pixel_y = 5
+	},
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
 "bn" = (
 /obj/structure/table_frame/wood,
 /obj/effect/decal/cleanable/dirt,
@@ -19,6 +28,12 @@
 /obj/structure/spacevine,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"bA" = (
+/obj/structure/glowshroom{
+	icon_state = "glowshroom"
+	},
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "bP" = (
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/spawner/random/blood/often,
@@ -33,11 +48,6 @@
 /obj/structure/flora/rock/pile/largejungle,
 /obj/item/food/grown/apple/gold,
 /turf/simulated/floor/grass/jungle,
-/area/ruin/unpowered/misc_lavaruin)
-"dh" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/spawner/random/trash,
-/turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "dv" = (
 /obj/item/hatchet,
@@ -58,19 +68,29 @@
 "eP" = (
 /obj/structure/table/wood,
 /obj/effect/spawner/random/trash,
+/obj/item/flashlight/lantern{
+	pixel_x = -8;
+	pixel_y = 17
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "eX" = (
-/obj/structure/shelf/supply,
-/obj/effect/spawner/random/trash,
-/obj/effect/spawner/random/trash,
-/obj/effect/spawner/random/trash,
+/obj/effect/spawner/random/maintenance,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/shelf/wood,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "ff" = (
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/spawner/random/blood/often,
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"fA" = (
+/obj/item/toy/plushie/dionaplushie{
+	pixel_y = 10
+	},
+/obj/structure/spacevine,
+/obj/structure/table/wood/fancy/green,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "fV" = (
@@ -100,6 +120,15 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"gU" = (
+/obj/effect/decal/cleanable/glass/plasma,
+/obj/structure/grille/broken,
+/obj/item/shard/plasma{
+	icon_state = "plasmasmall"
+	},
+/obj/effect/mapping_helpers/turfs/damage,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
 "gY" = (
 /obj/machinery/hydroponics/soil,
 /obj/structure/spacevine,
@@ -108,11 +137,6 @@
 "hd" = (
 /obj/structure/closet/crate/miningcar,
 /obj/item/stack/ore/plasma,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
-"he" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "hi" = (
@@ -173,11 +197,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"lq" = (
-/obj/structure/table/wood/poker,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
 "lN" = (
 /obj/structure/flora/grass/jungle,
 /mob/living/basic/killertomato,
@@ -191,25 +210,24 @@
 /obj/structure/spacevine,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"mg" = (
-/obj/effect/decal/cleanable/glass,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
 "mr" = (
 /obj/structure/flora/grass/jungle,
 /obj/structure/spacevine,
 /turf/simulated/floor/grass/jungle,
+/area/ruin/unpowered/misc_lavaruin)
+"mu" = (
+/obj/structure/grille,
+/obj/item/shard/plasma{
+	icon_state = "plasmamedium"
+	},
+/obj/effect/decal/cleanable/glass/plasma,
+/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "nb" = (
 /obj/structure/table/wood,
 /obj/effect/spawner/random/reference_book,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/grass/jungle/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
-"nJ" = (
-/obj/structure/window/full/reinforced,
-/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "nO" = (
 /obj/item/reagent_containers/glass/bottle/nutrient/rh,
@@ -239,7 +257,28 @@
 "po" = (
 /obj/structure/closet/crate,
 /obj/effect/decal/cleanable/dirt,
+/obj/item/flashlight/lantern{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/flashlight/lantern{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/flashlight/lantern{
+	pixel_x = -7
+	},
+/obj/item/flashlight/lantern{
+	pixel_x = 6
+	},
 /turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"pG" = (
+/obj/structure/grille/broken,
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/effect/decal/cleanable/glass/plasma,
+/obj/item/shard/plasma,
+/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "ql" = (
 /obj/effect/spawner/window/reinforced/plasma/grilled,
@@ -283,15 +322,6 @@
 /obj/structure/spacevine,
 /turf/simulated/floor/grass/jungle,
 /area/ruin/unpowered/misc_lavaruin)
-"tR" = (
-/mob/living/basic/killertomato,
-/obj/structure/chair/wood{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/glass,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
 "tU" = (
 /obj/structure/flora/rock/pile/largejungle,
 /obj/structure/flora/junglebush/large,
@@ -305,8 +335,35 @@
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "up" = (
-/obj/structure/table,
-/obj/item/kitchen/knife,
+/obj/structure/shelf/wood,
+/obj/item/reagent_containers/condiment/guacamole{
+	pixel_x = 1;
+	pixel_y = 10
+	},
+/obj/item/reagent_containers/condiment/saltshaker{
+	pixel_x = 12;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/condiment/peppermill{
+	pixel_x = 9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/condiment/sugar{
+	pixel_x = -7;
+	pixel_y = -3
+	},
+/obj/item/reagent_containers/condiment/enzyme{
+	pixel_x = -1;
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/condiment/soymilk{
+	pixel_x = -11;
+	pixel_y = 8
+	},
+/obj/item/reagent_containers/condiment/flour{
+	pixel_x = 10;
+	pixel_y = -4
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "uq" = (
@@ -325,6 +382,15 @@
 "uV" = (
 /obj/structure/beebox/premade/random,
 /turf/simulated/floor/grass/jungle,
+/area/ruin/unpowered/misc_lavaruin)
+"uW" = (
+/mob/living/basic/killertomato,
+/obj/structure/chair/wood{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass/plasma,
+/turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "uX" = (
 /obj/item/deck/cards,
@@ -365,6 +431,11 @@
 /obj/structure/spacevine,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"xz" = (
+/obj/structure/curtain/open/shower,
+/obj/machinery/shower/directional/south,
+/turf/simulated/floor/plasteel/freezer,
+/area/ruin/unpowered/misc_lavaruin)
 "xK" = (
 /obj/effect/mapping_helpers/turfs/burn,
 /obj/effect/mapping_helpers/turfs/damage,
@@ -376,8 +447,29 @@
 /obj/structure/spacevine,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"xS" = (
+/obj/item/flashlight/lantern{
+	pixel_x = -44;
+	pixel_y = 16
+	},
+/turf/simulated/wall/mineral/wood/nonmetal,
+/area/ruin/unpowered/misc_lavaruin)
+"yx" = (
+/obj/structure/sink/kitchen/directional/west,
+/obj/structure/mirror{
+	pixel_x = -28
+	},
+/turf/simulated/floor/plasteel/freezer,
+/area/ruin/unpowered/misc_lavaruin)
 "zq" = (
 /turf/simulated/floor/grass/jungle/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"zz" = (
+/obj/effect/mapping_helpers/turfs/damage{
+	pixel_x = -1
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "zC" = (
 /obj/effect/spawner/random/trash,
@@ -387,22 +479,20 @@
 /obj/structure/flora/tree/jungle/small,
 /turf/simulated/floor/grass/jungle,
 /area/ruin/unpowered/misc_lavaruin)
-"Ai" = (
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/structure/table/wood,
-/obj/effect/decal/cleanable/dirt,
+"AF" = (
+/obj/structure/dresser,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "AN" = (
 /obj/structure/mineral_door/wood,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"AR" = (
-/obj/item/shard{
-	icon_state = "small"
+"AQ" = (
+/obj/item/food/sliceable/carrotcake{
+	pixel_y = 6
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/table/wood,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "AY" = (
@@ -416,6 +506,17 @@
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/decal/cleanable/generic,
 /obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"Bj" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/glowshroom{
+	icon_state = "glowshroom"
+	},
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"By" = (
+/obj/effect/decal/cleanable/glass/plasma,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "BD" = (
@@ -436,10 +537,6 @@
 	name = "Golden apple tree"
 	},
 /turf/simulated/floor/grass/jungle,
-/area/ruin/unpowered/misc_lavaruin)
-"CL" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "CQ" = (
 /obj/item/reagent_containers/glass/bottle/nutrient/ez,
@@ -462,14 +559,8 @@
 /obj/item/tank/internals/emergency_oxygen/engi,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"De" = (
-/obj/effect/decal/cleanable/glass,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
 "Dh" = (
-/obj/structure/grille,
-/obj/effect/decal/cleanable/glass,
-/turf/simulated/floor/plating/lavaland_air,
+/turf/simulated/floor/plasteel/freezer,
 /area/ruin/unpowered/misc_lavaruin)
 "Dl" = (
 /obj/structure/fans/tiny,
@@ -498,6 +589,16 @@
 "Ee" = (
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/structure/table/wood,
+/obj/effect/decal/cleanable/dirt,
+/obj/item/flashlight/lantern{
+	pixel_y = 10
+	},
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"El" = (
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/effect/mapping_helpers/turfs/burn,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
@@ -538,22 +639,8 @@
 /obj/item/food/grown/apple/gold,
 /turf/simulated/floor/grass/jungle,
 /area/ruin/unpowered/misc_lavaruin)
-"Hw" = (
-/obj/structure/grille,
-/obj/effect/decal/cleanable/glass,
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
 "HN" = (
 /obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
-"HX" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/generic,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
@@ -565,12 +652,18 @@
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "Jd" = (
-/obj/item/shard,
-/obj/structure/grille/broken,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/glass,
-/turf/simulated/floor/plating/lavaland_air,
+/obj/structure/toilet/directional/north,
+/turf/simulated/floor/plasteel/freezer,
 /area/ruin/unpowered/misc_lavaruin)
+"Jh" = (
+/obj/structure/glowshroom{
+	icon_state = "glowshroom3";
+	dir = 8;
+	pixel_x = 7
+	},
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "Jv" = (
 /obj/structure/chair/sofa/right{
 	dir = 8
@@ -582,6 +675,11 @@
 /obj/effect/mapping_helpers/turfs/burn,
 /obj/effect/spawner/random/blood/often,
 /obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"JS" = (
+/obj/structure/bed/wood,
+/obj/item/bedsheet/brown,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "JT" = (
@@ -597,6 +695,12 @@
 /obj/effect/spawner/random/blood/often,
 /turf/simulated/floor/grass/jungle/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"Lg" = (
+/obj/structure/table/wood/poker,
+/obj/effect/decal/cleanable/dirt,
+/obj/item/deck/holder,
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
 "LN" = (
 /obj/structure/chair/wood{
 	dir = 8
@@ -604,34 +708,44 @@
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "Md" = (
-/obj/structure/table,
-/obj/item/food/sliceable/carrotcake,
-/obj/effect/decal/cleanable/dirt,
+/obj/item/food/sliced/carrot_cake{
+	pixel_x = -5;
+	pixel_y = 10
+	},
+/obj/item/food/sliced/carrot_cake{
+	pixel_x = 6;
+	pixel_y = -2
+	},
+/obj/item/food/sliced/carrot_cake{
+	pixel_y = -6;
+	pixel_x = -8
+	},
+/obj/structure/table/wood,
+/obj/item/flashlight/lantern{
+	pixel_x = 9;
+	pixel_y = 17
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"Mv" = (
-/obj/structure/closet/crate,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/item/shovel/spade,
-/turf/simulated/floor/wood/lavaland_air,
+"My" = (
+/obj/structure/table/wood,
+/obj/item/clothing/neck/towel{
+	pixel_x = 4;
+	pixel_y = 6
+	},
+/obj/item/soap/homemade,
+/obj/structure/window/basic{
+	dir = 4
+	},
+/obj/item/bikehorn/rubberducky{
+	pixel_x = -8;
+	pixel_y = 14
+	},
+/turf/simulated/floor/plasteel/freezer,
 /area/ruin/unpowered/misc_lavaruin)
 "MJ" = (
 /obj/item/chair/wood,
 /obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
-"MX" = (
-/obj/structure/table/wood,
-/obj/item/toy/plushie/dionaplushie{
-	pixel_y = 10
-	},
-/obj/structure/spacevine,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
-"Ns" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/glass,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
@@ -676,17 +790,21 @@
 	},
 /turf/simulated/floor/grass/jungle,
 /area/ruin/unpowered/misc_lavaruin)
+"PQ" = (
+/obj/structure/grille/broken,
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/item/shard/plasma,
+/obj/effect/decal/cleanable/glass/plasma,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
 "PS" = (
 /obj/structure/table/wood,
 /obj/item/kitchen/utensil/fork,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "QO" = (
-/obj/item/shard,
-/obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/closet/crate/hydroponics/prespawned,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "Rh" = (
@@ -694,27 +812,29 @@
 /obj/item/trash/plate,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"Rp" = (
+/obj/effect/spawner/random/trash,
+/obj/structure/spacevine,
+/obj/structure/table/wood/fancy/green,
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
 "Ru" = (
 /obj/structure/flora/junglebush,
 /obj/structure/spacevine,
 /turf/simulated/floor/grass/jungle,
-/area/ruin/unpowered/misc_lavaruin)
-"Rz" = (
-/obj/structure/table/wood,
-/obj/effect/spawner/random/trash,
-/obj/structure/spacevine,
-/turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "RA" = (
 /obj/structure/closet/crate/miningcar,
 /obj/item/stack/ore/diamond,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"RM" = (
-/obj/structure/closet/crate,
-/obj/effect/spawner/random/loot,
-/turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
+"Sr" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/glowshroom{
+	icon_state = "glowshroomfold"
+	},
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "SD" = (
 /obj/effect/spawner/random/food_trash,
 /turf/simulated/floor/wood/lavaland_air,
@@ -727,12 +847,8 @@
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "To" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/item/shard{
-	icon_state = "small"
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/wood/lavaland_air,
+/obj/structure/mineral_door/wood,
+/turf/space,
 /area/ruin/unpowered/misc_lavaruin)
 "TF" = (
 /obj/effect/mapping_helpers/turfs/damage,
@@ -745,6 +861,13 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"Ug" = (
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/item/stack/sheet/wood{
+	amount = 5
+	},
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
 "Uo" = (
 /obj/structure/chair/wood{
 	dir = 4
@@ -754,34 +877,16 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"Vc" = (
-/obj/item/shard{
-	icon_state = "small"
-	},
+"Uq" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/closet/crate,
+/obj/effect/spawner/random/loot,
 /turf/simulated/floor/wood/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
-"Vf" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/item/stack/sheet/wood,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
-"Vp" = (
-/obj/structure/grille/broken,
-/obj/item/shard,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/decal/cleanable/glass,
-/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "VZ" = (
 /obj/structure/flora/rock/jungle,
 /obj/structure/flora/junglebush/large,
 /turf/simulated/floor/grass/jungle,
-/area/ruin/unpowered/misc_lavaruin)
-"Wb" = (
-/obj/item/shard{
-	icon_state = "medium"
-	},
-/turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "Wc" = (
 /obj/structure/flora/grass/jungle,
@@ -806,16 +911,21 @@
 /turf/simulated/floor/grass/jungle,
 /area/ruin/unpowered/misc_lavaruin)
 "WJ" = (
-/obj/structure/table,
-/obj/item/food/sliced/carrot_cake,
-/obj/item/food/sliced/carrot_cake{
-	pixel_x = 6;
-	pixel_y = -7
+/obj/structure/table/wood,
+/obj/item/reagent_containers/cooking/board,
+/obj/item/kitchen/rollingpin{
+	pixel_x = -3;
+	pixel_y = 13
 	},
-/obj/item/food/sliced/carrot_cake{
-	pixel_y = -13;
-	pixel_x = -7
+/obj/item/kitchen/knife{
+	pixel_x = 9;
+	pixel_y = 8
 	},
+/turf/simulated/floor/wood/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"WW" = (
+/obj/effect/spawner/random/trash,
+/obj/structure/table/wood/fancy/green,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "Xl" = (
@@ -841,9 +951,11 @@
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "ZE" = (
-/obj/structure/shelf/supply,
-/obj/effect/spawner/random/maintenance,
+/obj/effect/spawner/random/trash,
+/obj/effect/spawner/random/trash,
+/obj/effect/spawner/random/trash,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/shelf/wood,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 
@@ -862,11 +974,11 @@ bZ
 bZ
 bZ
 bZ
+au
+au
+au
+Bj
 bZ
-au
-au
-au
-au
 bZ
 bZ
 bZ
@@ -889,11 +1001,11 @@ bZ
 bZ
 bZ
 bZ
+Bj
+au
+au
+au
 bZ
-au
-au
-au
-au
 bZ
 bZ
 bZ
@@ -916,11 +1028,11 @@ bZ
 bZ
 bZ
 bZ
+au
+au
+au
+au
 bZ
-au
-au
-au
-au
 bZ
 bZ
 bZ
@@ -941,13 +1053,13 @@ bZ
 bZ
 bZ
 bZ
+uq
+uq
+au
+au
+au
+au
 bZ
-uq
-uq
-au
-au
-au
-au
 bZ
 bZ
 bZ
@@ -960,14 +1072,13 @@ bZ
 bZ
 bZ
 bZ
-bZ
 DC
 DC
 DC
-Vf
+Ug
 DC
 DC
-uq
+bA
 uq
 uq
 uq
@@ -975,6 +1086,7 @@ au
 au
 au
 au
+Jh
 bZ
 bZ
 bZ
@@ -987,12 +1099,11 @@ bZ
 bZ
 bZ
 bZ
-bZ
 DC
 Wr
 JD
+El
 QO
-Mv
 DC
 uq
 uq
@@ -1004,6 +1115,7 @@ AN
 DC
 DC
 DC
+bZ
 bZ
 bZ
 bZ
@@ -1014,16 +1126,15 @@ bZ
 bZ
 bZ
 bZ
-bZ
 DC
-ZE
 eX
+ZE
 xK
 po
 DC
 DC
-nJ
-nJ
+ql
+ql
 DC
 Dd
 NY
@@ -1035,9 +1146,9 @@ bZ
 bZ
 bZ
 bZ
+bZ
 "}
 (8,1,1) = {"
-bZ
 bZ
 bZ
 bZ
@@ -1048,10 +1159,10 @@ NY
 NY
 Ye
 DC
-eP
-eP
+WW
+WW
 uH
-Vc
+ZB
 wP
 uH
 TF
@@ -1062,16 +1173,16 @@ bZ
 bZ
 bZ
 bZ
+bZ
 "}
 (9,1,1) = {"
 bZ
 bZ
 bZ
 bZ
-bZ
 DC
-eX
 ZE
+eX
 bP
 wP
 qJ
@@ -1089,9 +1200,9 @@ bZ
 bZ
 bZ
 bZ
+bZ
 "}
 (10,1,1) = {"
-bZ
 bZ
 bZ
 bZ
@@ -1103,15 +1214,16 @@ qJ
 NY
 DC
 zC
-De
+By
 HN
 bP
 qJ
 Tf
 BD
-De
+ZB
 Ww
 DC
+bZ
 bZ
 bZ
 bZ
@@ -1122,14 +1234,13 @@ bZ
 bZ
 bZ
 bZ
-bZ
 DC
 DC
-nJ
-nJ
+ql
+ql
 DC
 DC
-Vp
+pG
 DC
 of
 uf
@@ -1143,9 +1254,9 @@ bZ
 bZ
 bZ
 bZ
+bZ
 "}
 (12,1,1) = {"
-bZ
 bZ
 bZ
 bZ
@@ -1162,7 +1273,7 @@ DC
 kI
 Ee
 gw
-Wb
+ZB
 ZB
 gC
 DC
@@ -1170,9 +1281,9 @@ bZ
 bZ
 bZ
 bZ
+bZ
 "}
 (13,1,1) = {"
-bZ
 bZ
 bZ
 bZ
@@ -1191,9 +1302,10 @@ DC
 DC
 DC
 AN
+xS
 DC
 DC
-DC
+bZ
 bZ
 bZ
 bZ
@@ -1201,7 +1313,6 @@ bZ
 (14,1,1) = {"
 bZ
 bZ
-bZ
 JT
 JT
 JT
@@ -1214,7 +1325,7 @@ ql
 JT
 JT
 JT
-nJ
+ql
 AY
 zq
 hY
@@ -1224,9 +1335,9 @@ DC
 bZ
 bZ
 bZ
+bZ
 "}
 (15,1,1) = {"
-bZ
 bZ
 JT
 JT
@@ -1245,15 +1356,15 @@ DC
 xP
 Dr
 kf
-dh
-Ai
+zC
+Ee
 DC
-bZ
-bZ
+DC
+DC
+DC
 bZ
 "}
 (16,1,1) = {"
-bZ
 bZ
 JT
 JT
@@ -1273,14 +1384,14 @@ bx
 NY
 bP
 zq
-Ns
+qJ
+DC
 Jd
-bZ
-bZ
+yx
+DC
 bZ
 "}
 (17,1,1) = {"
-bZ
 JT
 JT
 JT
@@ -1298,16 +1409,16 @@ DC
 RA
 zq
 sJ
-HX
+wP
 zq
-he
+qJ
+DC
 Dh
-bZ
-bZ
+My
+DC
 bZ
 "}
 (18,1,1) = {"
-bZ
 JT
 JT
 ql
@@ -1327,14 +1438,14 @@ DC
 zq
 hi
 qx
+qJ
 To
+Dh
+xz
 DC
-bZ
-bZ
 bZ
 "}
 (19,1,1) = {"
-bZ
 JT
 JT
 ql
@@ -1353,15 +1464,15 @@ Dl
 zq
 Kj
 zq
-CL
+ZB
 zq
 DC
-bZ
-bZ
-bZ
+DC
+DC
+DC
+DC
 "}
 (20,1,1) = {"
-bZ
 JT
 JT
 ql
@@ -1383,12 +1494,12 @@ zq
 bP
 HN
 DC
-bZ
-bZ
-bZ
+AF
+ZB
+uf
+DC
 "}
 (21,1,1) = {"
-bZ
 JT
 JT
 ql
@@ -1410,12 +1521,12 @@ dy
 zq
 zq
 DC
-bZ
-bZ
-bZ
+bd
+ZB
+NY
+gU
 "}
 (22,1,1) = {"
-bZ
 JT
 JT
 ql
@@ -1436,13 +1547,13 @@ sJ
 zq
 HN
 YE
-DC
-bZ
-bZ
-bZ
+AN
+ZB
+NY
+NY
+mu
 "}
 (23,1,1) = {"
-bZ
 JT
 JT
 JT
@@ -1457,19 +1568,19 @@ zP
 FN
 ru
 DC
-Rz
+Rp
 zq
 zq
 oo
-mg
+kf
 zq
 DC
-bZ
-bZ
-bZ
+NY
+ZB
+ZB
+ql
 "}
 (24,1,1) = {"
-bZ
 bZ
 JT
 JT
@@ -1484,19 +1595,19 @@ NH
 Ru
 ru
 DC
-MX
+fA
 xP
 hi
-HN
+zz
 eP
 pi
 DC
-bZ
-bZ
-bZ
+JS
+JS
+JS
+DC
 "}
 (25,1,1) = {"
-bZ
 bZ
 JT
 JT
@@ -1518,14 +1629,14 @@ sJ
 nb
 mb
 DC
-bZ
-bZ
-bZ
+DC
+DC
+DC
+DC
 "}
 (26,1,1) = {"
 bZ
 bZ
-bZ
 JT
 JT
 JT
@@ -1538,7 +1649,7 @@ ql
 JT
 JT
 JT
-nJ
+ql
 wR
 Eq
 hi
@@ -1548,9 +1659,9 @@ DC
 bZ
 bZ
 bZ
+bZ
 "}
 (27,1,1) = {"
-bZ
 bZ
 bZ
 bZ
@@ -1575,6 +1686,7 @@ DC
 bZ
 bZ
 bZ
+bZ
 "}
 (28,1,1) = {"
 bZ
@@ -1582,7 +1694,6 @@ bZ
 bZ
 bZ
 bZ
-bZ
 JT
 JT
 JT
@@ -1591,16 +1702,17 @@ JT
 JT
 JT
 DC
-nJ
+ql
 DC
 Rh
 PS
 hY
-qJ
+Uq
 DC
 au
 au
 au
+bZ
 bZ
 "}
 (29,1,1) = {"
@@ -1611,11 +1723,10 @@ bZ
 bZ
 bZ
 bZ
-bZ
 DC
 DC
-nJ
-Hw
+ql
+mu
 DC
 DC
 gK
@@ -1628,10 +1739,10 @@ AN
 au
 au
 au
-au
+Sr
+bZ
 "}
 (30,1,1) = {"
-bZ
 bZ
 bZ
 bZ
@@ -1642,7 +1753,7 @@ bZ
 DC
 of
 Uo
-tR
+uW
 Wr
 DC
 wP
@@ -1652,13 +1763,13 @@ wP
 HN
 AY
 DC
+Bj
 au
 au
 au
-au
+bZ
 "}
 (31,1,1) = {"
-bZ
 bZ
 bZ
 bZ
@@ -1683,6 +1794,7 @@ bZ
 bZ
 au
 au
+bZ
 "}
 (32,1,1) = {"
 bZ
@@ -1692,19 +1804,19 @@ bZ
 bZ
 bZ
 bZ
-bZ
 DC
 vA
-lq
+Lg
 lh
-AR
+qJ
 DC
 OP
+AQ
 Md
 WJ
 up
-RM
 DC
+bZ
 bZ
 bZ
 bZ
@@ -1719,7 +1831,6 @@ bZ
 bZ
 bZ
 bZ
-bZ
 DC
 zC
 Bi
@@ -1727,11 +1838,12 @@ LN
 ff
 DC
 DC
-nJ
-nJ
-nJ
+ql
+ql
+ql
 DC
 DC
+bZ
 bZ
 bZ
 bZ
@@ -1746,18 +1858,18 @@ bZ
 bZ
 bZ
 bZ
+DC
+DC
+ql
+PQ
+DC
+DC
+uq
+uq
+uq
+uq
+uq
 bZ
-DC
-DC
-nJ
-Vp
-DC
-DC
-uq
-uq
-uq
-uq
-uq
 bZ
 bZ
 bZ
@@ -1774,17 +1886,17 @@ bZ
 bZ
 bZ
 bZ
+bA
+uq
+uq
+uq
+uq
+uq
+uq
+uq
+uq
+bA
 bZ
-uq
-uq
-uq
-uq
-uq
-uq
-uq
-uq
-uq
-uq
 bZ
 bZ
 bZ
