@@ -220,7 +220,7 @@
  * * bodyparts_to_omit: Any bodyparts in this list (and organs within them) should not be added.
  * * transfer_contents: Whether or not to transfer the contents of the old organs to the new ones
  */
-/datum/species/proc/create_organs(mob/living/carbon/human/H, list/bodyparts_to_omit, transfer_contents = TRUE, keep_implants = FALSE) //Handles creation of mob organs.
+/datum/species/proc/create_organs(mob/living/carbon/human/H, list/bodyparts_to_omit, transfer_contents = TRUE, keep_implants = FALSE) // Handles creation of mob organs.
 	var/list/transfer_list = list()
 	var/list/implant_list = list()
 	for(var/limb_name in has_limbs)

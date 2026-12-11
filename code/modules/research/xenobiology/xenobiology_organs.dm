@@ -1518,7 +1518,7 @@
 /obj/item/organ/internal/heart/xenobiology/megacarp/insert(mob/living/carbon/human/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	if(!M.mind)
 		if(!silent)
-			M.visible_message(SPAN_WARNING("[src] doesn't look like it's going to fit right now! It...refuses?"))
+			M.visible_message(SPAN_WARNING("[src] doesn't look like it's going to fit right now! It... Refuses?"))
 		return
 	var/datum/spell/shapeshift/megacarp/spell = new(organ_quality)
 	M.mind.AddSpell(spell)
