@@ -12,6 +12,7 @@
 	var/max_metal_stored = 30
 	/// Metal required per application
 	var/metal_per_use = 3
+	var/selected_tone = 'icons/mob/human_races/r_human.dmi'
 
 	var/applying = FALSE
 
@@ -53,6 +54,29 @@
 /obj/item/epidermal_applicator/activate_self(mob/user)
 	. = ..()
 	attack(user, user, null)
+
+/obj/item/epidermal_applicator/AltClick(mob/user, modifiers)
+	var/list/tones = list(
+		"Default (White)" = 'icons/mob/human_races/r_human.dmi',
+		"Pale" = 'icons/mob/human_races/human_skintones/r_human_pale.dmi',
+		"Classic" = 'icons/mob/human_races/human_skintones/r_human_classic.dmi',
+		"Olive" = 'icons/mob/human_races/human_skintones/r_human_Olive.dmi',
+		"Oliver" = 'icons/mob/human_races/human_skintones/r_human_Oliverandcompany.dmi',
+		"Beige" = 'icons/mob/human_races/human_skintones/r_human_beige.dmi',
+		"Latte" = 'icons/mob/human_races/human_skintones/r_human_latte.dmi',
+		"Sienna" = 'icons/mob/human_races/human_skintones/r_human_sienna.dmi',
+		"Almond" = 'icons/mob/human_races/human_skintones/r_human_almond.dmi',
+		"Bronzed" = 'icons/mob/human_races/human_skintones/r_human_bronzed.dmi',
+		"Caramel" = 'icons/mob/human_races/human_skintones/r_human_caramel.dmi',
+		"Coffee" = 'icons/mob/human_races/human_skintones/r_human_Coffee.dmi',
+		"Chestnut" = 'icons/mob/human_races/human_skintones/r_human_chestnut.dmi',
+)
+
+	var/tone_name = tgui_input_list(user, "Select a skin tone (light-dark)", "Skin Tones", tones)
+	if(!selected_tone)
+		to_chat(user, SPAN_NOTICE("You decide not to select a skin tone. Maybe another day..."))
+		return
+	selected_tone = tones[tone_name]
 
 /obj/item/epidermal_applicator/attack(mob/living/M, mob/living/user, params)
 	. = ..(M, user, params)
@@ -168,8 +192,12 @@
 		affected.has_synthetic_skin = TRUE
 
 		// Apply owner skin color to synthetic skin
-		if(ishuman(target))
+		if(ishuman(target) && target.dna.species == /datum/species/human)
 			affected.synthetic_skin_colour = target.skin_colour
+
+		// Humans already have skin tones, mmkay?
+		if(ismachineperson(target))
+			affected.synthetic_skin_robot_tone = selected_tone
 
 		// Set identity if applying to head (we already got the choice above)
 		if(def_zone == BODY_ZONE_HEAD)
