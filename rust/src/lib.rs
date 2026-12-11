@@ -1,5 +1,6 @@
 mod byond;
 mod jobs;
+mod library;
 mod logging;
 mod mapmanip;
 mod mfa;
