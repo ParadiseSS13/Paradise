@@ -1055,7 +1055,7 @@
 			data["shuttle"] = TRUE	//this should just be boolean, right?
 			var/list/docking_ports = list()
 			data["docking_ports"] = docking_ports
-			var/list/destinations = possibleDestinations2[shuttle_id]
+			var/list/destinations = possibleDestinations2[shuttle_id] || list()
 
 			for(var/obj/docking_port/stationary/S in SSshuttle.stationary_docking_ports)
 				if(!destinations.Find(S.id))
@@ -1084,7 +1084,7 @@
 			return
 
 		var/target_shuttle = params["shuttle"]
-		var/list/valid_options = possibleDestinations2[target_shuttle]
+		var/list/valid_options = possibleDestinations2[target_shuttle] || list()
 		var/destination = params["move"]
 		if(!valid_options.Find(destination))//figure out if this translation works
 			message_admins("[SPAN_BOLDANNOUNCEOOC("EXPLOIT:")] [ADMIN_LOOKUPFLW(usr)] attempted to move [src] to an invalid location! [ADMIN_COORDJMP(src)]")
