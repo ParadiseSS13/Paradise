@@ -13,6 +13,10 @@
 "bd" = (
 /obj/structure/table/wood,
 /obj/effect/spawner/random/library_book,
+/obj/item/flashlight/lantern{
+	pixel_x = 8;
+	pixel_y = 5
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "bn" = (
@@ -58,6 +62,10 @@
 "eP" = (
 /obj/structure/table/wood,
 /obj/effect/spawner/random/trash,
+/obj/item/flashlight/lantern{
+	pixel_x = -8;
+	pixel_y = 17
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "eX" = (
@@ -215,11 +223,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/grass/jungle/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
-"nJ" = (
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/obj/structure/table/wood,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/misc_lavaruin)
 "nO" = (
 /obj/item/reagent_containers/glass/bottle/nutrient/rh,
 /turf/simulated/floor/grass/jungle,
@@ -248,6 +251,20 @@
 "po" = (
 /obj/structure/closet/crate,
 /obj/effect/decal/cleanable/dirt,
+/obj/item/flashlight/lantern{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/flashlight/lantern{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/flashlight/lantern{
+	pixel_x = -7
+	},
+/obj/item/flashlight/lantern{
+	pixel_x = 6
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "pG" = (
@@ -424,6 +441,13 @@
 /obj/structure/spacevine,
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
+"xS" = (
+/obj/item/flashlight/lantern{
+	pixel_x = -44;
+	pixel_y = 16
+	},
+/turf/simulated/wall/mineral/wood/nonmetal,
+/area/ruin/unpowered/misc_lavaruin)
 "yx" = (
 /obj/structure/sink/kitchen/directional/west,
 /obj/structure/mirror{
@@ -433,6 +457,13 @@
 /area/ruin/unpowered/misc_lavaruin)
 "zq" = (
 /turf/simulated/floor/grass/jungle/lavaland_air,
+/area/ruin/unpowered/misc_lavaruin)
+"zz" = (
+/obj/effect/mapping_helpers/turfs/damage{
+	pixel_x = -1
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "zC" = (
 /obj/effect/spawner/random/trash,
@@ -451,7 +482,9 @@
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "AQ" = (
-/obj/item/food/sliceable/carrotcake,
+/obj/item/food/sliceable/carrotcake{
+	pixel_y = 6
+	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table/wood,
 /turf/simulated/floor/wood/lavaland_air,
@@ -551,6 +584,9 @@
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
+/obj/item/flashlight/lantern{
+	pixel_y = 10
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "El" = (
@@ -667,17 +703,22 @@
 /area/ruin/unpowered/misc_lavaruin)
 "Md" = (
 /obj/item/food/sliced/carrot_cake{
+	pixel_x = -5;
 	pixel_y = 10
 	},
 /obj/item/food/sliced/carrot_cake{
 	pixel_x = 6;
-	pixel_y = -1
+	pixel_y = -2
 	},
 /obj/item/food/sliced/carrot_cake{
 	pixel_y = -6;
-	pixel_x = -7
+	pixel_x = -8
 	},
 /obj/structure/table/wood,
+/obj/item/flashlight/lantern{
+	pixel_x = 9;
+	pixel_y = 17
+	},
 /turf/simulated/floor/wood/lavaland_air,
 /area/ruin/unpowered/misc_lavaruin)
 "My" = (
@@ -1255,7 +1296,7 @@ DC
 DC
 DC
 AN
-DC
+xS
 DC
 DC
 bZ
@@ -1551,7 +1592,7 @@ DC
 fA
 xP
 hi
-HN
+zz
 eP
 pi
 DC
@@ -1793,7 +1834,7 @@ DC
 DC
 ql
 ql
-nJ
+ql
 DC
 DC
 bZ
