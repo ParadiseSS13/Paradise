@@ -73,8 +73,8 @@
 	var/max_equip = 3
 	var/list/select_actions = list()
 
-	// You need at least one of these access types to use the mech.
-	req_one_access = list()
+	// You need all of these access types to use the mech.
+	req_access = list()
 
 	/// Cell this chassis spawns with on creation.
 	var/default_cell = /obj/item/stock_parts/cell/high/plus
@@ -627,13 +627,61 @@
 
 	if(istype(used, /obj/item/card/id))
 		var/obj/item/card/id/card = used
-		var/list/maint_options = list("Toggle Maintenance Mode : [state ? "Enabled" : "Disabled"]")
-		var/choice = tgui_input_list(user, "Select an option", "Maintenance Panel", maint_options) // Temp UI
-		if(choice == "Toggle Maintenance Mode : Enabled" || choice == "Toggle Maintenance Mode : Disabled")
-			if(!state)
-				state = MECHA_MAINT_ON
-			else if(state == 1)
-				state = MECHA_MAINT_OFF
+		var/list/maint_options = list(
+			"Toggle Maintenance Protocols : [state ? "Enabled" : "Disabled"][maint_access ? "" : " (Locked)"]" = 1,
+			"Modify Operation Keycodes" = 2,
+			"Adjust Internal Tank Valve" = 3
+			)
+		var/choice = tgui_input_list(user, "Select an option", "Maintenance Panel", maint_options)
+		if(!choice)
+			return ITEM_INTERACT_COMPLETE
+		var/num = maint_options[choice]
+		if(!num)
+			to_chat(user, SPAN_WARNING("Error: Option Non-existant"))
+			return ITEM_INTERACT_COMPLETE
+		switch(num)
+			if(1)
+				if(!maint_access)
+					to_chat(user, SPAN_WARNING("Maintenance protocols forbidden!"))
+					return ITEM_INTERACT_COMPLETE
+				if(!state)
+					to_chat(user, SPAN_NOTICE("You enable [src]'s maintenance protocols."))
+					state = MECHA_MAINT_ON
+				else if(state == 1)
+					to_chat(user, SPAN_NOTICE("You disable [src]'s maintenance protocols."))
+					state = MECHA_MAINT_OFF
+				else
+					to_chat(user, SPAN_WARNING("[src]'s maintenance protocols cannot be toggled."))
+			if(2)
+				if(!check_access(card))
+					to_chat(user, SPAN_WARNING("Access Denied."))
+					return ITEM_INTERACT_COMPLETE
+				/// [Desc] = [Access num]
+				var/list/access_desc = list()
+				/// [Desc] = [Default Ticked/Unticked]
+				var/list/options = list()
+				for(var/a in card.access)
+					access_desc[get_access_desc(a)] = a
+					options[get_access_desc(a)] = ((a in req_access) ? TRUE : FALSE)
+				var/list/result = tgui_input_checkbox_list(user, "Set Keycodes", "Welcome: [card.registered_name]", options)
+				if(!result)
+					return ITEM_INTERACT_COMPLETE
+				for(var/i in result)
+					if(result[i] && !(access_desc[i] in req_access))
+						req_access += access_desc[i]
+					else if(!result[i] && (access_desc[i] in req_access))
+						req_access -= access_desc[i]
+				to_chat(user, SPAN_NOTICE("Operation Keycodes Updated"))
+
+			if(3)
+				if(!state)
+					to_chat(user, SPAN_WARNING("Maintenance protocols must be enabled first!"))
+					return ITEM_INTERACT_COMPLETE
+				var/new_pressure = tgui_input_number(user, "Adjust internal tank valve", "Internal Tank", internal_tank_valve, round(ONE_ATMOSPHERE * 10), round(ONE_ATMOSPHERE / 10), round_value = FALSE)
+				if(!new_pressure)
+					return ITEM_INTERACT_COMPLETE
+				internal_tank_valve = new_pressure
+				to_chat(user, SPAN_NOTICE("The internal tank valve has been set to [internal_tank_valve]kPa."))
 		return ITEM_INTERACT_COMPLETE
 
 	if(istype(used, /obj/item/mecha_parts/mecha_equipment))
