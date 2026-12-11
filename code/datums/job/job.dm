@@ -208,19 +208,19 @@
 
 	switch(backbag)
 		if(GBACKPACK)
-			return /obj/item/storage/backpack //Grey backpack
+			return /obj/item/storage/backpack // Grey backpack.
 		if(GSATCHEL)
-			return /obj/item/storage/backpack/satchel_norm //Grey satchel
+			return /obj/item/storage/backpack/satchel_norm // Grey satchel.
 		if(GDUFFLEBAG)
-			return /obj/item/storage/backpack/duffel //Grey Dufflebag
+			return /obj/item/storage/backpack/duffel // Grey dufflebag.
 		if(LSATCHEL)
-			return /obj/item/storage/backpack/satchel //Leather Satchel
+			return /obj/item/storage/backpack/satchel // Leather Satchel.
 		if(DSATCHEL)
-			return satchel //Department satchel
+			return satchel // Department satchel.
 		if(DDUFFLEBAG)
-			return dufflebag //Department dufflebag
+			return dufflebag // Department dufflebag.
 		else
-			return backpack //Department backpack
+			return backpack // Department backpack.
 
 /datum/outfit/job/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	back = get_chosen_backpack(H.backbag)
