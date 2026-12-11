@@ -17,6 +17,7 @@
 	tox_mod = 1.5
 
 	blood_color = "#b9ae9c"
+	exotic_blood = "hemolymph"
 
 	unarmed_type = /datum/unarmed_attack/claws
 	scream_verb = "buzzes"
