@@ -146,8 +146,8 @@
 
 /proc/list_valid_marking_styles(location = "body", species = "Human", datum/robolimb/robohead, body_accessory, alt_head)
 	var/list/valid_markings = list()
-	for(var/marking in GLOB.marking_styles_list)
-		var/datum/sprite_accessory/body_markings/S = GLOB.marking_styles_list[marking]
+	for(var/marking in GLOB.marking_styles_public_list)
+		var/datum/sprite_accessory/body_markings/S = GLOB.marking_styles_public_list[marking]
 		if(S.name == "None")
 			valid_markings += marking
 			continue
@@ -163,7 +163,7 @@
 				if(!S.tails_allowed || !(body_accessory in S.tails_allowed))
 					continue
 		if(location == "head")
-			var/datum/sprite_accessory/body_markings/head/M = GLOB.marking_styles_list[S.name]
+			var/datum/sprite_accessory/body_markings/head/M = GLOB.marking_styles_public_list[S.name]
 			if(species == "Machine")//If the user is a species that can have a robotic head...
 				if(!robohead)
 					robohead = GLOB.all_robolimbs["Morpheus Cyberkinetics"]
@@ -850,12 +850,12 @@ GLOBAL_LIST_EMPTY(do_after_once_tracker)
 				continue //we have a live body we are tied to
 			candidates += M.ckey
 		if(length(candidates))
-			ckey = input("Pick the player you want to respawn as a xeno.", "Suitable Candidates") as null|anything in candidates
+			ckey = direct_input_list(user, "Pick the player you want to respawn as a xeno.", "Suitable Candidates", candidates)
 		else
 			to_chat(user, "<font color='red'>Error: create_xeno(): no suitable candidates.</font>")
 	if(!istext(ckey))	return 0
 
-	var/alien_caste = input(user, "Please choose which caste to spawn.","Pick a caste",null) as null|anything in list("Queen","Hunter","Sentinel","Drone","Larva")
+	var/alien_caste = direct_input_list(user, "Please choose which caste to spawn.","Pick a caste", list("Queen","Hunter","Sentinel","Drone","Larva"))
 	var/obj/effect/landmark/spawn_here = length(GLOB.xeno_spawn) ? pick(GLOB.xeno_spawn) : pick(GLOB.latejoin)
 	var/mob/living/carbon/alien/new_xeno
 	switch(alien_caste)
