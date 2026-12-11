@@ -49,3 +49,33 @@
 
 /// Conversion ratio from Watt over a machine process tick time to Joules
 #define WATT_TICK_TO_JOULE 2
+
+// Emitter `state` values
+#define EMITTER_NEEDS_WRENCH 0
+#define EMITTER_NEEDS_WELDER 1
+/// Emitter is welded down and can fire
+#define EMITTER_WELDED 2
+
+// Field generator `state` values
+#define FG_UNSECURED 0
+#define FG_SECURED 1
+/// Field generator is welded down and can be turned on
+#define FG_WELDED 2
+
+// Field generator `active` values
+#define FG_OFFLINE 0
+#define FG_CHARGING 1
+#define FG_ONLINE 2
+
+// Particle accelerator `construction_state` values
+#define ACCELERATOR_UNWRENCHED 0
+#define ACCELERATOR_WRENCHED 1
+#define ACCELERATOR_WIRED 2
+/// Particle accelerator part is fully built and closed up
+#define ACCELERATOR_READY 3
+
+// Solar console `track` values
+#define TRACKER_OFF 0
+#define TRACKER_TIMED 1
+/// Solar console follows the sun using its tracker
+#define TRACKER_AUTO 2

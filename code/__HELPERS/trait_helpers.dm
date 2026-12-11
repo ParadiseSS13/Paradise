@@ -259,6 +259,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_EMP_RESIST "emp_resist" //The mob will take less damage from EMPs
 #define TRAIT_MINDFLAYER_NULLIFIED "flayer_nullified" //The mindflayer will not be able to activate their abilities, or drain swarms from people
 #define TRAIT_FLYING "flying"
+/// Mob can ask airlock controllers to cycle their doors, and paths through bolted cycling doors
+#define TRAIT_CYCLES_AIRLOCKS "cycles_airlocks"
 #define TRAIT_MED_MACHINE_HALLUCINATING "med_machine_hallucinating"  // medical machines (currently just scanners) will look strange.
 /// This mob is antimagic, and immune to spells / cannot cast spells
 #define TRAIT_ANTIMAGIC "anti_magic"
@@ -474,6 +476,13 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// A trait for items that will not break glass tables if the user is buckled to them.
 #define TRAIT_NO_BREAK_GLASS_TABLES "no_break_glass_tables"
+
+/// Pump on an engine's cooling loop. Given by the engine_loop/pump mapping helper
+#define TRAIT_ENGINE_LOOP_PUMP "engine_loop_pump"
+/// Bypass pump on an engine's cooling loop. Given by the engine_loop/bypass mapping helper
+#define TRAIT_ENGINE_LOOP_BYPASS "engine_loop_bypass"
+/// Valve between the hot and cold halves of a cooling loop. Given by the engine_loop/bridge_valve mapping helper
+#define TRAIT_ENGINE_LOOP_BRIDGE "engine_loop_bridge"
 
 //****** ATOM/MOVABLE TRAITS *****//
 /// A trait for determining if a atom/movable is currently crossing into another z-level by using of /turf/space z-level "destination-xyz" transfers

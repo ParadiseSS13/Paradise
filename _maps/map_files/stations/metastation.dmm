@@ -5576,6 +5576,7 @@
 	dir = 4;
 	name = "Gas Intake"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "aRe" = (
@@ -6596,6 +6597,7 @@
 /obj/machinery/atmospherics/binary/valve{
 	name = "Hot Loop - Cold Loop Bridge Valve"
 	},
+/obj/effect/mapping_helpers/engine_loop/bridge_valve,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "aXt" = (
@@ -8642,6 +8644,7 @@
 	name = "Cooling Loop Bypass";
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "bid" = (
@@ -15736,6 +15739,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Port to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "bPE" = (
@@ -25876,6 +25880,7 @@
 	name = "Cooling Loop";
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "cTk" = (
@@ -30126,6 +30131,7 @@
 	dir = 1;
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "dXc" = (
@@ -52147,6 +52153,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas Extraction"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "kSa" = (
@@ -52372,6 +52379,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Port to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -57788,6 +57796,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
@@ -86208,6 +86217,7 @@
 	name = "Cooling Loop";
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},

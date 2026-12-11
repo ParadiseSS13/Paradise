@@ -517,6 +517,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas to Filter"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -564,6 +565,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -1043,6 +1045,7 @@
 	dir = 4;
 	name = "Gas Intake"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "kJ" = (
@@ -1129,6 +1132,7 @@
 	dir = 1;
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
@@ -1809,6 +1813,7 @@
 	name = "Cooling Loop Bypass";
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "tt" = (
@@ -1890,6 +1895,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
@@ -2180,6 +2186,7 @@
 	name = "Cooling Loop";
 	dir = 1
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -2220,6 +2227,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
@@ -2525,6 +2533,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Port to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "zY" = (
@@ -2705,6 +2714,7 @@
 	name = "Cooling Loop";
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -3126,6 +3136,7 @@
 	dir = 1;
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Ga" = (
@@ -3230,6 +3241,7 @@
 	name = "Cooling Loop";
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "GF" = (
@@ -3567,6 +3579,7 @@
 	name = "Cooling Loop Bypass";
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "Kq" = (
@@ -3624,6 +3637,7 @@
 	name = "Cooling Loop Bypass";
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "KR" = (
@@ -4015,6 +4029,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Port to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -4026,6 +4041,7 @@
 	dir = 8;
 	name = "Gas to Filter"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/structure/cable,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -4406,6 +4422,7 @@
 /obj/machinery/atmospherics/binary/valve{
 	name = "Hot Loop - Cold Loop Bridge Valve"
 	},
+/obj/effect/mapping_helpers/engine_loop/bridge_valve,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Rv" = (
@@ -4779,6 +4796,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas Extraction"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "UC" = (
@@ -5230,6 +5248,7 @@
 	name = "Gas to Chamber";
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/corner,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
@@ -5303,6 +5322,7 @@
 	dir = 8;
 	name = "External Gas to Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/delivery,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)

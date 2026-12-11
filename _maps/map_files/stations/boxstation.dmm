@@ -1915,6 +1915,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Port to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
 	},
@@ -34435,6 +34436,7 @@
 	dir = 4;
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "cHf" = (
@@ -37628,6 +37630,7 @@
 	name = "Cooling Loop";
 	dir = 4
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "cTH" = (
@@ -43278,6 +43281,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Cooling Loop Bypass"
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "dtp" = (
@@ -48443,6 +48447,7 @@
 	dir = 8;
 	name = "Cooling Loop to Gas"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "fwy" = (
@@ -54765,6 +54770,7 @@
 	name = "Cooling Loop Bypass";
 	dir = 1
 	},
+/obj/effect/mapping_helpers/engine_loop/bypass,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "ihX" = (
@@ -61431,6 +61437,7 @@
 	dir = 4;
 	name = "Hot Loop - Cold Loop Bridge Valve"
 	},
+/obj/effect/mapping_helpers/engine_loop/bridge_valve,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
@@ -65287,6 +65294,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Port to Cooling Loop"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "mFn" = (
@@ -65806,6 +65814,7 @@
 	name = "Gas Extraction";
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "mPx" = (
@@ -72551,6 +72560,7 @@
 	name = "Cooling Loop";
 	dir = 8
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "pMH" = (
@@ -83388,6 +83398,7 @@
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas Intake"
 	},
+/obj/effect/mapping_helpers/engine_loop/pump,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "uwi" = (
