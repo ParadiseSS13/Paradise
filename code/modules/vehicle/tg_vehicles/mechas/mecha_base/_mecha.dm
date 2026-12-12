@@ -72,6 +72,7 @@
 	var/obj/item/mecha_parts/mecha_equipment/selected
 	var/max_equip = 3
 	var/list/select_actions = list()
+	var/list/chassis_actions = list()
 
 	// You need all of these access types to use the mech.
 	req_access = list()
@@ -93,7 +94,7 @@
 	/// How long does our pilot sleep on destruction of the mecha?
 	var/destruction_sleep_duration = 2 SECONDS
 	/// Typepath created on destruction of the mecha, if any.
-	var/wreckage_type = null
+	var/wreckage = null
 
 	var/list/log = list()
 
@@ -155,13 +156,15 @@
 	diag_hud_set_mechtracking()
 	update_icon()
 
-// MARK: General
+	return INITIALIZE_HINT_LATELOAD
 
-/obj/tgvehicle/sealed/mecha/generate_action_type()
-	var/datum/action/vehicle/sealed/mecha/M = ..()
-	. = M
-	if(istype(M))
-		M.chassis = src
+/obj/tgvehicle/sealed/mecha/LateInitialize() // Automatically equip anything on our tile.
+	. = ..()
+	for(var/obj/item/mecha_parts/mecha_equipment/ME in loc)
+		if(length(equipment) > max_equip && ME.can_attach(src))
+		ME.attach(src)
+
+// MARK: General
 
 /obj/tgvehicle/sealed/mecha/examine(mob/user)
 	. = ..()
@@ -240,6 +243,10 @@
 	update_icon()
 
 // MARK: Misc
+/obj/tgvehicle/sealed/mecha/proc/reset_mults()
+	step_delay_mult = initial(step_delay_mult)
+	step_power_mult = initial(step_power_mult)
+
 /obj/tgvehicle/sealed/mecha/proc/add_cell(obj/item/stock_parts/cell/C)
 	if(C && istype(C))
 		C.forceMove(src)

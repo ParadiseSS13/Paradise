@@ -4,6 +4,12 @@
 	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/headlights, VEHICLE_CONTROL_SETTINGS)
 	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/diagnostics, VEHICLE_CONTROL_SETTINGS)
 
+/obj/tgvehicle/sealed/mecha/generate_action_type()
+	var/datum/action/vehicle/sealed/mecha/M = ..()
+	. = M
+	if(istype(M))
+		M.chassis = src
+
 /datum/action/vehicle/sealed/mecha
 	var/obj/tgvehicle/sealed/mecha/chassis = null
 	button_icon = 'icons/mob/actions/actions_mecha.dmi'
@@ -39,7 +45,7 @@
 
 /datum/action/vehicle/sealed/mecha/headlights/Trigger(left_click)
 	chassis.headlights_toggle = !chassis.headlights_toggle
-	to_chat(owner, SPAN_NOTICE("You turn [chassis.headlights_toggle ? "on" : "off"] [src]'s lights"))
+	to_chat(owner, SPAN_NOTICE("You turn [chassis.headlights_toggle ? "on" : "off"] [chassis]'s lights"))
 	if(chassis.headlights_toggle)
 		chassis.set_light(chassis.headlight_range, chassis.headlight_power)
 	else
@@ -90,3 +96,46 @@
 	chassis.pilot_message(SPAN_NOTICE("You switch to [equipment.name]."))
 	chassis.visible_message("[chassis] raises [equipment.name]")
 	build_all_button_icons()
+
+// MARK: Chassis Unique
+/datum/action/vehicle/sealed/mecha/leg_overload
+	name = "Overload Leg Actuators"
+	button_icon_state = "mech_overload"
+	var/power_use = 100 // While the original was a multiplier it always ended up as a minimal value of 100.
+	var/delay_mult = 0.5
+	var/damage = 1
+
+/datum/action/vehicle/sealed/mecha/leg_overload/Trigger(left_click)
+	if(!owner || !chassis || !chassis.return_amount_of_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT))
+		return
+	if(!istype(chassis, /obj/tgvehicle/sealed/mecha/combat/gygax))
+		return
+	var/obj/tgvehicle/sealed/mecha/combat/gygax/G = chassis
+	if(!G.overloaded)
+		overload(G)
+	else
+		reset(G)
+	G.log_message("Leg Actuators Overload [G.overloaded ? "Enabled" : "Disabled"].")
+	G.pilot_message(SPAN_DANGER("You [G.overloaded ? "enable" : "disable"] leg actuator overload."))
+	background_icon_state = "mech_bg_[G.overloaded ? "on" : "off"]"
+	build_all_button_icons()
+
+/datum/action/vehicle/sealed/mecha/leg_overload/proc/overload(obj/tgvehicle/sealed/mecha/combat/gygax/G)
+	if(G.overloaded)
+		return
+	G.overloaded = TRUE
+	if(G.obj_integrity < G.max_integrity - G.max_integrity / 3)
+		G.pilot_message(SPAN_DANGER("The leg actuators are too damaged to overload!"))
+		return
+	G.step_delay_mult *= delay_mult
+	G.step_energy_drain += power_use
+	if(istype(G.selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
+		G.pilot_message(SPAN_DANGER("Your shields turn off as your actuators overload."))
+		G.selected.on_unequip()
+
+/datum/action/vehicle/sealed/mecha/leg_overload/proc/reset(obj/tgvehicle/sealed/mecha/combat/gygax/G)
+	if(!G.overloaded)
+		return
+	G.overloaded = FALSE
+	G.step_delay_mult /= delay_mult
+	G.step_energy_drain -= power_use

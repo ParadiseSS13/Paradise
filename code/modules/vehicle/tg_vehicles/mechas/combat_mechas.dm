@@ -14,8 +14,27 @@
 	M.remove_mousepointer(MP_MECHA_PRIORITY)
 
 /obj/tgvehicle/sealed/mecha/combat/gygax
-	name = "test gygax"
+	name = "Gygax"
+	desc = "A lightweight security exosuit. Popular among private and corporate security."
 	icon_state = "gygax"
+	step_delay = 3
+	max_integrity = 250
+	deflect_chance = 5
+	armor = list(MELEE = 25, BULLET = 20, LASER = 30, ENERGY = 15, BOMB = 0, RAD = 0, FIRE = 100, ACID = 75)
+	wreckage = /obj/structure/mecha_wreckage/gygax
+	internal_damage_threshold = 35
+	step_energy_drain = 3
+	var/overloaded = FALSE
+	var/step_damage = 1
+
+/obj/tgvehicle/sealed/mecha/combat/gygax/generate_actions()
+	. = ..()
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/leg_overload, VEHICLE_CONTROL_DRIVE)
+
+/obj/tgvehicle/sealed/mecha/combat/gygax/after_move()
+	. = ..()
+	if(overloaded)
+		take_damage(step_damage, BRUTE, FALSE, FALSE)
 
 /obj/tgvehicle/sealed/mecha/combat/durand
 	name = "test durand"
