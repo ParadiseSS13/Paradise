@@ -19,13 +19,15 @@
 	death_message = "gives a short series of shrill beeps, their chassis shuddering before falling limp, nonfunctional."
 	death_sounds = list('sound/voice/borg_deathsound.ogg') //I've made this a list in the event we add more sounds for dead robots.
 
-	species_traits = list(NO_BLOOD, NO_CLONESCAN, NO_INTORGANS)
+	species_traits = list(NO_CLONESCAN, NO_INTORGANS)
 	inherent_traits = list(TRAIT_VIRUSIMMUNE, TRAIT_NOBREATH, TRAIT_NOGERMS, TRAIT_NODECAY, TRAIT_NOPAIN, TRAIT_GENELESS, TRAIT_NOFAT) // Computers that don't decay? What a lie!
 	inherent_biotypes = MOB_ROBOTIC | MOB_HUMANOID
 	clothing_flags = HAS_UNDERWEAR | HAS_UNDERSHIRT | HAS_SOCKS
 	bodyflags = HAS_SKIN_COLOR | HAS_HEAD_MARKINGS | HAS_HEAD_ACCESSORY | ALL_RPARTS | SHAVED
 	taste_category = TASTE_CATEGORY_SYNTHETIC
-	blood_color = COLOR_BLOOD_MACHINE
+	blood_color = "#e1c4c4" // Yes, this is an Alien reference.
+	exotic_blood = "coolant"
+
 	flesh_color = "#AAAAAA"
 
 	//Default styles for created mobs.

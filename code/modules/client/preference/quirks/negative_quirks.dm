@@ -186,3 +186,13 @@
 /datum/quirk/culturaldisconnect/remove_quirk_effects()
 	owner.add_language(owner.dna.species.language)
 	..()
+
+/datum/quirk/coolantblood
+	name = "Coolant Is Fuel"
+	desc = "You've adopted the timeliest and most acceptable of liquid cooling systems. You can bleed coolant. Only IPCs can take this."
+	cost = -3 // it doesn't really buff you in any tangible way
+
+/datum/quirk/coolantblood/apply_quirk_effects(mob/living/carbon/human/quirky)
+	. = ..()
+	owner.dna.species.exotic_blood = "coolant"
+	owner.dna.species.blood_damage_type = BURN
