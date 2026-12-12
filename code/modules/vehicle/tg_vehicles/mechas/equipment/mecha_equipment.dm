@@ -105,6 +105,8 @@
 	var/datum/action/vehicle/sealed/mecha/equipment/select_action = new()
 	var/list/operators = chassis.return_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT)
 	for(var/mob/living/L in operators)
+		if(chassis.selected == src)
+			select_action.background_icon_state = "mech_bg_on"
 		select_action.Grant(L, chassis, src)
 	chassis.select_actions[src] = select_action
 
