@@ -127,7 +127,8 @@ function removePermanentTab(name) {
 }
 
 function checkStatusTab() {
-	for (var i = 0; i < menu.children.length; i++) {
+	// backwards so removing a tab doesn't skip the next one
+	for (var i = menu.children.length - 1; i >= 0; i--) {
 		if (!verb_tabs.includes(menu.children[i].id) && !permanent_tabs.includes(menu.children[i].id)) {
 			menu.removeChild(menu.children[i]);
 		}
@@ -478,6 +479,14 @@ function listedturf_render_row(row, item_index) {
 	label.style.marginLeft = '0.5em';
 	label.textContent = object_info[0];
 	button.appendChild(label);
+
+	// Alike things share a row, this says how many
+	if (object_info[5] > 1) {
+		let count = document.createElement('span');
+		count.className = 'listedturf_count';
+		count.textContent = '×' + object_info[5];
+		button.appendChild(count);
+	}
 
 	return true;
 }

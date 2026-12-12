@@ -43,7 +43,7 @@
 	cooldown = 2
 	pulse(FALSE)
 	if(loc)
-		loc.audible_message("[bicon(src)] *beep* *beep* *beep*", "*beep* *beep* *beep*")
+		loc.audible_message("[bicon(src)] *beep* *beep* *beep*", deaf_message = "*beep* *beep* *beep*")
 		playsound(src, 'sound/machines/triple_beep.ogg', 40, extrarange = -10)
 	addtimer(CALLBACK(src, PROC_REF(process_cooldown)), 10)
 
@@ -117,7 +117,7 @@
 	if(href_list["tp"])
 		var/tp = text2num(href_list["tp"])
 		set_time += tp
-		set_time = min(max(round(set_time), 6), 600)
+		set_time = clamp(round(set_time), 6, 600)
 		if(!timing)
 			time = set_time
 

@@ -162,7 +162,7 @@
 	log_admin("[key_name(usr)] has offered control of ([key_name(M)]) to ghosts.")
 	var/question = "Do you want to play as [M.real_name ? M.real_name : M.name][M.job ? " ([M.job])" : ""]"
 	if(!hours)
-		minhours = input(usr, "Minimum hours required to play [M]?", "Set Min Hrs", 10) as num
+		minhours = direct_input_number(usr, "Minimum hours required to play [M]?", "Set Min Hrs", 10)
 	else
 		minhours = hours
 	if(isnull(hide_role))
@@ -361,7 +361,7 @@
 
 		var/letter = copytext_char(t, i, i + 1)
 		if(prob(replace_rate))
-			if(p >= 70)
+			if(p >= 70) // This could be just a TRUE/FALSE check but im too scared to break it.
 				letter = ""
 
 			for(var/j = 1, j <= rand(0, 2), j++)
@@ -381,7 +381,15 @@
 	message = bad_char.Replace(message, repl_char, 1, 2) // prevents the gibbered message from emoting
 
 	return message
-
+/**
+ * Garbles a massage
+ *
+ *Arguments:
+ *
+ * * message pieces - The message we want to make into gibberish
+ * * p - Any value higher than 70 will cause letters to be replaced instead of added
+ * * replace_rate - The chance a letter will be corrupted
+*/
 /proc/Gibberish_all(list/message_pieces, p, replace_rate)
 	for(var/datum/multilingual_say_piece/S in message_pieces)
 		S.message = Gibberish(S.message, p, replace_rate)
@@ -905,3 +913,10 @@
 /mob/proc/tamed(mob/living/tamer, obj/item/food)
 	return
 
+/mob/proc/update_pass_emotes()
+	for(var/atom/A in contents)
+		if(ismob(A) || istype(A, /obj/item/holder))
+			status_flags |= PASSEMOTES
+			return TRUE
+	status_flags &= ~PASSEMOTES
+	return FALSE

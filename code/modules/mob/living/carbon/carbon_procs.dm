@@ -39,9 +39,8 @@
 	. = ..()
 	if(.)
 		if(nutrition && stat != DEAD)
-			adjust_nutrition(-(hunger_drain * 0.1))
-			if(m_intent == MOVE_INTENT_RUN)
-				adjust_nutrition(-(hunger_drain * 0.1))
+			// Running burns twice as much
+			adjust_nutrition(-(hunger_drain * (m_intent == MOVE_INTENT_RUN ? 0.2 : 0.1)))
 		if(HAS_TRAIT(src, TRAIT_FAT) && m_intent == MOVE_INTENT_RUN && bodytemperature <= 360)
 			bodytemperature += 2
 
@@ -95,8 +94,6 @@
 /mob/living/carbon/proc/vomit(lost_nutrition = 10, blood = 0, should_confuse = TRUE, distance = 0, message = 1, vomit_type_overide = null)
 	. = TRUE
 
-	if(stat == DEAD || (ismachineperson(src) && !locate(/obj/item/organ/internal/appendix/corrupt) in internal_organs)) // Dead people and IPCs do not vomit particulates
-		return FALSE
 
 	if(should_confuse)
 		if(blood)

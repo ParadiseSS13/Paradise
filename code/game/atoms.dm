@@ -1377,7 +1377,7 @@ GLOBAL_LIST_EMPTY(blood_splatter_icons)
 	if(!prompt)
 		prompt = "What would you like the label on [src] to be?"
 
-	var/t = input(user, prompt, "Renaming [src]", default_value)  as text | null
+	var/t = clean_input(prompt, "Renaming [src]", default_value, user)
 	if(isnull(t))
 		// user pressed Cancel
 		return null
@@ -1588,6 +1588,7 @@ GLOBAL_LIST_EMPTY(blood_splatter_icons)
 	if(isnull(user))
 		return
 
+	client.check_pile_menu(src)
 	SEND_SIGNAL(user, COMSIG_ATOM_MOUSE_ENTERED, src)
 
 	// Update the screentip to reflect what we're hovering over.

@@ -14,6 +14,11 @@
 	/// Are we on?
 	var/on = FALSE
 
+/obj/machinery/igniter/examine()
+	. = ..()
+	if(on)
+		. += SPAN_WARNING("The igniter is on!")
+
 /obj/machinery/igniter/on
 	on = TRUE
 
