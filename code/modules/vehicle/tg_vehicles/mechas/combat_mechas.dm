@@ -176,10 +176,69 @@
 	. = ..()
 	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/phase, VEHICLE_CONTROL_DRIVE)
 
+// MARK: HONK
 /obj/tgvehicle/sealed/mecha/combat/honker
-	name = "test honk"
+	name = "H.O.N.K"
+	desc = "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!"
 	icon_state = "honker"
+	step_delay = 3
+	max_integrity = 140
+	deflect_chance = 60
+	internal_damage_threshold = 60
+	armor = list(MELEE = -20, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, RAD = 0, FIRE = 100, ACID = 100)
+	infra_luminosity = 5
+	req_access = list(ACCESS_CLOWN)
+	wreckage = /obj/structure/mecha_wreckage/honker
+	default_voice_kit = /obj/item/mecha_modkit/voice/honk
 
+/obj/tgvehicle/sealed/mecha/combat/honker/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/squeak, list('sound/effects/clownstep1.ogg' = 1, 'sound/effects/clownstep2.ogg' = 1), 50, falloff_exponent = 20, squeak_on_move = TRUE) //die off quick please
+
+/obj/tgvehicle/sealed/mecha/examine_more(mob/user)
+	. = ..()
+	. += "<i>A cheerful, colorful modification of a Durand chassis, the Honk mech is designed as heavy laughterfield support for producing mass honking casualties. \
+	Built and perfected by some of the most skilled Clowns ever known to the galaxy, with materials and labor provided by Donk Co, the Honk has somehow managed to have its design smuggled aboard almost ever Nanotrasen station, to the imminent laughter (screams) and joy (despair) of it's crew!</i>"
+	. += ""
+	. += "<i>Equipped with a massive HoNkER BlAsT 5000 horn and long range mortars capable of firing both slippery banana peels and dangerous mousetraps, the Honk is well equipped to provide a Clown with everything they need to 'entertain' a station's crew, and to draw the ire of any nearby Security. \
+	Honk!</i>"
+
+/obj/tgvehicle/sealed/mecha/combat/honker/loaded
+	default_equipment = list(
+		/obj/item/mecha_parts/mecha_equipment/weapon/honker,
+		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/banana_mortar,
+		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/mousetrap_mortar
+	)
+
+// MARK: Reticence
 /obj/tgvehicle/sealed/mecha/combat/reticence
-	name = "test reticence"
+	name = "\improper Reticence"
+	desc = "A silent, fast, and nigh-invisible miming exosuit. Popular among mimes and mime assassins."
 	icon_state = "mime"
+	step_delay = 2
+	max_integrity = 150
+	deflect_chance = 30
+	armor = list(MELEE = 25, BULLET = 20, LASER = 30, ENERGY = 15, BOMB = 0, RAD = 0, FIRE = 100, ACID = 75)
+	max_temperature = 15000
+	wreckage = /obj/structure/mecha_wreckage/reticence
+	req_access = list(ACCESS_MIME)
+	internal_damage_threshold = 60
+	step_energy_drain = 3
+	stepsound = null
+	turnsound = null
+	default_voice_kit = /obj/item/mecha_modkit/voice/silent
+
+/obj/tgvehicle/sealed/mecha/combat/reticence/examine_more(mob/user)
+	. = ..()
+	. += "<i>A dour, colorless modification of a Gygax chassis, the Reticence is a sight to behold…or not behold. \
+	It utilizes a mysterious dampening field, added by a cabal of nearly unheard-of mimes, to be entirely silent as it moves over any terrain, making it a favored weapon of this supposed conspiracy and the assassins they may, or may not, employ.</i>"
+	. += ""
+	. += "<i>Armed with an S.H.H. “Quietus” Carbine, an utterly silent weapon that can drain the stamina of targets unfortunate enough to be shot by it, it can ensure swift getaways. \
+	As a secondary tool, it comes equipped with a mime R.C.D., a device capable of replicating a mime's mysterious ability to create impenetrable, invisible walls. \
+	Strangely, the design for the Reticence seems to be present aboard every Nanotrasen station, though to what ends, no one knows.</i>"
+
+/obj/tgvehicle/sealed/mecha/combat/reticence/loaded
+	default_equipment = list(
+		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/carbine/silenced,
+		/obj/item/mecha_parts/mecha_equipment/mimercd
+	)
