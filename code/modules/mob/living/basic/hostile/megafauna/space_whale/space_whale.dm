@@ -50,8 +50,8 @@
 /mob/living/basic/megafauna/space_whale/Process_Spacemove(movement_dir = 0, continuous_move = FALSE)
 	return TRUE
 
-/mob/living/basic/megafauna/space_whale/proc/retaliate_callback(mob/living/attacker)
-	if(!istype(attacker))
+/mob/living/basic/megafauna/space_whale/proc/retaliate_callback(atom/movable/attacker)
+	if(!istype(attacker)) // Mobs and vehicles like space pods
 		return
 	if(attacker.ai_controller) // Don't chain retaliates.
 		var/list/shitlist = attacker.ai_controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST]

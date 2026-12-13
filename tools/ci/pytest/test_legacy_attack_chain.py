@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from collections import defaultdict
 
 from avulto import DME, TypePath as p, ProcDef, SourceLoc, TypeDef
-from avulto.ast import Node, Expression
+from avulto.ast import Node
 import pytest
 
 from conftest import Lint
@@ -68,28 +68,27 @@ class AttackChainCallWalker:
                 )
             )
 
-    def visit_Var(self, node: Node.Var, source_loc: SourceLoc):
+    def visit_Var(self, node: Node.Var):
         self.local_vars[str(node.name)] = node.declared_type
-        if node.value:
-            self.visit_Expr(node.value, source_loc)
+        if isinstance(node.value, Node.Call):
+            self.visit_Call(node.value)
 
-    def visit_Expr(self, node: Expression, source_loc: SourceLoc):
-        if isinstance(node, Expression.Call):
-            legacy = False
-            record = False
-            if isinstance(node.name, Expression.Identifier):
-                if "__legacy__attackchain" in node.name.name:
-                    legacy = True
-                    record = True
-                elif node.name.name in NEW_PROCS:
-                    legacy = False
-                    record = True
-                if record and node.expr:
-                    if isinstance(node.expr, Expression.Identifier):
-                        self.add_attack_call(str(node.expr), node.name.name, source_loc, legacy)
-                    elif isinstance(node.expr, Expression.Constant):
-                        if not node.expr.constant.val:
-                            self.add_attack_call("src", node.name.name, source_loc, legacy)
+    def visit_Call(self, node: Node.Call):
+        legacy = False
+        record = False
+        if isinstance(node.name, Node.Identifier):
+            if "__legacy__attackchain" in node.name.name:
+                legacy = True
+                record = True
+            elif node.name.name in NEW_PROCS:
+                legacy = False
+                record = True
+            if record and node.expr:
+                if isinstance(node.expr, Node.Identifier):
+                    self.add_attack_call(str(node.expr), node.name.name, node.source_loc, legacy)
+                elif isinstance(node.expr, Node.Constant):
+                    if not node.expr.constant.val:
+                        self.add_attack_call("src", node.name.name, node.source_loc, legacy)
 
 
 # Ignored types will never be part of the attack chain.
