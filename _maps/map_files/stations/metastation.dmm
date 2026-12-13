@@ -41711,18 +41711,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore)
-"hFB" = (
-/obj/structure/table,
-/obj/item/storage/toolbox/mechanical{
-	pixel_x = -8;
-	pixel_y = 6
-	},
-/obj/item/storage/toolbox/electrical{
-	pixel_x = 4;
-	pixel_y = -4
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/fsmaint2)
 "hFF" = (
 /obj/structure/chair/wood/wings{
 	dir = 4
@@ -58051,6 +58039,10 @@
 "mQs" = (
 /turf/simulated/wall,
 /area/station/security/range)
+"mQw" = (
+/obj/structure/grille,
+/turf/simulated/floor/plating/airless,
+/area/station/maintenance/fsmaint2)
 "mQL" = (
 /obj/machinery/light,
 /turf/simulated/floor/wood,
@@ -70540,6 +70532,9 @@
 /obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/carpet/royalblack,
 /area/station/command/office/ntrep)
+"qXx" = (
+/turf/space,
+/area/station/maintenance/fsmaint2)
 "qXB" = (
 /obj/effect/spawner/random/trash,
 /turf/simulated/floor/plating,
@@ -88836,10 +88831,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/north)
-"wRn" = (
-/obj/structure/chair/office/dark,
-/turf/simulated/floor/plating,
-/area/station/maintenance/fsmaint2)
 "wRt" = (
 /obj/structure/extinguisher_cabinet{
 	name = "east bump";
@@ -140757,7 +140748,7 @@ mhE
 fkH
 fgg
 enp
-enp
+qXx
 abq
 aaa
 aaa
@@ -141012,9 +141003,9 @@ vum
 enp
 aId
 rFO
-hFB
 hJq
 enp
+qXx
 abq
 abq
 aaa
@@ -141269,9 +141260,9 @@ vum
 kgD
 mhE
 mhE
-wRn
 fbP
 enp
+qXx
 bre
 abq
 abq
@@ -141526,9 +141517,9 @@ enp
 fgU
 mhE
 mhE
-mhE
 isY
 enp
+mQw
 bre
 abq
 aaa
@@ -141784,8 +141775,8 @@ hHk
 hHk
 jls
 hHk
-hHk
 enp
+mQw
 mZb
 aaa
 aaa
@@ -142042,7 +142033,7 @@ aaa
 nhF
 aaa
 srg
-aaa
+bwM
 abq
 aaa
 aaa
