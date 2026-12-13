@@ -122,7 +122,7 @@
 	playsound(get_turf(owner), 'sound/mecha/mechmove03.ogg', 50, 1)
 
 /obj/item/organ/internal/cyberimp/arm/proc/Extend(obj/item/item)
-s	if(!(item in src) || check_cuffs())
+	if(!(item in src) || check_cuffs())
 		return
 	if(status & ORGAN_DEAD)
 		return
