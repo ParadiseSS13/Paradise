@@ -335,6 +335,10 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	if(!GLOB.use_preloader && path == type) // Don't no-op if the map loader requires it to be reconstructed
 		return src
 
+	// During the round start map load, a turf that never initialized has nothing to clean up
+	if(!initialized && !comp_lookup && !SSlighting.initialized)
+		return replace_new_turf(path, defer_change, ignore_air, copy_existing_baseturf)
+
 	var/old_lighting_object = lighting_object
 	var/old_blueprint_data = blueprint_data
 	var/old_obscured = obscured
@@ -400,6 +404,20 @@ GLOBAL_LIST_EMPTY(station_turfs)
 
 	return W
 
+/// Swaps in a new turf for one that never initialized. It has no lights, signals or air to carry over.
+/turf/proc/replace_new_turf(path, defer_change, ignore_air, copy_existing_baseturf)
+	PRIVATE_PROC(TRUE)
+	BeforeChange()
+	var/old_baseturf = baseturf
+	var/carryover_turf_flags = turf_flags & (RESERVATION_TURF|UNUSED_RESERVATION_TURF)
+	var/turf/W = new path(src)
+	W.turf_flags |= carryover_turf_flags
+	if(copy_existing_baseturf)
+		W.baseturf = old_baseturf
+	if(!defer_change)
+		W.AfterChange(ignore_air)
+	return W
+
 /turf/proc/BeforeChange()
 	SHOULD_CALL_PARENT(TRUE)
 	if("[z]" in GLOB.space_manager.z_list)
@@ -441,7 +459,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /turf/simulated/AfterChange(ignore_air = FALSE, keep_cabling = FALSE)
 	..()
 	RemoveLattice()
-	if(!ignore_air)
+	// Before atmos starts there's no air nearby to share. Atmos gives every turf its air when it starts.
+	if(!ignore_air && SSair.initialized)
 		var/datum/milla_safe/turf_assimilate_air/milla = new()
 		milla.invoke_async(src)
 
@@ -722,6 +741,9 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	return decals
 
 /turf/proc/initialize_milla()
+	// Atmos loads every turf into MILLA when it starts
+	if(!SSair.initialized)
+		return
 	var/datum/milla_safe/initialize_turf/milla = new()
 	milla.invoke_async(src)
 
