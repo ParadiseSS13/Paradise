@@ -108,7 +108,7 @@
 /obj/structure/stone_tile/cracked{
 	dir = 1
 	},
-/obj/item/flashlight/lantern,
+/obj/structure/lightable/torch/lava_bridge,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "av" = (
@@ -153,7 +153,7 @@
 /obj/structure/stone_tile/cracked{
 	dir = 8
 	},
-/obj/item/flashlight/lantern,
+/obj/structure/lightable/torch/lava_bridge,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "az" = (
@@ -576,20 +576,6 @@
 /obj/structure/stone_tile/slab,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"bp" = (
-/obj/structure/stone_tile,
-/obj/structure/stone_tile{
-	dir = 8
-	},
-/obj/structure/stone_tile{
-	dir = 1
-	},
-/obj/structure/stone_tile{
-	dir = 4
-	},
-/obj/item/flashlight/lantern,
-/turf/simulated/floor/indestructible/boss,
-/area/ruin/unpowered/ash_walkers)
 "bq" = (
 /obj/structure/stone_tile/block{
 	dir = 1
@@ -626,7 +612,7 @@
 /obj/structure/stone_tile/cracked{
 	dir = 4
 	},
-/obj/item/flashlight/lantern,
+/obj/structure/lightable/torch/lava_bridge,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bv" = (
@@ -645,6 +631,8 @@
 	dir = 1
 	},
 /obj/structure/stone_tile/center,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bw" = (
@@ -672,6 +660,8 @@
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
 /obj/structure/stone_tile/block/cracked,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bz" = (
@@ -1805,7 +1795,7 @@ au
 aG
 aS
 bc
-bp
+cL
 ak
 ak
 bQ
