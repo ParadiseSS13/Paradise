@@ -57,6 +57,7 @@ a doctor
 the quartermaster
 a shaft miner
 a cargo technician
+an explorer
 the Trurl
 the Cyberiad
 the Cerebron
