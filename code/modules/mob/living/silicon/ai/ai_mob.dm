@@ -57,7 +57,6 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	var/aiRestorePowerRoutine = 0
 	//var/list/laws = list()
 	alarms_listened_for = list("Motion", "Fire", "Atmosphere", "Power", "Burglar")
-	var/viewalerts = FALSE
 	var/icon/holo_icon //Default is assigned when AI is created.
 	var/obj/mecha/controlled_mech //For controlled_mech a mech, to determine whether to relaymove or use the AI eye.
 	var/obj/item/pda/silicon/ai/aiPDA = null
@@ -351,47 +350,6 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		status_tab_data[++status_tab_data.len] = list("System status:", "Nonfunctional")
 		return
 	status_tab_data = show_borg_info(status_tab_data)
-
-/mob/living/silicon/ai/proc/ai_alerts()
-	var/list/dat = list("<!DOCTYPE html><meta charset='utf-8'><head><title>Current Station Alerts</title></head><body>\n")
-	dat += "<a href='byond://?src=[UID()];mach_close=aialerts'>Close</a><br><br>"
-	var/list/list/temp_alarm_list = GLOB.alarm_manager.alarms.Copy()
-	for(var/cat in temp_alarm_list)
-		if(!(cat in alarms_listened_for))
-			continue
-		dat += "<b>[cat]</b><br>\n"
-		var/list/list/L = temp_alarm_list[cat].Copy()
-		for(var/alarm in L)
-			var/list/list/alm = L[alarm].Copy()
-			var/area_name = alm[1]
-			var/C = alm[2]
-			var/list/list/sources = alm[3].Copy()
-			for(var/thing in sources)
-				var/atom/A = locateUID(thing)
-				if(A && A.z != z)
-					L -= alarm
-					continue
-				dat += "<nobr>"
-				if(C && islist(C))
-					var/dat2 = ""
-					for(var/cam in C)
-						var/obj/machinery/camera/I = locateUID(cam)
-						if(!QDELETED(I))
-							dat2 += "[(dat2 == "") ? "" : " | "]<a href=byond://?src=[UID()];switchcamera=[cam]>[I.c_tag]</A>"
-					dat += "-- [area_name] ([(dat2 != "") ? dat2 : "No Camera"])"
-				else
-					dat += "-- [area_name] (No Camera)"
-				if(length(sources) > 1)
-					dat += "- [length(sources)] sources"
-				dat += "</nobr><br>\n"
-		if(!length(L))
-			dat += "-- All Systems Nominal<br>\n"
-		dat += "<br>\n"
-
-	viewalerts = TRUE
-	var/dat_text = dat.Join("")
-	src << browse(dat_text, "window=aialerts")
-	onclose(src, "aialerts", UID())
 
 /mob/living/silicon/ai/proc/deploy_to_shell(mob/living/silicon/robot/target)
 	if(stat || lacks_power() || control_disabled)
@@ -915,18 +873,14 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(usr != src)
 		return
 	..()
-	if(href_list["close"]) // The alerts window was closed with its X button.
-		viewalerts = FALSE
 	if(href_list["mach_close"])
-		if(href_list["mach_close"] == "aialerts")
-			viewalerts = FALSE
 		var/t1 = "window=[href_list["mach_close"]]"
 		unset_machine()
 		src << browse(null, t1)
 	if(href_list["switchcamera"])
 		switchCamera(locate(href_list["switchcamera"]) in GLOB.cameranet.cameras)
 	if(href_list["showalerts"])
-		ai_alerts()
+		silicon_alerts(src)
 	if(href_list["show_paper"])
 		if(last_paper_seen)
 			src << browse(last_paper_seen, "window=show_paper")
@@ -1089,8 +1043,6 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 			queueAlarm(text("--- [] alarm detected in []! (No Camera)", class, A.name), class)
 	else
 		queueAlarm(text("--- [] alarm detected in []! (No Camera)", class, A.name), class)
-	if(viewalerts)
-		ai_alerts()
 
 /mob/living/silicon/ai/alarm_cancelled(source, class, area/A, obj/origin, cleared)
 	if(cleared)
@@ -1099,8 +1051,6 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		if(origin.z != z)
 			return
 		queueAlarm("--- [class] alarm in [A.name] has been cleared.", class, 0)
-		if(viewalerts)
-			ai_alerts()
 
 /mob/living/silicon/ai/proc/switchCamera(obj/machinery/camera/C)
 
