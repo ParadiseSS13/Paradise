@@ -127,7 +127,8 @@ function removePermanentTab(name) {
 }
 
 function checkStatusTab() {
-	for (var i = 0; i < menu.children.length; i++) {
+	// backwards so removing a tab doesn't skip the next one
+	for (var i = menu.children.length - 1; i >= 0; i--) {
 		if (!verb_tabs.includes(menu.children[i].id) && !permanent_tabs.includes(menu.children[i].id)) {
 			menu.removeChild(menu.children[i]);
 		}

@@ -88,6 +88,7 @@ jobs:
           source $HOME/BYOND/byond/bin/byondsetup
           tools/ci/generate_maplist.sh
           DreamMaker -DMULTIINSTANCE -DCIMAP -DPARADISE_PRODUCTION_HARDWARE paradise.dme
+          tools/ci/input_checker/build_and_run.sh
 
   docker_build:
     name: Build (Docker)

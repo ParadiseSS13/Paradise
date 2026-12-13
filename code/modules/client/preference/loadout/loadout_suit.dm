@@ -287,6 +287,22 @@
 	display_name = "Leather motorcycle jacket"
 	path = /obj/item/clothing/suit/jacket/motojacket
 
+/datum/gear/suit/varsity
+	display_name = "Varsity jacket"
+	path = /obj/item/clothing/suit/jacket/varsity
+
+/datum/gear/suit/varsity_sport
+	display_name = "Varsity jacket, sport"
+	path = /obj/item/clothing/suit/jacket/varsity_sport
+
+/datum/gear/suit/varsity_blood
+	display_name = "Varsity jacket, blood"
+	path = /obj/item/clothing/suit/jacket/varsity_blood
+
+/datum/gear/suit/driver
+	display_name = "Driver jacket"
+	path = /obj/item/clothing/suit/jacket/driver
+
 /datum/gear/suit/br_tcoat
 	display_name = "Trenchcoat, brown"
 	path = /obj/item/clothing/suit/browntrenchcoat
@@ -378,6 +394,54 @@
 /datum/gear/suit/purplesuit
 	display_name = "Suit jacket, purple"
 	path = /obj/item/clothing/suit/storage/iaa/purplejacket
+
+/datum/gear/suit/victcoat
+	display_name = "Coat, ladies' victorian, black"
+	path = /obj/item/clothing/suit/victcoat
+
+/datum/gear/suit/victcoat_red
+	display_name = "Coat, ladies' victorian, red"
+	path = /obj/item/clothing/suit/victcoat/red
+
+/datum/gear/suit/tailcoat
+	display_name = "Victorian tailcoat"
+	path = /obj/item/clothing/suit/tailcoat
+
+/datum/gear/suit/oversuit
+	display_name = "Oversuit, white"
+	path = /obj/item/clothing/suit/oversuit
+
+/datum/gear/suit/oversuit_black
+	display_name = "Oversuit, black"
+	path = /obj/item/clothing/suit/oversuit/black
+
+/datum/gear/suit/oversuit_red
+	display_name = "Oversuit, red"
+	path = /obj/item/clothing/suit/oversuit/red
+
+/datum/gear/suit/oversuit_orange
+	display_name = "Oversuit, orange"
+	path = /obj/item/clothing/suit/oversuit/orange
+
+/datum/gear/suit/oversuit_yellow
+	display_name = "Oversuit, yellow"
+	path = /obj/item/clothing/suit/oversuit/yellow
+
+/datum/gear/suit/oversuit_green
+	display_name = "Oversuit, green"
+	path = /obj/item/clothing/suit/oversuit/green
+
+/datum/gear/suit/oversuit_cyan
+	display_name = "Oversuit, cyan"
+	path = /obj/item/clothing/suit/oversuit/cyan
+
+/datum/gear/suit/oversuit_darkblue
+	display_name = "Oversuit, dark blue"
+	path = /obj/item/clothing/suit/oversuit/darkblue
+
+/datum/gear/suit/oversuit_purple
+	display_name = "Oversuit, purple"
+	path = /obj/item/clothing/suit/oversuit/purple
 
 //Robes!
 
@@ -471,3 +535,8 @@
 /datum/gear/suit/job/chef/darkgreen
 	display_name = "Chef's dark coat"
 	path = /obj/item/clothing/suit/chef/darkgreen
+
+// Misc
+/datum/gear/suit/overalls
+	display_name = "Overalls"
+	path = /obj/item/clothing/suit/apron/overalls
