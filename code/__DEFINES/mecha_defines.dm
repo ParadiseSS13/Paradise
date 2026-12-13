@@ -20,3 +20,5 @@
 #define MECHA_BOLTS_UP          2
 #define MECHA_OPEN_HATCH        3
 #define MECHA_BATTERY_UNSCREW   4
+
+#define MECHA_MAX_PLATES		3

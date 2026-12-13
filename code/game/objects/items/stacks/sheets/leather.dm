@@ -209,9 +209,9 @@ GLOBAL_LIST_INIT(sinew_recipes, list (
 		to_chat(user, SPAN_NOTICE("You strengthen [target], improving its resistance against melee attacks."))
 		return ITEM_INTERACT_COMPLETE
 
-	if(istype(target, /obj/mecha/working/ripley))
-		var/obj/mecha/working/ripley/D = target
-		if(D.hides >= HIDES_COVERED_FULL)
+	if(istype(target, /obj/tgvehicle/sealed/mecha/working/ripley))
+		var/obj/tgvehicle/sealed/mecha/working/ripley/D = target
+		if(D.hides >= MECHA_MAX_PLATES)
 			to_chat(user, SPAN_WARNING("You can't improve [D] any further!"))
 			return ITEM_INTERACT_COMPLETE
 
@@ -261,11 +261,11 @@ GLOBAL_LIST_INIT(sinew_recipes, list (
 	materials = list(MAT_METAL = 20000, MAT_TITANIUM = 5000)
 
 /obj/item/stack/sheet/animalhide/armor_plate/interact_with_atom(atom/target, mob/living/user, list/modifiers)
-	if(!istype(target, /obj/mecha/working/ripley))
+	if(!istype(target, /obj/tgvehicle/sealed/mecha/working/ripley))
 		return ..()
 
-	var/obj/mecha/working/ripley/D = target
-	if(D.plates >= PLATES_COVERED_FULL)
+	var/obj/tgvehicle/sealed/mecha/working/ripley/D = target
+	if(D.plates >= MECHA_MAX_PLATES)
 		to_chat(user, SPAN_WARNING("You can't improve [D] any further!"))
 		return ITEM_INTERACT_COMPLETE
 
@@ -294,11 +294,11 @@ GLOBAL_LIST_INIT(sinew_recipes, list (
 	dynamic_icon_state = TRUE
 
 /obj/item/stack/sheet/animalhide/ashdrake/interact_with_atom(atom/target, mob/living/user, list/modifiers)
-	if(!istype(target, /obj/mecha/working/ripley))
+	if(!istype(target, /obj/tgvehicle/sealed/mecha/working/ripley))
 		return ..()
 
-	var/obj/mecha/working/ripley/D = target
-	if(D.drake_hides >= DRAKE_HIDES_COVERED_FULL)
+	var/obj/tgvehicle/sealed/mecha/working/ripley/D = target
+	if(D.drake_hides >= MECHA_MAX_PLATES)
 		to_chat(user, SPAN_WARNING("You can't improve [D] any further!"))
 		return ITEM_INTERACT_COMPLETE
 
