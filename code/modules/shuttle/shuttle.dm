@@ -920,6 +920,17 @@
 	id = "gamma_away"
 	name = "Central Command Gamma Armory Shuttle Dock"
 
+/obj/docking_port/stationary/engineering_outpost
+	id = "engineering_home"
+	name = "Engineering Shuttle Bay"
+	dwidth = 3
+	width = 7
+	height = 5
+
+/obj/docking_port/stationary/engineering_outpost/away
+	name = "Engineering Outpost Dock"
+	id = "engineering_away"
+
 /obj/docking_port/mobile/gamma_armory
 	id = "gamma_armory"
 	name = "Gamma Armory shuttle"

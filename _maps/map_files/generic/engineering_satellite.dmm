@@ -2175,19 +2175,14 @@
 /turf/simulated/floor/plasteel/airless,
 /area/constructionsite/hallway/engcore)
 "gC" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 3;
-	height = 5;
-	id = "engineering_away";
-	name = "engineering outpost dock";
-	width = 7
-	},
 /obj/machinery/door/airlock/titanium/glass{
 	id_tag = "s_docking_airlock";
 	name = "Engineering Shuttle Airlock"
 	},
 /obj/docking_port/mobile/engineering,
+/obj/docking_port/stationary/engineering_outpost/away{
+	dir = 2
+	},
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/engineering)
 "gD" = (
