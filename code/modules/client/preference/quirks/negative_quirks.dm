@@ -18,7 +18,7 @@
 /datum/quirk/foreigner
 	name = "Foreigner"
 	desc = "You just recently joined the greater galactic community, and don't understand the common tongue yet. You cannot sign up for a command or security position."
-	cost = -2
+	cost = -3
 	item_to_give = /obj/item/taperecorder
 	blacklisted = TRUE
 	trait_to_apply = TRAIT_FOREIGNER
