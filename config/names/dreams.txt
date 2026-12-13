@@ -42,6 +42,7 @@ the librarian
 the barber
 the Chief Engineer
 the mechanic
+the shipwright
 an atmospheric technician
 a station engineer
 the Research Director
