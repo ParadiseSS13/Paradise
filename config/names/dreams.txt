@@ -16,61 +16,8 @@ the AI core
 a maintenance drone
 a cyborg
 Nanotrasen
-an ID card
 a mouse
 an ally
-light
-a bottle
-a familiar face
-a crewmember
-a toolbox
-voices from all around
-deep space
-the engine
-a monkey
-a catastrophe
-a loved one
-a gun
-warmth
-freezing
-the sun
-the moon
-the stars
-a hat
-the Trurl
-the Cyberiad
-the Cerebron
-the Kerberos
-the Farragus
-the Diagoras
-the Legaria
-a ruined station
-a planet
-plasma
-air
-the medical bay
-the bridge
-blinking lights
-a blue light
-an abandoned laboratory
-healing
-power
-respect
-riches
-space
-a crash
-happiness
-pride
-a fall
-water
-flames
-ice
-melons
-cigarettes
-cigars
-flying
-the eggs
-money
 a Special Operations Officer
 a Nanotrasen Navy Officer
 an ERT member
@@ -109,15 +56,81 @@ a doctor
 the quartermaster
 a shaft miner
 a cargo technician
-a beach
+the Trurl
+the Cyberiad
+the Cerebron
+the Kerberos
+the Farragus
+the Diagoras
+the Legaria
+the mining outpost
+the research outpost
+the engineering outpost
+the bridge
+the medical bay
+the engine room
+the land of atmosia
+the hydroponics bay
+the kitchen
+the research division
+the brig
+the bar
+the chapel
+the cargo bay
 the holodeck
+the incinerator
+the abandoend bar
+the solar arrays
+a maintenance tunnel
+deep space
+a ruined station
+an abandoned laboratory
+a planet
+a beach
 a smokey room
+a gateway
+the sun
+the moon
+the stars
+the world
+the wheel of fortune
+an ID card
+light
+a bottle
+a familiar face
+a toolbox
+voices from all around
+a crewmember
+a monkey
+a loved one
+warmth
+a hat
+air
+blinking lights
+a blue light
+healing
+power
+respect
+riches
+space
+a crash
+happiness
+pride
+a fall
+water
+flames
+ice
+melons
+cigarettes
+cigars
+flying
+the eggs
+money
 the cold
 an operating table
-the bar
 the rain
-the mining station
-the research station
 a beaker of strange liquid
 Captain DREAMER
 DREAMER has mastered the Golden Blast
+we're awarding a medal to DREAMER
+DREAMER is getting a pay rise

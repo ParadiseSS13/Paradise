@@ -16,9 +16,7 @@ the malfunctioning AI core
 an emagged maintenance drone
 an emagged cyborg
 The Syndicate
-a cryptographic sequencer
 an enemy
-darkness
 a radioactive mouse
 a hooded figure in robes
 a traitor
@@ -38,12 +36,36 @@ a swarmer
 a shadowling
 a zombie
 a revolutionary
+a floor cluwne
 the flockmind
+a cryptographic sequencer
+the Spider Clan dojo
+a Syndicate base
+a Syndicate ship
+a gate on Lavaland
+the great city of Reebe
+the realm of Nar'Sie
 the Mansus
+the NSS Murphey
+the cremator
+the gibber
+the permabrig
+the void
+the devil
+judgement
+the tower
+the hanged man
+darkness
+a gun
+a catastrophe
+freezing
+plasma
 how many people have died here already
 the stock market is controlled by moths
 TESLOOSE
 SINGULOOSE
+REACTOR MELTDOWN
+THE GRID IS HOTWIRED
 CALL THE SHUTTLE
 has been called
 has been recalled
@@ -56,7 +78,6 @@ they noticed you
 I am living inside your walls
 when you wake up, you will be somewhere unfamiliar
 someone is stealing all of your possessions
-the void
 soup tubes
 tax collectors have arrived
 your pay is being cut
