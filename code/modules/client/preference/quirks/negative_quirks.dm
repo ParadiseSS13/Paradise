@@ -18,7 +18,7 @@
 /datum/quirk/foreigner
 	name = "Foreigner"
 	desc = "You just recently joined the greater galactic community, and don't understand the common tongue yet. You cannot sign up for a command or security position."
-	cost = -2
+	cost = -3
 	item_to_give = /obj/item/taperecorder
 	blacklisted = TRUE
 	trait_to_apply = TRAIT_FOREIGNER
@@ -166,6 +166,13 @@
 	cost = -1
 	trait_to_apply = TRAIT_WORK_HARD_PARTY_HARDER
 	conflicting_quirks = list(/datum/quirk/temperate_partier)
+
+/datum/quirk/emp_weakness
+	name = "EMP Weakness"
+	desc = "Your assembly is especially vulnerable to electromagnetic pulses."
+	cost = -2
+	trait_to_apply = TRAIT_EMP_WEAK
+	species_flags = QUIRK_ORGANIC_INCOMPATIBLE
 
 /datum/quirk/culturaldisconnect
 	name = "Culturally Disconnected"
