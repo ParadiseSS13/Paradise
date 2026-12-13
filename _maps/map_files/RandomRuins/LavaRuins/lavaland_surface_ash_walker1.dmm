@@ -88,9 +88,6 @@
 	},
 /turf/simulated/mineral/volcanic/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"as" = (
-/turf/simulated/wall/mineral/wood,
-/area/ruin/unpowered/ash_walkers)
 "at" = (
 /obj/structure/stone_tile/block{
 	dir = 8
@@ -166,29 +163,67 @@
 /turf/simulated/mineral/volcanic/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "aA" = (
-/obj/structure/stone_tile/cracked{
-	dir = 8
+/obj/structure/stone_tile/center,
+/obj/structure/stone_tile/surrounding_tile,
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 1
 	},
-/obj/item/reagent_containers/cooking/bowl,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"aB" = (
-/obj/structure/stone_tile/block/cracked,
-/obj/structure/stone_tile{
+/obj/structure/stone_tile/surrounding_tile{
 	dir = 4
 	},
-/obj/item/seeds/wheat,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 8
+	},
+/obj/structure/shelf/wood,
+/obj/item/seeds/glowshroom,
+/obj/item/seeds/glowshroom{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/item/seeds/tower{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/turf/simulated/floor/indestructible/boss,
+/area/ruin/unpowered/ash_walkers)
+"aB" = (
+/obj/structure/stone_tile/block/burnt,
+/obj/structure/stone_tile/block{
+	dir = 1
+	},
+/obj/structure/shelf/wood,
+/obj/item/seeds/aloe{
+	potency = 40;
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/seeds/comfrey{
+	potency = 40;
+	pixel_y = 6
+	},
+/obj/item/seeds/wheat{
+	pixel_x = 9;
+	pixel_y = 6
+	},
+/obj/item/storage/bag/plants/portaseeder{
+	pixel_y = -7
+	},
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aC" = (
 /obj/structure/stone_tile/block/cracked,
 /obj/item/storage/toolbox/syndicate,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/block{
+	dir = 1
+	},
+/obj/structure/table/wood,
+/obj/item/surgical_drapes/improvised{
+	pixel_x = 1;
+	pixel_y = 13
+	},
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aE" = (
-/obj/structure/stone_tile{
-	dir = 4
-	},
 /obj/structure/closet/crate/medical,
 /obj/item/reagent_containers/iv_bag/blood,
 /obj/item/reagent_containers/iv_bag/blood,
@@ -196,7 +231,18 @@
 /obj/item/stack/sheet/cloth/ten,
 /obj/item/stack/medical/splint,
 /obj/item/storage/firstaid/adv,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 8
+	},
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 4
+	},
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 1
+	},
+/obj/structure/stone_tile/surrounding_tile,
+/obj/structure/stone_tile/center,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aF" = (
 /obj/structure/stone_tile/block{
@@ -228,7 +274,7 @@
 /turf/simulated/floor/lava/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "aI" = (
-/obj/structure/stone_tile/block/cracked,
+/obj/structure/stone_tile/block/burnt,
 /turf/simulated/floor/lava/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "aJ" = (
@@ -236,10 +282,10 @@
 /obj/structure/stone_tile/surrounding_tile/cracked{
 	dir = 4
 	},
-/obj/structure/stone_tile/center,
 /obj/structure/stone_tile/surrounding_tile{
 	dir = 8
 	},
+/obj/structure/stone_tile/center/burnt,
 /turf/simulated/floor/lava/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "aK" = (
@@ -257,38 +303,59 @@
 /obj/structure/stone_tile/cracked{
 	dir = 4
 	},
-/obj/item/seeds/comfrey{
-	potency = 40
+/obj/structure/stone_tile/block{
+	dir = 4
 	},
-/obj/item/seeds/aloe{
-	potency = 40
+/obj/structure/stone_tile{
+	dir = 8
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aN" = (
 /obj/structure/stone_tile{
 	dir = 1
 	},
 /obj/item/weldingtool/experimental,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile{
+	dir = 4
+	},
+/obj/structure/stone_tile{
+	dir = 8
+	},
+/obj/structure/stone_tile/cracked,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aO" = (
 /obj/structure/stone_tile/surrounding/cracked{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/center,
+/obj/structure/stone_tile/surrounding/cracked,
+/obj/structure/lightable/torch/lava_bridge,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aP" = (
 /obj/structure/stone_tile,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile{
+	dir = 1
+	},
+/obj/structure/stone_tile/cracked{
+	dir = 4
+	},
+/obj/structure/stone_tile{
+	dir = 8
+	},
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aQ" = (
 /obj/structure/stone_tile/block{
 	dir = 8
 	},
 /obj/machinery/iv_drip,
-/obj/item/reagent_containers/glass/beaker/waterbottle/large,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/block{
+	dir = 4
+	},
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "aR" = (
 /obj/structure/stone_tile/block{
@@ -323,7 +390,7 @@
 /turf/simulated/floor/lava/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "aV" = (
-/obj/structure/stone_tile/block{
+/obj/structure/stone_tile/block/burnt{
 	dir = 8
 	},
 /turf/simulated/floor/lava/lava_land_surface,
@@ -340,14 +407,11 @@
 /area/ruin/unpowered/ash_walkers)
 "aY" = (
 /obj/structure/stone_tile,
-/obj/structure/stone_tile{
-	dir = 4
-	},
-/obj/structure/stone_tile{
-	dir = 8
-	},
 /obj/structure/stone_tile/cracked{
 	dir = 1
+	},
+/obj/structure/stone_tile/block{
+	dir = 8
 	},
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
@@ -356,22 +420,23 @@
 	dir = 4
 	},
 /obj/structure/stone_tile{
-	dir = 1
-	},
-/obj/structure/stone_tile{
 	dir = 8
 	},
-/obj/effect/decal/cleanable/blood,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"ba" = (
-/obj/structure/stone_tile/cracked{
-	dir = 8
-	},
-/obj/structure/stone_tile{
+/obj/structure/stone_tile/block{
 	dir = 4
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/effect/decal/cleanable/blood,
+/turf/simulated/floor/indestructible/boss,
+/area/ruin/unpowered/ash_walkers)
+"ba" = (
+/obj/structure/stone_tile/block{
+	dir = 4
+	},
+/obj/structure/stone_tile/block/cracked{
+	dir = 8
+	},
+/obj/item/reagent_containers/glass/beaker/waterbottle/large,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bc" = (
 /obj/structure/stone_tile/block{
@@ -398,7 +463,7 @@
 /turf/simulated/floor/lava/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "be" = (
-/obj/structure/stone_tile/block{
+/obj/structure/stone_tile/block/cracked{
 	dir = 1
 	},
 /turf/simulated/floor/lava/lava_land_surface,
@@ -451,7 +516,6 @@
 /obj/structure/stone_tile/cracked{
 	dir = 4
 	},
-/obj/item/storage/bag/plants/portaseeder,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bk" = (
@@ -465,14 +529,18 @@
 /obj/structure/stone_tile/cracked{
 	dir = 8
 	},
-/obj/item/stack/marker_beacon/ten,
+/obj/item/reagent_containers/cooking/bowl,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bl" = (
 /obj/structure/stone_tile/cracked{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/block,
+/obj/structure/stone_tile/cracked{
+	dir = 4
+	},
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bm" = (
 /obj/structure/stone_tile{
@@ -497,17 +565,15 @@
 /obj/structure/stone_tile/block/cracked{
 	dir = 8
 	},
-/obj/structure/stone_tile/cracked{
-	dir = 1
+/obj/structure/stone_tile/block/cracked{
+	dir = 4
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bo" = (
-/obj/structure/stone_tile/block{
-	dir = 8
-	},
 /obj/item/pickaxe,
 /obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/slab,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "bp" = (
@@ -564,33 +630,37 @@
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bv" = (
-/obj/structure/stone_tile/cracked{
-	dir = 8
-	},
 /obj/structure/closet/crate,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/surrounding_tile/cracked{
+	dir = 8
+	},
+/obj/structure/stone_tile/surrounding_tile/cracked{
+	dir = 4
+	},
+/obj/structure/stone_tile/surrounding_tile,
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 1
+	},
+/obj/structure/stone_tile/center,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bw" = (
 /obj/structure/stone_tile/block{
 	dir = 1
 	},
-/obj/structure/stone_tile,
-/obj/structure/stone_tile/cracked{
-	dir = 8
-	},
-/obj/item/stack/sheet/wood,
-/obj/item/stack/sheet/wood,
-/obj/item/stack/sheet/wood,
-/obj/item/stack/sheet/wood,
-/obj/item/seeds/tower,
+/obj/structure/stone_tile/block,
+/obj/item/stack/sheet/wood/fifty,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bx" = (
-/obj/structure/stone_tile/slab/cracked,
 /obj/effect/decal/cleanable/blood,
+/obj/structure/stone_tile/block{
+	dir = 1
+	},
+/obj/structure/stone_tile/block/cracked,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "by" = (
@@ -598,27 +668,25 @@
 /obj/structure/stone_tile/block/cracked{
 	dir = 1
 	},
-/obj/structure/stone_tile{
-	dir = 8
-	},
-/obj/structure/stone_tile/cracked,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
+/obj/structure/stone_tile/block/cracked,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bz" = (
-/obj/structure/stone_tile{
+/obj/machinery/the_singularitygen,
+/obj/structure/stone_tile/surrounding_tile/cracked,
+/obj/structure/stone_tile/surrounding_tile{
 	dir = 4
 	},
-/obj/structure/stone_tile/cracked,
-/obj/structure/stone_tile/cracked{
-	dir = 1
-	},
-/obj/structure/stone_tile/cracked{
+/obj/structure/stone_tile/surrounding_tile/cracked{
 	dir = 8
 	},
-/obj/machinery/the_singularitygen,
+/obj/structure/stone_tile/center/cracked,
+/obj/structure/stone_tile/surrounding_tile/cracked{
+	dir = 1
+	},
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bA" = (
@@ -644,10 +712,9 @@
 /turf/simulated/mineral/volcanic/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "bD" = (
-/obj/structure/stone_tile/block{
-	dir = 4
-	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/slab,
+/obj/structure/mineral_door/wood,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bE" = (
 /obj/structure/stone_tile/surrounding_tile{
@@ -667,14 +734,8 @@
 /area/ruin/unpowered/ash_walkers)
 "bH" = (
 /obj/structure/necropolis_gate,
-/obj/structure/stone_tile/block{
-	dir = 4
-	},
-/obj/structure/stone_tile/block/cracked{
-	dir = 8
-	},
 /obj/structure/fans/tiny/invisible,
-/obj/effect/decal/cleanable/blood,
+/obj/structure/stone_tile/slab,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "bI" = (
@@ -707,20 +768,15 @@
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "bP" = (
-/obj/structure/stone_tile/block,
 /obj/item/spear,
 /obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/slab/cracked,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "bQ" = (
-/obj/structure/stone_tile/block,
-/obj/structure/stone_tile{
-	dir = 4
-	},
-/obj/structure/stone_tile{
-	dir = 1
-	},
 /obj/effect/mapping_helpers/no_lava,
+/obj/structure/lightable/torch/lava_bridge,
+/obj/structure/stone_tile/slab,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "bR" = (
@@ -752,17 +808,6 @@
 	},
 /obj/structure/stone_tile/center,
 /obj/effect/decal/cleanable/blood,
-/obj/effect/mapping_helpers/no_lava,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
-/area/lavaland/surface/outdoors)
-"bU" = (
-/obj/structure/stone_tile/block/cracked,
-/obj/structure/stone_tile{
-	dir = 1
-	},
-/obj/structure/stone_tile{
-	dir = 4
-	},
 /obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
@@ -888,14 +933,12 @@
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "cl" = (
-/obj/structure/stone_tile{
-	dir = 4
-	},
-/obj/structure/stone_tile/cracked{
-	dir = 8
-	},
 /obj/item/spear,
 /obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/block,
+/obj/structure/stone_tile/block/cracked{
+	dir = 1
+	},
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "cm" = (
@@ -976,18 +1019,19 @@
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "cv" = (
-/obj/structure/stone_tile/block/cracked{
-	dir = 8
-	},
+/obj/structure/stone_tile/slab,
+/obj/structure/mineral_door/wood,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "cy" = (
-/obj/structure/stone_tile{
-	dir = 8
-	},
-/obj/structure/stone_tile/cracked,
 /obj/effect/decal/cleanable/blood,
 /obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/block/cracked{
+	dir = 8
+	},
+/obj/structure/stone_tile/block{
+	dir = 4
+	},
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "cz" = (
@@ -998,7 +1042,16 @@
 /obj/structure/stone_tile/cracked{
 	dir = 1
 	},
+/obj/structure/spear_rack,
+/obj/item/spear{
+	pixel_x = -3;
+	pixel_y = 3
+	},
 /obj/item/spear,
+/obj/item/spear{
+	pixel_x = 3;
+	pixel_y = -3
+	},
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "cA" = (
@@ -1019,17 +1072,27 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/blood,
+/obj/structure/spear_rack,
+/obj/item/spear{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/obj/item/spear,
+/obj/item/spear{
+	pixel_x = 3;
+	pixel_y = -3
+	},
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "cD" = (
 /obj/structure/stone_tile/block/cracked{
 	dir = 4
 	},
-/obj/item/flashlight/lantern,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "cE" = (
 /obj/structure/stone_tile/surrounding/cracked,
+/obj/structure/stone_tile/center/burnt,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "cF" = (
@@ -1041,7 +1104,6 @@
 	dir = 1
 	},
 /obj/structure/table/wood,
-/obj/item/spear,
 /obj/item/storage/belt/utility,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
@@ -1083,9 +1145,7 @@
 /obj/structure/stone_tile{
 	dir = 4
 	},
-/obj/structure/table/wood,
-/obj/item/spear,
-/obj/item/scythe,
+/obj/structure/lightable/torch/lava_bridge,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "cM" = (
@@ -1097,7 +1157,7 @@
 	dir = 8
 	},
 /obj/structure/table/wood,
-/obj/item/spear,
+/obj/item/scythe,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "cN" = (
@@ -1112,7 +1172,6 @@
 	dir = 4
 	},
 /obj/structure/table/wood,
-/obj/item/spear,
 /obj/item/clothing/head/helmet/roman/legionaire,
 /turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
@@ -1153,22 +1212,29 @@
 /obj/structure/stone_tile{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/block,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "cX" = (
 /obj/item/storage/box/rxglasses,
-/obj/structure/stone_tile{
+/obj/structure/stone_tile/block{
 	dir = 1
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/cracked{
+	dir = 8
+	},
+/obj/structure/stone_tile,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "cY" = (
-/obj/item/seeds/glowshroom,
-/obj/item/seeds/glowshroom,
 /obj/structure/stone_tile/block{
 	dir = 4
 	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/obj/structure/stone_tile/block/cracked{
+	dir = 8
+	},
+/obj/item/stack/marker_beacon/ten,
+/turf/simulated/floor/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "cZ" = (
 /obj/structure/stone_tile/surrounding_tile{
@@ -1266,14 +1332,6 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"dp" = (
-/obj/item/pickaxe,
-/obj/structure/stone_tile/cracked{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/no_lava,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
-/area/lavaland/surface/outdoors)
 "dq" = (
 /obj/item/stack/sheet/wood,
 /obj/structure/stone_tile{
@@ -1333,7 +1391,6 @@
 /obj/structure/stone_tile/block/cracked{
 	dir = 4
 	},
-/obj/item/reagent_containers/glass/bucket/wooden,
 /obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
@@ -1401,6 +1458,80 @@
 	},
 /turf/simulated/mineral/volcanic/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"dM" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/block{
+	dir = 1
+	},
+/obj/structure/stone_tile/block,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"fs" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/slab,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"gh" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/block{
+	dir = 1
+	},
+/obj/structure/stone_tile/block/cracked,
+/obj/item/pickaxe,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"qV" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/block{
+	dir = 4
+	},
+/obj/structure/stone_tile/block{
+	dir = 8
+	},
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"uW" = (
+/turf/simulated/wall/mineral/wood/nonmetal,
+/area/ruin/unpowered/ash_walkers)
+"Bn" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/slab/cracked{
+	dir = 4
+	},
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"JD" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/lightable/torch/lava_bridge,
+/obj/structure/stone_tile/slab/cracked,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"KV" = (
+/obj/structure/stone_tile{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/no_lava,
+/obj/item/reagent_containers/glass/bucket/wooden,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"Zv" = (
+/obj/structure/stone_tile{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/lightable/torch/lava_bridge,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"Zx" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/stone_tile/block/cracked{
+	dir = 4
+	},
+/obj/structure/stone_tile/block/cracked{
+	dir = 8
+	},
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 
 (1,1,1) = {"
 aa
@@ -1415,7 +1546,7 @@ ah
 ah
 ah
 aa
-aa
+ah
 ah
 ah
 ah
@@ -1438,7 +1569,7 @@ bi
 cO
 ah
 ah
-ah
+gh
 ah
 ah
 ah
@@ -1450,19 +1581,19 @@ aa
 aa
 aa
 ah
-as
-as
-as
-as
 ak
-as
-as
+ak
+ak
+ak
+ak
+ak
+ak
 cP
 ah
 ah
-bN
+dM
 bY
-dp
+bX
 ah
 ah
 ah
@@ -1494,21 +1625,21 @@ aa
 aa
 aa
 ac
-as
+ak
 aB
 aN
 aY
 bk
 bw
 ak
-cb
+JD
 bZ
 ch
 cm
 cr
 bY
 bL
-cb
+Zv
 ah
 ah
 "}
@@ -1529,8 +1660,8 @@ bV
 dg
 cs
 cy
-bY
-cq
+qV
+Zx
 ah
 ah
 "}
@@ -1538,14 +1669,14 @@ ah
 aa
 aa
 ae
-as
+ak
 cW
 aP
 aZ
 bm
 by
 ak
-bV
+fs
 cb
 ci
 bA
@@ -1560,7 +1691,7 @@ ah
 aa
 aa
 ae
-as
+ak
 aE
 aQ
 ba
@@ -1582,11 +1713,11 @@ ah
 aa
 ah
 ah
-as
 ak
-as
-as
-as
+ak
+ak
+ak
+ak
 ak
 ak
 cg
@@ -1609,7 +1740,7 @@ aF
 aR
 aR
 bo
-bA
+fs
 cZ
 dd
 cg
@@ -1637,7 +1768,7 @@ bE
 cb
 bL
 co
-cb
+KV
 dt
 dy
 dB
@@ -1725,11 +1856,11 @@ bS
 ce
 dn
 dl
-ak
-ak
-as
-ak
-ak
+uW
+uW
+uW
+uW
+uW
 ah
 "}
 (16,1,1) = {"
@@ -1747,11 +1878,11 @@ bT
 cd
 bX
 dj
-as
+uW
 cz
 cD
 cL
-as
+uW
 ah
 "}
 (17,1,1) = {"
@@ -1765,7 +1896,7 @@ bg
 bt
 ak
 ak
-bU
+bQ
 cg
 ck
 bS
@@ -1773,7 +1904,7 @@ cv
 cA
 cE
 cM
-as
+uW
 ah
 "}
 (18,1,1) = {"
@@ -1787,15 +1918,15 @@ ak
 ak
 ak
 ak
-bV
+Bn
 bX
 bN
 ah
-as
+uW
 cB
 cF
 cN
-ak
+uW
 cP
 "}
 (19,1,1) = {"
@@ -1813,11 +1944,11 @@ bW
 cf
 ah
 cp
-as
-as
-as
-ak
-ak
+uW
+uW
+uW
+uW
+uW
 cQ
 "}
 (20,1,1) = {"
