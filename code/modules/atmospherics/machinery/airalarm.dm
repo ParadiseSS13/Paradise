@@ -1200,7 +1200,7 @@ GLOBAL_LIST_INIT(aalarm_modes, list(
 		if(!disassembled)
 			I.obj_integrity = I.max_integrity * 0.5
 		new /obj/item/stack/cable_coil(loc, 3)
-	qdel(src)
+	return ..()
 
 /obj/machinery/alarm/AltClick(mob/user)
 	if(Adjacent(user) && allowed(user) && !wires.is_cut(WIRE_IDSCAN))
@@ -1253,7 +1253,7 @@ Just an object used in constructing air alarms
 /obj/item/airalarm_electronics
 	name = "air alarm electronics"
 	icon = 'icons/obj/doors/door_assembly.dmi'
-	icon_state = "door_electronics"
+	icon_state = "air_alarm_electronics"
 	desc = "Looks like a circuit. Probably is."
 	w_class = WEIGHT_CLASS_SMALL
 	materials = list(MAT_METAL = 100, MAT_GLASS = 100)

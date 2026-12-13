@@ -163,7 +163,7 @@
 /obj/item/robot_parts/robot_suit/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(istype(used, /obj/item/stack/sheet/metal) && !l_arm && !r_arm && !l_leg && !r_leg && !chest && !head)
 		var/obj/item/stack/sheet/metal/M = used
-		var/obj/item/ed209_assembly/B = new /obj/item/ed209_assembly
+		var/obj/item/bot_assembly/ed209/B = new /obj/item/bot_assembly/ed209
 		B.forceMove(get_turf(src))
 		to_chat(user, "You armed the robot frame")
 		M.use(1)
@@ -404,7 +404,7 @@
 		return
 
 	if(href_list["Name"])
-		var/new_name = reject_bad_name(input(usr, "Enter new designation. Set to blank to reset to default.", "Cyborg Debug", created_name),1)
+		var/new_name = reject_bad_name(tgui_input_text(usr, "Enter new designation. Set to blank to reset to default.", "Cyborg Debug", created_name), TRUE)
 		if(!in_range(src, usr) && loc != usr)
 			return
 		if(new_name)

@@ -2,8 +2,8 @@
 	if(!check_rights(R_EVENT))
 		return
 
-	var/sum = input("How many times should we throw?") as num
-	var/side = input("Select the number of sides.") as num
+	var/sum = direct_input_number(usr, "How many times should we throw?")
+	var/side = direct_input_number(usr, "Select the number of sides.")
 	if(!side)
 		side = 6
 	if(!sum)
@@ -12,7 +12,7 @@
 	var/dice = num2text(sum) + "d" + num2text(side)
 
 	if(alert("Do you want to inform the world about your game?", null,"Yes", "No") == "Yes")
-		to_chat(world, "<h2 style=\"color:#A50400\">The dice have been rolled by Gods!</h2>")
+		to_chat(world, "<h2 style=\"color:#A50400\">The dice have been rolled by the Gods!</h2>")
 
 	var/result = roll(dice)
 

@@ -107,7 +107,7 @@
  */
 /datum/tgui_input_text/proc/wait()
 	while(!entry && !closed && !QDELETED(src))
-		stoplag(1)
+		stoplag()
 
 /datum/tgui_input_text/ui_state(mob/user)
 	return state
@@ -170,5 +170,5 @@
 	if(isnull(entry))
 		return
 
-	var/converted_entry = encode ? html_encode(entry) : entry
+	var/converted_entry = encode ? lesser_html_encode(entry) : entry
 	src.entry = trim(converted_entry, max_length)

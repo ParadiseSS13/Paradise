@@ -30,6 +30,10 @@
 	updatehealth("apply damage")
 	return TRUE
 
+/// return the total damage of all types which update your health
+/mob/living/proc/get_total_damage()
+	return round(getBruteLoss() + getFireLoss() + getToxLoss() + getOxyLoss())
+
 /mob/living/proc/apply_damage_type(damage = 0, damagetype = BRUTE) //like apply damage except it always uses the damage procs
 	switch(damagetype)
 		if(BRUTE)
@@ -281,7 +285,7 @@
 	if(status_flags & GODMODE)
 		return FALSE
 	var/old_stamloss = staminaloss
-	staminaloss = min(max(staminaloss + amount, 0), 120)
+	staminaloss = clamp(staminaloss + amount, 0, 120)
 	if(old_stamloss == staminaloss)
 		updating = FALSE
 		. = STATUS_UPDATE_NONE
@@ -297,7 +301,7 @@
 	if(status_flags & GODMODE)
 		return FALSE
 	var/old_stamloss = staminaloss
-	staminaloss = min(max(amount, 0), 120)
+	staminaloss = clamp(amount, 0, 120)
 	if(old_stamloss == staminaloss)
 		updating = FALSE
 		. = STATUS_UPDATE_NONE

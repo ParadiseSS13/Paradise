@@ -21,24 +21,25 @@
 	var/list/banned_jobs = list("Cyborg")
 	/// These roles can't be antagonists because mindshielding or are command staff (this can be disabled via config)
 	var/list/protected_jobs = list(
-		"Security Officer",
-		"Warden",
-		"Detective",
-		"Head of Security",
-		"Captain",
 		"Blueshield",
-		"Nanotrasen Representative",
-		"Magistrate",
+		"Brig Pilot",
+		"Captain",
+		"Chief Engineer",
+		"Chief Medical Officer",
+		"Detective",
+		"Head of Personnel",
+		"Head of Security",
 		"Internal Affairs Agent",
+		"Magistrate",
 		"Nanotrasen Career Trainer",
 		"Nanotrasen Navy Officer",
+		"Nanotrasen Representative",
+		"Quartermaster",
+		"Research Director",
+		"Security Officer",
 		"Special Operations Officer",
 		"Trans-Solar Federation General",
-		"Research Director",
-		"Head of Personnel",
-		"Chief Medical Officer",
-		"Chief Engineer",
-		"Quartermaster"
+		"Warden",
 	)
 	/// Roles that shouldn't be an antag if hijack isn't allowed.
 	var/list/hijack_only_jobs = list(
@@ -88,7 +89,17 @@
 /datum/ruleset/proc/can_assign_hijack_objective()
 	return FALSE
 
+/datum/ruleset/proc/configure()
+	SHOULD_CALL_PARENT(TRUE)
+	if(GLOB.configuration.gamemode.prevent_mindshield_antags)
+		banned_jobs += protected_jobs
+
+	if(!can_assign_hijack_objective())
+		banned_jobs += hijack_only_jobs
+
 /datum/ruleset/proc/roundstart_pre_setup()
+	SHOULD_NOT_OVERRIDE(TRUE)
+	configure()
 	if(antag_amount == 0)
 		return
 	if(antag_amount < 0)
@@ -98,12 +109,6 @@
 	if(!length(possible_antags))
 		refund("No possible players for [src] ruleset.") // we allocate antag budget before we allocate players, and previous rulesets can steal our players
 		return antag_cost * antag_amount // shitty refund for now
-
-	if(GLOB.configuration.gamemode.prevent_mindshield_antags)
-		banned_jobs += protected_jobs
-
-	if(!can_assign_hijack_objective())
-		banned_jobs += hijack_only_jobs
 
 	shuffle_inplace(possible_antags)
 	for(var/datum/mind/antag as anything in possible_antags)
@@ -193,6 +198,8 @@
 	for(var/mob/living/carbon/human/player as anything in possible_antags)
 		if(antag_amount <= 0)
 			break
+		if(!is_valid_candidate(player))
+			continue
 		// This check needs to be here so that we can signal the implied ruleset. Yes, this is jank.
 		if(EXCLUSIVE_OR(player.dna.species.name in banned_species, banned_species_only))
 			SEND_SIGNAL(src, COMSIG_RULESET_FAILED_SPECIES)
@@ -265,7 +272,34 @@
 	// We're the first ruleset, but we can afford another ruleset
 	if(ruleset_budget > 1)
 		return ..()
-	return RULESET_FAILURE_CHANGELING_SECONDARY_RULESET
+	return RULESET_FAILURE_SECONDARY_RULESET
+
+/datum/ruleset/changeling/is_valid_candidate(mob/living/carbon/human/player)
+	. = ..()
+	if(!.)
+		return
+
+	// Changelings can't be debrained. Don't make debrain targets into changelings.
+	for(var/datum/objective/debrain/debrain in GLOB.all_objectives)
+		if(istype(debrain) && debrain.target == player.mind && debrain.holder && !QDELETED(debrain))
+			return FALSE
+
+/datum/ruleset/acolyte
+	name = "Acolyte"
+	ruleset_weight = 8
+	antag_cost = 15
+	antagonist_type = /datum/antagonist/acolyte
+
+	banned_jobs = list("Cyborg", "AI", "Chaplain")
+
+/datum/ruleset/acolyte/ruleset_possible(ruleset_budget, rulesets, antag_budget)
+	// Theres already a ruleset, we're good to go
+	if(length(rulesets))
+		return ..()
+	// We're the first ruleset, but we can afford another ruleset
+	if(ruleset_budget > 1)
+		return ..()
+	return RULESET_FAILURE_SECONDARY_RULESET
 
 // This is the fucking worst, but its required to not change functionality with mindflayers. Cannot be rolled normally, this is applied by other methods.
 /datum/ruleset/implied
@@ -283,11 +317,6 @@
 
 /datum/ruleset/implied/proc/on_implied(datum/antagonist/implier)
 	stack_trace("[type]/on_implied() not implemented!")
-
-/datum/ruleset/implied/roundstart_pre_setup()
-	// antag_amount is always 0 when this proc is called, so we need to update banned_jobs manually
-	if(GLOB.configuration.gamemode.prevent_mindshield_antags)
-		banned_jobs += protected_jobs
 
 /datum/ruleset/implied/mindflayer
 	name = "Mindflayer"
@@ -350,7 +379,8 @@
 	banned_mutual_rulesets = list(
 		/datum/ruleset/traitor,
 		/datum/ruleset/vampire,
-		/datum/ruleset/changeling
+		/datum/ruleset/changeling,
+		/datum/ruleset/acolyte
 	)
 	banned_jobs = list("Cyborg", "AI", "Chaplain", "Head of Personnel")
 

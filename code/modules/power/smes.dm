@@ -93,15 +93,29 @@
 
 /obj/machinery/power/smes/update_overlays()
 	. = ..()
+	underlays.Cut()
 	if(stat & BROKEN)
 		return
 
-	. += "smes-op[outputting ? TRUE : FALSE]"
-	. += "smes-oc[inputting ? TRUE : FALSE]"
+	var/list/new_overlays = list()
+
+	new_overlays += "smes-op[outputting]"
+	new_overlays += "smes-oc[inputting]"
 
 	var/charge_level = charge_display()
 	if(charge_level > 0)
-		. += "smes-og[charge_level]"
+		new_overlays += "smes-og[charge_level]"
+
+	. += new_overlays
+
+	underlays += emissive_appearance(icon, "smes-op[outputting]_lightmask")
+	underlays += emissive_appearance(icon, "smes-oc[inputting]_lightmask")
+
+	if(charge_level > 0)
+		underlays += emissive_appearance(icon, "smes-og[charge_level]_lightmask")
+
+	if(panel_open)
+		underlays += emissive_appearance(icon, "smes-o_lightmask")
 
 /obj/machinery/power/smes/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	// Opening using screwdriver
@@ -111,10 +125,10 @@
 
 	// Changing direction using wrench
 	if(default_change_direction_wrench(user, used))
-		terminal = null
+		disconnect_terminal()
 		var/turf/T = get_step(src, dir)
 		for(var/obj/machinery/power/terminal/term in T)
-			if(term && term.dir == turn(dir, 180))
+			if(term && term.dir == turn(dir, 180) && !term.master)
 				terminal = term
 				terminal.master = src
 				to_chat(user, SPAN_NOTICE("Terminal found."))
@@ -482,10 +496,6 @@
 		IO += CP.rating
 	input_level_max = initial(input_level) * IO
 	output_level_max = initial(input_level) * IO
-
-/obj/machinery/power/smes/transformer/update_overlays()
-	..()
-	overlays.Cut()
 
 /obj/machinery/power/smes/magical
 	name = "magical power storage unit"

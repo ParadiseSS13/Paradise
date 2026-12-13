@@ -156,11 +156,12 @@
 	//todo: have current temperature affected. require power to bring down current temperature again
 
 	var/temperature_delta = abs(old_temperature - air_contents.temperature())
+	if(temperature_delta)
+		parent.update = TRUE
 	if(temperature_delta > 1)
 		var/new_active_consumption = (temperature_delta * 25) * min(log(10, air_contents.temperature()) - 1, 1)
 		update_active_power_consumption(power_channel, new_active_consumption + idle_power_consumption)
 		change_power_mode(ACTIVE_POWER_USE)
-		parent.update = TRUE
 	else
 		change_power_mode(IDLE_POWER_USE)
 	return
@@ -231,7 +232,7 @@
 	data["pressure"] = air_contents.return_pressure()
 	return data
 
-/obj/machinery/atmospherics/unary/thermomachine/ui_act(action, params)
+/obj/machinery/atmospherics/unary/thermomachine/ui_act(action, params, datum/tgui/ui)
 	if(..())
 		return
 	add_fingerprint(usr)
@@ -250,7 +251,7 @@
 			var/target = params["target"]
 			var/adjust = text2num(params["adjust"])
 			if(target == "input")
-				target = input("Set new target ([min_temperature] - [max_temperature] K):", name, target_temperature) as num|null
+				target = tgui_input_number(ui.user, "Set new target ([min_temperature] - [max_temperature] K):", name, target_temperature)
 				if(!isnull(target))
 					. = TRUE
 			else if(adjust)
@@ -300,8 +301,8 @@
 	icon_state = "heater_1"
 
 /obj/machinery/atmospherics/unary/thermomachine/upgraded/Initialize(mapload)
-	..()
-	component_parts = list()
+	. = ..()
+	QDEL_LIST_CONTENTS(component_parts)
 	component_parts += new /obj/item/circuitboard/thermomachine(null)
 	component_parts += new /obj/item/stock_parts/matter_bin/bluespace(src)
 	component_parts += new /obj/item/stock_parts/matter_bin/bluespace(src)
