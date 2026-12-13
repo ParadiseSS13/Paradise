@@ -20,6 +20,10 @@
 	///the department account tethered to this supply console
 	var/datum/money_account/cargo_account
 
+/obj/machinery/computer/supplycomp/examine(mob/user)
+	. = ..()
+	. += SPAN_NOTICE("You can use a multitool to tweak the tranciever.")
+
 /obj/machinery/computer/supplycomp/Initialize(mapload)
 	. = ..()
 	reconnect_database()
@@ -37,6 +41,14 @@
 		return TRUE
 
 	ui_interact(user)
+
+/obj/machinery/computer/supplycomp/multitool_act(mob/living/user, obj/item/I)
+	. = TRUE
+	if(!I.use_tool(src, user, 0, volume = I.tool_volume))
+		return
+
+	to_chat(user, SPAN_NOTICE("You tweak the tranciever, [can_order_contraband ? "disallowing" : "allowing"] access to contraband items."))
+	can_order_contraband = !can_order_contraband
 
 /obj/machinery/computer/supplycomp/proc/has_ct_access(list/access)
 	return (ACCESS_CARGO in access) ? TRUE : FALSE
@@ -70,6 +82,8 @@
 			return "Vending"
 		if(SUPPLY_SHUTTLE)
 			return "Shuttles"
+		if(SUPPLY_CONTRABAND)
+			return "Contraband"
 
 /obj/machinery/computer/supplycomp/proc/build_request_data(mob/user)
 	var/list/requests = list()
@@ -284,7 +298,7 @@
 				if(isnull(num_input) || (!is_public && !is_authorized(user)) || ..()) // Make sure they dont walk away
 					return
 				amount = clamp(round(num_input), 1, MULTIPLE_CRATE_MAX)
-			var/reason = tgui_input_text(user, "Reason", "Why do you require this item?", encode = FALSE, timeout = 60 SECONDS)
+			var/reason = tgui_input_text(user, "Reason", "Why do you require this item?", timeout = 60 SECONDS)
 			if(!reason || (!is_public && !is_authorized(user)) || ..())
 				return
 			reason = sanitize(copytext_char(reason, 1, 75)) // very long reasons are bad

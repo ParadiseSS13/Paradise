@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from avulto import DME, Path as p
+from avulto import DME, TypePath as p
 import pytest
 
 from conftest import Lint
@@ -23,9 +23,6 @@ BURNDOWN_LIST = {
         "/mob/living/simple_animal/hostile/asteroid/elite/legionnairehead",
         "/mob/living/simple_animal/hostile/asteroid/elite/legionnairehead/xenobiology",
         "/mob/living/simple_animal/hostile/asteroid/elite/pandora",
-        "/mob/living/simple_animal/hostile/clockwork_construct",
-        "/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder",
-        "/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder/hostile",
         "/mob/living/simple_animal/hostile/construct",
         "/mob/living/simple_animal/hostile/construct/armoured",
         "/mob/living/simple_animal/hostile/construct/armoured/hostile",

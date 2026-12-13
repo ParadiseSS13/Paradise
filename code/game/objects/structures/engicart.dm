@@ -98,6 +98,7 @@
 
 		my_flashlight = used
 		update_icon(UPDATE_OVERLAYS)
+		my_flashlight.update_light()
 		return
 
 	if(istype(used, /obj/item/storage/toolbox/mechanical))
@@ -215,6 +216,7 @@
 
 			user.put_in_hands(my_flashlight)
 			to_chat(user, SPAN_NOTICE("You take [my_flashlight] from [src]."))
+			my_flashlight.update_light()
 			my_flashlight = null
 
 		if("Mechanical Toolbox")
@@ -262,3 +264,17 @@
 		. += "cart_redtoolbox"
 	if(my_yellow_toolbox)
 		. += "cart_yellowtoolbox"
+	if(my_flashlight)
+		my_flashlight.update_light()
+
+
+/obj/structure/engineeringcart/extinguish_light(force = FALSE)
+	if(!my_flashlight)
+		return
+	my_flashlight.extinguish_light()
+	my_flashlight.update_light()
+
+/obj/structure/engineeringcart/examine(mob/user)
+	. = ..()
+	if(my_flashlight && my_flashlight.on)
+		. += SPAN_NOTICE("[my_flashlight] is currently [my_flashlight.on ? "on" : "off"].")

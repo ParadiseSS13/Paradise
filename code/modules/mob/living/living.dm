@@ -356,7 +356,7 @@
 		return
 
 	last_words = null // In case we kept some from last time
-	var/final_words = tgui_input_text(src, "Do you have any last words?", "Goodnight, Sweet Prince", encode = FALSE)
+	var/final_words = tgui_input_text(src, "Do you have any last words?", "Goodnight, Sweet Prince")
 
 	if(isnull(final_words) && cancel_on_no_words)
 		to_chat(src, SPAN_NOTICE("You decide you aren't quite ready to die."))
@@ -940,7 +940,9 @@
 /mob/living/singularity_pull(S, current_size)
 	..()
 	if(current_size >= STAGE_SIX) //your puny magboots/wings/whatever will not save you against supermatter singularity
-		throw_at(S, 14, 3, src, TRUE)
+		var/obj/singularity/singulo = S
+		if(throwing?.initial_target_uid != singulo.UID())
+			throw_at(S, 14, 3, src, TRUE)
 	else if(!mob_negates_gravity())
 		step_towards(src,S)
 

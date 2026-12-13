@@ -6,7 +6,7 @@ export NODE_VERSION="24"
 # Stable Byond Major
 export STABLE_BYOND_MAJOR="516"
 # Stable Byond Minor
-export STABLE_BYOND_MINOR="1666"
+export STABLE_BYOND_MINOR="1687"
 # Beta Byond Major - Uncomment and update if beta cycle active
 #export BETA_BYOND_MAJOR="516"
 # Beta Byond Minor - Uncomment and update if beta cycle active
