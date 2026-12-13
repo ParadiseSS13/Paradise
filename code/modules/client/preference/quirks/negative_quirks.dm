@@ -190,9 +190,16 @@
 /datum/quirk/coolantblood
 	name = "Coolant Is Fuel"
 	desc = "You've adopted the timeliest and most acceptable of liquid cooling systems. You can bleed coolant. Only IPCs can take this."
-	cost = -3 // it doesn't really buff you in any tangible way
+	cost = -3
 
 /datum/quirk/coolantblood/apply_quirk_effects(mob/living/carbon/human/quirky)
 	. = ..()
 	owner.dna.species.exotic_blood = "coolant"
-	owner.dna.species.blood_damage_type = BURN
+	owner.dna.species.blood_color = "#e1c4c4"
+	owner.dna.species.species_traits = list(NO_CLONESCAN, NO_INTORGANS)
+
+/datum/quirk/coolantblood/remove_quirk_effects(mob/living/carbon/human/quirky)
+	. = ..()
+	owner.dna.species.exotic_blood = null
+	owner.dna.species.blood_color = COLOR_BLOOD_MACHINE
+	owner.dna.species.species_traits = list(NO_BLOOD, NO_CLONESCAN, NO_INTORGANS)
