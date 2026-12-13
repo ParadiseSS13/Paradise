@@ -406,7 +406,7 @@
 		topic_href_write(id, input_element)
 	if(href_list["write"])
 		var/id = href_list["write"]
-		var/input_element = input("Enter what you want to write:", "Write") as message
+		var/input_element = stripped_multiline_input(usr, "Enter what you want to write:", "Write")
 		topic_href_write(id, input_element)
 	if(href_list["show_content"])
 		var/dist = get_dist(src, usr)
@@ -455,7 +455,7 @@
 			B.name = name
 		else if(used.name != "paper" && used.name != "photo")
 			B.name = used.name
-		user.drop_item_to_ground(used)
+		user.transfer_item_to(used, B)
 		if(ishuman(user))
 			var/mob/living/carbon/human/h_user = user
 			if(h_user.r_hand == src)
@@ -487,7 +487,6 @@
 				h_user.put_in_hands(B)
 		to_chat(user, SPAN_NOTICE("You clip [used] to [(src.name == "paper") ? "the paper" : src.name]."))
 		forceMove(B)
-		used.loc = B
 		B.amount++
 		B.update_icon()
 		return ITEM_INTERACT_COMPLETE
@@ -1036,7 +1035,7 @@
 				if(fax)
 					var/turf/T = get_turf(fax)
 					new /obj/effect/portal(T)
-					new /mob/living/simple_animal/bot/secbot(T)
+					new /mob/living/basic/bot/secbot(T)
 			else if(myeffect == "Revoke Fax Access")
 				GLOB.fax_blacklist += target.real_name
 				if(fax)

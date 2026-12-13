@@ -310,10 +310,10 @@
 	build_path = /obj/machinery/computer/singulo_monitor
 	origin_tech = "programming=2;powerstorage=2"
 
-/obj/item/circuitboard/fission_monitor
+/obj/item/circuitboard/reactor_monitor
 	board_name = "\improper NGCR Monitoring Console"
 	icon_state = "engineering"
-	build_path = /obj/machinery/computer/fission_monitor
+	build_path = /obj/machinery/computer/reactor_monitor
 	origin_tech = "programming=2;powerstorage=2"
 
 // RD console circuits, so that de/reconstructing one of the special consoles doesn't ruin everything forever
@@ -375,6 +375,10 @@
 	origin_tech = "programming=3"
 	var/contraband_enabled = 0
 
+/obj/item/circuitboard/supplycomp/examine(mob/user)
+	. = ..()
+	. += SPAN_NOTICE("You can use a multitool to tweak the tranciever, [contraband_enabled ? "disallowing" : "allowing"] access to contraband items.")
+
 /obj/item/circuitboard/operating
 	board_name = "Operating Computer"
 	icon_state = "medical"
@@ -385,8 +389,6 @@
 	board_name = "Shuttle"
 	icon_state = "generic"
 	build_path = /obj/machinery/computer/shuttle
-	var/shuttleId
-	var/possible_destinations = ""
 
 /obj/item/circuitboard/labor_shuttle
 	board_name = "Labor Shuttle"

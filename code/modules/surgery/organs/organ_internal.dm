@@ -16,7 +16,7 @@
 	/// How much is this organ worth in the xenobiology organ analyzer?
 	var/analyzer_price = 10
 	/// what quality is this organ? Only useful for xeno organs
-	var/organ_quality = ORGAN_NORMAL
+	var/organ_quality = ORGAN_PRISTINE
 	/// Does this organ originate from the xenobiology dissection loop?
 	var/is_xeno_organ = FALSE
 	/// Does this organ give a warning upon being inserted?
@@ -59,7 +59,7 @@
 	if(self_augmented_skin_level)
 		. += SPAN_INFO("It seems to have level-[self_augmented_skin_level] synthetic skin applied.")
 
-/obj/item/organ/internal/proc/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0)
+/obj/item/organ/internal/proc/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	if(!iscarbon(M) || owner == M)
 		return
 
@@ -176,13 +176,25 @@
 	// No EMP handling was done, lets just give em damage
 	switch(severity)
 		if(EMP_HEAVY)
-			receive_damage(20, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(20, 1)
+			else
+				receive_damage(10, 1)
 		if(EMP_RESIST_ORGAN)
-			receive_damage(12, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(12, 1)
+			else
+				receive_damage(6, 1)
 		if(EMP_LIGHT)
-			receive_damage(7, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(7, 1)
+			else
+				receive_damage(3, 1)
 		if(EMP_WEAKENED)
-			receive_damage(3, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(3, 1)
+			else
+				receive_damage(1, 1)
 
 /obj/item/organ/internal/replaced(mob/living/carbon/human/target)
 	insert(target)
@@ -268,8 +280,8 @@
 	if(organ_to_eat)
 		user.drop_item()
 		user.put_in_active_hand(organ_to_eat)
-		organ_to_eat.interact_with_atom(user, user)
 		qdel(src)
+		return organ_to_eat.interact_with_atom(user, user)
 
 /obj/item/organ/internal/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(!(is_robotic() && istype(used, /obj/item/stack/synthetic_skin)))
@@ -318,7 +330,7 @@
 	update_icon()
 	. = ..()
 
-/obj/item/organ/internal/appendix/insert(mob/living/carbon/M, special = 0)
+/obj/item/organ/internal/appendix/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	..()
 	if(inflamed)
 		M.AddDisease(new /datum/disease/appendicitis)
@@ -346,7 +358,7 @@
 	var/suffering_delay = 900
 	var/datum/component/squeak
 
-/obj/item/organ/internal/honktumor/insert(mob/living/carbon/M, special = 0)
+/obj/item/organ/internal/honktumor/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	..()
 	M.dna.SetSEState(GLOB.clumsyblock, TRUE, TRUE)
 	M.dna.SetSEState(GLOB.comicblock, TRUE, TRUE)
@@ -409,7 +421,7 @@
 
 	var/datum/component/squeak
 
-/obj/item/organ/internal/honkbladder/insert(mob/living/carbon/M, special = 0)
+/obj/item/organ/internal/honkbladder/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 
 	squeak = M.AddComponent(/datum/component/squeak, list('sound/effects/clownstep1.ogg'=1,'sound/effects/clownstep2.ogg'=1), 50, falloff_exponent = 20)
 
