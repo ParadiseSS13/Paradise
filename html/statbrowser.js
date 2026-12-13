@@ -71,7 +71,7 @@ function createStatusTab(name) {
 		statcontentdiv.focus();
 	};
 	button.id = name;
-	button.className = 'button';
+	button.className = name == current_tab ? 'button active' : 'button'; // keep the current tab active if it gets remade
 	button_text.textContent = name;
 	button_text.className = 'button-text';
 	//ORDERING ALPHABETICALLY
