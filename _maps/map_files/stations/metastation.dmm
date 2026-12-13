@@ -33984,7 +33984,7 @@
 /area/station/engineering/break_room)
 "fgg" = (
 /obj/structure/closet/secure_closet/engineering_personal,
-/turf/simulated/floor/plating/airless,
+/turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
 "fgn" = (
 /obj/machinery/alarm/directional/north,
@@ -67794,9 +67794,6 @@
 /obj/structure/chair/sofa/bench/left,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
-"qcr" = (
-/turf/simulated/floor/plating/airless,
-/area/station/maintenance/fsmaint2)
 "qcw" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	id_tag = "roboticsprivacy2";
@@ -77716,12 +77713,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison/cell_block/a)
-"tnc" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/plating/airless,
-/area/station/maintenance/fsmaint2)
 "tnd" = (
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating,
@@ -140248,9 +140239,9 @@ oVV
 xPV
 rPn
 toc
-qcr
-tnc
-qcr
+mhE
+fkH
+mhE
 enp
 aaa
 aaa
@@ -140762,7 +140753,7 @@ rzV
 owM
 wyk
 enp
-qcr
+mhE
 fkH
 fgg
 enp
