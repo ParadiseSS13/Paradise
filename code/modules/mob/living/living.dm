@@ -978,8 +978,8 @@
 
 /mob/living/proc/get_temperature(datum/gas_mixture/environment)
 	var/loc_temp = T0C
-	if(ismecha(loc))
-		var/obj/mecha/M = loc
+	if(ismecha(loc) || isspacepod(loc))
+		var/obj/M = loc
 		var/datum/gas_mixture/cabin = M.return_obj_air()
 		if(cabin)
 			loc_temp = cabin.temperature()

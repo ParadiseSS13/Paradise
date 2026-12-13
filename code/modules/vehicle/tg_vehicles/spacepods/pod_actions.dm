@@ -27,3 +27,17 @@
 		return
 
 	chassis.ui_interact(owner)
+
+/datum/action/vehicle/sealed/pod/eject_internals_tank
+	name = "Eject Internals Tank"
+	button_icon_state = "eject_tank"
+
+/datum/action/vehicle/sealed/pod/eject_internals_tank/Trigger(trigger_flags)
+	if(!owner || !chassis)
+		return
+
+	if(!chassis.internal_tank)
+		to_chat(owner, SPAN_NOTICE("There is no internals tank in [chassis]."))
+		return
+
+	chassis.eject_internals_tank(owner)

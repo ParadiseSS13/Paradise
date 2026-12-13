@@ -36,6 +36,17 @@
 	/// Time of the last thrust input, used for properly displaying the ion trail
 	var/last_thrust_time = 0
 
+	// Internal atmos
+	var/obj/item/tank/internals/internal_tank
+	var/internal_tank_valve = ONE_ATMOSPHERE
+	var/datum/gas_mixture/cabin_air
+	/// Timer for updating air.
+	///
+	/// We can't update_air() in process() because pods are processed by
+	/// SSvectorcraft, which not only runs every tick (expensive), but is only
+	/// processed when the engine is on.
+	var/air_timer_id
+
 /obj/tgvehicle/sealed/vectorcraft/spacepod/Initialize(mapload)
 	. = ..()
 
@@ -52,7 +63,33 @@
 	trail.set_up(src)
 	trail.start()
 
+	cabin_air = new
+	cabin_air.set_temperature(T20C)
+	cabin_air.volume = 200
+	cabin_air.set_oxygen(O2STANDARD * cabin_air.volume / (R_IDEAL_GAS_EQUATION * cabin_air.temperature()))
+	cabin_air.set_nitrogen(N2STANDARD * cabin_air.volume / (R_IDEAL_GAS_EQUATION * cabin_air.temperature()))
+
+	air_timer_id = addtimer(CALLBACK(src, PROC_REF(update_air)), 2 SECONDS, TIMER_STOPPABLE | TIMER_LOOP)
+
 /obj/tgvehicle/sealed/vectorcraft/spacepod/Destroy()
+	deltimer(air_timer_id)
+	air_timer_id = null
+
+	var/turf/T = get_turf(src)
+	if(T)
+		T.blind_release_air(cabin_air)
+	else
+		qdel(cabin_air)
+
+	if(internal_tank)
+		if(T)
+			internal_tank.forceMove(T)
+		else
+			qdel(internal_tank)
+		internal_tank = null
+
+	cabin_air = null
+
 	. = ..()
 	for(var/ejectee in occupants)
 		mob_exit(ejectee, silent = TRUE)
@@ -68,10 +105,16 @@
 
 /obj/tgvehicle/sealed/vectorcraft/spacepod/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	var/obj/item/reagent_containers/container = used
+	if(istype(container))
+		return try_use_reagent_container(user, container, modifiers)
 
-	if(!istype(container))
-		return ..()
+	var/obj/item/tank/internals/tank = used
+	if(istype(tank))
+		return try_use_internals_tank(user, tank, modifiers)
 
+	return ..()
+
+/obj/tgvehicle/sealed/vectorcraft/spacepod/proc/try_use_reagent_container(mob/living/user, obj/item/reagent_containers/container, list/modifiers)
 	if(!container.is_open_container())
 		to_chat(user, SPAN_NOTICE("You must open [container] before using it to refill the tank."))
 		return ITEM_INTERACT_COMPLETE
@@ -114,6 +157,29 @@
 	if(.)
 		moved_inside(M)
 
+/obj/tgvehicle/sealed/vectorcraft/spacepod/proc/try_use_internals_tank(mob/living/user, obj/item/tank/internals/tank, list/modifiers)
+	if(internal_tank)
+		to_chat(user, SPAN_NOTICE("[src] already contains an internals tank."))
+		return ITEM_INTERACT_COMPLETE
+
+	if(!user.unequip(tank))
+		to_chat(user, SPAN_WARNING("[tank] is stuck to you!"))
+		return ITEM_INTERACT_COMPLETE
+
+	tank.forceMove(src)
+	internal_tank = tank
+
+	user.visible_message(
+		SPAN_NOTICE("[user] inserts [tank] into [src]."),
+		SPAN_NOTICE("You insert [tank] into [src]."),
+		SPAN_NOTICE("You hear a pressure valve opening."),
+	)
+
+	return ITEM_INTERACT_COMPLETE
+
+/obj/tgvehicle/sealed/vectorcraft/spacepod/return_obj_air()
+	return cabin_air
+
 /obj/tgvehicle/sealed/vectorcraft/spacepod/proc/moved_inside(mob/living/newoccupant)
 	if(!(newoccupant?.client))
 		return FALSE
@@ -135,6 +201,25 @@
 
 /obj/tgvehicle/sealed/vectorcraft/spacepod/proc/get_fuel()
 	return pod_fueltank.reagents.get_reagent_amount("plasma")
+
+/obj/tgvehicle/sealed/vectorcraft/spacepod/proc/update_air()
+	if(!internal_tank)
+		return
+
+	var/datum/gas_mixture/tank_air = internal_tank.return_obj_air()
+	var/cabin_pressure = cabin_air.return_pressure()
+	var/pressure_delta = min(internal_tank_valve - cabin_pressure, (tank_air.return_pressure() - cabin_pressure) / 2)
+	if(pressure_delta <= 0 || tank_air.temperature() <= 0)
+		return
+
+	var/transfer_moles = pressure_delta * cabin_air.return_volume() / (cabin_air.temperature() * R_IDEAL_GAS_EQUATION)
+	cabin_air.merge(tank_air.remove(transfer_moles))
+
+/obj/tgvehicle/sealed/vectorcraft/spacepod/proc/eject_internals_tank(mob/user)
+	var/turf/T = get_turf(src)
+	internal_tank.forceMove(T)
+	to_chat(user, SPAN_NOTICE("You eject [internal_tank] from [src]."))
+	internal_tank = null
 
 /obj/tgvehicle/sealed/vectorcraft/spacepod/mob_enter(mob/living/M)
 	if(!driver)
@@ -227,8 +312,9 @@
 
 /obj/tgvehicle/sealed/vectorcraft/spacepod/generate_actions()
 	. = ..()
-	initialize_passenger_action_type(/datum/action/vehicle/sealed/pod/mech_toggle_lights)
-	initialize_passenger_action_type(/datum/action/vehicle/sealed/pod/mech_view_stats)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/pod/mech_toggle_lights, VEHICLE_CONTROL_DRIVE)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/pod/mech_view_stats, VEHICLE_CONTROL_DRIVE)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/pod/eject_internals_tank, VEHICLE_CONTROL_DRIVE)
 
 // MARK: UI
 
@@ -262,7 +348,11 @@
 	data["power_level"] = pod_fueltank.reagents.total_volume
 	data["power_max"] = max_fuel
 	data["mecha_flags"] = pod_flags
-
+	data["internals_pressure"] = internal_tank ? round(internal_tank.air_contents.return_pressure()) : null
+	data["cabin_pressure"] = round(cabin_air.return_pressure())
+	data["cabin_pressure_target"] = internal_tank_valve
+	data["cabin_pressure_warning"] = WARNING_LOW_PRESSURE
+	data["cabin_pressure_hazard"] = HAZARD_LOW_PRESSURE
 	data["dna_lock"] = dna_lock
 	return data
 
