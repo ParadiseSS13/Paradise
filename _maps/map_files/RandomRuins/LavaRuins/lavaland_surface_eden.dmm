@@ -455,10 +455,10 @@
 /turf/simulated/wall/mineral/wood/nonmetal,
 /area/ruin/unpowered/misc_lavaruin)
 "yx" = (
-/obj/structure/sink/kitchen/directional/west,
 /obj/structure/mirror{
 	pixel_x = -28
 	},
+/obj/structure/sink/directional/west,
 /turf/simulated/floor/plasteel/freezer,
 /area/ruin/unpowered/misc_lavaruin)
 "zq" = (
