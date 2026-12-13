@@ -61,7 +61,6 @@
 
 /datum/action/vehicle/sealed/mecha/equipment
 	name = "you shouldnt see this."
-	desc = "make a bug report!"
 	var/obj/item/mecha_parts/mecha_equipment/equipment
 
 /datum/action/vehicle/sealed/mecha/equipment/Grant(mob/living/L, obj/tgvehicle/sealed/mecha/M, obj/item/mecha_parts/mecha_equipment/_equipment)
@@ -97,10 +96,11 @@
 	chassis.visible_message("[chassis] raises [equipment.name]")
 	build_all_button_icons()
 
-// MARK: Chassis Unique
+// MARK: Leg Overload
 /datum/action/vehicle/sealed/mecha/leg_overload
 	name = "Overload Leg Actuators"
 	button_icon_state = "mech_overload"
+	desc = "Overload the leg actuators, increasing speed at the cost of rapid wear and tear."
 	var/power_use = 100 // While the original was a multiplier it always ended up as a minimal value of 100.
 	var/delay_mult = 0.5
 	var/damage = 1
@@ -111,11 +111,8 @@
 	if(!istype(chassis, /obj/tgvehicle/sealed/mecha/combat/gygax))
 		return
 	var/obj/tgvehicle/sealed/mecha/combat/gygax/G = chassis
-	if(!G.overloaded)
-		overload(G)
-	else
-		reset(G)
-	G.log_message("Leg Actuators Overload [G.overloaded ? "Enabled" : "Disabled"].")
+	G.overloaded ? reset(G) : overload(G)
+	G.log_message("Leg actuators overload [G.overloaded ? "enabled" : "disabled"].")
 	G.pilot_message(SPAN_DANGER("You [G.overloaded ? "enable" : "disable"] leg actuator overload."))
 	background_icon_state = "mech_bg_[G.overloaded ? "on" : "off"]"
 	build_all_button_icons()
@@ -139,3 +136,35 @@
 	G.overloaded = FALSE
 	G.step_delay_mult /= delay_mult
 	G.step_energy_drain -= power_use
+
+// MARK: Defence Mode
+/datum/action/vehicle/sealed/mecha/defence_mode
+	name = "Toggle Fortress Mode"
+	button_icon_state = "mech_defense"
+	desc = "Anchor the chassis in place and deploy additonal plating, boosting its ability to deflect attacks. Become the wall."
+	var/fortified_deflect_chance = 35
+
+/datum/action/vehicle/sealed/mecha/defence_mode/Trigger(left_click)
+	if(!owner || !chassis || !chassis.return_amount_of_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT))
+		return
+	if(!istype(chassis, /obj/tgvehicle/sealed/mecha/combat/durand))
+		return
+	var/obj/tgvehicle/sealed/mecha/combat/durand/D = chassis
+	D.fortified ? unfortify(D) : fortify(D)
+	D.log_message("Fortress mode [D.fortified ? "enabled" : "disabled"].")
+	D.pilot_message(SPAN_DANGER("You [D.fortified ? "enable" : "disable"] fortress mode."))
+	background_icon_state = "mech_bg_[D.fortified ? "on" : "off"]"
+
+/datum/action/vehicle/sealed/mecha/defence_mode/proc/fortify(obj/tgvehicle/sealed/mecha/combat/durand/D)
+	if(D.fortified)
+		return
+	D.fortified = TRUE
+	D.anchored = TRUE
+	D.deflect_chance = fortified_deflect_chance
+
+/datum/action/vehicle/sealed/mecha/defence_mode/proc/unfortify(obj/tgvehicle/sealed/mecha/combat/durand/D)
+	if(!D.fortified)
+		return
+	D.fortified = FALSE
+	D.anchored = FALSE
+	D.deflect_chance = initial(D.deflect_chance)

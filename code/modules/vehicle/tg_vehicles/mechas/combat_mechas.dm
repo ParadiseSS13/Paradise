@@ -25,6 +25,7 @@
 	wreckage = /obj/structure/mecha_wreckage/gygax
 	internal_damage_threshold = 35
 	step_energy_drain = 3
+	infra_luminosity = 6
 	var/overloaded = FALSE
 	var/step_damage = 1
 
@@ -55,8 +56,8 @@
 
 // MARK: Dark Gygax
 /obj/tgvehicle/sealed/mecha/combat/gygax/dark
-	desc = "A lightweight exosuit, painted in a dark scheme. This model appears to have some modifications."
 	name = "Dark Gygax"
+	desc = "A lightweight exosuit, painted in a dark scheme. This model appears to have some modifications."
 	icon_state = "darkgygax"
 	max_integrity = 300
 	deflect_chance = 20
@@ -78,9 +79,6 @@
 	. += "<i>Despite the flaws of the base model, this modified Gygax has no trouble being a speedy, dangerous killing machine. \
 	Alterations such as this are common amongst fringe users and outlaw groups, and the upgrades are most certainly illegal. Don't cut yourself.</i>"
 
-/obj/tgvehicle/sealed/mecha/combat/gygax/dark/trader
-	req_access = list() //Jailbroken mech
-
 /obj/tgvehicle/sealed/mecha/combat/gygax/dark/loaded
 	default_equipment = list(
 		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/scattershot/syndie,
@@ -90,9 +88,59 @@
 		/obj/item/mecha_parts/mecha_equipment/thrusters,
 	)
 
+/obj/tgvehicle/sealed/mecha/combat/gygax/dark/trader
+	req_access = list() //Jailbroken mech
+
+// MARK: Durand
 /obj/tgvehicle/sealed/mecha/combat/durand
-	name = "test durand"
+	name = "Durand Mk. II"
+	desc = "A heavily armored exosuit designed for front-line combat."
 	icon_state = "durand"
+	step_delay = 4
+	max_integrity = 400
+	deflect_chance = 20
+	armor = list(MELEE = 40, BULLET = 35, LASER = 15, ENERGY = 10, BOMB = 20, RAD = 50, FIRE = 100, ACID = 75)
+	max_temperature = 30000
+	infra_luminosity = 8
+	force = 40
+	wreckage = /obj/structure/mecha_wreckage/durand
+	/// Is defence mode active?
+	var/fortified = FALSE
+
+/obj/tgvehicle/sealed/mecha/combat/durand/examine_more(mob/user)
+	. = ..()
+	. += "<i>A durable heavyweight combat mech designed and produced by Defiance Arms. \
+	The Durand is an outdated design among Defiance's line of battlemechs and was initially created to fulfill the role of a combat spearhead, breaking into enemy combat formations. \
+	Supplanted by newer, more advanced models, these old machines found themselves on the open market and are popular among corporations, private security firms, and planetary militia.</i>"
+	. += ""
+	. += "<i>Able to bear a wide array of heavy weapons and defensive tools, Nanotrasen found a use for the Durand as a machine to counter biohazards and hostile alien lifeforms, using it to secure new research installations or to fend off hostile fauna and bioforms. \
+	As with all station-side mechs, Nanotrasen has purchased the license to produce the Durand in their facilities.</i>"
+
+/obj/tgvehicle/sealed/mecha/combat/durand/generate_actions()
+	. = ..()
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/defence_mode, VEHICLE_CONTROL_DRIVE)
+
+/obj/tgvehicle/sealed/mecha/combat/durand/loaded
+	default_equipment = list(
+		/obj/item/mecha_parts/mecha_equipment/weapon/energy/laser/heavy,
+		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack
+	)
+
+/obj/tgvehicle/sealed/mecha/combat/durand/old
+	name = "Old Durand"
+	desc = "A retired, third-generation combat exosuit designed by Defiance Arms. Originally developed to combat hostile alien lifeforms"
+	icon_state = "old_durand"
+	armor = list(MELEE = 50, BULLET = 35, LASER = 15, ENERGY = 15, BOMB = 20, RAD = 50, FIRE = 100, ACID = 100)
+	wreckage = /obj/structure/mecha_wreckage/durand/old
+
+/obj/tgvehicle/sealed/mecha/combat/durand/old/examine_more(mob/user)
+	..()
+	. = list()
+	. += "<i>A relic of a mech, once produced by Defiance Arms in the decade of 2470. \
+	It is now sought after by collectors and museums alike and has found its way into the hands of many a black market over the decades since its later versions replaced it.</i>"
+	. += ""
+	. += "<i>Built initially to break into and destroy Xenomorph infestations, bigger and better war machines exist. \
+	But many still uphold this version of the Durand as an unstoppable classic, and finding one intact and functional has become increasingly rare.</i>"
 
 /obj/tgvehicle/sealed/mecha/combat/honker
 	name = "test honk"

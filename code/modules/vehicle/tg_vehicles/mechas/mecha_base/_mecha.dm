@@ -21,6 +21,7 @@
 	/// DMI containing greyscale emissive overlays, responsible for what parts of the mech glow in the dark
 	var/emissive_appearance_icon = 'icons/mecha/mecha_emissive.dmi'
 	blocks_emissive = FALSE
+	infra_luminosity = 15
 
 	max_integrity = 300
 	armor = list(MELEE = 20, BULLET = 10, LASER = 0, ENERGY = 0, BOMB = 0, RAD = 0, FIRE = 100, ACID = 75)
@@ -97,6 +98,8 @@
 	var/wreckage = null
 
 	var/list/log = list()
+	/// Keeps track of our last spammable messsage
+	var/last_message = 0
 
 	var/use_internal_tank = FALSE
 	var/internal_tank_valve = ONE_ATMOSPHERE
@@ -154,7 +157,6 @@
 	diag_hud_set_mechcell()
 	diag_hud_set_mechstat()
 	diag_hud_set_mechtracking()
-	update_icon()
 
 	for(var/i in default_equipment)
 		var/obj/item/mecha_parts/mecha_equipment/ME = new i(loc)
@@ -162,6 +164,8 @@
 			continue
 		if(ME.can_attach(src))
 			ME.attach(src)
+
+	update_icon()
 
 	return INITIALIZE_HINT_LATELOAD
 
@@ -392,6 +396,13 @@
 
 // MARK: Movement
 /obj/tgvehicle/sealed/mecha/relaymove(mob/living/user, direction)
+	if(afrozen)
+		return
+	if(anchored)
+		if(world.time - last_message > 20)
+			pilot_message(SPAN_DANGER("Unable to move while anchored."))
+			last_message = world.time
+		return
 	if(!get_charge())
 		return
 	if(get_charge() < step_energy_drain * step_power_mult)
