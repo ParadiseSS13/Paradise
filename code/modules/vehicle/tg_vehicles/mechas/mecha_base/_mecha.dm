@@ -420,16 +420,9 @@
 			dir = direction
 			playsound(get_turf(src), turnsound, 100, TRUE)
 			return
-		var/did_step = step(src, direction)
-		if(did_step)
-			after_move()
-			return
-	else
-		var/old_dir = dir
-		var/did_step = step(src, direction)
-		dir = old_dir
-		if(did_step)
-			after_move()
+	var/did_step = step(src, direction)
+	if(did_step)
+		after_move()
 
 /obj/tgvehicle/sealed/mecha/after_move()
 	playsound(get_turf(src), stepsound, 100, TRUE)
