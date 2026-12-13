@@ -298,7 +298,7 @@ GLOBAL_LIST_INIT(sinew_recipes, list (
 		return ..()
 
 	var/obj/tgvehicle/sealed/mecha/working/ripley/D = target
-	if(D.drake_hides >= MECHA_MAX_PLATES)
+	if(D.drake_hides >= MECHA_MAX_PLATES * 3) // Uses 3 at a time, want the examine to correctly display amount
 		to_chat(user, SPAN_WARNING("You can't improve [D] any further!"))
 		return ITEM_INTERACT_COMPLETE
 
@@ -310,7 +310,7 @@ GLOBAL_LIST_INIT(sinew_recipes, list (
 		to_chat(user, SPAN_NOTICE("You dont have enough [src] for this!"))
 		return ITEM_INTERACT_COMPLETE
 
-	D.drake_hides++
+	D.drake_hides += 3
 	D.max_integrity += 50
 	D.obj_integrity += 50
 	D.armor = D.armor.setRating(melee_value = min(D.armor.getRating(MELEE) + 13, 80))

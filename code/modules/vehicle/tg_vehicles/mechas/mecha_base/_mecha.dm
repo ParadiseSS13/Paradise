@@ -185,6 +185,9 @@
 		for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
 			. += "[bicon(ME)] [ME]"
 
+	if(emagged)
+		. += "</br>[SPAN_DANGER("The mech's equipment slots spark dangerously!")]"
+
 /obj/tgvehicle/sealed/mecha/hear_talk(mob/M, list/message_pieces)
 	if(M in return_drivers() && radio.broadcasting)
 		radio.talk_into(M, message_pieces)
@@ -834,3 +837,16 @@
 		else
 			to_chat(user, SPAN_NOTICE("[src] is at full integrity!"))
 	repairing = FALSE
+
+/obj/tgvehicle/sealed/mecha/emag_act(mob/user)
+	if(emag_proof)
+		to_chat(user, SPAN_WARNING("[src]'s ID slot rejects the card."))
+		return
+	user.visible_message(
+		SPAN_NOTICE("[user] slides a card through [src]'s id slot."),
+		SPAN_NOTICE("You slide the card through [src]'s ID slot, resetting the DNA and access locks.")
+	)
+	playsound(loc, "sparks", 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
+	dna = null
+	req_access = list()
+	return TRUE
