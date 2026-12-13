@@ -21,9 +21,12 @@ Note: Must be placed west/left of and R&D console to function.
 		"Mining",
 		"Miscellaneous",
 		"Power",
+		"Space Pods",
 		"Stock Parts",
 		"Weapons"
 	)
+
+	var/board_type = /obj/item/circuitboard/protolathe
 
 /obj/machinery/r_n_d/protolathe/Initialize(mapload)
 	. = ..()
@@ -33,7 +36,7 @@ Note: Must be placed west/left of and R&D console to function.
 
 /obj/machinery/r_n_d/protolathe/proc/initialize_parts()
 	component_parts = list()
-	component_parts += new /obj/item/circuitboard/protolathe(null)
+	component_parts += new board_type(null)
 	component_parts += new /obj/item/stock_parts/matter_bin(null)
 	component_parts += new /obj/item/stock_parts/matter_bin(null)
 	component_parts += new /obj/item/stock_parts/manipulator(null)
@@ -49,7 +52,7 @@ Note: Must be placed west/left of and R&D console to function.
 
 /obj/machinery/r_n_d/protolathe/loaded/upgraded/initialize_parts()
 	component_parts = list()
-	component_parts += new /obj/item/circuitboard/protolathe(null)
+	component_parts += new board_type(null)
 	component_parts += new /obj/item/stock_parts/matter_bin/bluespace(null)
 	component_parts += new /obj/item/stock_parts/matter_bin/bluespace(null)
 	component_parts += new /obj/item/stock_parts/manipulator/femto(null)
@@ -74,7 +77,7 @@ Note: Must be placed west/left of and R&D console to function.
 	T = 12
 	for(var/obj/item/stock_parts/manipulator/M in component_parts)
 		T -= M.rating
-	efficiency_coeff = min(max(0, T / 10), 1)
+	efficiency_coeff = clamp(T / 10, 0, 1)
 
 /obj/machinery/r_n_d/protolathe/check_mat(datum/design/being_built, M)	// now returns how many times the item can be built with the material
 	var/A = materials.amount(M)
@@ -113,3 +116,16 @@ Note: Must be placed west/left of and R&D console to function.
 		reagents.trans_to(G, G.reagents.maximum_volume)
 	materials.retrieve_all()
 	default_deconstruction_crowbar(user, I)
+
+/obj/machinery/r_n_d/protolathe/pod_fabricator
+	name = "space pod fabricator"
+	desc = "Allows for building space pod parts."
+	categories = list("Space Pods")
+	board_type = /obj/item/circuitboard/podfabricator
+
+/obj/machinery/r_n_d/protolathe/pod_fabricator/RefreshParts()
+	. = ..()
+	// We are sneaky here and add the capacity for roundstart mats
+	// without giving them upgraded parts or anything
+	// Because space pods take a lot of mats
+	materials.max_amount += 50 * MINERAL_MATERIAL_AMOUNT
