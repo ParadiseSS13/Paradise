@@ -1050,6 +1050,10 @@
 					if(href_list["tab"])
 						current_tab = text2num(href_list["tab"])
 
+				if("general")
+					var/datum/ui_module/general_prefences/preferences = new()
+					preferences.ui_interact(user)
+
 
 				if("ambientocclusion")
 					toggles ^= PREFTOGGLE_AMBIENT_OCCLUSION
