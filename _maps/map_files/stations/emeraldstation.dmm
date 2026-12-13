@@ -12539,17 +12539,6 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/warden)
 "cyk" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/structure/table,
-/obj/item/storage/photo_album,
-/obj/item/toner{
-	pixel_y = 6
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
 /obj/structure/bed,
 /obj/item/bedsheet/brown,
 /obj/machinery/camera{
@@ -12565,9 +12554,6 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/tiles/department/security,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "cyl" = (
@@ -38652,28 +38638,6 @@
 "hFc" = (
 /turf/simulated/wall,
 /area/station/maintenance/security/aft_port)
-"hFn" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/structure/table,
-/obj/machinery/computer/library/perma{
-	dir = 1
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/obj/machinery/hologram/holopad,
-/obj/effect/turf_decal/tiles/department/security,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
-/turf/simulated/floor/plasteel,
-/area/station/security/permabrig)
 "hFp" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -97500,6 +97464,9 @@
 "tnB" = (
 /obj/structure/table,
 /obj/item/storage/photo_album,
+/obj/item/toner{
+	pixel_y = 6
+	},
 /turf/simulated/floor/wood,
 /area/station/security/permabrig)
 "tnK" = (
@@ -111430,32 +111397,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/asmaint)
-"waO" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/structure/table,
-/obj/item/storage/photo_album,
-/obj/machinery/atmospherics/unary/outlet_injector/on{
-	dir = 4
-	},
-/obj/machinery/light,
-/obj/machinery/camera{
-	c_tag = "Perma A Library";
-	network = list("Prison","SS13");
-	dir = 10
-	},
-/obj/item/toner{
-	pixel_y = 6
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
-/turf/space,
-/area/space)
 "waP" = (
 /obj/machinery/recharge_station,
 /obj/effect/spawner/random/cobweb/right/rare,
@@ -114456,22 +114397,6 @@
 /obj/machinery/alarm/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos/transit)
-"wJa" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/structure/table,
-/obj/machinery/computer/library/perma{
-	dir = 1
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
-/turf/space,
-/area/space)
 "wJj" = (
 /obj/effect/spawner/random/barrier/grille_maybe,
 /obj/effect/decal/cleanable/dirt,
@@ -168964,7 +168889,7 @@ jnP
 jnP
 jnP
 aZS
-wJa
+jnP
 kuo
 kyH
 rhK
@@ -169221,7 +169146,7 @@ fjJ
 fjJ
 fjJ
 fjJ
-waO
+jnP
 kuo
 dKl
 boB
@@ -176674,7 +176599,7 @@ rnM
 sMk
 pMG
 nFO
-hFn
+taP
 wwB
 hua
 brr
