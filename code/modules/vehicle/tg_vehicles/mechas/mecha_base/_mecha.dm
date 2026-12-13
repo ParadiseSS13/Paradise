@@ -72,7 +72,7 @@
 	var/obj/item/mecha_parts/mecha_equipment/selected
 	var/max_equip = 3
 	var/list/select_actions = list()
-	var/list/chassis_actions = list()
+	var/list/default_equipment = list()
 
 	// You need all of these access types to use the mech.
 	req_access = list()
@@ -156,13 +156,20 @@
 	diag_hud_set_mechtracking()
 	update_icon()
 
+	for(var/i in default_equipment)
+		var/obj/item/mecha_parts/mecha_equipment/ME = new i(loc)
+		if(!istype(ME))
+			continue
+		if(ME.can_attach(src))
+			ME.attach(src)
+
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/tgvehicle/sealed/mecha/LateInitialize() // Automatically equip anything on our tile.
 	. = ..()
 	for(var/obj/item/mecha_parts/mecha_equipment/ME in loc)
 		if(length(equipment) > max_equip && ME.can_attach(src))
-		ME.attach(src)
+			ME.attach(src)
 
 // MARK: General
 
