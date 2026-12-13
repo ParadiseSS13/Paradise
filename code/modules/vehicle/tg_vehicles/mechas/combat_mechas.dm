@@ -126,6 +126,7 @@
 		/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack
 	)
 
+// MARK: Old Durand
 /obj/tgvehicle/sealed/mecha/combat/durand/old
 	name = "Old Durand"
 	desc = "A retired, third-generation combat exosuit designed by Defiance Arms. Originally developed to combat hostile alien lifeforms"

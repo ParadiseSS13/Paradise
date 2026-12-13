@@ -3,6 +3,7 @@
 	var/list/cargo = list()
 	var/cargo_capacity = 15
 
+// MARK: Ripley
 /obj/tgvehicle/sealed/mecha/working/ripley
 	name = "APLU \"Ripley\""
 	desc = "Autonomous Power Loader Unit. This newer model is refitted with powerful armour against the dangers of the EVA mining process."
@@ -95,6 +96,7 @@
 		for(var/obj/item/mecha_parts/mecha_equipment/drill/drill in equipment)
 			drill.equip_cooldown = initial(drill.equip_cooldown)
 
+// MARK: Firefighter
 /obj/tgvehicle/sealed/mecha/working/ripley/firefighter
 	name = "APLU \"Firefighter\""
 	desc = "A standard APLU chassis that was refitted with additional thermal protection and a cistern."
@@ -115,6 +117,7 @@
 	. += "<i>Since Nanotrasen's expansion into Epsilon Eridani and their mining operations on Lavaland, the Firefighter has grown more popular among seasoned miners looking for a safer, armored way to mine in even the hottest of biomes. \
 	Additionally, it has seen some use among atmospherics crews and is admired for its ability to control even the toughest of plasmafires while protecting its pilot.</i>"
 
+// MARK: Death Ripley
 /obj/tgvehicle/sealed/mecha/working/ripley/death
 	name = "DEATH-RIPLEY"
 	desc = "OH SHIT IT'S THE DEATHSQUAD WE'RE ALL GONNA DIE!"
@@ -138,6 +141,7 @@
 	. += "<i>Replicas such as this are sought-after collectibles among the biggest fans of Deathsquad. \
 	An altercation even occurred where an individual dressed in a poorly-made Killjoy costume attempted to kill a collector to gain a Death Ripley, who was later sent to a mental institution after screaming, “THE DEATHSQUAD IS REAL.</i>"
 
+// MARK: Miner Ripley
 /obj/tgvehicle/sealed/mecha/working/ripley/mining
 	name = "APLU \"Miner\""
 	default_equipment = list(
