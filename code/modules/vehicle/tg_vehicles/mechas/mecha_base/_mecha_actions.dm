@@ -154,6 +154,7 @@
 	D.log_message("Fortress mode [D.fortified ? "enabled" : "disabled"].")
 	D.pilot_message(SPAN_DANGER("You [D.fortified ? "enable" : "disable"] fortress mode."))
 	background_icon_state = "mech_bg_[D.fortified ? "on" : "off"]"
+	build_all_button_icons()
 
 /datum/action/vehicle/sealed/mecha/defence_mode/proc/fortify(obj/tgvehicle/sealed/mecha/combat/durand/D)
 	if(D.fortified)
@@ -168,3 +169,19 @@
 	D.fortified = FALSE
 	D.anchored = FALSE
 	D.deflect_chance = initial(D.deflect_chance)
+
+// MARK: Phasing
+/datum/action/vehicle/sealed/mecha/phase
+	name = "Toggle Phasing"
+	button_icon_state = "mech_phasing"
+	var/filt_size = 0.5
+
+/datum/action/vehicle/sealed/mecha/phase/Trigger(left_click)
+	if(!owner || !chassis || !chassis.return_amount_of_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT))
+		return
+	chassis.toggle_phase()
+	chassis.log_message("Phase state [chassis.phasing ? "activated" : "deactivated"].")
+	chassis.pilot_message(SPAN_DANGER("You [chassis.phasing ? "activate" : "deactivate"] the bluespace core's phase state."))
+	background_icon_state = "mech_bg_[chassis.phasing ? "on" : "off"]"
+	chassis.update_icon()
+	build_all_button_icons()

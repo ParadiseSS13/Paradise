@@ -142,6 +142,39 @@
 	. += "<i>Built initially to break into and destroy Xenomorph infestations, bigger and better war machines exist. \
 	But many still uphold this version of the Durand as an unstoppable classic, and finding one intact and functional has become increasingly rare.</i>"
 
+// MARK: Phazon
+/obj/tgvehicle/sealed/mecha/combat/phazon
+	name = "Phazon"
+	desc = "An experimental, phase-shifting exosuit developed by Nanotrasen's research division."
+	icon_state = "phazon"
+	step_delay = 2
+	step_energy_drain = 3
+	max_integrity = 200
+	deflect_chance = 30
+	armor = list(MELEE = 30, BULLET = 30, LASER = 30, ENERGY = 30, BOMB = 30, RAD = 50, FIRE = 100, ACID = 75)
+	infra_luminosity = 3
+	wreckage = /obj/structure/mecha_wreckage/phazon
+	internal_damage_threshold = 25
+	force = 15
+
+/obj/tgvehicle/sealed/mecha/combat/phazon/examine_more(mob/user)
+	. = ..()
+	. += "<i>The Phazon is an experimental Nanotrasen combat design, using a Bluespace Anomaly Core as its heart. \
+	This odd crystal allows the mech to phase part way out of reality, letting it pass through walls, floors, and other structures as if they never existed in the first place. \
+	Designed by an NT research team, the design has recently been distributed to their science stations for testing and preliminary production.</i>"
+	. += ""
+	. += "<i>Due to the nature of finding Anomaly Cores, Phazons are exceedingly rare. \
+	It seems to hum with stored energy, the edges of its chassis blurry in the eyes of others, even at rest. \
+	Early test pilots report strange hallucinations and “visions” after extensive use of the phasing ability.</i>"
+
+/obj/tgvehicle/sealed/mecha/combat/phazon/update_icon_state()
+	if(..() && phasing)
+		icon_state += "-phase"
+
+/obj/tgvehicle/sealed/mecha/combat/phazon/generate_actions()
+	. = ..()
+	initialize_controller_action_type(/datum/action/vehicle/sealed/mecha/phase, VEHICLE_CONTROL_DRIVE)
+
 /obj/tgvehicle/sealed/mecha/combat/honker
 	name = "test honk"
 	icon_state = "honker"
@@ -149,5 +182,3 @@
 /obj/tgvehicle/sealed/mecha/combat/reticence
 	name = "test reticence"
 	icon_state = "mime"
-
-/obj/tgvehicle/sealed/mecha/combat/phazon

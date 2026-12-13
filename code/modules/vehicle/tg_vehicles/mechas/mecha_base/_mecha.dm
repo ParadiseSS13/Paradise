@@ -17,6 +17,7 @@
 	var/afrozen = FALSE
 	/// Are we able to walk through objects
 	var/phasing = FALSE
+	var/phase_power = 200
 
 	/// DMI containing greyscale emissive overlays, responsible for what parts of the mech glow in the dark
 	var/emissive_appearance_icon = 'icons/mecha/mecha_emissive.dmi'
@@ -289,8 +290,9 @@
 		dir = 2 // Open states only have a south facing sprite.
 		icon_state = initial(icon_state)
 		icon_state += "-open"
-	else
-		icon_state = initial(icon_state)
+		return FALSE
+	icon_state = initial(icon_state)
+	return TRUE
 
 /obj/tgvehicle/sealed/mecha/update_overlays()
 	. = ..()
@@ -407,6 +409,9 @@
 		return
 	if(get_charge() < step_energy_drain * step_power_mult)
 		return
+	if(phasing && get_charge() < phase_power)
+		toggle_phase(FALSE)
+		return
 	if(is_driver(user) && canmove && (!key_type || istype(inserted_key, key_type)))
 		vehicle_move(direction)
 	return TRUE
@@ -420,8 +425,13 @@
 			dir = direction
 			playsound(get_turf(src), turnsound, 100, TRUE)
 			return
-	var/did_step = step(src, direction)
-	if(did_step)
+	if(!phasing)
+		var/did_step = step(src, direction)
+		if(did_step)
+			after_move()
+	else
+		forceMove(get_step(src, direction))
+		use_power(phase_power)
 		after_move()
 
 /obj/tgvehicle/sealed/mecha/after_move()
@@ -491,6 +501,15 @@
 		step_delay_mult /= strafing_step_mult
 		step_power_mult /= strafing_power_mult
 		strafing = FALSE
+
+/obj/tgvehicle/sealed/mecha/proc/toggle_phase(forced = null)
+	if(forced)
+		phasing = forced
+	if(phasing && get_charge() < phase_power)
+		return
+	else
+		phasing = !phasing
+	. = phasing
 
 // MARK: Internal Damage
 /obj/tgvehicle/sealed/mecha/proc/try_internal_damage(list/possible_int_damage, ignore_threshold = FALSE)
