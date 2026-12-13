@@ -174,7 +174,7 @@
 /datum/action/vehicle/sealed/mecha/phase
 	name = "Toggle Phasing"
 	button_icon_state = "mech_phasing"
-	var/filt_size = 0.5
+	desc = "Utilize the power of a bluespace core to phase through solid objects."
 
 /datum/action/vehicle/sealed/mecha/phase/Trigger(left_click)
 	if(!owner || !chassis || !chassis.return_amount_of_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT))
@@ -184,4 +184,25 @@
 	chassis.pilot_message(SPAN_DANGER("You [chassis.phasing ? "activate" : "deactivate"] the bluespace core's phase state."))
 	background_icon_state = "mech_bg_[chassis.phasing ? "on" : "off"]"
 	chassis.update_icon()
+	build_all_button_icons()
+
+/datum/action/vehicle/sealed/mecha/floor_buffer
+	name = "Toggle Floor Buffer"
+	button_icon = 'icons/obj/vehicles.dmi'
+	button_icon_state = "upgrade"
+
+/datum/action/vehicle/sealed/mecha/floor_buffer/Trigger(left_click)
+	if(!owner || !chassis || !chassis.return_amount_of_controllers_with_flag(VEHICLE_CONTROL_EQUIPMENT))
+		return
+	if(!istype(chassis, /obj/tgvehicle/sealed/mecha/janitorial/nkarrdem))
+		return
+	var/obj/tgvehicle/sealed/mecha/janitorial/nkarrdem/N = chassis
+	N.floor_buffer = !N.floor_buffer
+	if(N.floor_buffer)
+		N.step_delay += N.buffer_delay
+	else
+		N.step_delay -= N.buffer_delay
+	N.log_message("Floor_buffer [N.floor_buffer ? "activated" : "deactivated"].")
+	N.pilot_message(SPAN_DANGER("You [N.floor_buffer ? "activate" : "deactivate"] the floor buffer."))
+	background_icon_state = "mech_bg_[N.floor_buffer ? "on" : "off"]"
 	build_all_button_icons()
