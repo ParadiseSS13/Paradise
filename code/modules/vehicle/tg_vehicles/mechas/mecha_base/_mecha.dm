@@ -499,11 +499,11 @@
 		strafing = TRUE
 	else
 		if(!step_delay_mult) // We're 0 or something horribly fucked up, we dont want to divide that.
-			step_delay_mult = initial(step_delay_mult)
+			step_delay_mult = 1
 		else
 			step_delay_mult /= strafing_step_mult
 		if(!step_power_mult)
-			step_power_mult = initial(step_power_mult)
+			step_power_mult = 1
 		else
 			step_power_mult /= strafing_power_mult
 		strafing = FALSE
