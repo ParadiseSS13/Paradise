@@ -122,7 +122,7 @@
 	playsound(get_turf(owner), 'sound/mecha/mechmove03.ogg', 50, 1)
 
 /obj/item/organ/internal/cyberimp/arm/proc/Extend(obj/item/item)
-	if(!(item in src) || check_cuffs())
+s	if(!(item in src) || check_cuffs())
 		return
 	if(status & ORGAN_DEAD)
 		return
@@ -198,7 +198,7 @@
 		return
 	var/obj/item/selected
 	for(var/obj/item in items_list)
-		if(item.name == choice)
+		if("[item.name]" == choice)
 			selected = item
 			break
 	if(istype(selected) && (selected in contents))
