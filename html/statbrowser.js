@@ -84,7 +84,7 @@ function createStatusTab(name) {
 		statcontentdiv.focus();
 	};
 	button.id = name;
-	button.className = 'button';
+	button.className = name == current_tab ? 'button active' : 'button'; // keep the current tab active if it gets remade
 	button_text.textContent = name;
 	button_text.className = 'button-text';
 	//ORDERING ALPHABETICALLY
@@ -1136,6 +1136,9 @@ Byond.subscribeTo('init_verbs', function (payload) {
 	}
 	if (current_tab == SEARCH_TAB) draw_search();
 	if (dots_after === null) dots_after = Date.now() + DOTS_DELAY;
+	if (current_tab != SEARCH_TAB && !verb_tabs.includes(current_tab) && !permanent_tabs.includes(current_tab)) {
+		tab_change('Status'); // go back to Status if our open tab went away
+	}
 	SendTabsToByond();
 });
 

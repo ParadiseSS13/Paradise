@@ -36,7 +36,7 @@
 /obj/item/toy/xmas_cracker/attack(mob/living/target, mob/living/carbon/human/user)
 	if(..())
 		return FINISH_ATTACK
-	if(!cracked && ishuman(target) && (target.stat == CONSCIOUS) && !target.get_active_hand())
+	if(!cracked && ishuman(target) && (target.stat == CONSCIOUS))
 		target.visible_message(SPAN_NOTICE("[user] and [target] pop \an [src]! *pop*"), SPAN_NOTICE("You pull \an [src] with [target]! *pop*"), SPAN_NOTICE("You hear a *pop*."))
 		var/obj/item/paper/Joke = new /obj/item/paper(user.loc)
 		Joke.name = "[pick("awful","terrible","unfunny")] joke"
@@ -48,8 +48,15 @@
 			"Where do you find chili beans?\n\n<i>The north pole.</i>",
 			"What do you get from eating tree decorations?\n\n<i>Tinsilitis!</i>",
 			"What do snowmen wear on their heads?\n\n<i>Ice caps!</i>",
-			"Why is Christmas just like life on ss13?\n\n<i>You do all the work and the fat guy gets all the credit.</i>",
-			"Why doesn�t Santa have any children?\n\n<i>Because he only comes down the chimney.</i>")
+			"Why is Christmas just like life on SS13?\n\n<i>You do all the work and the fat guy gets all the credit.</i>",
+			"What do you call an elf who sings?\n\n\<i>A wrapper.</i>",
+			"Why was the snowman looking through the carrots?\n\n<i>He was picking his nose.</i>",
+			"What do you call Santa when he takes a break?\n\n<i>Santa Pause.</i>",
+			"What do you get if you cross a snowman and a Vulp?\n\n<i>Frost-bite.</i>",
+			"Why is everyone thirsty at the North Pole?\n\n<i>No well.</i>",
+			"What is a vegan's favorite Christmas song?\n\n<i>Soy to the World!</i>",
+			"What happened to the man who stole an Advent Calendar?\n\n<i>He got 25 days!</i>",
+		)
 		new /obj/item/clothing/head/festive(target.loc)
 		user.update_icons()
 		cracked = 1
@@ -57,6 +64,8 @@
 		var/obj/item/toy/xmas_cracker/other_half = new /obj/item/toy/xmas_cracker(target)
 		other_half.cracked = 1
 		other_half.icon_state = "cracker2"
+		if(target.get_active_hand())
+			target.drop_item()
 		target.put_in_active_hand(other_half)
 		playsound(user, 'sound/effects/snap.ogg', 50, 1)
 		return 1
