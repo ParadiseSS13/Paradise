@@ -497,11 +497,11 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/freegolem)
 "YZ" = (
-/obj/structure/reagent_dispensers/fueltank,
 /obj/effect/turf_decal/delivery/red/hollow,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 1
 	},
+/obj/structure/closet/firecloset,
 /turf/simulated/floor/plasteel,
 /area/shuttle/freegolem)
 

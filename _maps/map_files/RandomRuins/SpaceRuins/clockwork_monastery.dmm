@@ -83,7 +83,7 @@
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
 "ka" = (
-/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder/hostile{
+/mob/living/basic/clockwork_construct/clockwork_marauder/hostile{
 	dir = 4
 	},
 /turf/simulated/floor/clockwork,
@@ -157,7 +157,7 @@
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
 "pI" = (
-/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder/hostile{
+/mob/living/basic/clockwork_construct/clockwork_marauder/hostile{
 	dir = 8
 	},
 /turf/simulated/floor/clockwork,
@@ -517,7 +517,7 @@
 /turf/simulated/floor/carpet/royalblack,
 /area/ruin/space/clockwork_monastery)
 "RD" = (
-/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder/hostile{
+/mob/living/basic/clockwork_construct/clockwork_marauder/hostile{
 	dir = 1
 	},
 /turf/simulated/floor/clockwork,
@@ -562,7 +562,7 @@
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
 "WR" = (
-/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder/hostile,
+/mob/living/basic/clockwork_construct/clockwork_marauder/hostile,
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
 "Xw" = (
