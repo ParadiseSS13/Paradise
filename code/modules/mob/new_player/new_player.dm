@@ -563,7 +563,7 @@
 			jobs += job.title
 
 	jobs = sortList(jobs)
-	var/input_contents = input(src, "Pick a job to join as:", "Latejoin Job Selection") as null|anything in jobs
+	var/input_contents = direct_input_list(src, "Pick a job to join as:", "Latejoin Job Selection", jobs)
 
 	if(!input_contents)
 		return
