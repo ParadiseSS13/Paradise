@@ -911,7 +911,7 @@
 	if(!equipment.can_attach(src))
 		to_chat(user, SPAN_WARNING("You were unable to attach [equipment] to [src]!"))
 		return FALSE
-	if(!user.drop_item())
+	if(!user.transfer_item_to(equipment, src))
 		to_chat(user, SPAN_WARNING("[equipment] is stuck to your hand!"))
 		return FALSE
 	equipment.attach(src)
@@ -960,7 +960,7 @@
 		clearInternalDamage(MECHA_INT_TEMP_CONTROL)
 		to_chat(user, SPAN_NOTICE("You repair the damaged temperature controller."))
 	else if(state == MECHA_OPEN_HATCH && cell)
-		cell.forceMove(loc)
+		user.put_in_hands(cell)
 		cell = null
 		state = MECHA_BATTERY_UNSCREW
 		to_chat(user, SPAN_NOTICE("You unscrew and pry out the power cell."))
@@ -1017,9 +1017,6 @@
 	repairing = FALSE
 
 /obj/mecha/mech_melee_attack(obj/mecha/M)
-	if(!has_charge(melee_energy_drain))
-		return FALSE
-	use_power(melee_energy_drain)
 	if(M.damtype == BRUTE || M.damtype == BURN)
 		add_attack_logs(M.occupant, src, "Mecha-attacked with [M] ([uppertext(M.occupant.a_intent)]) ([uppertext(M.damtype)])")
 		. = ..()
@@ -1334,7 +1331,7 @@
 		else if(mmi_as_oc.brainmob.stat)
 			to_chat(user, SPAN_WARNING("Beta-rhythm below acceptable level."))
 			return FALSE
-		if(!user.drop_item_to_ground(mmi_as_oc))
+		if(!user.transfer_item_to(mmi_as_oc, src))
 			to_chat(user, SPAN_WARNING("[mmi_as_oc] is stuck to your hand, you cannot put it in [src]!"))
 			return FALSE
 		var/mob/living/brain/brainmob = mmi_as_oc.brainmob
@@ -1345,9 +1342,7 @@
 			var/obj/item/mmi/robotic_brain/R = mmi_as_oc
 			if(R.imprinted_master)
 				to_chat(brainmob, SPAN_BIGGERDANGER("Your imprint to [R.imprinted_master] has been temporarily disabled. You should help the crew and not commit harm."))
-		mmi_as_oc.loc = src
 		mmi_as_oc.mecha = src
-		Entered(mmi_as_oc)
 		Move(loc)
 		icon_state = reset_icon()
 		dir = dir_in

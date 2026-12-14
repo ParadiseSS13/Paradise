@@ -47,7 +47,7 @@
 	to_chat(user, SPAN_NOTICE("You modify [src] to be installed on the [parent_organ == "r_arm" ? "right" : "left"] arm."))
 	update_icon(UPDATE_ICON_STATE)
 
-/obj/item/organ/internal/cyberimp/arm/insert(mob/living/carbon/M, special, dont_remove_slot)
+/obj/item/organ/internal/cyberimp/arm/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	. = ..()
 	RegisterSignal(M, COMSIG_MOB_WILLINGLY_DROP, PROC_REF(retract_to_linked_implant))
 
@@ -198,7 +198,7 @@
 		return
 	var/obj/item/selected
 	for(var/obj/item in items_list)
-		if(item.name == choice)
+		if("[item.name]" == choice)
 			selected = item
 			break
 	if(istype(selected) && (selected in contents))
@@ -555,7 +555,7 @@
 		H.visible_message(SPAN_WARNING("...Then immediately bursts into flame!"), SPAN_USERDANGER("Something inside you combusts!"))
 
 /datum/action/item_action/organ_action/toggle/telebaton
-	button_icon = 'icons/obj/items.dmi'
+	button_icon = 'icons/obj/weapons/baton.dmi'
 	button_icon_state = "baton"
 
 /obj/item/organ/internal/cyberimp/arm/telebaton
@@ -965,7 +965,7 @@
 	. = ..()
 	muscle_implant = new()
 
-/obj/item/organ/internal/cyberimp/arm/muscle/insert(mob/living/carbon/M, special, dont_remove_slot)
+/obj/item/organ/internal/cyberimp/arm/muscle/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	. = ..()
 	muscle_implant.teach(M, TRUE)
 

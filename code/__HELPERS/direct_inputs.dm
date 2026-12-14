@@ -1,0 +1,24 @@
+// This exists as a wrapper to keep the raw input() opcodes to a minimum
+// Anything player-facing should be using TGUI inputs
+// These are only for admin related tools
+
+/proc/direct_input_list(mob/user, input_text, input_title, list/values, default)
+	if(!length(values))
+		CRASH("Invalid list of values provided to direct_input_list()")
+
+	if(default == null)
+		default = values[1]
+
+	return input(user, input_text, input_title, default) as null|anything in values
+
+/proc/direct_input_number(mob/user, input_text, input_title, default = 0)
+	return text2num(input(user, input_text, input_title, default) as num|null)
+
+/proc/direct_input_sound(mob/user, input_text, input_title)
+	return input(user, input_text, input_title) as null|sound
+
+/proc/direct_input_file(mob/user, input_text, input_title)
+	return input(user, input_text, input_title) as null|file
+
+/proc/direct_input_icon(mob/user, input_text, input_title)
+	return input(user, input_text, input_title) as null|icon

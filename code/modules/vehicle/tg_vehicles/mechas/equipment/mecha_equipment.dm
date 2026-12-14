@@ -95,7 +95,7 @@
 /obj/item/mecha_parts/mecha_equipment/proc/attach(obj/tgvehicle/sealed/mecha/M)
 	M.equipment += src
 	chassis = M
-	loc = M
+	forceMove(M)
 	M.log_message("[src] initialized.")
 	give_targeted_action()
 

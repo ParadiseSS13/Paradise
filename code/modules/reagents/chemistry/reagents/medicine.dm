@@ -813,14 +813,15 @@
 /datum/reagent/medicine/morphine
 	name = "Morphine"
 	id = "morphine"
-	description = "A strong but highly addictive opiate painkiller with sedative side effects."
+	description = "An analgesic opioid used for treating severe acute and chronic pain. Common side effects include diziness, drowsiness, confusion, and euphoria. \
+	In serious cases, may cause dangerous respiritory depression. It has a high risk of addiction and abuse."
 	reagent_state = LIQUID
 	color = "#700258"
 	overdose_threshold = 20
 	addiction_chance = 10
-	addiction_threshold = 15
-	metabolization_rate = 0.25 //Lasts for 120 seconds
-	shock_reduction = 50
+	addiction_threshold = 10
+	metabolization_rate = 0.25 // 30u lasts for 120 seconds.
+	shock_reduction = 300
 	harmless = FALSE
 	taste_description = "a delightful numbing"
 	allowed_overdose_process = TRUE
@@ -832,12 +833,43 @@
 		if(1 to 15)
 			if(prob(7))
 				M.emote("yawn")
+			if(prob(10))
+				to_chat(M, SPAN_NOTICE("[pick("You feel a comforting warmth come over you...", "You begin to feel more cozy...", "You begin to relax...", "Everything feels a little bit better.")]"))
 		if(16 to 35)
-			M.Drowsy(40 SECONDS)
+			M.Drowsy(20 SECONDS)
+			if(prob(20))
+				M.AdjustConfused(2 SECONDS)
+			if(prob(15))
+				to_chat(M, SPAN_NOTICE("[pick("You feel wonderful.", "Everything feels so much better.", "All your unhappy thoughts begin to melt away...", "All pain feels so far away...")]"))
 		if(36 to INFINITY)
-			M.Paralyse(30 SECONDS)
 			M.Drowsy(40 SECONDS)
+			if(prob(40))
+				M.AdjustConfused(5 SECONDS)
+			if(prob(10))
+				to_chat(M, SPAN_NOTICE("[pick("You feel absolutely incredible!", "The world feels perfect.", "You are awash in a sea of bliss.", "You've never felt so good in your life!", "Nothing will ever beat this.")]"))
 	return ..() | update_flags
+
+/datum/reagent/medicine/morphine/overdose_process(mob/living/M, severity)
+	var/update_flags = STATUS_UPDATE_NONE
+	if(current_cycle < 5)
+		return update_flags
+
+	if(prob(20))
+		M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // Respiritory depression.
+	if(M.get_drunkenness())
+		M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // Alcohol and opioids are a bad mix.
+
+	if(prob(10) && !M.stat == UNCONSCIOUS)
+		M.AdjustStunned(4 SECONDS)
+		to_chat(M, SPAN_WARNING("You stare off into space and let the world fade away..."))
+
+	if(prob(5) && !M.stat == UNCONSCIOUS)
+		to_chat(M, SPAN_WARNING("You feel so warm and cozy... You could just nap for a while..."))
+		M.AdjustSleeping(10 SECONDS, bound_upper = 2 MINUTES)
+		if(prob(50))
+			M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // MORE respiritory depression.
+
+	return update_flags
 
 /datum/reagent/medicine/oculine
 	name = "Oculine"
@@ -905,6 +937,7 @@
 	description = "Epinephrine is a potent neurotransmitter, used in medical emergencies to halt anaphylactic shock and prevent cardiac arrest. Overdose may cause weakness, vomiting, and dizziness."
 	reagent_state = LIQUID
 	color = "#96B1AE"
+
 	metabolization_rate = 0.2
 	overdose_threshold = 20
 	harmless = FALSE
@@ -946,6 +979,72 @@
 			M.fakevomit(no_text = 1)
 		else if(effect <= 5)
 			M.visible_message(SPAN_WARNING("[M] staggers and drools, [M.p_their()] eyes bloodshot!"))
+			M.Dizzy(4 SECONDS)
+			M.Weaken(6 SECONDS)
+		if(effect <= 15)
+			M.emote("collapse")
+	return list(effect, update_flags)
+
+/datum/reagent/medicine/emr_microbots
+	name = "EMR microbots"
+	id = "emr_microbots"
+	description = "Emergency Mechanical Repair microbots, designed for use in synthetics. These are cheap microscopic repair machines that lack the capabilities of contemporary nanomachines, \
+	but make up for it in economics and ease of mass production. They autonomously migrate to critical systems and attempt to stabilize them before irreparable damage occurs. \
+	Due to their limited capabilities, they cannot affect full repairs on their own, and will instead attempt to sustain the user and restore enough locomotive function to allow them to seek further repair. \
+	WARNING: Buildup of significant amounts of active EMR microbots on cogngnition components may cause temporary malfunctions in cognitive processing due to interference from intra-swarm communication."
+	color = "#48545a"
+	process_flags = SYNTHETIC
+	taste_flag = SYNTHETIC
+	metabolization_rate = 0.2
+	overdose_threshold = 20
+	harmless = FALSE
+	taste_description = "borrowed time"
+	yuck_description = "iron filings"
+
+/datum/reagent/medicine/emr_microbots/on_mob_add(mob/living/L)
+	. = ..()
+	if(!ismachineperson(L))
+		return
+
+	var/mob/living/carbon/human/machine/H = L
+	if(H.health <= HEALTH_THRESHOLD_CRIT)
+		to_chat(H, SPAN_USERDANGER("You feel a jolt across your actuators as they regain some function!"))
+
+/datum/reagent/medicine/emr_microbots/on_mob_delete(mob/living/M)
+	. = ..()
+	if(!ismachineperson(M))
+		return
+
+	var/mob/living/carbon/human/machine/H = M
+	if(H.health <= HEALTH_THRESHOLD_CRIT)
+		to_chat(H, SPAN_USERDANGER("Your actuators suddenly give out!"))
+
+/datum/reagent/medicine/emr_microbots/on_mob_life(mob/living/M)
+	var/update_flags = STATUS_UPDATE_NONE
+	var/mob/living/carbon/human/H = M
+	H.AdjustDrowsy(-10 SECONDS)
+	if(prob(5))
+		H.SetSleeping(0)
+	if(prob(5))
+		update_flags |= H.adjustBrainLoss(-1 * REAGENTS_EFFECT_MULTIPLIER, FALSE)
+	holder.remove_reagent("surge", 15)
+	if(M.health <= HEALTH_THRESHOLD_CRIT)
+		update_flags |= H.adjustBruteLoss(-2 * REAGENTS_EFFECT_MULTIPLIER, FALSE, robotic = TRUE) // Heals 2 because oldcrit damage.
+		update_flags |= H.adjustFireLoss(-1 * REAGENTS_EFFECT_MULTIPLIER, FALSE, robotic = TRUE)
+	return ..() | update_flags
+
+/datum/reagent/medicine/emr_microbots/overdose_process(mob/living/M, severity)
+	var/list/overdose_info = ..()
+	var/effect = overdose_info[REAGENT_OVERDOSE_EFFECT]
+	var/update_flags = overdose_info[REAGENT_OVERDOSE_FLAGS]
+	if(severity == 1)
+		if(effect <= 3)
+			M.emote(pick("groan", "moan"))
+		if(effect <= 8)
+			M.emote("collapse")
+	else if(severity == 2)
+		if(effect <= 5)
+			M.visible_message(SPAN_WARNING("[M] staggers and unpleasently whirrs, unable to keep their focus on a single point!"))
 			M.Dizzy(4 SECONDS)
 			M.Weaken(6 SECONDS)
 		if(effect <= 15)

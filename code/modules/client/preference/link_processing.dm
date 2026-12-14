@@ -179,7 +179,7 @@
 					var/new_age = tgui_input_number(user, "Choose your character's age:\n([S.min_age]-[S.max_age])", "Character Preference", active_character.age, S.max_age, S.min_age)
 					if(!new_age)
 						return
-					active_character.age = max(min(round(text2num(new_age)), S.max_age), S.min_age)
+					active_character.age = clamp(new_age, S.min_age, S.max_age)
 				if("species")
 					var/list/new_species = list()
 					var/prev_species = active_character.species
@@ -248,7 +248,7 @@
 						active_character.autohiss_mode = autohiss_choice[new_autohiss_pref]
 
 				if("metadata")
-					var/new_metadata = tgui_input_text(user, "Enter any information you'd like others to see, such as Roleplay-preferences:", "Game Preference", active_character.metadata, multiline = TRUE, encode = FALSE)
+					var/new_metadata = tgui_input_text(user, "Enter any information you'd like others to see, such as Roleplay-preferences:", "Game Preference", active_character.metadata, multiline = TRUE)
 					if(isnull(new_metadata))
 						return
 					active_character.metadata = new_metadata
@@ -294,7 +294,7 @@
 						active_character.h_grad_style = result
 
 				if("h_grad_offset")
-					var/result = input(user, "Enter your character's hair gradient offset as a comma-separated value (x,y). Example:\n0,0 (no offset)\n5,0 (5 pixels to the right)", "Character Preference") as null|text
+					var/result = stripped_input(user, "Enter your character's hair gradient offset as a comma-separated value (x,y). Example:\n0,0 (no offset)\n5,0 (5 pixels to the right)", "Character Preference")
 					if(!result)
 						return
 					var/list/expl = splittext(result, ",")
@@ -338,7 +338,7 @@
 					if(active_character.organ_data["head"] == "cyborg")
 						return
 					if(S.bodyflags & HAS_ALT_HEADS) //Species with alt heads.
-						var/list/valid_alt_heads = list()
+						var/list/valid_alt_heads = list("None")
 						for(var/alternate_head in GLOB.alt_heads_list)
 							var/datum/sprite_accessory/alt_heads/head = GLOB.alt_heads_list[alternate_head]
 							if(!(active_character.species in head.species_allowed))
@@ -351,7 +351,7 @@
 							active_character.alt_head = new_alt_head
 						if(active_character.m_styles["head"])
 							var/head_marking = active_character.m_styles["head"]
-							var/datum/sprite_accessory/body_markings/head/head_marking_style = GLOB.marking_styles_list[head_marking]
+							var/datum/sprite_accessory/body_markings/head/head_marking_style = GLOB.marking_styles_full_list[head_marking]
 							if(!head_marking_style.heads_allowed || (!("All" in head_marking_style.heads_allowed) && !(active_character.alt_head in head_marking_style.heads_allowed)))
 								active_character.m_styles["head"] = "None"
 
@@ -573,6 +573,36 @@
 					var/new_height = tgui_input_list(user, "Choose your descriptor for how tall your character is on glance.", "Character Preference", GLOB.character_heights)
 					if(new_height in GLOB.character_heights)
 						active_character.height = new_height
+
+				if("blooper_id")
+					var/list/choices = list()
+					for(var/id in GLOB.blooper_list)
+						if(species_whitelisted_for_bloopers(id, active_character.species))
+							choices += id
+					var/new_blooperid = tgui_input_list(user, "Choose your voice!", "Voice Modification", choices)
+					if(new_blooperid in GLOB.blooper_list)
+						active_character.blooper_id = new_blooperid
+
+				if("blooper_speed")
+					var/new_blooperspeed = tgui_input_number(user, "Set your voice speed.", "Voice Speed", active_character.blooper_speed, BLOOPER_DEFAULT_MAXSPEED, BLOOPER_DEFAULT_MINSPEED, round_value = FALSE)
+					if(new_blooperspeed)
+						active_character.blooper_speed = new_blooperspeed
+
+				if("blooper_pitch")
+					var/new_blooperpitch = tgui_input_number(user, "Set your voice pitch.", "Voice Pitch", active_character.blooper_pitch, BLOOPER_DEFAULT_MAXPITCH, BLOOPER_DEFAULT_MINPITCH, round_value = FALSE)
+					if(new_blooperpitch)
+						active_character.blooper_pitch = new_blooperpitch
+
+				if("blooper_pitch_range")
+					var/new_blooperpitchrange = tgui_input_number(user, "Set your voice pitch range. 0 is no variation, 1 is too much variation.", "Voice Pitch", active_character.blooper_pitch_range, BLOOPER_DEFAULT_MAXVARY, BLOOPER_DEFAULT_MINVARY, round_value = FALSE)
+					if(new_blooperpitchrange)
+						active_character.blooper_pitch_range = new_blooperpitchrange
+
+				if("blooper_preview")
+					var/preview_text = tgui_input_text(user, "Enter a test message to preview your character's voice.", "Voice Preview", "The captain may be a traitor! I am SO startled right now...", max_length = 200, multiline = FALSE)
+					if(isnull(preview_text))
+						return
+					active_character.preview_blooper_voice(user, preview_text)
 
 				if("flavor_text")
 					var/msg = tgui_input_text(usr, "Set the flavor text in your 'examine' verb. The flavor text should be a physical descriptor of your character at a glance. SFW Drawn Art of your character is acceptable.", "Flavor Text", active_character.flavor_text, max_length = MAX_PAPER_MESSAGE_LEN, multiline = TRUE)
@@ -991,7 +1021,7 @@
 					active_character.save(user)
 
 				if("clear")
-					if(!active_character.from_db || active_character.real_name != input("This will clear the current slot permanently. Please enter the character's full name to confirm."))
+					if(!active_character.from_db || active_character.real_name != stripped_input(user, "This will clear the current slot permanently. Please enter the character's full name to confirm."))
 						return FALSE
 					active_character.clear_character_slot(user)
 					// Gimmie a freshie

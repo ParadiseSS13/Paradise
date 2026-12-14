@@ -522,6 +522,18 @@
 	icon_state = "internalaffairsagent"
 	access = list(ACCESS_INTERNAL_AFFAIRS, ACCESS_COURT, ACCESS_SEC_DOORS, ACCESS_MAINT_TUNNELS, ACCESS_RESEARCH, ACCESS_MEDICAL, ACCESS_ENGINEERING_GENERAL, ACCESS_MAILSORTING)
 
+/obj/item/card/id/brig_pilot
+	name = "Brig Pilot ID"
+	registered_name = "Brig Pilot"
+	icon_state = "brig_pilot"
+	access = list(
+		ACCESS_BRIG_PILOT,
+		ACCESS_MAINT_TUNNELS,
+		ACCESS_SEC_DOORS,
+		ACCESS_SECURITY,
+		ACCESS_WEAPONS,
+	)
+
 // MARK: Medical
 /obj/item/card/id/medical
 	name = "Medical ID"
@@ -640,13 +652,26 @@
 	access = list(ACCESS_EVA, ACCESS_ENGINE, ACCESS_ENGINE_EQUIP, ACCESS_TECH_STORAGE, ACCESS_MAINT_TUNNELS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_ENGINEERING_GENERAL, ACCESS_ATMOSPHERICS)
 	skeleton_access = list(ACCESS_STATION_ENGINEER, ACCESS_ENGINE_EQUIP)
 
+/obj/item/card/id/shipwright
+	name = "Shipwright ID"
+	registered_name = "Shipwright"
+	icon_state = "shipwright"
+	access = list(
+		ACCESS_ENGINEERING_GENERAL,
+		ACCESS_EVA,
+		ACCESS_MAINT_TUNNELS,
+		ACCESS_MINERAL_STOREROOM,
+		ACCESS_SHIPWRIGHT,
+		ACCESS_TECH_STORAGE,
+	)
+
 // MARK: Command
 /obj/item/card/id/captains_spare/assigned
 	name = "Captain ID"
 	icon_state = "captain"
 
 /obj/item/card/id/hop
-	name = "Head of Personal ID"
+	name = "Head of Personnel ID"
 	registered_name = "HoP"
 	icon_state = "HoP"
 	access = list(ACCESS_SECURITY, ACCESS_SEC_DOORS, ACCESS_BRIG, ACCESS_COURT, ACCESS_FORENSICS_LOCKERS, ACCESS_MEDICAL, ACCESS_ENGINE, ACCESS_CHANGE_IDS,
@@ -737,14 +762,14 @@
 	access = list(ACCESS_MAINT_TUNNELS)
 
 /obj/item/card/id/clown
-	name = "Pink ID"
+	name = "Clown ID"
 	registered_name = "HONK!"
 	icon_state = "clown"
 	desc = "Even looking at the card strikes you with deep fear."
 	access = list(ACCESS_CLOWN, ACCESS_THEATRE, ACCESS_MAINT_TUNNELS)
 
 /obj/item/card/id/mime
-	name = "Black and White ID"
+	name = "Mime ID"
 	registered_name = "..."
 	icon_state = "mime"
 	desc = "..."
