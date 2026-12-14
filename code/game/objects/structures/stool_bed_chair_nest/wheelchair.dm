@@ -5,17 +5,8 @@
 	anchored = FALSE
 	movable = TRUE
 	buildstackamount = 15
-
+	can_spin = TRUE
 	var/move_delay = null
-
-/obj/structure/chair/wheelchair/spin(mob/user, spintime = 1, speed = 1)
-	set waitfor = FALSE
-	if(!spintime || !speed || spintime > 100)
-		CRASH("Aborted attempted call of /obj/structure/chair/wheelchair/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
-	while(spintime >= speed)
-		sleep(speed)
-		rotate()
-		spintime -= speed
 
 /obj/structure/chair/wheelchair/handle_rotation()
 	overlays = null

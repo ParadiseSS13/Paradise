@@ -20,6 +20,8 @@
 	var/possible_dirs = 4
 	/// Will it set to the layer above the player or not? Use with Armrests.
 	var/uses_armrest = FALSE
+	/// Can you spin it with the spin emote?
+	var/can_spin = FALSE
 
 /obj/structure/chair/setDir(newdir)
 	. = ..()
@@ -129,8 +131,17 @@
 
 	rotate()
 
-/obj/structure/chair/proc/spin(mob/user, spintime = 1, speed = 1)
-	to_chat(user, SPAN_WARNING("[src] doesn't spin!"))
+/obj/structure/chair/proc/spin(mob/user, spintime = 1, speed = 2)
+	set waitfor = FALSE
+	if(!can_spin || possible_dirs < 2)
+		to_chat(user, SPAN_WARNING("[src] doesn't spin!"))
+		return
+	if(!spintime || !speed || spintime > 100)
+		CRASH("Aborted attempted call of /obj/structure/chair/proc/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
+	while(spintime >= speed)
+		sleep(speed)
+		rotate()
+		spintime -= speed
 
 /obj/structure/chair/attack_ghost(mob/user)
 	if(GLOB.configuration.general.ghost_interaction)
@@ -250,6 +261,7 @@
 	uses_armrest = TRUE
 	item_chair = null
 	buildstackamount = 5
+	can_spin = TRUE
 	var/image/armrest
 
 /obj/structure/chair/office/Initialize(mapload)
@@ -276,15 +288,6 @@
 			buckled_mob.take_organ_damage(10)
 			playsound(loc, 'sound/weapons/punch1.ogg', 50, TRUE, -1)
 			buckled_mob.visible_message(SPAN_DANGER("[buckled_mob] crashed into [A]!"))
-
-/obj/structure/chair/office/spin(mob/user, spintime = 1, speed = 1)
-	set waitfor = FALSE
-	if(!spintime || !speed || spintime > 100)
-		CRASH("Aborted attempted call of /obj/structure/chair/office/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
-	while(spintime >= speed)
-		sleep(speed)
-		rotate()
-		spintime -= speed
 
 /obj/structure/chair/office/post_buckle_mob(mob/living/M)
 	. = ..()
@@ -315,15 +318,7 @@
 /obj/structure/chair/barber
 	icon_state = "barber_chair"
 	item_chair = null
-
-/obj/structure/chair/barber/spin(mob/user, spintime = 1, speed = 1)
-	set waitfor = FALSE
-	if(!spintime || !speed || spintime > 100)
-		CRASH("Aborted attempted call of /obj/structure/chair/barber/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
-	while(spintime >= speed)
-		sleep(speed)
-		rotate()
-		spintime -= speed
+	can_spin = TRUE
 
 // Sofas
 
@@ -699,6 +694,7 @@
 	max_integrity = 150
 	buildstacktype = /obj/item/stack/tile/brass
 	item_chair = null
+	can_spin = TRUE
 	var/turns = 0
 
 /obj/structure/chair/brass/Destroy()
