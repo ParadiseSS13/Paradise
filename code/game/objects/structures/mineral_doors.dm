@@ -224,7 +224,6 @@
 	to_chat(user, SPAN_NOTICE("You begin boarding up [src]..."))
 	if(!do_after_once(user, 4 SECONDS, target = src))
 		return
-
 	/// Quick checks to make sure nothing has changed during the timer.
 	if(!density || barricaded)
 		return
