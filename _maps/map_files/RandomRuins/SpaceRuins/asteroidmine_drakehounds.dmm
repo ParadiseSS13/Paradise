@@ -1230,7 +1230,7 @@
 /turf/simulated/mineral/random/high_chance/space,
 /area/ruin/drakehound_mine/hallway_south)
 "Ie" = (
-/obj/mecha/working/ripley/mining,
+/obj/tgvehicle/sealed/mecha/working/ripley/mining,
 /turf/simulated/floor/mech_bay_recharge_floor,
 /area/ruin/drakehound_mine/mechbay)
 "Iq" = (

@@ -2562,7 +2562,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "iZ" = (
-/obj/mecha/combat/marauder/mauler/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/mauler/loaded,
 /obj/effect/turf_decal/delivery/red/hollow,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
@@ -2957,7 +2957,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
 "ke" = (
-/obj/mecha/combat/gygax/dark/loaded,
+/obj/tgvehicle/sealed/mecha/combat/gygax/dark/loaded,
 /obj/effect/turf_decal/delivery/red/hollow,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
@@ -3664,7 +3664,7 @@
 /turf/simulated/floor/plasteel,
 /area/admin)
 "mj" = (
-/obj/mecha/combat/marauder/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/loaded,
 /turf/simulated/floor/plasteel,
 /area/admin)
 "mk" = (
@@ -3679,7 +3679,7 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "mm" = (
-/obj/mecha/combat/marauder/seraph/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/seraph/loaded,
 /turf/simulated/floor/plasteel,
 /area/admin)
 "mn" = (
@@ -3697,7 +3697,7 @@
 /turf/simulated/floor/noslip,
 /area/centcom/evac)
 "ms" = (
-/obj/mecha/combat/honker/loaded,
+/obj/tgvehicle/sealed/mecha/combat/honker/loaded,
 /turf/simulated/floor/plasteel,
 /area/admin)
 "mt" = (
@@ -3953,11 +3953,11 @@
 /turf/simulated/floor/plasteel,
 /area/syndicate_mothership)
 "nc" = (
-/obj/mecha/combat/marauder/mauler/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/mauler/loaded,
 /turf/simulated/floor/plasteel,
 /area/admin)
 "nd" = (
-/obj/mecha/combat/gygax/dark/loaded,
+/obj/tgvehicle/sealed/mecha/combat/gygax/dark/loaded,
 /turf/simulated/floor/plasteel,
 /area/admin)
 "ne" = (
@@ -3972,7 +3972,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ghost_bar)
 "ng" = (
-/obj/mecha/combat/phazon,
+/obj/tgvehicle/sealed/mecha/combat/phazon,
 /turf/simulated/floor/plasteel,
 /area/admin)
 "nh" = (
@@ -9808,7 +9808,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/administration)
 "GF" = (
-/obj/mecha/combat/marauder/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/loaded,
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
@@ -10911,7 +10911,7 @@
 /area/shuttle/administration)
 "Kn" = (
 /obj/effect/turf_decal/delivery/hollow,
-/obj/mecha/combat/marauder/seraph/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/seraph/loaded,
 /obj/effect/turf_decal/tiles/department/security/side,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
@@ -11621,7 +11621,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "MO" = (
-/obj/mecha/combat/marauder/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/loaded,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1

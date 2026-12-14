@@ -1222,7 +1222,7 @@
 "xb" = (
 /obj/effect/turf_decal/box/white,
 /obj/effect/turf_decal/caution/stand_clear/white,
-/obj/mecha/working/ripley/mining/old,
+/obj/tgvehicle/sealed/mecha/working/ripley/mining/old,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light{
 	dir = 1

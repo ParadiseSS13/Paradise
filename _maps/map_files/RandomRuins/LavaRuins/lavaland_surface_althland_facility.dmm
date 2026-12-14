@@ -1368,7 +1368,7 @@
 /area/ruin/unpowered/althland_processing/dorms)
 "KT" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/mecha/working/ripley/mining/old,
+/obj/tgvehicle/sealed/mecha/working/ripley/mining/old,
 /turf/simulated/floor/mech_bay_recharge_floor/lavaland_air,
 /area/ruin/unpowered/althland_processing/utilities)
 "KZ" = (
