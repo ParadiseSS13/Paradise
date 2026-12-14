@@ -50,11 +50,11 @@
 #undef ICON_SPLIT_Y
 
 /obj/machinery/cooking/stovetop/attack_hand(mob/user, params)
-	var/input = clickpos_to_surface(params2list(params))
-	if(!input)
+	var/input_value = clickpos_to_surface(params2list(params))
+	if(!input_value)
 		return
 
-	var/datum/cooking_surface/burner = surfaces[input]
+	var/datum/cooking_surface/burner = surfaces[input_value]
 	if(burner && burner.container)
 		if(burner.on)
 			SEND_SIGNAL(burner.container, COMSIG_COOK_MACHINE_STEP_INTERRUPTED, burner)
@@ -77,6 +77,20 @@
 		burner.container.surface = null
 		burner.container = null
 		update_appearance(UPDATE_ICON)
+
+/obj/machinery/cooking/stovetop/surface_item_interaction(mob/living/user, obj/item/used, datum/cooking_surface/burner)
+	if(istype(used, /obj/item/clothing/mask/cigarette))
+		if(!burner.on)
+			to_chat(user, SPAN_NOTICE("You need to turn [src] on to light [used]!"))
+			return ITEM_INTERACT_COMPLETE
+		var/obj/item/clothing/mask/cigarette/cig = used
+		user.visible_message(
+			SPAN_NOTICE("[user] lights [used] on [src]."),
+			SPAN_NOTICE("You light [used] on [src].")
+		)
+		cig.light(user, user)
+		return ITEM_INTERACT_COMPLETE
+	return ..()
 
 /obj/machinery/cooking/stovetop/update_surface_icon(surface_idx)
 	var/datum/cooking_surface/surface = surfaces[surface_idx]

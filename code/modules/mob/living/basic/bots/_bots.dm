@@ -49,7 +49,7 @@ GLOBAL_LIST_INIT(command_strings, list(
 	var/list/initial_access = list()
 	/// Bot-related mode flags on the Bot indicating how they will act. BOT_MODE_ON | BOT_MODE_AUTOPATROL | BOT_MODE_REMOTE_ENABLED | BOT_MODE_CAN_BE_SAPIENT | BOT_MODE_ROUNDSTART_POSSESSION
 	/// DO NOT MODIFY MANUALLY, USE set_bot_mode_flags. If you don't shit breaks BAD
-	var/bot_mode_flags = BOT_MODE_ON | BOT_MODE_REMOTE_ENABLED | BOT_MODE_ROUNDSTART_POSSESSION
+	var/bot_mode_flags = BOT_MODE_ON | BOT_MODE_REMOTE_ENABLED | BOT_MODE_CAN_BE_SAPIENT | BOT_MODE_ROUNDSTART_POSSESSION
 	/// Bot-related cover flags on the Bot to deal with what has been done to their cover, including emagging. BOT_COVER_MAINTS_OPEN | BOT_COVER_LOCKED | BOT_COVER_EMAGGED | BOT_COVER_HACKED
 	var/bot_access_flags = BOT_COVER_LOCKED
 	///Small name of what the bot gets messed with when getting hacked/emagged.
@@ -118,6 +118,7 @@ GLOBAL_LIST_INIT(command_strings, list(
 	add_language("Sol Common", 1)
 	add_language("Tradeband", 1)
 	add_language("Cygni Standard", 1)
+	add_language("Voidfarer", 1)
 	add_language("Gutter", 1)
 	add_language("Sinta'unathi", 1)
 	add_language("Siik'tajr", 1)
@@ -670,6 +671,9 @@ GLOBAL_LIST_INIT(command_strings, list(
 		return
 	if(isnull(card.pai?.mind))
 		to_chat(user, SPAN_WARNING("You have no active PAI in the card!"))
+		return
+	if(!card.pai.ckey || jobban_isbanned(card.pai, ROLE_SENTIENT))
+		to_chat(user, SPAN_WARNING("[card] is unable to establish a connection to [src]."))
 		return
 	card.forceMove(src)
 	paicard = card

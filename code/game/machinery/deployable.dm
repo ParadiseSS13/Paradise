@@ -137,6 +137,8 @@
 	. = ..()
 
 /obj/structure/barricade/wooden/crowbar_act(mob/living/user, obj/item/I)
+	if(user.a_intent == INTENT_HARM)
+		return
 	. = TRUE
 	if(!I.tool_use_check(user, 0))
 		return
@@ -584,6 +586,8 @@
 	emagged = TRUE
 
 /obj/item/grenade/turret/mining/prime()
+	// Blast damage calls prime() from inside the explosion, which shouldn't have to wait five seconds for the turret.
+	set waitfor = FALSE
 	var/turf/T = get_turf(src)
 	qdel(src)
 	var/obj/effect/temp_visual/rcd_effect/spawning_effect = new(T)

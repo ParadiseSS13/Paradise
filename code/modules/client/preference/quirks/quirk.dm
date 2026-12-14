@@ -112,20 +112,32 @@ GLOBAL_LIST_EMPTY(quirk_paths)
 	if((to_add.species_flags & QUIRK_ORGANIC_INCOMPATIBLE) && (active_character.species != "Machine"))
 		to_chat(src.client, SPAN_WARNING("You can't put that quirk on an organic character."))
 		return FALSE
-	if((to_add.species_flags & QUIRK_SLIME_INCOMPATIBLE) && (active_character.species == "Slime People")) //Since they don't have eyes
-		to_chat(src.client, SPAN_WARNING("You can't put that quirk on a slime character, you have no eyes or it would be free points!"))
-		return FALSE
-	if((to_add.species_flags & QUIRK_PLASMAMAN_INCOMPATIBLE) && (active_character.species == "Plasmaman")) //If someone can figure out how to only let plasmaman with a secondary language take this feel free to do that
+	if((to_add.species_flags & QUIRK_SLIME_INCOMPATIBLE) && (active_character.species == "Slime People"))
+		if(istype(to_add, /datum/quirk/culturaldisconnect))
+			to_chat(src.client, SPAN_WARNING("You can't put that quirk on a slime person character; their language is inherent.")) // I was told their language is part of their physiology.
+			return FALSE
+		else
+			to_chat(src.client, SPAN_WARNING("You can't put that quirk on a slime person character; they don't have eyes."))
+			return FALSE
+	if((to_add.species_flags & QUIRK_PLASMAMAN_INCOMPATIBLE) && (active_character.species == "Plasmaman")) // If someone can figure out how to only let plasmaman with a secondary language take this feel free to do that.
 		to_chat(src.client, SPAN_WARNING("You can't put that quirk on a plasmaman, you have no species language!"))
 		return FALSE
 	if((to_add.species_flags & QUIRK_VOX_INCOMPATIBLE) && (active_character.species == "Vox"))
 		to_chat(src.client, SPAN_WARNING("You can't put that quirk on a Vox, it would be free points!"))
+		return FALSE
+	if((to_add.species_flags & QUIRK_GREY_INCOMPATIBLE) && (active_character.species == "Grey"))
+		to_chat(src.client, SPAN_WARNING("You can't put that quirk on a grey, you have no species language!"))
 		return FALSE
 	if(to_add.conflicting_quirks)
 		for(var/datum/quirk/existing_quirk in active_character.quirks)
 			if(existing_quirk.type in to_add.conflicting_quirks)
 				to_chat(src.client, SPAN_WARNING("You can't take that quirk at the same time as [existing_quirk::name]!"))
 				return FALSE
+	var/point_balance = 0
+	for(var/datum/quirk/existing_quirk in active_character.quirks)
+		point_balance += existing_quirk.cost
+	if((point_balance + to_add.cost) > 0)
+		return FALSE
 	active_character.quirks += to_add
 	return TRUE
 
@@ -134,6 +146,11 @@ GLOBAL_LIST_EMPTY(quirk_paths)
 	var/datum/character_save/active_character = src.client?.prefs?.active_character
 	if(!active_character)
 		return FALSE
+	var/point_balance = 0
+	for(var/datum/quirk/existing_quirk in active_character.quirks)
+		point_balance += existing_quirk.cost
+		if((point_balance - to_remove.cost) > 0)
+			return FALSE
 	for(var/datum/quirk/quirk as anything in active_character.quirks)
 		if(quirk.name == to_remove.name)
 			active_character.quirks.Remove(quirk)
