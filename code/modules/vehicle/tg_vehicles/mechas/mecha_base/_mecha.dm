@@ -189,7 +189,7 @@
 		. += "</br>[SPAN_DANGER("The mech's equipment slots spark dangerously!")]"
 
 /obj/tgvehicle/sealed/mecha/hear_talk(mob/M, list/message_pieces)
-	if(M in return_drivers() && radio.broadcasting)
+	if((M in return_drivers()) && radio.broadcasting)
 		radio.talk_into(M, message_pieces)
 
 /obj/tgvehicle/sealed/mecha/MouseDrop_T(mob/living/M, mob/living/user)
