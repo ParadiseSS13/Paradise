@@ -176,7 +176,7 @@
 		L.ex_act(severity)
 
 /obj/tgvehicle/sealed/mecha/handle_atom_del(atom/A)
-	update_icon_state()
+	update_icon()
 	if(A in trackers)
 		trackers -= A
 
