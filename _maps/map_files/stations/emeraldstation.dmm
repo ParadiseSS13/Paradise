@@ -87347,11 +87347,11 @@
 /area/station/legal/courtroom)
 "rnI" = (
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining{
-	dir = 8
-	},
 /obj/machinery/status_display/supply_display{
 	pixel_x = 32
+	},
+/obj/machinery/computer/shuttle/bridge{
+	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
@@ -135626,8 +135626,8 @@ jnP
 jnP
 jnP
 jnP
-jnP
 xzz
+aZS
 kJr
 kJr
 kJr
@@ -136654,8 +136654,8 @@ jnP
 jnP
 jnP
 jnP
-jnP
 xzz
+aZS
 aZS
 aZS
 aZS

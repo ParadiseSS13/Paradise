@@ -6218,7 +6218,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining{
+/obj/machinery/computer/shuttle/bridge{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
@@ -38767,7 +38767,6 @@
 /area/station/engineering/smes)
 "oLH" = (
 /obj/effect/mapping_helpers/airlock/access/all/engineering/general,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/airlock/engineering{
 	name = "Engineering Shuttle Access";
 	dir = 4

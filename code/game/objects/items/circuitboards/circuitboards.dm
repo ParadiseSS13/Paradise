@@ -418,6 +418,11 @@
 	icon_state = "engineering"
 	build_path = /obj/machinery/computer/shuttle/engineering
 
+/obj/item/circuitboard/bridge_shuttle
+	board_name = "Bridge Shuttle"
+	icon_state = "engineering"
+	build_path = /obj/machinery/computer/shuttle/bridge
+
 /obj/item/circuitboard/white_ship
 	board_name = "White Ship"
 	icon_state = "generic"

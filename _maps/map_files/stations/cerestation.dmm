@@ -23608,7 +23608,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining{
+/obj/machinery/computer/shuttle/bridge{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,

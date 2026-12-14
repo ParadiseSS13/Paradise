@@ -11075,7 +11075,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining,
+/obj/machinery/computer/shuttle/bridge,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
 "bun" = (

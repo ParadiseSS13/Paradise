@@ -19009,7 +19009,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining,
+/obj/machinery/computer/shuttle/bridge,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
 "bAE" = (
@@ -97821,16 +97821,6 @@
 /obj/machinery/alarm/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/controlroom)
-"wUh" = (
-/obj/effect/turf_decal/stripes/white/line{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/tiles/neutral/side{
-	dir = 8
-	},
-/turf/simulated/floor/plasteel,
-/area/station/maintenance/port)
 "wUk" = (
 /obj/effect/turf_decal/loading_area,
 /turf/simulated/floor/plasteel/dark,
@@ -98474,10 +98464,6 @@
 /obj/effect/turf_decal/tiles/department/security,
 /turf/simulated/floor/plasteel,
 /area/station/legal/courtroom)
-"xfV" = (
-/obj/structure/lattice,
-/turf/space,
-/area/space)
 "xfX" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/extra_insulated{
@@ -119421,8 +119407,8 @@ oND
 iiL
 reg
 reg
-xfV
-xfV
+abj
+abj
 aaa
 aaa
 aaa
@@ -119679,8 +119665,8 @@ odI
 fjp
 reg
 reg
-xfV
-xfV
+abj
+abj
 aaa
 aaa
 aaa
@@ -121991,7 +121977,7 @@ cLA
 sZp
 kzx
 cnx
-wUh
+dpX
 vdj
 cHA
 abj

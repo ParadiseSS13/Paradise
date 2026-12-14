@@ -17607,9 +17607,6 @@
 	pixel_x = -6;
 	pixel_y = 4
 	},
-/obj/effect/turf_decal/tiles/department/engineering/corner{
-	dir = 1
-	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
 "bnS" = (
@@ -17633,10 +17630,6 @@
 /obj/item/pen/multi/fountain{
 	pixel_x = 13;
 	pixel_y = 6
-	},
-/obj/item/book/manual/wiki/sop_command{
-	pixel_x = -13;
-	pixel_y = 5
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
@@ -18080,6 +18073,9 @@
 "bpo" = (
 /obj/structure/chair/office{
 	dir = 8
+	},
+/obj/effect/turf_decal/tiles/department/engineering/corner{
+	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
@@ -18591,7 +18587,6 @@
 /area/station/command/bridge)
 "brb" = (
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining,
 /obj/item/radio/intercom{
 	name = "north bump";
 	pixel_y = 28
@@ -18599,6 +18594,7 @@
 /obj/machinery/camera{
 	c_tag = "Bridge East"
 	},
+/obj/machinery/computer/shuttle/bridge,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
 "brc" = (
@@ -64278,9 +64274,14 @@
 /obj/machinery/ai_status_display{
 	pixel_x = -32
 	},
-/obj/effect/turf_decal/tiles/department/engineering,
-/obj/machinery/computer/shuttle/engineering{
-	dir = 4
+/obj/structure/table/reinforced,
+/obj/item/multitool/command{
+	pixel_x = 8;
+	pixel_y = 4
+	},
+/obj/item/book/manual/wiki/sop_command{
+	pixel_x = -5;
+	pixel_y = 5
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
@@ -76218,14 +76219,12 @@
 /obj/item/storage/firstaid/machine,
 /obj/item/storage/firstaid/regular,
 /obj/item/storage/toolbox/mechanical,
-/obj/item/assembly/signaler,
+/obj/item/assembly/signaler{
+	pixel_x = 6
+	},
 /obj/item/radio/off{
 	pixel_x = -7;
 	pixel_y = 5
-	},
-/obj/item/multitool/command{
-	pixel_x = 8;
-	pixel_y = 4
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
