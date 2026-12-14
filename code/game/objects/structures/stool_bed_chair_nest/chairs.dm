@@ -129,6 +129,9 @@
 
 	rotate()
 
+/obj/structure/chair/proc/spin(mob/user, spintime = 1, speed = 1)
+	to_chat(user, SPAN_WARNING("[src] doesn't spin!"))
+
 /obj/structure/chair/attack_ghost(mob/user)
 	if(GLOB.configuration.general.ghost_interaction)
 		rotate()
@@ -274,6 +277,15 @@
 			playsound(loc, 'sound/weapons/punch1.ogg', 50, TRUE, -1)
 			buckled_mob.visible_message(SPAN_DANGER("[buckled_mob] crashed into [A]!"))
 
+/obj/structure/chair/office/spin(mob/user, spintime = 1, speed = 1)
+	set waitfor = FALSE
+	if(!spintime || !speed || spintime > 100)
+		CRASH("Aborted attempted call of /obj/structure/chair/office/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
+	while(spintime >= speed)
+		sleep(speed)
+		rotate()
+		spintime -= speed
+
 /obj/structure/chair/office/post_buckle_mob(mob/living/M)
 	. = ..()
 	update_armrest()
@@ -303,6 +315,15 @@
 /obj/structure/chair/barber
 	icon_state = "barber_chair"
 	item_chair = null
+
+/obj/structure/chair/barber/spin(mob/user, spintime = 1, speed = 1)
+	set waitfor = FALSE
+	if(!spintime || !speed || spintime > 100)
+		CRASH("Aborted attempted call of /obj/structure/chair/barber/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
+	while(spintime >= speed)
+		sleep(speed)
+		rotate()
+		spintime -= speed
 
 // Sofas
 
@@ -696,13 +717,25 @@
 	if(!istype(user) || user.incapacitated() || !in_range(src, user))
 		return
 	if(!isprocessing)
-		user.visible_message(SPAN_NOTICE("[user] spins [src] around, and Ratvarian technology keeps it spinning FOREVER."), \
-		SPAN_NOTICE("Automated spinny chairs. The pinnacle of Ratvarian technology."))
+		user.visible_message(
+			SPAN_NOTICE("[user] spins [src] around, and Ratvarian technology keeps it spinning FOREVER."),
+			SPAN_NOTICE("Automated spinny chairs. The pinnacle of Ratvarian technology."))
 		START_PROCESSING(SSfastprocess, src)
 	else
-		user.visible_message(SPAN_NOTICE("[user] stops [src]'s uncontrollable spinning."), \
-		SPAN_NOTICE("You grab [src] and stop its wild spinning."))
+		user.visible_message(
+			SPAN_NOTICE("[user] stops [src]'s uncontrollable spinning."),
+			SPAN_NOTICE("You grab [src] and stop its wild spinning."))
 		STOP_PROCESSING(SSfastprocess, src)
+
+/obj/structure/chair/brass/spin(mob/user, spintime = 1, speed = 1)
+	if(!isprocessing)
+		turns = 0
+		user.visible_message(
+			SPAN_NOTICE("[user] spins [src] around, and Ratvarian technology keeps it spinning FOREVER."),
+			SPAN_NOTICE("Automated spinny chairs. The pinnacle of Ratvarian technology."))
+		START_PROCESSING(SSfastprocess, src)
+	else
+		to_chat(user, SPAN_WARNING("It's already spinning!"))
 
 /obj/structure/chair/comfy/cult
 	name = "runed metal chair"

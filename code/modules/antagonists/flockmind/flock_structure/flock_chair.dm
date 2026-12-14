@@ -25,3 +25,12 @@
 
 /obj/structure/chair/comfy/flock/try_flock_convert(datum/flock/flock, force)
 	return
+
+/obj/structure/chair/comfy/flock/spin(mob/user, spintime = 1, speed = 1)
+	set waitfor = FALSE
+	if(!spintime || !speed || spintime > 100)
+		CRASH("Aborted attempted call of /obj/structure/chair/comfy/flock/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
+	while(spintime >= speed)
+		sleep(speed)
+		rotate()
+		spintime -= speed
