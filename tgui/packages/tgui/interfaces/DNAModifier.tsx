@@ -289,7 +289,7 @@ const DNAModifierMainUI = (props: DNAModifierMainUIProps) => {
           <LabeledList>
             <LabeledList.Item label="Target">
               <Knob
-                minValue={1}
+                minValue={0}
                 maxValue={15}
                 stepPixelSize={20}
                 value={selectedUITarget}

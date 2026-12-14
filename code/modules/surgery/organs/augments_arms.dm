@@ -198,7 +198,7 @@
 		return
 	var/obj/item/selected
 	for(var/obj/item in items_list)
-		if(item.name == choice)
+		if("[item.name]" == choice)
 			selected = item
 			break
 	if(istype(selected) && (selected in contents))
