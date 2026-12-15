@@ -80,11 +80,10 @@
 	if(reagents.has_reagent("sacid") || reagents.has_reagent("facid") || reagents.has_reagent("lube"))
 		attack_log_type = ATKLOG_FEW
 
-	add_attack_logs(user, A, "Usxed a spray bottle. Contents: [contents_log] - Temperature: [reagents.chem_temp]K", attack_log_type)
+	add_attack_logs(user, A, "Used a spray bottle. Contents: [contents_log] - Temperature: [reagents.chem_temp]K", attack_log_type)
 	return
 
 /obj/item/reagent_containers/spray/mob_act(atom/A, mob/living/user)
-	add_attack_logs(user, A, "OOGA")
 	return normal_act(A, user)
 
 /obj/item/reagent_containers/spray/proc/spray(atom/A)
