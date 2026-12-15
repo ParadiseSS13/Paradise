@@ -20917,6 +20917,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
+"eXU" = (
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "eYh" = (
 /obj/effect/turf_decal/tiles/department/security/corner{
 	dir = 4
@@ -30871,6 +30875,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/port/north)
+"kqy" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "kqR" = (
 /obj/structure/disposalpipe/segment/corner,
 /turf/simulated/floor/carpet,
@@ -42783,18 +42791,18 @@
 /area/station/engineering/transmission_laser)
 "qRu" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/atmospherics/unary/vent_pump/on,
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "qRv" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
 	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "qRL" = (
@@ -82082,7 +82090,7 @@ naw
 opq
 ojD
 pdy
-uSs
+eXU
 qRu
 sdL
 cle
@@ -82596,7 +82604,7 @@ dVC
 uSs
 olk
 uSs
-uSs
+kqy
 qRv
 sht
 sFn
