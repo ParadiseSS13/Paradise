@@ -171,7 +171,7 @@
 		return
 	if(controller.blackboard_key_exists(BB_FRIENDLY_JANITOR))
 		controller.queue_behavior(/datum/ai_behavior/befriend_target/cleanbot, BB_FRIENDLY_JANITOR, BB_FRIENDLY_MESSAGE)
-		return SUBTREE_RETURN_FINISH_PLANNING
+		return
 
 	controller.queue_behavior(/datum/ai_behavior/find_and_set/friendly_janitor, BB_FRIENDLY_JANITOR, /mob/living/carbon/human, 5)
 
@@ -184,11 +184,14 @@
 	for(var/mob/living/carbon/human/human_target in oview(search_range, living_pawn))
 		if(human_target.stat != CONSCIOUS || isnull(human_target.mind))
 			continue
+		if(!(ACCESS_JANITOR in human_target.get_access()))
+			continue
 		return human_target
 	return null
 
 /datum/ai_behavior/befriend_target/cleanbot
 	action_cooldown = 8 MINUTES
+	behavior_flags = AI_BEHAVIOR_CAN_PLAN_DURING_EXECUTION
 
 /datum/ai_planning_subtree/find_patrol_beacon/cleanbot
 
