@@ -131,7 +131,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	var/can_shunt = TRUE
 	var/last_announcement = ""
 	var/datum/announcer/announcer
-	var/mob/living/basic/bot/Bot
+	var/mob/living/Bot
 	var/turf/waypoint //Holds the turf of the currently selected waypoint.
 	var/waypoint_mode = FALSE //Waypoint mode is for selecting a turf via clicking.
 	var/apc_override = FALSE	//hack for letting the AI use its APC even when visionless
@@ -353,7 +353,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	status_tab_data = show_borg_info(status_tab_data)
 
 /mob/living/silicon/ai/proc/ai_alerts()
-	var/list/dat = list("<!DOCTYPE html><meta charset='utf-8'><head><title>Current Station Alerts</title><meta http-equiv='Refresh' content='10'></head><body>\n")
+	var/list/dat = list("<!DOCTYPE html><meta charset='utf-8'><head><title>Current Station Alerts</title></head><body>\n")
 	dat += "<a href='byond://?src=[UID()];mach_close=aialerts'>Close</a><br><br>"
 	var/list/list/temp_alarm_list = GLOB.alarm_manager.alarms.Copy()
 	for(var/cat in temp_alarm_list)
@@ -390,7 +390,8 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 
 	viewalerts = TRUE
 	var/dat_text = dat.Join("")
-	src << browse(dat_text, "window=aialerts&can_close=0")
+	src << browse(dat_text, "window=aialerts")
+	onclose(src, "aialerts", UID())
 
 /mob/living/silicon/ai/proc/deploy_to_shell(mob/living/silicon/robot/target)
 	if(stat || lacks_power() || control_disabled)
@@ -796,14 +797,14 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		to_chat(src, SPAN_WARNING("Please allow one minute to pass between announcements."))
 		return
 
-	var/input = tgui_input_text(usr, "Please write a message to announce to the station crew.", "A.I. Announcement", multiline = TRUE, encode = FALSE)
-	if(!input)
+	var/input_value = tgui_input_text(usr, "Please write a message to announce to the station crew.", "A.I. Announcement", multiline = TRUE)
+	if(!input_value)
 		return
 
 	if(check_unable(AI_CHECK_WIRELESS | AI_CHECK_RADIO))
 		return
 
-	announcer.Announce(input)
+	announcer.Announce(input_value)
 	next_text_announcement = world.time + TEXT_ANNOUNCEMENT_COOLDOWN
 
 /mob/living/silicon/ai/proc/ai_call_shuttle()
@@ -813,14 +814,14 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	var/input = tgui_input_text(src, "Please enter the reason for calling the shuttle.", "Shuttle Call Reason", multiline = TRUE, encode = FALSE)
-	if(!input || stat)
+	var/input_value = tgui_input_text(src, "Please enter the reason for calling the shuttle.", "Shuttle Call Reason", multiline = TRUE)
+	if(!input_value || stat)
 		return
 
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	call_shuttle_proc(src, input)
+	call_shuttle_proc(src, input_value)
 
 	return
 
@@ -914,6 +915,8 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(usr != src)
 		return
 	..()
+	if(href_list["close"]) // The alerts window was closed with its X button.
+		viewalerts = FALSE
 	if(href_list["mach_close"])
 		if(href_list["mach_close"] == "aialerts")
 			viewalerts = FALSE
@@ -949,7 +952,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	if(href_list["trackbot"])
-		var/mob/living/basic/bot/target = locate(href_list["trackbot"]) in GLOB.bots_list
+		var/mob/living/target = locate(href_list["trackbot"]) in GLOB.bots_list
 		if(istype(target))
 			ai_actual_track(target)
 		else
@@ -1044,11 +1047,23 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!Bot)
 		return
 
-	if(Bot.calling_ai && Bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
+	// MULEbots are still the older kind of bot and take calls their own way.
+	if(istype(Bot, /mob/living/simple_animal/bot))
+		var/mob/living/simple_animal/bot/old_bot = Bot
+		if(old_bot.calling_ai && old_bot.calling_ai != src)
+			to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
+			return
+		old_bot.call_bot(src, waypoint)
+		return
+
+	var/mob/living/basic/bot/basic_bot = Bot
+	if(!istype(basic_bot))
+		return
+	if(basic_bot.calling_ai && basic_bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
 		to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
 		return
 
-	Bot.summon_bot(src, waypoint)
+	basic_bot.summon_bot(src, waypoint)
 
 /mob/living/silicon/ai/alarm_triggered(source, class, area/A, list/O, obj/alarmsource)
 	if(!(class in alarms_listened_for))
@@ -1458,7 +1473,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	set desc = "Change the message that's transmitted when a new crew member arrives on station."
 	set category = "AI Commands"
 
-	var/newmsg = tgui_input_text(usr, "What would you like the arrival message to be? List of options: $name, $rank, $species, $gender, $age", "Change Arrival Message", arrivalmsg, encode = FALSE)
+	var/newmsg = tgui_input_text(usr, "What would you like the arrival message to be? List of options: $name, $rank, $species, $gender, $age", "Change Arrival Message", arrivalmsg)
 	if(!newmsg || newmsg == arrivalmsg)
 		return
 
