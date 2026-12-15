@@ -2127,7 +2127,7 @@
 "BG" = (
 /obj/machinery/door/airlock/multi_tile{
 	name = "royal baths";
-	dir = 8
+	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -3226,10 +3226,11 @@
 /turf/simulated/floor/engine,
 /area/ruin/space/powered/ragnarok/dining_hall)
 "Rt" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/door/airlock/multi_tile/glass{
+	name = "Main Airlock";
 	dir = 4
 	},
 /turf/simulated/floor/carpet/purple,
