@@ -136,12 +136,11 @@
 	if(!can_spin || possible_dirs < 2)
 		to_chat(user, SPAN_WARNING("[src] doesn't spin!"))
 		return
-	if(!spintime || !speed || spintime > 100)
-		CRASH("Aborted attempted call of /obj/structure/chair/proc/spin with invalid args ([spintime],[speed]) which could have frozen the server.")
-	while(spintime >= speed)
-		sleep(speed)
+	speed = clamp(speed, 0.2 SECONDS, 5 SECONDS)
+	var/rotations = clamp(spintime / speed, 1, 24)
+	for(var/i in 1 to rotations)
 		rotate()
-		spintime -= speed
+		sleep(speed)
 
 /obj/structure/chair/attack_ghost(mob/user)
 	if(GLOB.configuration.general.ghost_interaction)

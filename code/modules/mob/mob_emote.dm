@@ -185,7 +185,7 @@
 	if(!.)
 		return FALSE
 
-	if(user.buckled && istype(user.buckled, /obj/structure/chair))
+	if(istype(user.buckled, /obj/structure/chair))
 		var/obj/structure/chair/spinny_chair = user.buckled
 		spinny_chair.spin(user, 16, 2)
 		return TRUE
