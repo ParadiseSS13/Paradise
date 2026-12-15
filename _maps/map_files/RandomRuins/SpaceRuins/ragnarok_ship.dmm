@@ -1235,7 +1235,9 @@
 /turf/simulated/floor/carpet/lone,
 /area/ruin/space/powered/ragnarok/bridge)
 "qX" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -2124,7 +2126,8 @@
 /area/ruin/space/powered/ragnarok/teleporter)
 "BG" = (
 /obj/machinery/door/airlock/multi_tile{
-	name = "royal baths"
+	name = "royal baths";
+	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -3222,6 +3225,15 @@
 	},
 /turf/simulated/floor/engine,
 /area/ruin/space/powered/ragnarok/dining_hall)
+"Rt" = (
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/carpet/purple,
+/area/ruin/space/powered/ragnarok/teleporter)
 "Rw" = (
 /obj/machinery/biogenerator/loaded,
 /turf/simulated/floor/grass,
@@ -3550,7 +3562,8 @@
 /area/ruin/space/powered/ragnarok/teleporter)
 "Wp" = (
 /obj/machinery/door/airlock/multi_tile{
-	name = "royal gardens"
+	name = "royal gardens";
+	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -6609,7 +6622,7 @@ ue
 yS
 uI
 ck
-qX
+Rt
 uI
 yS
 yS
