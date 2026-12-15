@@ -572,7 +572,7 @@
 /turf/simulated/floor/mineral/titanium/yellow,
 /area/shuttle/escape)
 "cc" = (
-/obj/structure/extinguisher_cabinet,
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/escape)
 "cd" = (

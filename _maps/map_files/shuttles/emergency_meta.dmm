@@ -269,7 +269,7 @@
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "aT" = (
-/obj/structure/extinguisher_cabinet,
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/escape)
 "aU" = (
@@ -328,9 +328,7 @@
 "bc" = (
 /obj/structure/table,
 /obj/item/folder/blue,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "be" = (
@@ -634,9 +632,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "ca" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/space_heater,
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/plasteel,

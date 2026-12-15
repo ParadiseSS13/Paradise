@@ -864,10 +864,7 @@
 /area/ruin/space/djstation)
 "yr" = (
 /obj/item/kirbyplants/large,
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/carpet/grimey,
 /area/ruin/space/djstation)
 "CQ" = (
@@ -881,10 +878,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/djstation)
 "Do" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
