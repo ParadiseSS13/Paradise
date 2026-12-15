@@ -145,9 +145,11 @@ GLOBAL_LIST_EMPTY(flame_effects)
 		fizzle()
 
 /obj/effect/fire/electrical
+	name = "electrical fire"
+	desc = "You don't think you should touch this. You don't think water will be effective at extinguishing this..."
 
 /obj/effect/fire/electrical/Initialize(mapload)
-	. = ..(mapload, T0C + 400, 5 MINUTES, 2)
+	. = ..(mapload, T0C + 400, rand(4 MINUTES, 8 MINUTES), 2)
 	set_light(4, 3, LIGHT_COLOR_LAVA)
 
 /obj/effect/fire/electrical/process()
