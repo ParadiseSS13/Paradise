@@ -1,0 +1,246 @@
+import { Box, Button, Collapsible, LabeledList, NoticeBox, NumberInput, Section } from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
+
+import { useBackend } from '../backend';
+import { Window } from '../layouts';
+
+export const MechaStat = (props, context) => {
+  const { act, data } = useBackend();
+  const {
+    equip_info,
+    ui_theme,
+  } = data;
+  return (
+    <Window theme={ui_theme} width={400} height={620}>
+      <Window.Content scrollable>
+        <MechInfo />
+        <Collapsible title="Equipment">
+         {equip_info.length ? <EquipInfo /> : <NoEquipInfo />}
+        </Collapsible>
+        <Collapsible title="Airtank">
+          <TankInfo />
+        </Collapsible>
+        <Collapsible title="Electronics">
+          <ElecInfo />
+        </Collapsible>
+        <Collapsible title="Permissions">
+          <PermInfo />
+        </Collapsible>
+      </Window.Content>
+    </Window>
+  );
+};
+
+const MechInfo = (props, context) => {
+  const { act, data } = useBackend();
+  const {
+    primary_occupant,
+    occupant_job,
+    chassis_name,
+    integrity,
+    cell,
+    cell_charge,
+    dna,
+  } = data;
+  return (
+    <Section>
+      <LabeledList>
+        <LabeledList.Item label="Pilot">
+          {primary_occupant}, {occupant_job}
+        </LabeledList.Item>
+        <LabeledList.Item label="DNA Lock">
+          {dna}
+        </LabeledList.Item>
+        <LabeledList.Divider />
+        <LabeledList.Item
+          label="Chassis Name"
+          buttons={
+            <Button icon="pen" content="Rename" onClick={() => act('rename')} />
+          }
+        >
+          {chassis_name}
+        </LabeledList.Item>
+        <LabeledList.Item label="Integrity">
+          {integrity}
+        </LabeledList.Item>
+        <LabeledList.Item label="Charge">
+          {cell}
+        </LabeledList.Item>
+      </LabeledList>
+    </Section>
+  );
+};
+
+const EquipInfo = (props, context) => {
+  const { act, data } = useBackend();
+  const {
+    equip_info,
+  } = data;
+  return (
+    <Section title="Equipment">
+      {equip_info.map(({ name, ready, pos, type, energy_drain, extra_info }) => {
+        <Collapsible title={name} key={pos}>
+          <LabeledList>
+            <LabeledList.Item label="State">
+              {ready}
+            </LabeledList.Item>
+            <LabeledList.Item label="Energy Usage">
+              {energy_drain}
+            </LabeledList.Item>
+            <LabeledList.Item label="Type">
+              {type}
+            </LabeledList.Item>
+            <LabeledList.Divider />
+            <LabeledList.Item label="Additional Info">
+              {extra_info}
+            </LabeledList.Item>
+          </LabeledList>
+        </Collapsible>;
+      })}
+    </Section>
+  );
+};
+
+const NoEquipInfo = (props, context) => {
+  return (
+    <Section title="Equipment">
+      <NoticeBox>No Equipment Detected</NoticeBox>
+    </Section>
+  );
+};
+
+const TankInfo = (props, context) => {
+  const { act, data } = useBackend();
+  const {
+    tank_mode,
+    tank_pressure,
+    tank_temperature,
+    cabin_pressure,
+    cabin_temperature,
+  } = data;
+  return (
+    <Section>
+      <LabeledList>
+        <LabeledList.Item label="Taking from">
+          {tank_mode}
+        </LabeledList.Item>
+        <LabeledList.Item label="Tank Pressure">
+          {tank_pressure}
+        </LabeledList.Item>
+        <LabeledList.Item label="Tank Temperature">
+          {tank_temperature}
+        </LabeledList.Item>
+        <LabeledList.Divider />
+        <LabeledList.Item label="Cabin Pressure">
+          {cabin_pressure}
+        </LabeledList.Item>
+        <LabeledList.Item label="Cabin Temperature">
+          {cabin_temperature}
+        </LabeledList.Item>
+      </LabeledList>
+    </Section>
+  );
+};
+
+const ElecInfo = (props, context) => {
+  const { act, data } = useBackend();
+  const {
+    lights,
+    radio_mic,
+    radio_speak,
+    radio_freq,
+    radio_freq_min,
+    radio_freq_max,
+    radio_can_reset,
+    radio_freqlock,
+  } = data;
+  return (
+    <Section>
+      <LabeledList>
+        <LabeledList.Item label="Lights">
+          {lights}
+        </LabeledList.Item>
+        <LabeledList.Divider />
+        <LabeledList.Item label="Microphone">
+          <Button
+            icon={radio_mic ? 'microphone' : 'microphone-slash'}
+            content={radio_mic ? "Enabled" : "Disabled"}
+            onClick={() => act('b_mic')}
+          />
+        </LabeledList.Item>
+        <LabeledList.Item label="Speaker">
+           <Button
+            icon={radio_speak ? 'volume' : 'volume-xmark'}
+            content={radio_speak ? "Enabled" : "Disabled"}
+            onClick={() => act('b_speak')}
+          />
+        </LabeledList.Item>
+        <LabeledList.Item label="Frequency">
+          {(radio_freqlock && (
+            <Box inline color="light-gray">
+              {toFixed(radio_freq / 10, 1) + ' kHz'}
+            </Box>
+          )) || (
+            <>
+              <NumberInput
+                animated
+                unit="kHz"
+                step={0.2}
+                stepPixelSize={10}
+                minValue={radio_freq_min / 10}
+                maxValue={radio_freq_max / 10}
+                value={radio_freq / 10}
+                format={(value) => toFixed(value, 1)}
+                onChange={(value) =>
+                  act('frequency', {
+                    adjust: value - radio_freq / 10,
+                  })
+                }
+              />
+              <Button
+                icon="undo"
+                content=""
+                disabled={!radio_can_reset}
+                tooltip="Reset"
+                onClick={() =>
+                  act('frequency', {
+                    tune: 'reset',
+                  })
+                }
+                />
+            </>
+          )}
+        </LabeledList.Item>
+      </LabeledList>
+    </Section>
+  );
+};
+
+const PermInfo = (props, context) => {
+  const { act, data } = useBackend();
+  const {
+    dna,
+    radio_mic,
+    radio_speak,
+    radio_freq,
+  } = data;
+  return (
+    <Section>
+      <LabeledList>
+        <LabeledList.Item label="ID Upload Panel">
+          <Button icon="id-card" content={dna ? "Unlocked" : "Locked"} onClick={() => act('b_id')} />
+        </LabeledList.Item>
+        <LabeledList.Item label="Maintenance Panel">
+          <Button icon="wrench" content={dna ? "Unlocked" : "Locked"} onClick={() => act('b_maint')} />
+        </LabeledList.Item>
+        <LabeledList.Item label="Sample DNA">
+          <Button icon="dna" content={dna ? "Reset" : "Sample"} onClick={() => act('b_dna')} />
+        </LabeledList.Item>
+        <LabeledList.Divider />
+        <LabeledList.Item label="Internal Log">
+          <Button icon="rectangle-list" content="View" onClick={() => act('b_log')} />
+        </LabeledList.Item>
+      </LabeledList>
+    </Section>
+  );
+};

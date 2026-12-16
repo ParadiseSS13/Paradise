@@ -1,0 +1,70 @@
+/obj/tgvehicle/sealed/mecha/ui_state(mob/user)
+	return GLOB.default_state
+
+/obj/tgvehicle/sealed/mecha/ui_interact(mob/user, datum/tgui/ui = null)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "MechaStat", name)
+		ui.open()
+
+/obj/tgvehicle/sealed/mecha/ui_data(mob/user)
+	var/list/data = list()
+	var/list/temp_drivers = return_drivers()
+	var/mob/living/M = temp_drivers[1]
+	data["primary_occupant"] = "[M]"
+	data["occupant_job"] = "No Job"
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		data["occupant_job"] = H.get_assignment("Unknown", "No Job", FALSE)
+
+	data["chassis_name"] = name
+	data["integrity"] = "[obj_integrity * 100 / max_integrity]%"
+
+	data["dna"] = dna ? dna : "N/A"
+
+	data["cell"] = cell ? "[get_charge() * 100 / get_max_charge()]%" : "No Cell Installed"
+
+	data["tank_mode"] = use_internal_tank ? "Internal Airtank" : "Environment"
+	data["tank_pressure"] = "[internal_tank.return_pressure()] kPa"
+	data["tank_temperature"] = "[internal_tank.return_temperature()] K | [internal_tank.return_temperature() - T0C] C"
+	data["cabin_pressure"] = "[cabin_air.return_pressure()] kPa"
+	data["cabin_temperature"] = "[cabin_air.temperature()] K | [cabin_air.temperature() - T0C] C"
+
+	data["lights"] = headlights_toggle ? "On" : "Off"
+
+	data["radio_mic"] = radio.broadcasting ? "Enabled" : "Disabled"
+	data["radio_speak"] = radio.listening ? "Enabled" : "Disabled"
+	data["radio_freq"] = radio.frequency
+	data["radio_freq_min"] = radio.freerange ? RADIO_LOW_FREQ : PUBLIC_LOW_FREQ
+	data["radio_freq_min"] = radio.freerange ? RADIO_HIGH_FREQ : PUBLIC_HIGH_FREQ
+	data["radio_can_reset"] = radio.frequency == initial(radio.frequency) ? FALSE : TRUE
+	data["radio_freqlock"] = radio.freqlock
+
+	var/list/equip_info = list()
+	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
+		var/list/info = list()
+		info["name"] = ME.name
+		info["ready"] = ME.equip_ready ? "Ready" : "Not Ready"
+		info["pos"] = equipment[ME]
+		info["type"] = ME.selectable ? "Active" : "Passive"
+		info["energy_drain"] = "[ME.energy_drain]kw"
+		info["extra_info"] = ME.get_equip_info() ? ME.get_equip_info() : "N/A"
+		equip_info[++equip_info.len] = info
+
+	data["equip_info"] = equip_info
+	test = equip_info
+
+	data["ui_theme"] = ui_theme
+
+	return data
+
+/obj/tgvehicle/sealed/mecha/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..())
+		return
+	switch(action)
+		if("b_dna")
+			sample_dna()
+		if("rename")
+			var/new_name = tgui_input_text(usr, "Choose new exosuit name", "Rename exosuit", name, MAX_NAME_LEN)
+			if(new_name && trim(new_name))
+				name = new_name

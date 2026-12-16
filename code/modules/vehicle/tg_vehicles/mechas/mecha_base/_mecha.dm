@@ -125,6 +125,10 @@
 
 	hud_possible = list (DIAG_STAT_HUD, DIAG_BATT_HUD, DIAG_MECH_HUD, DIAG_TRACK_HUD)
 
+	// Theme of the mecha UI
+	var/ui_theme = "ntos"
+	var/list/test = list() // MIXTODO - Remove after i get equipment ui working
+
 // MARK: Initialization
 
 /obj/tgvehicle/sealed/mecha/Initialize(mapload)
@@ -257,6 +261,19 @@
 	update_icon()
 
 // MARK: Misc
+/obj/tgvehicle/sealed/mecha/proc/sample_dna()
+	if(dna)
+		clear_dna()
+		return
+	var/list/temp_drivers = return_drivers()
+	var/mob/living/carbon/human/H = temp_drivers[1]
+	if(!istype(H))
+		return
+	dna = H.dna.unique_enzymes
+
+/obj/tgvehicle/sealed/mecha/proc/clear_dna()
+	dna = null
+
 /obj/tgvehicle/sealed/mecha/proc/reset_mults()
 	step_delay_mult = initial(step_delay_mult)
 	step_power_mult = initial(step_power_mult)
@@ -638,6 +655,11 @@
 	if(!cell)
 		return
 	return cell.charge
+
+/obj/tgvehicle/sealed/mecha/proc/get_max_charge()
+	if(!cell)
+		return
+	return cell.maxcharge
 
 /obj/tgvehicle/sealed/mecha/proc/has_charge(amount)
 	return(get_charge() >= amount)

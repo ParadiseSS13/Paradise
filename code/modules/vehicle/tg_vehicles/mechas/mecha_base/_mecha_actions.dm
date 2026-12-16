@@ -59,6 +59,10 @@
 	desc = "Bring up a detailed control and diagnostics panel for your mech."
 	button_icon_state = "mech_panel"
 
+/datum/action/vehicle/sealed/mecha/diagnostics/Trigger(left_click)
+	if(..() && istype(chassis))
+		chassis.ui_interact(owner)
+
 /datum/action/vehicle/sealed/mecha/equipment
 	name = "you shouldnt see this."
 	var/obj/item/mecha_parts/mecha_equipment/equipment
