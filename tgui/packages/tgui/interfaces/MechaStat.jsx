@@ -77,7 +77,7 @@ const EquipInfo = (props, context) => {
     equip_info,
   } = data;
   return (
-    <Section title="Equipment">
+    <Section>
       {equip_info.map(({ name, ready, pos, type, energy_drain, extra_info }) => {
         <Collapsible title={name} key={pos}>
           <LabeledList>
@@ -103,7 +103,7 @@ const EquipInfo = (props, context) => {
 
 const NoEquipInfo = (props, context) => {
   return (
-    <Section title="Equipment">
+    <Section>
       <NoticeBox>No Equipment Detected</NoticeBox>
     </Section>
   );
