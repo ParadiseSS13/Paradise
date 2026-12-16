@@ -804,6 +804,7 @@
 	registered_name = "Chef"
 	icon_state = "chef"
 	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
+	skeleton_access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
 
 /obj/item/card/id/janitor
 	name = "Janitor ID"
