@@ -1,4 +1,4 @@
-import { Box, Button, Collapsible, LabeledList, NoticeBox, NumberInput, Section } from 'tgui-core/components';
+import { Box, Button, Collapsible, Dropdown, LabeledList, NoticeBox, NumberInput, Section } from 'tgui-core/components';
 import { toFixed } from 'tgui-core/math';
 
 import { useBackend } from '../backend';
@@ -234,6 +234,9 @@ const PermInfo = (props, context) => {
     dna,
     id,
     maint,
+    ui_theme,
+    ui_theme_ic,
+    ui_styles,
   } = data;
   return (
     <Section>
@@ -261,6 +264,18 @@ const PermInfo = (props, context) => {
         <LabeledList.Divider />
         <LabeledList.Item label="Internal Log">
           <Button icon="rectangle-list" content="View" onClick={() => act('b_log')} />
+        </LabeledList.Item>
+        <LabeledList.Item label="Theme">
+          <Dropdown
+            options={ui_styles}
+            selected={ui_theme_ic}
+            width="150px"
+            height="20px"
+            ml="2px"
+            mr="2px"
+            nochevron
+            onSelected={(val) => act('b_theme', { style: val })}
+          />
         </LabeledList.Item>
       </LabeledList>
     </Section>

@@ -58,6 +58,11 @@
 	test = equip_info
 
 	data["ui_theme"] = ui_theme
+	data["ui_theme_ic"] = ui_theme_ic
+	var/list/ui_styles = list()
+	for(var/i in possible_themes)
+		ui_styles += i
+	data["ui_styles"] = ui_styles
 
 	return data
 
@@ -97,3 +102,8 @@
 			maint_access = !maint_access
 		if("b_id")
 			id_access = !id_access
+		if("b_theme")
+			var/selected_theme = params["style"]
+			ui_theme = possible_themes[selected_theme]
+			handle_ui_theme()
+

@@ -129,6 +129,18 @@
 
 	// Theme of the mecha UI
 	var/ui_theme = "ntos"
+	/// Some of the tgui themes dont exactly have the most IC friendly names.
+	var/ui_theme_ic
+	var/list/possible_themes = list(
+		"NTos" = "ntos",
+		"Terminal" = "hackerman",
+		"Amber" = "amberpos",
+		"Retro" = "retro",
+		"Research" = "changeling",
+		"Alien" = "abductor",
+		"Malfunction" = "malfunction"
+	)
+
 	var/list/test = list() // MIXTODO - Remove after i get equipment ui working
 
 // MARK: Initialization
@@ -172,6 +184,7 @@
 			ME.attach(src)
 
 	update_icon()
+	handle_ui_theme()
 
 	return INITIALIZE_HINT_LATELOAD
 
@@ -297,6 +310,15 @@
 			if(!istype(M))
 				continue
 			M.update()
+
+/obj/tgvehicle/sealed/mecha/proc/handle_ui_theme(new_theme)
+	if(new_theme)
+		ui_theme = new_theme
+	var/new_ic = ui_theme
+	for(var/i in possible_themes)
+		if(possible_themes[i] == ui_theme)
+			new_ic = i
+	ui_theme_ic = new_ic
 
 /obj/tgvehicle/sealed/mecha/proc/reset_mults()
 	step_delay_mult = initial(step_delay_mult)
