@@ -77,6 +77,8 @@
 
 	// You need all of these access types to use the mech.
 	req_access = list()
+	/// Can the id panel be accessed?
+	var/id_access = TRUE
 
 	/// Cell this chassis spawns with on creation.
 	var/default_cell = /obj/item/stock_parts/cell/high/plus
@@ -274,6 +276,28 @@
 /obj/tgvehicle/sealed/mecha/proc/clear_dna()
 	dna = null
 
+/obj/tgvehicle/sealed/mecha/proc/toggle_headlights()
+	headlights_toggle = !headlights_toggle
+	if(headlights_toggle)
+		set_light(headlight_range, headlight_power)
+	else
+		remove_light()
+	playsound(src, headlights_toggle ? 'sound/weapons/gun_interactions/pistol_magin.ogg' : 'sound/weapons/gun_interactions/pistol_magout.ogg', 40, TRUE)
+	update_actions()
+
+/obj/tgvehicle/sealed/mecha/proc/toggle_tank()
+	use_internal_tank = !use_internal_tank
+	update_actions()
+
+/obj/tgvehicle/sealed/mecha/proc/update_actions()
+	for(var/i in occupants)
+		var/list/temp_actions = occupant_actions[i]
+		for(var/a in temp_actions)
+			var/datum/action/vehicle/sealed/mecha/M = temp_actions[a]
+			if(!istype(M))
+				continue
+			M.update()
+
 /obj/tgvehicle/sealed/mecha/proc/reset_mults()
 	step_delay_mult = initial(step_delay_mult)
 	step_power_mult = initial(step_power_mult)
@@ -326,7 +350,6 @@
 		add_control_flags(M, FULL_MECHA_CONTROL)
 
 // MARK: Processing
-
 /obj/tgvehicle/sealed/mecha/process()
 	process_internal_damage()
 	regulate_temp()
@@ -695,8 +718,8 @@
 	if(istype(used, /obj/item/card/id))
 		var/obj/item/card/id/card = used
 		var/list/maint_options = list(
-			"Toggle Maintenance Protocols : [state ? "Enabled" : "Disabled"][maint_access ? "" : " (Locked)"]" = 1,
-			"Modify Operation Keycodes" = 2,
+			"Toggle Maintenance Protocols : [state ? "Enabled" : "Disabled"] [maint_access ? "" : "(Locked)"]" = 1,
+			"Modify Operation Keycodes [id_access ? "" : "(Locked)"]" = 2,
 			"Adjust Internal Tank Valve" = 3
 			)
 		var/choice = tgui_input_list(user, "Select an option", "Maintenance Panel", maint_options)

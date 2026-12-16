@@ -16,6 +16,11 @@
 	background_icon = 'icons/mob/actions/actions_mecha.dmi'
 	background_icon_state = "mech_bg_off"
 
+/// Put changes to the button icon here so it can be correctly updated when its modified through the mech panel.
+/datum/action/vehicle/sealed/mecha/proc/update()
+	build_all_button_icons()
+	return
+
 /datum/action/vehicle/sealed/mecha/eject
 	name = "Eject"
 	desc = "Leave the loving embrace of your mech, watch your step!"
@@ -32,11 +37,14 @@
 
 /datum/action/vehicle/sealed/mecha/internals/Trigger(left_click)
 	if(..() && istype(chassis))
-		chassis.use_internal_tank = !chassis.use_internal_tank
-		background_icon_state = "mech_bg_[chassis.use_internal_tank ? "on" : "off"]"
+		chassis.toggle_tank()
 		chassis.pilot_message("Now taking air from [chassis.use_internal_tank ? "internal airtank" : "environment"].")
-		chassis.log_message("Now taking air from [chassis.use_internal_tank ? "internal airtank" : "environment"].")
-		build_all_button_icons()
+		chassis.log_message("Air system changed to: [chassis.use_internal_tank ? "internal airtank" : "environment"].")
+		update()
+
+/datum/action/vehicle/sealed/mecha/internals/update()
+	background_icon_state = "mech_bg_[chassis.use_internal_tank ? "on" : "off"]"
+	..()
 
 /datum/action/vehicle/sealed/mecha/headlights
 	name = "Toggle Lights"
@@ -44,15 +52,15 @@
 	button_icon_state = "mech_lights"
 
 /datum/action/vehicle/sealed/mecha/headlights/Trigger(left_click)
-	chassis.headlights_toggle = !chassis.headlights_toggle
-	to_chat(owner, SPAN_NOTICE("You turn [chassis.headlights_toggle ? "on" : "off"] [chassis]'s lights"))
-	if(chassis.headlights_toggle)
-		chassis.set_light(chassis.headlight_range, chassis.headlight_power)
-	else
-		chassis.remove_light()
+	if(..() && istype(chassis))
+		chassis.toggle_headlights()
+		chassis.pilot_message(SPAN_NOTICE("You turn [chassis.headlights_toggle ? "on" : "off"] [chassis]'s lights"))
+		chassis.log_message("Exosuit lights [chassis.headlights_toggle ? "enabled" : "disabled"]")
+		update()
+
+/datum/action/vehicle/sealed/mecha/headlights/update()
 	background_icon_state = "mech_bg_[chassis.headlights_toggle ? "on" : "off"]"
-	build_all_button_icons()
-	playsound(owner, chassis.headlights_toggle ? 'sound/weapons/gun_interactions/pistol_magin.ogg' : 'sound/weapons/gun_interactions/pistol_magout.ogg', 40, TRUE)
+	..()
 
 /datum/action/vehicle/sealed/mecha/diagnostics // MIXTODO - TGUI Mech panel
 	name = "Open Diagnostics Computer"
@@ -89,16 +97,19 @@
 			background_icon_state = "mech_bg_off"
 			build_all_button_icons()
 			return // Let us have no equipment if we dont want it
+	chassis.selected = equipment
+	update()
+	chassis.selected.on_equip()
+	chassis.pilot_message(SPAN_NOTICE("You switch to [equipment.name]."))
+	chassis.visible_message("[chassis] raises [equipment.name]")
+
+/datum/action/vehicle/sealed/mecha/equipment/update()
 	for(var/i in chassis.select_actions)
 		var/datum/action/vehicle/sealed/mecha/equipment/E = chassis.select_actions[i]
 		E.background_icon_state = "mech_bg_off"
 		E.build_all_button_icons()
-	background_icon_state = "mech_bg_on"
-	chassis.selected = equipment
-	chassis.selected.on_equip()
-	chassis.pilot_message(SPAN_NOTICE("You switch to [equipment.name]."))
-	chassis.visible_message("[chassis] raises [equipment.name]")
-	build_all_button_icons()
+	background_icon_state = "mech_bg_[(chassis.selected == equipment) ? "on" : "off"]"
+	..()
 
 // MARK: Leg Overload
 /datum/action/vehicle/sealed/mecha/leg_overload

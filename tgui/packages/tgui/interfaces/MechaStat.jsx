@@ -49,7 +49,7 @@ const MechInfo = (props, context) => {
           {primary_occupant}, {occupant_job}
         </LabeledList.Item>
         <LabeledList.Item label="DNA Lock">
-          {dna}
+          {dna ? dna : "N/A"}
         </LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item
@@ -122,7 +122,12 @@ const TankInfo = (props, context) => {
     <Section>
       <LabeledList>
         <LabeledList.Item label="Taking from">
-          {tank_mode}
+          <Button
+            icon="fan"
+            selected={tank_mode}
+            content={tank_mode}
+            onClick={() => act('b_tank')}
+          />
         </LabeledList.Item>
         <LabeledList.Item label="Tank Pressure">
           {tank_pressure}
@@ -158,19 +163,26 @@ const ElecInfo = (props, context) => {
     <Section>
       <LabeledList>
         <LabeledList.Item label="Lights">
-          {lights}
+          <Button
+            icon="lightbulb"
+            selected={lights}
+            content={lights ? "On" : "Off"}
+            onClick={() => act('b_lights')}
+          />
         </LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item label="Microphone">
           <Button
             icon={radio_mic ? 'microphone' : 'microphone-slash'}
+            selected={radio_mic}
             content={radio_mic ? "Enabled" : "Disabled"}
             onClick={() => act('b_mic')}
           />
         </LabeledList.Item>
         <LabeledList.Item label="Speaker">
            <Button
-            icon={radio_speak ? 'volume' : 'volume-xmark'}
+            icon={radio_speak ? 'volume-high' : 'volume-xmark'}
+            selected={radio_speak}
             content={radio_speak ? "Enabled" : "Disabled"}
             onClick={() => act('b_speak')}
           />
@@ -192,7 +204,7 @@ const ElecInfo = (props, context) => {
                 value={radio_freq / 10}
                 format={(value) => toFixed(value, 1)}
                 onChange={(value) =>
-                  act('frequency', {
+                  act('b_freq', {
                     adjust: value - radio_freq / 10,
                   })
                 }
@@ -220,21 +232,31 @@ const PermInfo = (props, context) => {
   const { act, data } = useBackend();
   const {
     dna,
-    radio_mic,
-    radio_speak,
-    radio_freq,
+    id,
+    maint,
   } = data;
   return (
     <Section>
       <LabeledList>
         <LabeledList.Item label="ID Upload Panel">
-          <Button icon="id-card" content={dna ? "Unlocked" : "Locked"} onClick={() => act('b_id')} />
+          <Button
+            icon="id-card"
+            selected={id}
+            content={id ? "Unlocked" : "Locked"}
+            onClick={() => act('b_id')} />
         </LabeledList.Item>
         <LabeledList.Item label="Maintenance Panel">
-          <Button icon="wrench" content={dna ? "Unlocked" : "Locked"} onClick={() => act('b_maint')} />
+          <Button
+            icon="wrench"
+            selected={maint}
+            content={maint ? "Unlocked" : "Locked"}
+            onClick={() => act('b_maint')} />
         </LabeledList.Item>
         <LabeledList.Item label="Sample DNA">
-          <Button icon="dna" content={dna ? "Reset" : "Sample"} onClick={() => act('b_dna')} />
+          <Button
+            icon="dna"
+            content={dna ? "Reset" : "Sample"}
+            onClick={() => act('b_dna')} />
         </LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item label="Internal Log">
