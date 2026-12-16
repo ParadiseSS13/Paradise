@@ -779,7 +779,8 @@
 	name = "Botanist ID"
 	registered_name = "Botanist"
 	icon_state = "botanist"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
+	access = list(ACCESS_HYDROPONICS, ACCESS_MAINT_TUNNELS, ACCESS_MORGUE)
+	skeleton_access = list(ACCESS_KITCHEN, ACCESS_BAR, ACCESS_MINERAL_STOREROOM)
 
 /obj/item/card/id/librarian
 	name = "Librarian ID"
