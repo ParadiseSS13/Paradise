@@ -797,7 +797,8 @@
 	name = "Bartender ID"
 	registered_name = "Bartender"
 	icon_state = "bartender"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
+	access = list(ACCESS_BAR, ACCESS_MAINT_TUNNELS, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
+	skeleton_access = list(ACCESS_KITCHEN, ACCESS_HYDROPONICS, ACCESS_MORGUE)
 
 /obj/item/card/id/chef
 	name = "Chef ID"
