@@ -18,6 +18,9 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	///Icon-smoothing variable to map a diagonal wall corner with a fixed underlay.
 	var/list/fixed_underlay = null
 
+	/// What radiation finds on this tile. Cleared when anything enters or leaves.
+	var/list/rad_contents_cache
+
 	///Properties for open tiles (/floor)
 	/// All the gas vars, on the turf, are meant to be utilized for initializing a gas datum and setting its first gas values; the turf vars are never further modified at runtime; it is never directly used for calculations by the atmospherics system.
 	var/oxygen = 0
@@ -247,8 +250,13 @@ GLOBAL_LIST_EMPTY(station_turfs)
 		return FALSE
 	return TRUE
 
+/turf/Exited(atom/movable/AM, direction)
+	rad_contents_cache = null
+	return ..()
+
 /turf/Entered(atom/movable/A, atom/OL, ignoreRest = FALSE)
 	..()
+	rad_contents_cache = null
 	if(ismob(A))
 		var/mob/O = A
 		if(!O.lastarea)
@@ -325,6 +333,10 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	if(!GLOB.use_preloader && path == type) // Don't no-op if the map loader requires it to be reconstructed
 		return src
 
+	// During the round start map load, a turf that never initialized has nothing to clean up
+	if(!initialized && !comp_lookup && !SSlighting.initialized)
+		return replace_new_turf(path, defer_change, ignore_air, copy_existing_baseturf)
+
 	var/old_lighting_object = lighting_object
 	var/old_blueprint_data = blueprint_data
 	var/old_obscured = obscured
@@ -390,6 +402,20 @@ GLOBAL_LIST_EMPTY(station_turfs)
 
 	return W
 
+/// Swaps in a new turf for one that never initialized. It has no lights, signals or air to carry over.
+/turf/proc/replace_new_turf(path, defer_change, ignore_air, copy_existing_baseturf)
+	PRIVATE_PROC(TRUE)
+	BeforeChange()
+	var/old_baseturf = baseturf
+	var/carryover_turf_flags = turf_flags & (RESERVATION_TURF|UNUSED_RESERVATION_TURF)
+	var/turf/W = new path(src)
+	W.turf_flags |= carryover_turf_flags
+	if(copy_existing_baseturf)
+		W.baseturf = old_baseturf
+	if(!defer_change)
+		W.AfterChange(ignore_air)
+	return W
+
 /turf/proc/BeforeChange()
 	SHOULD_CALL_PARENT(TRUE)
 	if("[z]" in GLOB.space_manager.z_list)
@@ -431,7 +457,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /turf/simulated/AfterChange(ignore_air = FALSE, keep_cabling = FALSE)
 	..()
 	RemoveLattice()
-	if(!ignore_air)
+	// Before atmos starts there's no air nearby to share. Atmos gives every turf its air when it starts.
+	if(!ignore_air && SSair.initialized)
 		var/datum/milla_safe/turf_assimilate_air/milla = new()
 		milla.invoke_async(src)
 
@@ -712,6 +739,9 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	return decals
 
 /turf/proc/initialize_milla()
+	// Atmos loads every turf into MILLA when it starts
+	if(!SSair.initialized)
+		return
 	var/datum/milla_safe/initialize_turf/milla = new()
 	milla.invoke_async(src)
 
@@ -720,8 +750,16 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /datum/milla_safe/initialize_turf/on_run(turf/T)
 	if(!isnull(T))
 		set_tile_atmos(T, atmos_mode = T.atmos_mode, environment_id = SSmapping.environments[T.atmos_environment], innate_heat_capacity = T.heat_capacity, temperature = T.temperature)
-		// This writes straight to MILLA, so anything fetched from it before now may be out of date.
-		SSair.watched_tiles = null
+		T.milla_tile_written()
+
+/// Something's been written straight to our tile in MILLA, so the copy of it we hold doesn't match any more.
+/turf/proc/milla_tile_written()
+	// Until MILLA's first tick comes in there's nothing it could have handed us
+	if(SSair.milla_frame)
+		SSair.written_tiles[src] = TRUE
+	if(bound_air)
+		bound_air.good_until = -1
+		bound_air.wakes++
 
 /// Do not call this directly. Use get_readonly_air or implement /datum/milla_safe.
 /turf/proc/private_unsafe_get_air()
@@ -733,17 +771,15 @@ GLOBAL_LIST_EMPTY(station_turfs)
 /// Gets a read-only version of this tile's air. Do not use if you intend to modify the air later, implement /datum/milla_safe instead.
 /turf/proc/get_readonly_air()
 	RETURN_TYPE(/datum/gas_mixture)
-	// This is one of two intended places to call this otherwise-unsafe proc.
-	var/datum/gas_mixture/bound_to_turf/air = private_unsafe_get_air()
-	if(air.lastread < SSair.milla_tick)
-		var/list/milla_tile = new/list(MILLA_TILE_SIZE)
-		get_tile_atmos(src, milla_tile)
-		air.copy_from_milla(milla_tile)
-		air.lastread = SSair.milla_tick
-		air.readonly = null
-		air.dirty = FALSE
+	var/datum/gas_mixture/bound_to_turf/air = bound_air
+	if(isnull(air))
+		// This is one of two intended places to call this otherwise-unsafe proc.
+		air = private_unsafe_get_air()
+	// A copy with changes still to write back is the newest there is. Any other gets fetched again once it's out of date.
+	else if(air.good_until < SSair.milla_frame && !air.dirty)
+		air.fetch()
 		air.synchronized = FALSE
-	return air.get_readonly()
+	return air.readonly || air.get_readonly()
 
 /// Blindly releases air to this tile. Do not use if you care what the tile previously held, implement /datum/milla_safe instead.
 /turf/proc/blind_release_air(datum/gas_mixture/air)
@@ -776,7 +812,7 @@ GLOBAL_LIST_EMPTY(station_turfs)
 		active_hotspot.update_tick = rand(0, active_hotspot.update_interval - 1)
 
 	if(active_hotspot.data_tick != SSair.milla_tick)
-		if(isnull(bound_air) || bound_air.lastread < SSair.milla_tick)
+		if(isnull(bound_air) || bound_air.good_until < SSair.milla_frame)
 			air = get_readonly_air()
 		else
 			air = bound_air
@@ -820,8 +856,8 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	// This is a horrible (but fast) way to do this. Don't copy it.
 	// It's only used here because we know we're in safe code and this method is called a ton.
 	var/moles
-	if(isnull(bound_air) || bound_air.lastread < SSair.milla_tick)
-		// Nothing has touched this tile's air this tick, so it still has what MILLA sent along with the wind.
+	if(isnull(bound_air) || bound_air.good_until < SSair.milla_frame)
+		// This tile's copy of its air is out of date, but MILLA sent its moles along with the wind.
 		moles = wind_moles
 	else
 		moles = bound_air.total_moles()

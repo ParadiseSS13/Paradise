@@ -972,9 +972,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/drakehound_mine/bar)
 "AF" = (
-/mob/living/basic/lizard{
-	name = "Raids-the-Station"
-	},
+/mob/living/basic/lizard/raids_the_station,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/drakehound_mine/ship)
 "AI" = (

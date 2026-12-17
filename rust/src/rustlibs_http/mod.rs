@@ -190,7 +190,7 @@ fn http_check_job(mut request: ByondValue) -> Result<ByondValue> {
                 let web_response: Response = serde_json::from_str(&res).unwrap();
                 // We have a response - assemble our HTML datum
                 let target_type = ByondValue::new_str("/datum/http_response")?;
-                let mut response_datum = ByondValue::builtin_new(target_type, &[])?;
+                let mut response_datum = ByondValue::builtin_new(&target_type, &[])?;
 
                 // Write primitives
                 response_datum

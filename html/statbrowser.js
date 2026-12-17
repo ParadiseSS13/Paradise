@@ -71,7 +71,7 @@ function createStatusTab(name) {
 		statcontentdiv.focus();
 	};
 	button.id = name;
-	button.className = 'button';
+	button.className = name == current_tab ? 'button active' : 'button'; // keep the current tab active if it gets remade
 	button_text.textContent = name;
 	button_text.className = 'button-text';
 	//ORDERING ALPHABETICALLY
@@ -127,7 +127,8 @@ function removePermanentTab(name) {
 }
 
 function checkStatusTab() {
-	for (var i = 0; i < menu.children.length; i++) {
+	// backwards so removing a tab doesn't skip the next one
+	for (var i = menu.children.length - 1; i >= 0; i--) {
 		if (!verb_tabs.includes(menu.children[i].id) && !permanent_tabs.includes(menu.children[i].id)) {
 			menu.removeChild(menu.children[i]);
 		}
@@ -879,6 +880,9 @@ Byond.subscribeTo('init_verbs', function (payload) {
 		if (do_update) {
 			draw_verbs(current_tab);
 		}
+	}
+	if (!verb_tabs.includes(current_tab) && !permanent_tabs.includes(current_tab)) {
+		tab_change('Status'); // go back to Status if our open tab went away
 	}
 	SendTabsToByond();
 });
