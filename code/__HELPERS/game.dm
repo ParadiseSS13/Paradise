@@ -308,7 +308,7 @@
 			continue
 		listeners += M
 		// Ghostship is magic: Ghosts can hear radio chatter from anywhere
-		if(isobserver(M) && M.get_preference(PREFTOGGLE_CHAT_GHOSTRADIO))
+		if(isobserver(M) && M.get_preference(TOGGLES_1, PREFTOGGLE_CHAT_GHOSTRADIO))
 			heard_anywhere[M] = TRUE
 			continue
 		// Note which turf they are listening from

@@ -578,7 +578,7 @@
 	var/should_show_runechat = (subject && raw_message && !subject.orbiting_uid)
 
 	for(var/mob/M in GLOB.player_list)
-		if(M.client && ((!isnewplayer(M) && M.stat == DEAD) || check_rights(R_ADMIN|R_MOD,0,M) || istype(M, /mob/living/basic/revenant)) && M.get_preference(PREFTOGGLE_CHAT_DEAD))
+		if(M.client && ((!isnewplayer(M) && M.stat == DEAD) || check_rights(R_ADMIN|R_MOD,0,M) || istype(M, /mob/living/basic/revenant)) && M.get_preference(TOGGLES_1, PREFTOGGLE_CHAT_DEAD))
 			var/follow
 			var/lname
 			if(subject)
@@ -817,14 +817,20 @@
 
 
 // Why does this exist?
-/mob/proc/get_preference(toggleflag)
+/mob/proc/get_preference(togglefield, toggleflag)
 	if(!client)
 		return FALSE
 	if(!client.prefs)
 		. = FALSE
 		CRASH("Mob '[src]', ckey '[ckey]' is missing a prefs datum on the client!")
 	// Cast to 1/0
-	return !!(client.prefs.toggles & toggleflag)
+	switch(togglefield)
+		if(TOGGLES_1)
+			return !!(client.prefs.toggles & toggleflag)
+		if(TOGGLES_2)
+			return !!(client.prefs.toggles2 & toggleflag)
+		if(TOGGLES_3)
+			return !!(client.prefs.toggles3 & toggleflag)
 
 /**
  * Helper proc to determine if a mob can use emotes that make sound or not.
