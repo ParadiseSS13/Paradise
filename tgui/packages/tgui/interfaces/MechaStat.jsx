@@ -15,7 +15,7 @@ export const MechaStat = (props, context) => {
       <Window.Content scrollable>
         <MechInfo />
         <Collapsible title="Equipment">
-         {equip_info.length ? <EquipInfo /> : <NoEquipInfo />}
+          <EquipInfo />
         </Collapsible>
         <Collapsible title="Airtank">
           <TankInfo />
@@ -78,33 +78,26 @@ const EquipInfo = (props, context) => {
   } = data;
   return (
     <Section>
-      {equip_info.map(({ name, ready, pos, type, energy_drain, extra_info }) => {
-        <Collapsible title={name} key={pos}>
-          <LabeledList>
-            <LabeledList.Item label="State">
-              {ready}
-            </LabeledList.Item>
-            <LabeledList.Item label="Energy Usage">
-              {energy_drain}
-            </LabeledList.Item>
-            <LabeledList.Item label="Type">
-              {type}
-            </LabeledList.Item>
-            <LabeledList.Divider />
-            <LabeledList.Item label="Additional Info">
-              {extra_info}
-            </LabeledList.Item>
-          </LabeledList>
-        </Collapsible>;
-      })}
-    </Section>
-  );
-};
-
-const NoEquipInfo = (props, context) => {
-  return (
-    <Section>
-      <NoticeBox>No Equipment Detected</NoticeBox>
+      {(equip_info.length &&
+        equip_info.map((equipment) => (
+          <Collapsible title={equipment.name} key={equipment.name}>
+            <LabeledList>
+              <LabeledList.Item label="State">
+                {equipment.ready}
+              </LabeledList.Item>
+              <LabeledList.Item label="Energy Usage">
+                {equipment.energy_drain}
+              </LabeledList.Item>
+              <LabeledList.Item label="Type">
+                {equipment.type}
+              </LabeledList.Item>
+              <LabeledList.Divider />
+              <LabeledList.Item label="Additional Info">
+                {equipment.extra_info}
+              </LabeledList.Item>
+            </LabeledList>
+          </Collapsible>
+      ))) || <NoticeBox>No Equipment Detected</NoticeBox>}
     </Section>
   );
 };
