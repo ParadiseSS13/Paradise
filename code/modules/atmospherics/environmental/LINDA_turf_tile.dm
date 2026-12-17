@@ -16,8 +16,7 @@
 		return
 	// Nothing has read it yet. Skip making a gas mixture and write straight to MILLA
 	set_tile_atmos(T, oxygen = T.oxygen, carbon_dioxide = T.carbon_dioxide, nitrogen = T.nitrogen, toxins = T.toxins, sleeping_agent = T.sleeping_agent, agent_b = T.agent_b, hydrogen = T.hydrogen, water_vapor = T.water_vapor, temperature = T.temperature)
-	// Anything read from MILLA before this write may now be out of date
-	SSair.watched_tiles = null
+	T.milla_tile_written()
 
 /turf/simulated/proc/get_initial_air()
 	var/datum/gas_mixture/air = new()
