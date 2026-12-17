@@ -818,6 +818,8 @@
 
 // Why does this exist?
 /mob/proc/get_preference(togglefield, toggleflag)
+	if(!togglefield)
+		CRASH("Tried to get preference with an undefined toggle field.")
 	if(!client)
 		return FALSE
 	if(!client.prefs)
