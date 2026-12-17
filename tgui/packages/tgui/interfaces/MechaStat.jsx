@@ -80,20 +80,39 @@ const EquipInfo = (props, context) => {
     <Section>
       {(equip_info.length &&
         equip_info.map((equipment) => (
-          <Collapsible title={equipment.name} key={equipment.name}>
+          <Collapsible title={equipment.name} key={equipment.pos}>
             <LabeledList>
               <LabeledList.Item label="State">
                 {equipment.ready}
               </LabeledList.Item>
               <LabeledList.Item label="Energy Usage">
-                {equipment.energy_drain}
+                {equipment.energy_drain ? equipment.energy_drain : equipment.projectile_energy_cost} kJ
               </LabeledList.Item>
               <LabeledList.Item label="Type">
                 {equipment.type}
               </LabeledList.Item>
-              <LabeledList.Divider />
-              <LabeledList.Item label="Additional Info">
+              <LabeledList.Item
+                label="Additional Info"
+                buttons={equipment.can_rearm ?
+                  <Button
+                    icon="rotate"
+                    content="Rearm"
+                    onClick={() => act('e_rearm', { position: equipment.pos })}
+                  />
+                  :
+                  ""
+                }
+              >
                 {equipment.extra_info}
+              </LabeledList.Item>
+              <LabeledList.Divider />
+              <LabeledList.Item label="Detach">
+                <Button
+                  icon="arrows-down-to-line"
+                  content="Detach Equipment"
+                  onClick={() => act('e_detach', { position: equipment.pos })}
+                  color="red"
+                />
               </LabeledList.Item>
             </LabeledList>
           </Collapsible>
@@ -118,7 +137,7 @@ const TankInfo = (props, context) => {
           <Button
             icon="fan"
             selected={tank_mode}
-            content={tank_mode}
+            content={tank_mode ? "Internal Airtank" : "Environment"}
             onClick={() => act('b_tank')}
           />
         </LabeledList.Item>

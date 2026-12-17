@@ -24,7 +24,7 @@
 
 	data["cell"] = cell ? "[get_charge() * 100 / get_max_charge()]%" : "No Cell Installed"
 
-	data["tank_mode"] = use_internal_tank ? "Internal Airtank" : "Environment"
+	data["tank_mode"] = use_internal_tank
 	data["tank_pressure"] = "[internal_tank.return_pressure()] kPa"
 	data["tank_temperature"] = "[internal_tank.return_temperature()] K | [internal_tank.return_temperature() - T0C] C"
 	data["cabin_pressure"] = "[cabin_air.return_pressure()] kPa"
@@ -44,14 +44,22 @@
 	data["id"] = id_access
 
 	var/list/equip_info = list()
+	var/pos = 1
 	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
 		var/list/info = list()
 		info["name"] = ME.name
 		info["ready"] = ME.equip_ready ? "Ready" : "Not Ready"
-		info["pos"] = equipment[ME]
+		info["pos"] = pos
+		pos++
 		info["type"] = ME.selectable ? "Active" : "Passive"
-		info["energy_drain"] = "[ME.energy_drain]kw"
+		info["energy_drain"] = ME.energy_drain
+		var/proj_cost = 0
+		if(istype(ME, /obj/item/mecha_parts/mecha_equipment/weapon))
+			var/obj/item/mecha_parts/mecha_equipment/weapon/W = ME
+			proj_cost = W.projectile_energy_cost
+		info["projectile_energy_cost"] = proj_cost
 		info["extra_info"] = ME.get_equip_info() ? ME.get_equip_info() : "N/A"
+		info["can_rearm"] = ME.can_rearm
 		equip_info[++equip_info.len] = info
 
 	data["equip_info"] = equip_info
@@ -106,4 +114,16 @@
 			var/selected_theme = params["style"]
 			ui_theme = possible_themes[selected_theme]
 			handle_ui_theme()
-
+		if("e_rearm")
+			var/equip_pos = params["position"]
+			if(!equip_pos || !isnum(equip_pos))
+				return
+			var/obj/item/mecha_parts/mecha_equipment/ME = equipment[equip_pos]
+			ME.rearm()
+		if("e_detach")
+			var/equip_pos = params["position"]
+			log_debug("Equip position was [equip_pos]")
+			if(!equip_pos || !isnum(equip_pos))
+				return
+			var/obj/item/mecha_parts/mecha_equipment/ME = equipment[equip_pos]
+			ME.detach()

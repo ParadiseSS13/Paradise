@@ -11,7 +11,8 @@
 	var/randomspread = 0
 	var/projectile_delay = 0
 	var/projectiles
-	var/projectile_energy_cost
+	/// Energy cost per projectile reloaded, not fired, use energy_cost for energy weapons.
+	var/projectile_energy_cost = 0
 
 /obj/item/mecha_parts/mecha_equipment/weapon/can_attach(obj/tgvehicle/sealed/mecha/combat/M as obj)
 	if(..())
@@ -272,6 +273,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic
 	name = "general ballistic weapon"
+	can_rearm = TRUE
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/action_checks(atom/target)
 	if(..())
@@ -280,15 +282,18 @@
 	return FALSE
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/get_equip_info()
-	return "[..()]\[[projectiles]\][(projectiles < initial(projectiles))?" - <a href='byond://?src=[UID()];rearm=1'>Rearm</a>":null]"
+	return "Ammo \[[projectiles] | [initial(projectiles)]\]"
 
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/proc/rearm()
-	if(projectiles < initial(projectiles))
-		var/projectiles_to_add = initial(projectiles) - projectiles
-		while(chassis.get_charge() >= projectile_energy_cost && projectiles_to_add)
-			projectiles++
-			projectiles_to_add--
-			chassis.use_power(projectile_energy_cost)
+/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/rearm()
+	if(!(projectiles < initial(projectiles)))
+		return
+	var/to_add = initial(projectiles) - projectiles
+	for(to_add, to_add > 0, to_add--)
+		if(!chassis.get_charge(projectile_energy_cost))
+			chassis.pilot_message(SPAN_WARNING("Not enough charge to rearm!"))
+			break
+		projectiles++
+		chassis.use_power(projectile_energy_cost)
 	log_message("Rearmed [name].")
 	playsound(src, 'sound/weapons/gun_interactions/rearm.ogg', 50, 1)
 
@@ -415,10 +420,7 @@
 	projectile_energy_cost = 1600 //getting off cheap seeing as this is 3 times the flashbangs held in the grenade launcher.
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/flashbang/clusterbang/limited/get_equip_info()//Limited version of the clusterbang launcher that can't reload
-	return "<span style=\"color:[equip_ready?"#0f0":"#f00"];\">*</span>&nbsp;[chassis.selected==src?"<b>":"<a href='byond://?src=[chassis.UID()];select_equip=\ref[src]'>"][name][chassis.selected==src?"</b>":"</a>"]\[[projectiles]\]"
-
-/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/flashbang/clusterbang/limited/rearm()
-	return//Extra bit of security
+	can_rearm = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/cleaner
 	name = "\improper N23 Rotary Janitation Launcher"

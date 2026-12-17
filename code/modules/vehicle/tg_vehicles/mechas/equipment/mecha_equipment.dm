@@ -17,6 +17,8 @@
 	var/selectable = TRUE
 	/// Is this module potentially harmful? if so it cant be used by a pacifist.
 	var/harmful = FALSE
+	/// Will this equipment get a prompt to call rearm() in the menu?
+	var/can_rearm = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/Destroy()
 	if(chassis)
@@ -130,15 +132,9 @@
 		for(var/mob/living/L in operators)
 			select_action.Remove(L)
 
-/*
-/obj/item/mecha_parts/mecha_equipment/Topic(href,href_list)
-	if(!chassis)
-		return TRUE
-	if(usr != chassis.occupant)
-		return TRUE
-	if(href_list["detach"])
-		detach()
-*/
+/obj/item/mecha_parts/mecha_equipment/proc/rearm()
+	chassis.pilot_message(SPAN_WARNING("This equipment can not be rearmed!"))
+	return
 
 /obj/item/mecha_parts/mecha_equipment/proc/set_ready_state(state)
 	equip_ready = state
