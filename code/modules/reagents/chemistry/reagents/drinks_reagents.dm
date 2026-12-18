@@ -810,7 +810,7 @@
 
 	for(var/datum/reagent/R in M.reagents.reagent_list)
 		if(R != src)
-			M.reagents.remove_reagent(R.id, 5)
+			M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 	// imitate alcohol effects using current cycle
 	M.AdjustDrunk(alcohol_perc STATUS_EFFECT_CONSTANT)
 	M.AdjustDizzy(dizzy_adj, bound_upper = 1.5 MINUTES)
@@ -1437,13 +1437,13 @@
 		M.AdjustConfused(-5 SECONDS)
 	for(var/datum/reagent/R in M.reagents.reagent_list)
 		if(R == src)
-			M.reagents.remove_reagent(R.id, 1)
+			M.reagents.remove_reagent(R.id, 1, safety = TRUE)
 			continue
 		if(R.id == "ultralube" || R.id == "lube")
 			// Flushes lube and ultra-lube even faster than other chems
-			M.reagents.remove_reagent(R.id, 5)
+			M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 		else
-			M.reagents.remove_reagent(R.id, 2)
+			M.reagents.remove_reagent(R.id, 2, safety = TRUE)
 	return ..()
 
 // ----------- drinks from Hispania!

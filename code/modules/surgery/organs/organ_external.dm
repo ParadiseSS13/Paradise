@@ -338,7 +338,7 @@
 			if(limb_brute + limb_burn >= max_limb_damage && prob(original_burn / 2))
 				droplimb(0, DROPLIMB_BURN)
 
-	if(owner_old)
+	if(owner_old && updating_health)
 		owner_old.updatehealth("limb receive damage")
 	brute_dam = round_health(brute_dam)
 	burn_dam = round_health(burn_dam)
