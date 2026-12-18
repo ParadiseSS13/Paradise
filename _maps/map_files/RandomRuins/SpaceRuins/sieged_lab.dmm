@@ -9,9 +9,6 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/sieged_lab)
 "aW" = (
-/obj/structure/extinguisher_cabinet/empty{
-	pixel_x = 28
-	},
 /obj/structure/janitorialcart{
 	dir = 8
 	},
@@ -19,6 +16,7 @@
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
+/obj/structure/extinguisher_cabinet/empty/directional/east,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/sieged_lab)
 "bl" = (
@@ -334,10 +332,8 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/sieged_lab)
 "rM" = (
-/obj/structure/extinguisher_cabinet/empty{
-	pixel_y = 32
-	},
 /obj/effect/turf_decal/tiles/neutral/side,
+/obj/structure/extinguisher_cabinet/empty/directional/north,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/sieged_lab)
 "rQ" = (

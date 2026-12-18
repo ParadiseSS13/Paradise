@@ -366,9 +366,7 @@
 /area/shuttle/escape)
 "bx" = (
 /obj/item/kirbyplants/large,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 28
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
 "by" = (
@@ -573,7 +571,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "cc" = (
-/obj/structure/extinguisher_cabinet,
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/escape)
 "cd" = (
@@ -599,9 +597,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "cf" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/recharge_station,
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
@@ -671,9 +667,7 @@
 /area/shuttle/escape)
 "cq" = (
 /obj/machinery/sleeper,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/tiles/department/medical/checker,
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
