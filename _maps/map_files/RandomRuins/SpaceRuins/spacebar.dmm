@@ -364,8 +364,7 @@
 /area/space/nearstation)
 "hr" = (
 /obj/machinery/door/airlock{
-	name = "Unisex Bathroom";
-	dir = 4
+	name = "Unisex Bathroom"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered/bar)
@@ -434,14 +433,6 @@
 "oJ" = (
 /turf/simulated/floor/plating/asteroid/ancient,
 /area/space/nearstation)
-"oK" = (
-/obj/machinery/door/airlock{
-	name = "Bar Storage";
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/access/all/service/bar,
-/turf/simulated/floor/wood,
-/area/ruin/space/powered/bar)
 "pb" = (
 /obj/item/stack/tile/plasteel,
 /obj/machinery/door_control{
@@ -542,9 +533,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered/bar)
 "xt" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /obj/effect/turf_decal/tiles/dark/side{
 	dir = 10
 	},
@@ -652,7 +641,9 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/powered/bar)
 "Fo" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/fans/tiny,
 /obj/effect/turf_decal/tiles/dark/side{
 	dir = 10
@@ -808,8 +799,7 @@
 /area/ruin/space/powered)
 "Oy" = (
 /obj/machinery/door/airlock/titanium{
-	name = "Escape Pod Airlock";
-	dir = 4
+	name = "Escape Pod Airlock"
 	},
 /turf/simulated/floor/mineral/titanium/blue/airless,
 /area/ruin/space/powered)
@@ -2454,7 +2444,7 @@ av
 as
 bc
 as
-oK
+ay
 cE
 aT
 zC
@@ -2670,7 +2660,7 @@ am
 LB
 as
 as
-oK
+ay
 bk
 bk
 bk

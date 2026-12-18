@@ -100,6 +100,9 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/shuttle/freegolem)
+"hL" = (
+/turf/simulated/wall/mineral/titanium/nodiagonal,
+/area/shuttle/freegolem)
 "iq" = (
 /obj/effect/turf_decal/loading_area,
 /obj/machinery/light{
@@ -169,13 +172,6 @@
 "pL" = (
 /turf/simulated/floor/catwalk,
 /area/shuttle/freegolem)
-"qF" = (
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
-/obj/effect/spawner/random/dirt/maybe,
-/turf/simulated/floor/plating,
-/area/shuttle/freegolem)
 "qT" = (
 /obj/structure/table,
 /obj/item/book/manual/research_and_development{
@@ -222,12 +218,6 @@
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 8
-	},
-/turf/simulated/floor/plasteel,
-/area/shuttle/freegolem)
-"uQ" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/shuttle/freegolem)
@@ -315,14 +305,6 @@
 	dir = 4
 	},
 /turf/simulated/floor/plasteel,
-/area/shuttle/freegolem)
-"Ah" = (
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
-/obj/structure/fans/tiny,
-/obj/effect/spawner/random/dirt/maybe,
-/turf/simulated/floor/plating,
 /area/shuttle/freegolem)
 "Aw" = (
 /obj/structure/chair/comfy/purp{
@@ -557,10 +539,10 @@ bq
 WF
 WF
 bq
-bq
+hL
 rr
 uT
-bq
+hL
 WF
 WF
 WF
@@ -608,7 +590,7 @@ oD
 oD
 tz
 jD
-bq
+hL
 bq
 bq
 EE
@@ -666,7 +648,7 @@ xQ
 ca
 AT
 Jg
-uQ
+Ob
 YN
 zn
 hg
@@ -688,13 +670,13 @@ HE
 oD
 oD
 FQ
-bq
+hL
 bq
 bq
 Ob
 bq
 bq
-bq
+hL
 yn
 hg
 YZ
@@ -716,13 +698,13 @@ JF
 AT
 qT
 EB
+hL
 bq
 bq
+hL
 bq
 bq
-bq
-bq
-bq
+hL
 EE
 "}
 (11,1,1) = {"
@@ -741,10 +723,10 @@ wN
 ca
 AT
 Jg
-qF
+bQ
 pa
 Sz
-Ah
+MD
 EE
 "}
 (12,1,1) = {"
@@ -763,10 +745,10 @@ oD
 oD
 oD
 hu
-qF
+bQ
 pL
 Sz
-Ah
+MD
 EE
 "}
 (13,1,1) = {"
@@ -785,10 +767,10 @@ oD
 oD
 oD
 FQ
+hL
 bq
 bq
-bq
-bq
+hL
 EE
 "}
 (14,1,1) = {"
@@ -815,9 +797,9 @@ EE
 "}
 (15,1,1) = {"
 EE
+hL
 bq
-bq
-bq
+hL
 HE
 oD
 oD
@@ -866,10 +848,10 @@ Rr
 BU
 BU
 jr
-bq
+hL
 bQ
 bQ
-bq
+hL
 HE
 oD
 oD
@@ -907,7 +889,7 @@ EE
 EE
 bq
 bq
-bq
+hL
 wp
 wp
 bq
@@ -916,7 +898,7 @@ xj
 bq
 wp
 wp
-bq
+hL
 bq
 bq
 EE
@@ -932,10 +914,10 @@ EE
 bq
 cg
 cg
-bq
+hL
 nX
 MD
-bq
+hL
 cg
 cg
 bq

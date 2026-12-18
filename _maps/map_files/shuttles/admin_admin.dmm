@@ -2,6 +2,9 @@
 "aa" = (
 /turf/space,
 /area/space)
+"ac" = (
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/administration)
 "ag" = (
 /obj/machinery/economy/vending/boozeomat,
 /turf/simulated/floor/mineral/plastitanium/red,
@@ -452,8 +455,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/general,
 /obj/machinery/door/airlock/external{
 	id_tag = "s_docking_airlock";
-	name = "Shuttle Hatch";
-	dir = 4
+	name = "Shuttle Hatch"
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/plating,
@@ -484,8 +486,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/general,
 /obj/machinery/door/airlock/centcom{
 	id_tag = "adminshuttle";
-	name = "General Access";
-	dir = 4
+	name = "General Access"
 	},
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/administration)
@@ -514,15 +515,15 @@ aa
 aa
 aa
 vg
-vg
+ac
 aD
 aD
+ac
 vg
-vg
-vg
+ac
 aD
 aD
-vg
+ac
 vg
 aa
 aa
@@ -631,7 +632,7 @@ aa
 aa
 "}
 (8,1,1) = {"
-vg
+ac
 vg
 vg
 vg
@@ -691,7 +692,7 @@ aa
 aa
 "}
 (11,1,1) = {"
-vg
+ac
 vg
 vg
 aB
@@ -784,7 +785,7 @@ vg
 bk
 bq
 bv
-vg
+ac
 vg
 aa
 aa

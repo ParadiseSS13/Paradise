@@ -103,9 +103,7 @@
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "Z" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch,
 /obj/structure/fans/tiny/invisible,
 /turf/simulated/floor/plating,
 /area/ruin/powered/envy)

@@ -916,9 +916,7 @@
 /turf/simulated/floor/plasteel/freezer,
 /area/ruin/unpowered/althland_processing/dorms)
 "zR" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plasteel/lavaland_air,
 /area/ruin/unpowered/althland_processing/dorms)

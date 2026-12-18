@@ -4172,7 +4172,6 @@
 /area/station/engineering/engine/reactor)
 "Pr" = (
 /obj/structure/closet/secure_closet/engineering_electrical,
-/obj/machinery/light_switch/offset/south,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 6

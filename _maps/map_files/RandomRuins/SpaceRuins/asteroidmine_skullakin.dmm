@@ -207,7 +207,9 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/skullakin_mine/temple)
 "et" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -360,7 +362,9 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/skullakin_mine/cafeteria)
 "ha" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -413,9 +417,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/skullakin_mine/mission_control)
 "hk" = (
-/obj/machinery/door/airlock/security{
-	dir = 4
-	},
+/obj/machinery/door/airlock/security,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/mineral/plastitanium,
@@ -447,9 +449,7 @@
 /turf/simulated/floor/engine,
 /area/ruin/skullakin_mine/cafeteria)
 "hQ" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -695,9 +695,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/skullakin_mine/cafeteria)
 "nC" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external/glass,
 /obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating{
 	desc = "<br>There is some old writing on this floor. You are barely able to read out a few lines from a tangled scribble.<br><br>In a chamber a great mirror lies, cut away it solemn cries. Travel bold as thou might, piercing vastness as a kite.<br><br>HONK!<br>";
@@ -1173,7 +1171,9 @@
 /turf/simulated/floor/carpet/royalblack,
 /area/ruin/skullakin_mine/temple)
 "yi" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -1216,9 +1216,7 @@
 /obj/machinery/door/poddoor/multi_tile/impassable{
 	id_tag = "skullakin_mine_intermediate_lockdown"
 	},
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -1463,9 +1461,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/ruin/skullakin_mine/temple)
 "CH" = (
-/obj/machinery/door/airlock/engineering{
-	dir = 4
-	},
+/obj/machinery/door/airlock/engineering,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -1654,7 +1650,9 @@
 	},
 /area/ruin/skullakin_mine/arrivals)
 "HZ" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -1721,7 +1719,9 @@
 /turf/simulated/floor/engine,
 /area/ruin/skullakin_mine/mining)
 "IB" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -1911,9 +1911,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/skullakin_mine/temple)
 "LV" = (
-/obj/machinery/door/airlock/multi_tile{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile,
 /obj/machinery/door/poddoor/multi_tile/impassable{
 	id_tag = "skullakin_mine_depths_lockdown"
 	},
@@ -1934,7 +1932,9 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/skullakin_mine/mining)
 "Nd" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -2099,7 +2099,9 @@
 /turf/space,
 /area/ruin/skullakin_mine/solars)
 "QO" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},

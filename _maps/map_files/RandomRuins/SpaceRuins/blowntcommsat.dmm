@@ -408,12 +408,6 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/ruin/space/tcommsat)
-"AA" = (
-/obj/machinery/door/airlock/hatch{
-	dir = 4
-	},
-/turf/simulated/floor/plating/airless,
-/area/ruin/space/tcommsat)
 "AV" = (
 /obj/structure/table,
 /obj/item/hemostat,
@@ -488,9 +482,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/tcommsat)
 "GT" = (
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /turf/simulated/floor/plating/airless,
 /area/ruin/space/tcommsat)
 "GV" = (
@@ -608,8 +600,7 @@
 /area/space/nearstation)
 "NS" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	locked = 1;
-	dir = 4
+	locked = 1
 	},
 /turf/simulated/floor/plating/airless,
 /area/ruin/space/tcommsat)
@@ -1478,7 +1469,7 @@ Is
 Sp
 Wc
 Wc
-AA
+Or
 Pn
 FK
 al
@@ -2047,7 +2038,7 @@ my
 fI
 rc
 rc
-AA
+Or
 eu
 BD
 mL

@@ -163,12 +163,6 @@
 /obj/item/book/manual/wiki/hydroponics,
 /turf/simulated/floor/plasteel/freezer,
 /area/ruin/powered/seedvault)
-"pA" = (
-/obj/machinery/door/airlock{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/freezer,
-/area/ruin/powered/seedvault)
 "qI" = (
 /obj/machinery/smartfridge,
 /turf/simulated/floor/plasteel/freezer,
@@ -695,14 +689,14 @@ no
 Pg
 vt
 vt
-pA
+Bf
 vt
 no
 Bf
 Bf
 no
 vt
-pA
+Bf
 vt
 vt
 AG
@@ -955,14 +949,14 @@ no
 vJ
 vt
 vt
-pA
+Bf
 vt
 vt
 ZQ
 oy
 vt
 vt
-pA
+Bf
 vt
 vt
 iV

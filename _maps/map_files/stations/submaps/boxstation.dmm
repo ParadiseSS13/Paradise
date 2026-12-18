@@ -292,8 +292,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_int";
 	locked = 1;
-	name = "Supermatter Interior Access";
-	dir = 4
+	name = "Supermatter Interior Access"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
@@ -431,8 +430,7 @@
 "fa" = (
 /obj/machinery/door/airlock/engineering/glass{
 	heat_proof = 1;
-	name = "Supermatter Chamber";
-	dir = 4
+	name = "Supermatter Chamber"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /obj/structure/cable{
@@ -774,8 +772,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_int";
 	locked = 1;
-	name = "Supermatter Interior Access";
-	dir = 4
+	name = "Supermatter Interior Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/engine,
 /turf/simulated/floor/plasteel/dark,
@@ -1493,8 +1490,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/engineering/glass{
-	name = "Laser Room";
-	dir = 4
+	name = "Laser Room"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -1598,8 +1594,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_ext";
 	locked = 1;
-	name = "Supermatter Exterior Access";
-	dir = 4
+	name = "Supermatter Exterior Access"
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/control)
@@ -1667,8 +1662,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_int";
 	locked = 1;
-	name = "Reactor Interior Access";
-	dir = 4
+	name = "Reactor Interior Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/engine,
 /turf/simulated/floor/plasteel/dark,
@@ -2116,8 +2110,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_int";
 	locked = 1;
-	name = "Supermatter Interior Access";
-	dir = 4
+	name = "Supermatter Interior Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/engine,
 /turf/simulated/floor/plasteel/dark,
@@ -2654,7 +2647,11 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "zk" = (
-/obj/machinery/light_switch/directional/west,
+/obj/machinery/light_switch{
+	dir = 4;
+	name = "west bump";
+	pixel_x = -24
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "zl" = (
@@ -2969,8 +2966,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/engineering/glass{
-	name = "Laser Room";
-	dir = 4
+	name = "Laser Room"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -3772,8 +3768,7 @@
 /area/station/engineering/engine/supermatter)
 "KP" = (
 /obj/machinery/door/airlock/engineering/glass{
-	name = "Fabrication";
-	dir = 4
+	name = "Fabrication"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/engine,
 /obj/structure/cable/yellow{
@@ -4214,8 +4209,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_ext";
 	locked = 1;
-	name = "Reactor Exterior Access";
-	dir = 4
+	name = "Reactor Exterior Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/engine,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -4883,8 +4877,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_ext";
 	locked = 1;
-	name = "Reactor Exterior Access";
-	dir = 4
+	name = "Reactor Exterior Access"
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/control)
@@ -4949,8 +4942,7 @@
 "Vr" = (
 /obj/machinery/door/airlock/engineering/glass{
 	heat_proof = 1;
-	name = "Supermatter Chamber";
-	dir = 4
+	name = "Supermatter Chamber"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/engine,
@@ -5115,8 +5107,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_int";
 	locked = 1;
-	name = "Reactor Interior Access";
-	dir = 4
+	name = "Reactor Interior Access"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
@@ -5375,8 +5366,7 @@
 	autoclose = 0;
 	id_tag = "engsm_door_ext";
 	locked = 1;
-	name = "Supermatter Exterior Access";
-	dir = 4
+	name = "Supermatter Exterior Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/engine,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,

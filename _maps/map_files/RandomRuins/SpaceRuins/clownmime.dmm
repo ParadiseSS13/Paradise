@@ -80,8 +80,7 @@
 /area/ruin/space/clown_mime_ruin)
 "gq" = (
 /obj/machinery/door/airlock/mining/glass{
-	name = "Cargo Bay";
-	dir = 4
+	name = "Cargo Bay"
 	},
 /turf/simulated/floor/mineral/plastitanium,
 /area/ruin/space/clown_mime_ruin)
@@ -204,9 +203,7 @@
 /turf/simulated/floor/plating/airless,
 /area/ruin/space/clown_mime_ruin)
 "nc" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external/glass,
 /turf/simulated/floor/plating,
 /area/ruin/space/clown_mime_ruin)
 "nF" = (
@@ -235,7 +232,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/clown_mime_ruin)
 "nX" = (
-/turf/simulated/wall/mineral/titanium,
+/turf/simulated/wall/mineral/titanium/nodiagonal,
 /area/ruin/space/clown_mime_ruin)
 "ok" = (
 /obj/effect/turf_decal/stripes/corner{
@@ -697,9 +694,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/ruin/space/clown_mime_ruin)
 "Mf" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external/glass,
 /obj/structure/fans/tiny,
 /turf/simulated/floor/plating,
 /area/ruin/space/clown_mime_ruin)
@@ -749,9 +744,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/ruin/space/clown_mime_ruin)
 "QG" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external/glass,
 /turf/simulated/floor/mineral/bananium,
 /area/ruin/space/powered)
 "QS" = (
@@ -778,9 +771,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/clown_mime_ruin)
 "SV" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external/glass,
 /turf/simulated/floor/mineral/tranquillite,
 /area/ruin/space/powered)
 "TC" = (
@@ -851,7 +842,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/ruin/space/clown_mime_ruin)
 "Xq" = (
-/turf/simulated/wall/mineral/titanium,
+/turf/simulated/wall/mineral/titanium/nodiagonal,
 /area/ruin/space/powered)
 "Xu" = (
 /obj/effect/mob_spawn/human/corpse/mime,

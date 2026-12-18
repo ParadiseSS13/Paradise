@@ -179,8 +179,7 @@
 /obj/machinery/door/airlock/centcom{
 	aiControlDisabled = 1;
 	name = "Assault Pod";
-	req_access = list(150);
-	dir = 4
+	req_access = list(150)
 	},
 /obj/docking_port/mobile/assault_pod,
 /turf/simulated/floor/plating,
@@ -193,8 +192,7 @@
 "aI" = (
 /obj/effect/mapping_helpers/airlock/access/all/syndicate,
 /obj/machinery/door/airlock/external/glass{
-	id_tag = "syndicate_away";
-	dir = 4
+	id_tag = "syndicate_away"
 	},
 /obj/effect/turf_decal/tiles/jobs/bar/checker,
 /turf/simulated/floor/plasteel,
@@ -672,8 +670,7 @@
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/shuttles,
 /obj/machinery/door/airlock/centcom{
-	name = "CentCom Supply";
-	dir = 4
+	name = "CentCom Supply"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/suppy)
@@ -1038,9 +1035,7 @@
 /area/holodeck/source_boxingcourt)
 "dN" = (
 /obj/effect/mapping_helpers/airlock/autoname,
-/obj/machinery/door/airlock/external_no_weld{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external_no_weld,
 /turf/simulated/floor/wood,
 /area/ghost_bar)
 "dO" = (
@@ -1202,7 +1197,7 @@
 /area/ghost_bar)
 "ex" = (
 /obj/structure/sign/public/cryo,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "eA" = (
 /obj/structure/chair/stool{
@@ -1327,13 +1322,6 @@
 /obj/effect/spawner/window/plastitanium,
 /turf/simulated/floor/plating,
 /area/shuttle/administration)
-"fb" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	req_access = null;
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/ghost_bar)
 "fd" = (
 /obj/structure/table/wood,
 /obj/item/paper_bin,
@@ -1508,8 +1496,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/commander,
 /obj/machinery/door/airlock/external/glass{
 	name = "Gamma Armory";
-	id_tag = "gamma_away";
-	dir = 4
+	id_tag = "gamma_away"
 	},
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "CCGAMMA";
@@ -1641,6 +1628,7 @@
 	name = "Infirmary";
 	dir = 4
 	},
+/obj/effect/turf_decal/tiles/department/medical,
 /turf/simulated/floor/plasteel/white,
 /area/centcom/control)
 "gg" = (
@@ -1648,7 +1636,7 @@
 /turf/simulated/floor/wood,
 /area/ninja/holding)
 "gh" = (
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/centcom)
 "gj" = (
 /obj/structure/sign/public/arrivals,
@@ -1780,7 +1768,7 @@
 	layer = 1;
 	name = "Blocker"
 	},
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/centcom)
 "gG" = (
 /obj/effect/decal/remains/human,
@@ -2149,6 +2137,17 @@
 	},
 /turf/simulated/floor/plating/abductor,
 /area/abductor_ship)
+"hI" = (
+/obj/structure/fans/tiny,
+/obj/machinery/door/airlock/external/glass{
+	name = "Escape Pod Retrieval Airlock";
+	id_tag = "emergency_away";
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/locked,
+/obj/structure/fans/tiny,
+/turf/simulated/floor/plasteel,
+/area/centcom/evac)
 "hJ" = (
 /obj/machinery/abductor/pad{
 	team = 3
@@ -2160,7 +2159,7 @@
 /area/centcom)
 "hM" = (
 /obj/structure/sign/public/restroom,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "hN" = (
 /obj/machinery/door_control/no_emag{
@@ -2378,7 +2377,7 @@
 	id_tag = "commandcenter";
 	name = "Privacy Shutters"
 	},
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/syndicate_mothership)
 "iy" = (
 /obj/machinery/door/airlock/hatch/syndicate/command,
@@ -2635,7 +2634,7 @@
 	id_tag = "commandcenter";
 	name = "Privacy Shutters"
 	},
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/syndicate_mothership)
 "jh" = (
 /obj/structure/chair/office/dark{
@@ -2648,7 +2647,7 @@
 	id_tag = "commandcenter";
 	name = "Privacy Shutters"
 	},
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/syndicate_mothership)
 "jk" = (
 /obj/effect/landmark/spawner/syndicate_infiltrator,
@@ -3289,7 +3288,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership/jail)
 "lg" = (
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/syndicate_mothership/jail)
 "lh" = (
 /obj/machinery/door/poddoor/multi_tile/impassable{
@@ -3353,7 +3352,7 @@
 /turf/simulated/floor/wood,
 /area/ghost_bar)
 "lq" = (
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/shuttle/supply)
 "lr" = (
 /turf/simulated/floor/mineral/titanium,
@@ -3427,7 +3426,7 @@
 /turf/simulated/floor/plating,
 /area/centcom)
 "lH" = (
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/admin)
 "lI" = (
 /obj/structure/rack,
@@ -4644,9 +4643,6 @@
 	pixel_y = 32;
 	id = "cc_surgery_sign"
 	},
-/obj/machinery/button/windowtint/offset/northwest{
-	id = "cc_surgery"
-	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
 "po" = (
@@ -4874,6 +4870,11 @@
 /obj/machinery/economy/vending/medical,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/administration)
+"qa" = (
+/obj/effect/turf_decal/tiles/dark/checker,
+/obj/effect/turf_decal/tiles/dark/checker,
+/turf/simulated/floor/plasteel/white,
+/area/ghost_bar)
 "qb" = (
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 10
@@ -5821,7 +5822,7 @@
 /turf/simulated/floor/plating/airless,
 /area/syndicate_mothership)
 "tf" = (
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/shuttle/syndicate)
 "tg" = (
 /obj/machinery/porta_turret/syndicate/pod/nuke_ship_interior,
@@ -6372,8 +6373,7 @@
 /obj/machinery/door/airlock/external{
 	id_tag = "admin_away";
 	name = "Administration Shuttle";
-	opacity = 0;
-	dir = 4
+	opacity = 0
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/plasteel/dark,
@@ -6664,8 +6664,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/syndicate,
 /obj/machinery/door/airlock/external{
 	id_tag = "s_docking_airlock";
-	name = "Shuttle Airlock";
-	dir = 4
+	name = "Shuttle Airlock"
 	},
 /obj/machinery/door_control/no_emag{
 	id = "syndicate_elite";
@@ -6708,8 +6707,7 @@
 /area/admin)
 "vY" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "SIT Ready Room";
-	dir = 4
+	name = "SIT Ready Room"
 	},
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "sit_ready"
@@ -7129,8 +7127,7 @@
 /area/admin)
 "xm" = (
 /obj/machinery/door/airlock/maintenance{
-	name = "Port Asteroid Maintenance";
-	dir = 4
+	name = "Port Asteroid Maintenance"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ghost_bar)
@@ -7146,8 +7143,7 @@
 /area/wizard_station)
 "xp" = (
 /obj/machinery/door/airlock/centcom{
-	name = "Briefing Room";
-	dir = 4
+	name = "Briefing Room"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
@@ -7240,8 +7236,7 @@
 /area/admin)
 "xL" = (
 /obj/machinery/door/airlock/centcom{
-	name = "Thunderdome";
-	dir = 4
+	name = "Thunderdome"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/tdome/tdomeobserve)
@@ -7253,8 +7248,7 @@
 /area/centcom/specops)
 "xN" = (
 /obj/machinery/door/airlock/hatch{
-	name = "Mecha Room";
-	dir = 4
+	name = "Mecha Room"
 	},
 /turf/simulated/floor/plasteel,
 /area/admin)
@@ -7390,7 +7384,7 @@
 /area/ghost_bar)
 "yn" = (
 /obj/structure/sign/medical,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "yo" = (
 /obj/structure/gunrack,
@@ -7708,8 +7702,7 @@
 /area/ghost_bar)
 "zA" = (
 /obj/machinery/door/airlock{
-	name = "Toilet";
-	dir = 4
+	name = "Toilet"
 	},
 /turf/simulated/floor/plasteel/freezer,
 /area/trader_station/sol)
@@ -7752,7 +7745,7 @@
 /area/syndicate_mothership)
 "zJ" = (
 /obj/structure/sign/service/kitchen,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "zK" = (
 /obj/machinery/door_control/no_emag/no_cyborg{
@@ -8030,8 +8023,7 @@
 /area/ghost_bar)
 "AC" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "SST Ready Room";
-	dir = 4
+	name = "SST Ready Room"
 	},
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "sst_ready"
@@ -8165,8 +8157,7 @@
 "Bi" = (
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/commander,
 /obj/machinery/door/airlock/centcom{
-	name = "Administrative Office";
-	dir = 4
+	name = "Administrative Office"
 	},
 /obj/machinery/door/poddoor/impassable{
 	id_tag = "specopsoffice";
@@ -8399,7 +8390,7 @@
 /turf/simulated/floor/plasteel,
 /area/syndicate_mothership)
 "BZ" = (
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/syndicate_mothership)
 "Ca" = (
 /obj/machinery/computer/security/telescreen/entertainment{
@@ -8609,9 +8600,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/tdome/tdomeadmin)
 "CC" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
 /obj/effect/mapping_helpers/airlock/access/all/syndicate,
 /obj/effect/turf_decal/tiles/jobs/bar/checker,
 /turf/simulated/floor/plasteel,
@@ -9017,8 +9006,7 @@
 /area/admin)
 "DY" = (
 /obj/machinery/door/airlock/centcom{
-	name = "Thunderdome Access";
-	dir = 4
+	name = "Thunderdome Access"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
@@ -9174,6 +9162,16 @@
 	},
 /turf/simulated/floor/carpet/arcade,
 /area/ghost_bar)
+"EC" = (
+/obj/machinery/door/airlock/external/glass{
+	name = "Escape Pod Retrieval Airlock";
+	id_tag = "emergency_away";
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/locked,
+/obj/structure/fans/tiny,
+/turf/simulated/floor/plasteel,
+/area/centcom/evac)
 "ED" = (
 /obj/machinery/prize_counter,
 /turf/simulated/floor/carpet/arcade,
@@ -9743,8 +9741,7 @@
 /area/centcom/specops)
 "Gs" = (
 /obj/machinery/door/airlock/hatch{
-	name = "Clothing Storage";
-	dir = 4
+	name = "Clothing Storage"
 	},
 /turf/simulated/floor/plasteel,
 /area/admin)
@@ -10076,8 +10073,7 @@
 	},
 /obj/machinery/door/airlock/external/glass{
 	id_tag = "syndishuttle_door_ext";
-	name = "Ship External Airlock";
-	dir = 4
+	name = "Ship External Airlock"
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/syndicate)
@@ -10133,7 +10129,7 @@
 /area/holodeck/source_knightarena)
 "HK" = (
 /obj/structure/sign/public/drop,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/syndicate_mothership)
 "HL" = (
 /obj/item/kirbyplants/large,
@@ -10298,8 +10294,7 @@
 /area/ghost_bar)
 "Ip" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Shuttle Dock";
-	dir = 4
+	name = "Shuttle Dock"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
@@ -10365,8 +10360,7 @@
 "IB" = (
 /obj/machinery/door/airlock/external{
 	id_tag = "s_docking_airlock";
-	name = "Shuttle Hatch";
-	dir = 4
+	name = "Shuttle Hatch"
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/plating,
@@ -10533,8 +10527,7 @@
 /area/admin)
 "Ja" = (
 /obj/machinery/door/airlock/centcom{
-	name = "Team Storage";
-	dir = 4
+	name = "Team Storage"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
@@ -10724,8 +10717,7 @@
 "JF" = (
 /obj/effect/mapping_helpers/airlock/access/all/syndicate,
 /obj/machinery/door/airlock/multi_tile/glass{
-	name = "Equipment Room";
-	dir = 4
+	name = "Equipment Room"
 	},
 /obj/effect/turf_decal/tiles/jobs/bar/checker,
 /turf/simulated/floor/plasteel,
@@ -10785,15 +10777,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/tdome/tdomeobserve)
-"JR" = (
-/obj/machinery/door/airlock/centcom{
-	aiControlDisabled = 1;
-	name = "Assault Pod";
-	req_access = list(150);
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/assault_pod)
 "JS" = (
 /obj/structure/sign/securearea{
 	desc = "A warning sign which reads 'FOURTH WALL'.";
@@ -10990,7 +10973,9 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/administration)
 "KC" = (
-/obj/machinery/button/windowtint/directional/north,
+/obj/machinery/button/windowtint{
+	pixel_y = 24
+	},
 /turf/simulated/floor/wood,
 /area/centcom/evac)
 "KD" = (
@@ -11368,8 +11353,7 @@
 /area/ghost_bar)
 "LN" = (
 /obj/machinery/door/airlock/hatch{
-	name = "Teleporter Access";
-	dir = 4
+	name = "Teleporter Access"
 	},
 /obj/machinery/door/poddoor{
 	density = 0;
@@ -11429,7 +11413,7 @@
 /area/ninja/outpost)
 "Md" = (
 /obj/structure/sign/public/arcade,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "Me" = (
 /turf/simulated/wall/indestructible/riveted,
@@ -11550,8 +11534,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/specops,
 /obj/machinery/door/airlock/external{
 	id_tag = "s_docking_airlock";
-	name = "Shuttle Hatch";
-	dir = 4
+	name = "Shuttle Hatch"
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/plating,
@@ -11904,9 +11887,7 @@
 /turf/simulated/floor/plasteel,
 /area/admin)
 "NE" = (
-/obj/machinery/door/airlock/external_no_weld{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external_no_weld,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/ghost_bar)
 "NH" = (
@@ -11915,7 +11896,7 @@
 	},
 /area/ghost_bar)
 "NJ" = (
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/ghost_bar)
 "NK" = (
 /obj/machinery/computer/shuttle/admin{
@@ -12286,8 +12267,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/general,
 /obj/machinery/door/airlock/centcom{
 	id_tag = "adminshuttle";
-	name = "General Access";
-	dir = 4
+	name = "General Access"
 	},
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/administration)
@@ -12346,8 +12326,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/syndicate,
 /obj/machinery/door/airlock/external{
 	id_tag = "s_docking_airlock";
-	name = "Shuttle Airlock";
-	dir = 4
+	name = "Shuttle Airlock"
 	},
 /obj/machinery/door_control/no_emag{
 	id = "syndicate_sit_1";
@@ -12372,7 +12351,7 @@
 /area/centcom/specops)
 "Pc" = (
 /obj/structure/sign/public/arcade,
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/syndicate_mothership)
 "Pd" = (
 /obj/machinery/status_display,
@@ -12398,15 +12377,6 @@
 	dir = 1
 	},
 /area/ghost_bar)
-"Pj" = (
-/obj/machinery/door/airlock/hatch/syndicate/command{
-	dir = 4
-	},
-/obj/machinery/door/poddoor/impassable{
-	id_tag = "commandcenter"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/syndicate_mothership)
 "Pk" = (
 /obj/structure/chair/comfy/black{
 	dir = 1
@@ -12467,8 +12437,7 @@
 	autoclose = 0;
 	id_tag = "syndijail_door_int";
 	locked = 1;
-	name = "Syndicate Jail Internal Airlock";
-	dir = 4
+	name = "Syndicate Jail Internal Airlock"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership/jail)
@@ -12477,8 +12446,7 @@
 	damage_deflection = 75;
 	id_tag = "syndicate_jail";
 	locked = 1;
-	name = "Syndicate Jail";
-	dir = 4
+	name = "Syndicate Jail"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership/jail)
@@ -12581,7 +12549,7 @@
 /area/centcom/control)
 "PK" = (
 /obj/structure/sign/service/bar,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "PL" = (
 /obj/machinery/economy/vending/cigarette/free,
@@ -13098,7 +13066,7 @@
 /turf/simulated/floor/wood,
 /area/wizard_station)
 "Rv" = (
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/shuttle/administration)
 "Rw" = (
 /obj/machinery/door/airlock/external{
@@ -13329,7 +13297,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership/jail)
 "Sd" = (
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/syndicate_mothership)
 "Se" = (
 /obj/item/storage/fancy/crayons,
@@ -13421,9 +13389,7 @@
 /area/shuttle/administration)
 "Sy" = (
 /obj/effect/mapping_helpers/airlock/autoname,
-/obj/machinery/door/airlock/centcom{
-	dir = 4
-	},
+/obj/machinery/door/airlock/centcom,
 /turf/simulated/floor/plasteel/freezer,
 /area/ghost_bar)
 "Sz" = (
@@ -13474,8 +13440,7 @@
 	dir = 1
 	},
 /obj/machinery/door/airlock/hatch/syndicate{
-	req_access = null;
-	dir = 4
+	req_access = null
 	},
 /turf/simulated/floor/plasteel/freezer,
 /area/ghost_bar)
@@ -13721,18 +13686,15 @@
 "TB" = (
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/commander,
 /obj/machinery/door/airlock/centcom{
-	name = "Shuttle Control Office";
-	dir = 4
+	name = "Shuttle Control Office"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/gamma)
 "TD" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	name = "Badmin's Bar";
-	dir = 4;
-	max_integrity = 3000
-	},
 /obj/structure/fans/tiny,
+/obj/machinery/door/airlock/multi_tile/glass{
+	name = "Badmin's Bar"
+	},
 /turf/simulated/floor/wood,
 /area/centcom/evac)
 "TE" = (
@@ -13953,8 +13915,7 @@
 	autoclose = 0;
 	id_tag = "syndijail_door_ext";
 	locked = 1;
-	name = "Syndicate Jail External Airlock";
-	dir = 4
+	name = "Syndicate Jail External Airlock"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
@@ -14028,8 +13989,7 @@
 "UC" = (
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/shuttles,
 /obj/machinery/door/airlock/centcom{
-	name = "CentCom Supply";
-	dir = 4
+	name = "CentCom Supply"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/suppy)
@@ -14089,7 +14049,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ghost_bar)
 "UO" = (
-/turf/simulated/wall/indestructible/fakeglass/plastitanium/limited_smooth,
+/turf/simulated/wall/indestructible/opsglass/limited_smooth,
 /area/syndicate_mothership)
 "UP" = (
 /obj/effect/map_effect/marker_helper/mapmanip/submap/edge{
@@ -14118,8 +14078,7 @@
 "UT" = (
 /obj/machinery/door/airlock/external{
 	id_tag = "s_docking_airlock";
-	name = "Shuttle Hatch";
-	dir = 4
+	name = "Shuttle Hatch"
 	},
 /obj/docking_port/mobile/admin,
 /obj/docking_port/stationary{
@@ -14186,7 +14145,7 @@
 /area/admin)
 "Vd" = (
 /obj/structure/sign/service/library,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "Ve" = (
 /obj/structure/mirror{
@@ -14529,7 +14488,7 @@
 /area/centcom/evac)
 "Wm" = (
 /obj/structure/sign/public/drop,
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/syndicate_mothership)
 "Wp" = (
 /obj/structure/table/wood,
@@ -14783,8 +14742,7 @@
 	},
 /obj/effect/turf_decal/tiles/department/medical/corner,
 /obj/machinery/door/airlock/hatch/syndicate{
-	req_access = null;
-	dir = 4
+	req_access = null
 	},
 /turf/simulated/floor/plasteel/freezer,
 /area/ghost_bar)
@@ -15091,7 +15049,7 @@
 /area/centcom/specops)
 "Ya" = (
 /obj/structure/sign/service/custodian,
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/ghost_bar)
 "Yb" = (
 /obj/item/gun/projectile/shotgun/toy/crossbow,
@@ -15374,8 +15332,7 @@
 "YY" = (
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/specops,
 /obj/machinery/door/airlock/centcom{
-	name = "Shuttle Control Office";
-	dir = 4
+	name = "Shuttle Control Office"
 	},
 /obj/effect/turf_decal/tiles/department/engineering{
 	dir = 8
@@ -15413,7 +15370,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "Zk" = (
-/turf/simulated/wall/indestructible/syndicate,
+/turf/simulated/wall/indestructible/syndicate/no_diagonal,
 /area/syndicate_mothership/jail)
 "Zl" = (
 /obj/item/kirbyplants/large,
@@ -47204,7 +47161,7 @@ Ny
 Ny
 Ny
 bs
-Dl
+hI
 FC
 aN
 aN
@@ -48232,7 +48189,7 @@ Ny
 Ny
 Ny
 bs
-Dl
+hI
 kC
 aN
 aN
@@ -49260,7 +49217,7 @@ Ny
 Ny
 Ny
 bs
-Dl
+EC
 vL
 aN
 aN
@@ -68549,7 +68506,7 @@ es
 es
 es
 es
-es
+qa
 Wh
 Jy
 Jy
@@ -69480,7 +69437,7 @@ aN
 aN
 Sd
 nO
-JR
+oz
 qo
 qP
 rJ
@@ -70093,7 +70050,7 @@ Im
 tP
 RQ
 rU
-fb
+zc
 rU
 rU
 rU
@@ -70742,13 +70699,13 @@ uw
 Sd
 ik
 XJ
-Pj
+iy
 XJ
 XJ
 jn
 jC
 XJ
-Pj
+iy
 XJ
 XJ
 XJ
@@ -71382,7 +71339,7 @@ rU
 rU
 RQ
 rU
-fb
+zc
 rU
 rU
 Sv
@@ -74460,7 +74417,7 @@ Im
 rU
 RQ
 rU
-fb
+zc
 rU
 RQ
 rU
@@ -75495,7 +75452,7 @@ yy
 qH
 rU
 rU
-fb
+zc
 rU
 rU
 RQ

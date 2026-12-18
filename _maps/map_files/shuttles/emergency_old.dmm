@@ -252,8 +252,7 @@
 /area/shuttle/escape)
 "dm" = (
 /obj/machinery/door/airlock/medical/glass{
-	name = "Escape Shuttle Infirmary";
-	dir = 4
+	name = "Escape Shuttle Infirmary"
 	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
@@ -261,8 +260,7 @@
 /obj/machinery/door/airlock/titanium{
 	aiControlDisabled = 1;
 	hackProof = 1;
-	name = "Shuttle Cargo Hatch";
-	dir = 4
+	name = "Shuttle Cargo Hatch"
 	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
@@ -310,7 +308,7 @@
 /turf/simulated/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "nt" = (
-/turf/simulated/wall/indestructible/titanium,
+/turf/simulated/wall/indestructible/titanium/nodiagonal,
 /area/shuttle/escape)
 "rj" = (
 /obj/machinery/economy/vending/wallmed/directional/east,
@@ -319,8 +317,7 @@
 /area/shuttle/escape)
 "uB" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Escape Shuttle Cockpit";
-	dir = 4
+	name = "Escape Shuttle Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/mineral/titanium/blue,
@@ -335,6 +332,9 @@
 /area/shuttle/escape)
 "DZ" = (
 /turf/simulated/floor/mineral/titanium/yellow,
+/area/shuttle/escape)
+"Jw" = (
+/turf/simulated/wall/mineral/titanium/nodiagonal,
 /area/shuttle/escape)
 
 (1,1,1) = {"
@@ -356,7 +356,7 @@ ac
 ac
 ab
 aW
-ab
+Jw
 aW
 ac
 ab
