@@ -326,6 +326,11 @@
 		else
 			set_light(0)
 
+	if(myseed)
+		name = "[initial(name)] - [myseed.plantname]"
+	else if(name != initial(name))
+		name = initial(name)
+
 	update_icon()
 
 /obj/machinery/hydroponics/extinguish_light(force)
