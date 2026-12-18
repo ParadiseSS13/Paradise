@@ -49,7 +49,7 @@
 
 /obj/item/aac_device/proc/do_speech(mob/user, message)
 	audible_message("[SPAN_NAME("[src]")] beeps, \"[message]\"")
-	playsound(src, 'sound/machines/twobeep.ogg', 50, FALSE)
+	playsound(src, 'sound/items/aac.ogg', 80, FALSE)
 
 	log_say("(AAC device) [message]", user)
 	user.create_log(SAY_LOG, "(AAC device) '[message]'")
