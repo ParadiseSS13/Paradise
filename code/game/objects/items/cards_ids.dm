@@ -779,7 +779,8 @@
 	name = "Botanist ID"
 	registered_name = "Botanist"
 	icon_state = "botanist"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
+	access = list(ACCESS_HYDROPONICS, ACCESS_MAINT_TUNNELS, ACCESS_MORGUE)
+	skeleton_access = list(ACCESS_KITCHEN, ACCESS_BAR, ACCESS_MINERAL_STOREROOM)
 
 /obj/item/card/id/librarian
 	name = "Librarian ID"
@@ -797,13 +798,15 @@
 	name = "Bartender ID"
 	registered_name = "Bartender"
 	icon_state = "bartender"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
+	access = list(ACCESS_BAR, ACCESS_MAINT_TUNNELS, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
+	skeleton_access = list(ACCESS_KITCHEN, ACCESS_HYDROPONICS, ACCESS_MORGUE)
 
 /obj/item/card/id/chef
 	name = "Chef ID"
 	registered_name = "Chef"
 	icon_state = "chef"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
+	access = list(ACCESS_KITCHEN, ACCESS_MAINT_TUNNELS)
+	skeleton_access = list(ACCESS_BAR, ACCESS_MORGUE, ACCESS_HYDROPONICS, ACCESS_MINERAL_STOREROOM)
 
 /obj/item/card/id/janitor
 	name = "Janitor ID"
