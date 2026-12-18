@@ -33,6 +33,7 @@
 	new /obj/item/rcd/preloaded(src)
 	new /obj/item/storage/bag/construction(src)
 	new /obj/item/gun/energy/gun/mini(src)
+	new /obj/item/engine_drone_folded(src)
 
 
 /obj/structure/closet/secure_closet/engineering_electrical

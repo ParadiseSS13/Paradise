@@ -1,7 +1,3 @@
-#define EMITTER_NEEDS_WRENCH 0
-#define EMITTER_NEEDS_WELDER 1
-#define EMITTER_WELDED		 2
-
 /obj/machinery/power/emitter
 	name = "emitter"
 	desc = "A heavy duty industrial laser."
@@ -141,21 +137,24 @@
 		to_chat(user, SPAN_WARNING("The controls are locked!"))
 		return
 
+	toggle_power(user)
+	to_chat(user, "You turn [src] [active ? "on" : "off"].")
+
+/// Toggles the emitter and logs who did it. `reason` gets added to the logs
+/obj/machinery/power/emitter/proc/toggle_power(mob/user, reason)
 	var/toggle
 	if(active)
 		active = FALSE
 		toggle = "off"
 		shot_number = 0
 		fire_delay = maximum_fire_delay
-		investigate_log("turned <font color='red'>off</font> by [key_name(user)]", INVESTIGATE_SINGULO)
 	else
 		active = TRUE
 		toggle = "on"
-		investigate_log("turned <font color='green'>on</font> by [key_name(user)]", INVESTIGATE_SINGULO)
-
-	to_chat(user, "You turn [src] [toggle].")
-	message_admins("Emitter turned [toggle] by [key_name_admin(user)] in ([x], [y], [z] - <A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)")
-	log_game("Emitter turned [toggle] by [key_name(user)] in [x], [y], [z]")
+	var/who = "[key_name(user)][reason ? " ([reason])" : ""]"
+	investigate_log("turned <font color='[active ? "green" : "red"]'>[toggle]</font> by [who]", INVESTIGATE_SINGULO)
+	message_admins("Emitter turned [toggle] by [key_name_admin(user)][reason ? " ([reason])" : ""] in ([x], [y], [z] - <A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[x];Y=[y];Z=[z]'>JMP</a>)")
+	log_game("Emitter turned [toggle] by [who] in [x], [y], [z]")
 	update_icon()
 
 /obj/machinery/power/emitter/attack_animal(mob/living/simple_animal/M)
@@ -332,7 +331,3 @@
 	P.Angle = null
 	P.fire()
 	return P
-
-#undef EMITTER_NEEDS_WRENCH
-#undef EMITTER_NEEDS_WELDER
-#undef EMITTER_WELDED

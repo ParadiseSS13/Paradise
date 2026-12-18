@@ -55,8 +55,10 @@
 	for(var/obj/machinery/door/airlock/A in GLOB.airlocks)
 		if(A.id_tag == int_door_link_id)
 			interior_doors |= A.UID()
+			A.cycle_controller_uid = UID()
 		if(A.id_tag == ext_door_link_id)
 			exterior_doors |= A.UID()
+			A.cycle_controller_uid = UID()
 
 	if(!length(interior_doors))
 		stack_trace("[src] at [x],[y],[z] didnt setup any interior airlocks! Please double check the IDs!")

@@ -208,6 +208,41 @@
 	our_turf.AddElement(/datum/element/bombable_turf)
 	return INITIALIZE_HINT_QDEL
 
+/// Marks the pump or valve on its tile as part of an engine's cooling loop. Used by the Engine Building Drone
+/obj/effect/mapping_helpers/engine_loop
+	name = "engine loop helper"
+	/// Type of machine to mark on this tile
+	var/machine_type = /obj/machinery/atmospherics/binary/pump
+	/// Trait given to the machine
+	var/loop_trait
+
+/obj/effect/mapping_helpers/engine_loop/Initialize(mapload)
+	. = ..()
+	var/obj/machinery/machine = locate(machine_type) in loc
+	if(machine)
+		ADD_TRAIT(machine, loop_trait, ROUNDSTART_TRAIT)
+	else
+		log_world("[src] found no [machine_type] at [AREACOORD(src)]")
+
+/// Cooling loop pump. The drone turns it on at full pressure
+/obj/effect/mapping_helpers/engine_loop/pump
+	name = "engine loop pump helper"
+	icon_state = "engine_loop_pump"
+	loop_trait = TRAIT_ENGINE_LOOP_PUMP
+
+/// Loop bypass pump. The drone turns it off
+/obj/effect/mapping_helpers/engine_loop/bypass
+	name = "engine loop bypass helper"
+	icon_state = "engine_loop_bypass"
+	loop_trait = TRAIT_ENGINE_LOOP_BYPASS
+
+/// Valve between the hot and cold halves of a fission loop. The drone opens it
+/obj/effect/mapping_helpers/engine_loop/bridge_valve
+	name = "engine loop bridge valve helper"
+	icon_state = "engine_loop_bridge"
+	machine_type = /obj/machinery/atmospherics/binary/valve
+	loop_trait = TRAIT_ENGINE_LOOP_BRIDGE
+
 /obj/effect/mapping_helpers/airlock/windoor/autoname
 	name = "windoor autoname helper"
 	icon_state = "windoor_autoname"
