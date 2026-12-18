@@ -157,6 +157,7 @@
 					/obj/item/reagent_containers/iv_bag/blood/o_plus,
 					/obj/item/reagent_containers/iv_bag/blood/o_minus,
 					/obj/item/reagent_containers/iv_bag/slime,
+					/obj/item/reagent_containers/iv_bag/blood/hemolymph,
 					/obj/item/reagent_containers/iv_bag/blood/vox,
 					/obj/machinery/iv_drip)
 	cost = 500
@@ -173,6 +174,17 @@
 	cost = 350
 	containertype = /obj/structure/closet/crate/freezer
 	containername = "vox blood pack crate"
+
+/datum/supply_packs/medical/hemolymph_blood
+	name = "Hemolymph Blood Pack Crate"
+	contains = list(/obj/item/reagent_containers/iv_bag/blood/hemolymph,
+					/obj/item/reagent_containers/iv_bag/blood/hemolymph,
+					/obj/item/reagent_containers/iv_bag/blood/hemolymph,
+					/obj/item/reagent_containers/iv_bag/blood/hemolymph,
+					/obj/machinery/iv_drip)
+	cost = 350
+	containertype = /obj/structure/closet/crate/freezer
+	containername = "hemolymph blood pack crate"
 
 /datum/supply_packs/medical/slime_jelly
 	name = "Slime Jelly Pack Crate"

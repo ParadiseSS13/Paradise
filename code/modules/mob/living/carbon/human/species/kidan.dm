@@ -23,6 +23,7 @@
 	dietflags = DIET_HERB
 	flesh_color = "#ba7814"
 	blood_color = "#FB9800"
+	exotic_blood = "hemolymph"
 	reagent_tag = PROCESS_ORG
 	//Default styles for created mobs.
 	default_headacc = "Normal Antennae"

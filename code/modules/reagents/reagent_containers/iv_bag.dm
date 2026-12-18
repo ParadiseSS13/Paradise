@@ -293,5 +293,14 @@
 	. = ..()
 	name = "[initial(name)] - Slime Jelly"
 
+/obj/item/reagent_containers/iv_bag/blood/hemolymph
+	blood_type = "O-"
+	blood_species = "Synthetic Insect"
+	list_reagents = list("hemolymph" = 200)
+
+/obj/item/reagent_containers/iv_bag/blood/hemolymph/Initialize(mapload)
+	. = ..()
+	name = "[initial(name)] - [blood_type] Hemolymph"
+
 #undef IV_DRAW
 #undef IV_INJECT
