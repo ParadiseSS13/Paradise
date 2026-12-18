@@ -204,7 +204,7 @@
 /obj/effect/portal/advanced/kidnap/Initialize(mapload)
 	. = ..()
 	radio = new(src)
-	radio.listening = FALSE
+	radio.set_listening(FALSE)
 	radio.follow_target = src
 	radio.config(list("Security" = 0))
 
@@ -255,7 +255,7 @@
 	// Handle syndicate barification
 	kidnap_success = TRUE
 	var/obj/item/radio/radio = new
-	radio.listening = FALSE
+	radio.set_listening(FALSE)
 	radio.follow_target = src
 	radio.config(list("Security" = 0))
 	radio.autosay("<b>--ZZZT!- There you are, [M]. Let's get you away from those -^%&!-ZZT!-</b>", "Syndicate Operations", "Security")
