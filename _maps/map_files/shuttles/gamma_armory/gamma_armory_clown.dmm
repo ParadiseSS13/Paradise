@@ -35,7 +35,7 @@
 	},
 /area/shuttle/gamma)
 "l" = (
-/obj/mecha/combat/honker/loaded,
+/obj/tgvehicle/sealed/mecha/combat/honker/loaded,
 /turf/simulated/floor/mech_bay_recharge_floor,
 /area/shuttle/gamma)
 "n" = (

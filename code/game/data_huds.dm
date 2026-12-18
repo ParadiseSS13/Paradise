@@ -359,7 +359,7 @@
 /*~~~~~~~~~~~~~~~~~~~~
 	BIG STOMPY MECHS
 ~~~~~~~~~~~~~~~~~~~~~*/
-/obj/mecha/proc/diag_hud_set_mechhealth()
+/obj/mecha/proc/diag_hud_set_mechhealth() // MIXTODO - Remove old mech procs
 	var/image/holder = hud_list[DIAG_MECH_HUD]
 	holder.icon_state = "huddiag[RoundDiagBar(obj_integrity/max_integrity)]"
 
@@ -379,6 +379,37 @@
 		holder.icon_state = "hudwarn"
 
 /obj/mecha/proc/diag_hud_set_mechtracking() //Shows tracking beacons on the mech
+	var/image/holder = hud_list[DIAG_TRACK_HUD]
+	var/new_icon_state //This var exists so that the holder's icon state is set only once in the event of multiple mech beacons.
+	for(var/obj/item/mecha_parts/mecha_tracking/T in trackers)
+		if(T.ai_beacon) //Beacon with AI uplink
+			new_icon_state = "hudtrackingai"
+			break //Immediately terminate upon finding an AI beacon to ensure it is always shown over the normal one, as mechs can have several trackers.
+		else
+			new_icon_state = "hudtracking"
+	holder.icon_state = new_icon_state
+
+
+
+/obj/tgvehicle/sealed/mecha/proc/diag_hud_set_mechhealth()
+	var/image/holder = hud_list[DIAG_MECH_HUD]
+	holder.icon_state = "huddiag[RoundDiagBar(obj_integrity/max_integrity)]"
+
+/obj/tgvehicle/sealed/mecha/proc/diag_hud_set_mechcell()
+	var/image/holder = hud_list[DIAG_BATT_HUD]
+	if(cell)
+		var/chargelvl = cell.charge/cell.maxcharge
+		holder.icon_state = "hudbatt[RoundDiagBar(chargelvl)]"
+	else
+		holder.icon_state = "hudnobatt"
+
+/obj/tgvehicle/sealed/mecha/proc/diag_hud_set_mechstat()
+	var/image/holder = hud_list[DIAG_STAT_HUD]
+	holder.icon_state = null
+	if(internal_damage)
+		holder.icon_state = "hudwarn"
+
+/obj/tgvehicle/sealed/mecha/proc/diag_hud_set_mechtracking() //Shows tracking beacons on the mech
 	var/image/holder = hud_list[DIAG_TRACK_HUD]
 	var/new_icon_state //This var exists so that the holder's icon state is set only once in the event of multiple mech beacons.
 	for(var/obj/item/mecha_parts/mecha_tracking/T in trackers)

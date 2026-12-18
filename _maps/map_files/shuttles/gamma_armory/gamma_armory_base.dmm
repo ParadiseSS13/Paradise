@@ -59,7 +59,7 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/gamma)
 "w" = (
-/obj/mecha/combat/marauder/ares/loaded,
+/obj/tgvehicle/sealed/mecha/combat/marauder/ares/loaded,
 /turf/simulated/floor/mech_bay_recharge_floor,
 /area/shuttle/gamma)
 "z" = (

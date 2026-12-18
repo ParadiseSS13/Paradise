@@ -75,6 +75,7 @@
 	..()
 	update_icon(UPDATE_OVERLAYS)
 
+/*
 /obj/mecha/working/ripley/update_desc()
 	. = ..()
 	if(!hides && !plates && !drake_hides) // Just in case if armor is removed
@@ -131,6 +132,7 @@
 			. += occupant ? "ripley-d-2" : "ripley-d-2-open"
 		else if(drake_hides == DRAKE_HIDES_COVERED_SLIGHT)
 			. += occupant ? "ripley-d" : "ripley-d-open"
+*/
 
 /obj/mecha/working/ripley/examine_more(mob/user)
 	. = ..()

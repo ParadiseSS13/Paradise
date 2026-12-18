@@ -1,9 +1,8 @@
-
-//Hydraulic clamp, Kill clamp, Extinguisher, RCD, Mime RCD, Cable layer.
-
 #define MECH_RCD_MODE_DECONSTRUCT 0
 #define MECH_RCD_MODE_WALL_OR_FLOOR 1
 #define MECH_RCD_MODE_AIRLOCK 2
+
+// MARK: Clamp
 
 /obj/item/mecha_parts/mecha_equipment/hydraulic_clamp
 	name = "hydraulic clamp"
@@ -12,16 +11,16 @@
 	equip_cooldown = 15
 	energy_drain = 10
 	var/dam_force = 20
-	var/obj/mecha/working/ripley/cargo_holder
+	var/obj/tgvehicle/sealed/mecha/working/ripley/cargo_holder
 	harmful = TRUE
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/can_attach(obj/mecha/working/ripley/M)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/can_attach(obj/tgvehicle/sealed/mecha/working/ripley/M)
 	if(..())
 		if(istype(M))
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/attach(obj/tgvehicle/sealed/mecha/M)
 	..()
 	cargo_holder = M
 
@@ -29,7 +28,7 @@
 	..()
 	cargo_holder = null
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/action(mob/living/user, atom/target)
 	if(!action_checks(target))
 		return
 	if(!cargo_holder)
@@ -37,22 +36,22 @@
 	if(isobj(target))
 		var/obj/O = target
 		if(istype(target, /obj/machinery/atmospherics/supermatter_crystal)) //No, you can't pick up the SM with this you moron, did you think you were clever?
-			var/obj/mecha/working/ripley/R = chassis
+			var/obj/tgvehicle/sealed/mecha/working/ripley/R = chassis
 			QDEL_LIST_CONTENTS(R.cargo) //We don't want to drop cargo that just spam hits the SM, let's delete it
 			occupant_message(SPAN_USERDANGER("You realise in horror what you have done as [chassis] starts warping around you!"))
-			chassis.occupant.dust()
+			user.dust()
 			target.Bumped(chassis)
 			return
 		if(istype(target, /obj/machinery/atmospherics/reactor_chamber))
 			var/obj/machinery/atmospherics/reactor_chamber/chamber = target
 			if(chamber.chamber_state != CHAMBER_OPEN) // we need to handle this a bit special
-				chamber.attack_hand(cargo_holder.occupant)
+				chamber.attack_hand(user)
 				return
 			if(chamber.held_rod)
 				if(length(cargo_holder.cargo) >= cargo_holder.cargo_capacity)
 					occupant_message(SPAN_WARNING("Not enough room in the cargo compartment!"))
 					return
-				chamber.held_rod.add_hiddenprint(cargo_holder.occupant)
+				chamber.held_rod.add_hiddenprint(user)
 				chassis.visible_message(SPAN_NOTICE("[chassis] lifts [target] and starts to load it into the cargo compartment."))
 				cargo_holder.cargo += chamber.held_rod
 				chamber.held_rod.forceMove(chassis)
@@ -62,7 +61,7 @@
 				return
 
 			for(var/obj/item/nuclear_rod/rod in cargo_holder.cargo)
-				rod.add_hiddenprint(cargo_holder.occupant)
+				rod.add_hiddenprint(user)
 				chamber.held_rod = rod
 				rod.forceMove(chamber)
 				cargo_holder.cargo -= rod
@@ -79,7 +78,7 @@
 		chassis.visible_message(SPAN_NOTICE("[chassis] lifts [target] and starts to load it into cargo compartment."))
 		var/anchor_state_before_load = O.anchored
 		O.anchored = TRUE
-		if(!do_after_cooldown(target))
+		if(!do_after_cooldown(target, user))
 			O.anchored = anchor_state_before_load
 			return
 		cargo_holder.cargo += O
@@ -93,7 +92,7 @@
 		var/mob/living/M = target
 		if(M.stat == DEAD)
 			return
-		if(chassis.occupant.a_intent == INTENT_HARM)
+		if(user.a_intent == INTENT_HARM)
 			M.take_overall_damage(dam_force)
 			if(!M)
 				return
@@ -101,7 +100,7 @@
 			target.visible_message(SPAN_DANGER("[chassis] squeezes [target]."), \
 								SPAN_USERDANGER("[chassis] squeezes [target]."),\
 								SPAN_ITALICS("You hear something crack."))
-			add_attack_logs(chassis.occupant, M, "Squeezed with [src] ([uppertext(chassis.occupant.a_intent)]) ([uppertext(damtype)])")
+			add_attack_logs(user, M, "Squeezed with [src] ([uppertext(user.a_intent)]) ([uppertext(damtype)])")
 			start_cooldown()
 			return
 		step_away(M, chassis)
@@ -109,13 +108,12 @@
 		chassis.visible_message(SPAN_NOTICE("[chassis] pushes [target] out of the way."))
 
 
-//This is pretty much just for the death-ripley
 /obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill
 	name = "\improper KILL CLAMP"
 	desc = "They won't know what clamped them!"
 	energy_drain = 0
 
-/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp/kill/action(mob/living/user, atom/target)
 	if(!action_checks(target)) return
 	if(!cargo_holder) return
 	if(isobj(target))
@@ -124,7 +122,7 @@
 			if(length(cargo_holder.cargo) < cargo_holder.cargo_capacity)
 				chassis.visible_message("[chassis] lifts [target] and starts to load it into cargo compartment.")
 				O.anchored = TRUE
-				if(do_after_cooldown(target))
+				if(do_after_cooldown(target, user))
 					cargo_holder.cargo += O
 					O.forceMove(chassis)
 					O.anchored = FALSE
@@ -140,11 +138,11 @@
 	else if(isliving(target))
 		var/mob/living/M = target
 		if(M.stat == DEAD) return
-		if(chassis.occupant.a_intent == INTENT_HARM)
+		if(user.a_intent == INTENT_HARM)
 			target.visible_message(SPAN_DANGER("[chassis] destroys [target] in an unholy fury."),
 								SPAN_USERDANGER("[chassis] destroys [target] in an unholy fury."))
 			M.gib()
-		/*if(chassis.occupant.a_intent == INTENT_DISARM)
+		/*if(user.a_intent == INTENT_DISARM)
 			target.visible_message(SPAN_DANGER("[chassis] rips [target]'s arms off."),
 								SPAN_USERDANGER("[chassis] rips [target]'s arms off."))*/
 		else
@@ -152,6 +150,7 @@
 			target.visible_message("[chassis] tosses [target] like a piece of paper.")
 			return
 
+// MARK: Extinguisher
 
 /obj/item/mecha_parts/mecha_equipment/extinguisher
 	name = "exosuit extinguisher"
@@ -165,7 +164,7 @@
 	create_reagents(1000)
 	reagents.add_reagent("water", 1000)
 
-/obj/item/mecha_parts/mecha_equipment/extinguisher/action(atom/target) //copypasted from extinguisher. TODO: Rewrite from scratch.
+/obj/item/mecha_parts/mecha_equipment/extinguisher/action(mob/living/user, atom/target) //copypasted from extinguisher. TODO: Rewrite from scratch.
 	if(!action_checks(target) || get_dist(chassis, target)>3)
 		return
 
@@ -214,12 +213,13 @@
 /obj/item/mecha_parts/mecha_equipment/extinguisher/on_reagent_change()
 	return
 
-/obj/item/mecha_parts/mecha_equipment/extinguisher/can_attach(obj/mecha/working/M)
+/obj/item/mecha_parts/mecha_equipment/extinguisher/can_attach(obj/tgvehicle/sealed/mecha/working/M)
 	if(..())
 		if(istype(M))
 			return TRUE
 	return FALSE
 
+// MARK: RCD
 
 /obj/item/mecha_parts/mecha_equipment/rcd
 	name = "mounted RCD"
@@ -242,7 +242,7 @@
 	GLOB.rcd_list -= src
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/rcd/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/rcd/action(mob/living/user, atom/target)
 	if(istype(target, /turf/space/transit))//>implying these are ever made -Sieve
 		return
 
@@ -260,21 +260,21 @@
 					return 0
 				var/turf/simulated/wall/W = target
 				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(W))
+				if(do_after_cooldown(W, user))
 					chassis.spark_system.start()
 					W.ChangeTurf(/turf/simulated/floor/plating)
 					playsound(W, usesound, 50, 1)
 			else if(isfloorturf(target))
 				var/turf/simulated/floor/F = target
 				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(F))
+				if(do_after_cooldown(F, user))
 					chassis.spark_system.start()
 					F.ChangeTurf(F.baseturf)
 					F.recalculate_atmos_connectivity()
 					playsound(F, usesound, 50, 1)
 			else if(istype(target, /obj/machinery/door/airlock))
 				occupant_message("Deconstructing [target]...")
-				if(do_after_cooldown(target))
+				if(do_after_cooldown(target, user))
 					chassis.spark_system.start()
 					qdel(target)
 					playsound(target, usesound, 50, 1)
@@ -282,21 +282,21 @@
 			if(isspaceturf(target) || ischasm(target))
 				var/turf/space/S = target
 				occupant_message("Building Floor...")
-				if(do_after_cooldown(S))
+				if(do_after_cooldown(S, user))
 					S.ChangeTurf(/turf/simulated/floor/plating)
 					playsound(S, usesound, 50, 1)
 					chassis.spark_system.start()
 			else if(isfloorturf(target))
 				var/turf/simulated/floor/F = target
 				occupant_message("Building Wall...")
-				if(do_after_cooldown(F))
+				if(do_after_cooldown(F, user))
 					F.ChangeTurf(/turf/simulated/wall)
 					playsound(F, usesound, 50, 1)
 					chassis.spark_system.start()
 		if(MECH_RCD_MODE_AIRLOCK)
 			if(isfloorturf(target))
 				occupant_message("Building Airlock...")
-				if(do_after_cooldown(target))
+				if(do_after_cooldown(target, user))
 					chassis.spark_system.start()
 					var/obj/machinery/door/airlock/T = new /obj/machinery/door/airlock(target)
 					T.autoclose = TRUE
@@ -320,6 +320,7 @@
 /obj/item/mecha_parts/mecha_equipment/rcd/get_equip_info()
 	return "[..()] \[<a href='byond://?src=[UID()];mode=0'>D</a>|<a href='byond://?src=[UID()];mode=1'>C</a>|<a href='byond://?src=[UID()];mode=2'>A</a>\]"
 
+// MARK: Mime RCD
 
 /obj/item/mecha_parts/mecha_equipment/mimercd
 	name = "mounted MRCD"
@@ -331,13 +332,13 @@
 	range = MECHA_MELEE | MECHA_RANGED
 	materials = list(MAT_METAL = 30000, MAT_TRANQUILLITE = 10000)
 
-/obj/item/mecha_parts/mecha_equipment/mimercd/can_attach(obj/mecha/combat/reticence/M)
+/obj/item/mecha_parts/mecha_equipment/mimercd/can_attach(obj/tgvehicle/sealed/mecha/combat/reticence/M)
 	if(..())
 		if(istype(M))
 			return TRUE
 	return FALSE
 
-/obj/item/mecha_parts/mecha_equipment/mimercd/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/mimercd/action(mob/living/user, atom/target)
 	if(istype(target, /turf/space/transit))//>implying these are ever made -Sieve
 		return
 	if(!isturf(target))
@@ -347,11 +348,11 @@
 
 	if(isfloorturf(target))
 		occupant_message("Building Wall...")
-		if(do_after_cooldown(target))
+		if(do_after_cooldown(target, user))
 			new /obj/structure/barricade/mime/mrcd(target)
 			chassis.spark_system.start()
 
-
+// MARK: Cable Layer
 
 /obj/item/mecha_parts/mecha_equipment/cable_layer
 	name = "cable layer"
@@ -366,7 +367,7 @@
 	cable = new(src)
 	cable.amount = 0
 
-/obj/item/mecha_parts/mecha_equipment/cable_layer/can_attach(obj/mecha/working/M)
+/obj/item/mecha_parts/mecha_equipment/cable_layer/can_attach(obj/tgvehicle/sealed/mecha/working/M)
 	if(..())
 		if(istype(M))
 			return TRUE
@@ -380,7 +381,7 @@
 	UnregisterSignal(chassis, COMSIG_MOVABLE_MOVED)
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/cable_layer/action(obj/item/stack/cable_coil/target)
+/obj/item/mecha_parts/mecha_equipment/cable_layer/action(mob/living/user, obj/item/stack/cable_coil/target)
 	if(!action_checks(target))
 		return
 	if(istype(target) && target.amount)
@@ -394,13 +395,12 @@
 			cable.amount += to_load
 			target.use(to_load)
 			occupant_message(SPAN_NOTICE("[to_load] meters of cable successfully loaded."))
-			send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",src.get_equip_info())
 		else
 			occupant_message(SPAN_WARNING("Reel is full."))
 	else
 		occupant_message(SPAN_WARNING("Unable to load [target] - no cable found."))
 
-
+/*
 /obj/item/mecha_parts/mecha_equipment/cable_layer/Topic(href,href_list)
 	if(..())
 		return
@@ -419,6 +419,7 @@
 				CC.amount = m
 		else
 			occupant_message("There's no more cable on the reel.")
+*/
 
 /obj/item/mecha_parts/mecha_equipment/cable_layer/get_equip_info()
 	var/output = ..()
@@ -435,7 +436,6 @@
 		occupant_message("No enough cable to finish the task.")
 		return FALSE
 	cable.use(amount)
-	update_equip_info()
 	return TRUE
 
 /obj/item/mecha_parts/mecha_equipment/cable_layer/proc/reset()
@@ -450,7 +450,7 @@
 			T.make_plating()
 	return !new_turf.intact
 
-/obj/item/mecha_parts/mecha_equipment/cable_layer/proc/layCable(obj/mecha/M, atom/OldLoc, Dir, Forced = FALSE)
+/obj/item/mecha_parts/mecha_equipment/cable_layer/proc/layCable(obj/tgvehicle/sealed/mecha/M, atom/OldLoc, Dir, Forced = FALSE)
 	var/turf/new_turf = get_turf(M)
 	if(equip_ready || !istype(new_turf) || !dismantleFloor(new_turf))
 		return reset()
@@ -482,6 +482,8 @@
 	//NC.mergeConnectedNetworksOnTurf()
 	last_piece = NC
 	return TRUE
+
+// MARK: Crusher
 
 /obj/item/mecha_parts/mecha_equipment/mech_crusher
 	name = "exosuit crusher"
@@ -522,19 +524,19 @@
 	QDEL_NULL(internal_crusher)
 	. = ..()
 
-/obj/item/mecha_parts/mecha_equipment/mech_crusher/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/mech_crusher/action(mob/living/user, atom/target)
 	if(!action_checks(target))
 		return
-	if(!chassis.occupant)
+	if(!user)
 		return
-	chassis.occupant.changeNext_click(equip_cooldown)
+	user.changeNext_click(equip_cooldown)
 	var/proximate = chassis.Adjacent(target)
 	if(proximate)
 		if(target.new_attack_chain)
-			target.attack_by(internal_crusher, chassis.occupant)
+			target.attack_by(internal_crusher, user)
 		else
-			target.attackby__legacy__attackchain(internal_crusher, chassis.occupant)
-	internal_crusher.afterattack__legacy__attackchain(target, chassis.occupant, proximate, null)
+			target.attackby__legacy__attackchain(internal_crusher, user)
+	internal_crusher.afterattack__legacy__attackchain(target, user, proximate, null)
 
 #undef MECH_RCD_MODE_DECONSTRUCT
 #undef MECH_RCD_MODE_WALL_OR_FLOOR

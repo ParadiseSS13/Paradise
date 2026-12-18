@@ -7,7 +7,7 @@
 #define MECHA_MELEE 			(1<<0)
 #define MECHA_RANGED 			(1<<1)
 
-#define MECHAMOVE_RAND 			(1<<0)
+#define MECHAMOVE_RAND 			(1<<0) // MIXTODO - Remove these.
 #define MECHAMOVE_TURN 			(1<<1)
 #define MECHAMOVE_STEP 			(1<<2)
 
@@ -20,6 +20,8 @@
 #define MECHA_BOLTS_UP          2
 #define MECHA_OPEN_HATCH        3
 #define MECHA_BATTERY_UNSCREW   4
+
+#define MECHA_MAX_PLATES		3
 
 #define MECH_PANEL_OPEN (1<<0)
 #define MECH_ID_LOCK_ON (1<<1)

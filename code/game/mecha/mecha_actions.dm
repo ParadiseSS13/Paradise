@@ -4,8 +4,8 @@
 	internals_action.Grant(user, src)
 	lights_action.Grant(user, src)
 	stats_action.Grant(user, src)
-	if(locate(/obj/item/mecha_parts/mecha_equipment/thrusters) in equipment)
-		add_thrusters()
+//	if(locate(/obj/item/mecha_parts/mecha_equipment/thrusters) in equipment)
+//		add_thrusters() MIXTODO
 	for(var/obj/item/mecha_parts/mecha_equipment/equipment_mod in equipment)
 		equipment_mod.give_targeted_action()
 
