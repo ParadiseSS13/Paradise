@@ -175,6 +175,9 @@ GLOBAL_LIST_INIT(metal_recipes, list(
 /obj/item/stack/sheet/metal/ten
 	amount = 10
 
+/obj/item/stack/sheet/metal/twenty
+	amount = 20
+
 /obj/item/stack/sheet/metal/fifty
 	amount = 50
 
