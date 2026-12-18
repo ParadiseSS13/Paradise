@@ -7,8 +7,8 @@
 	usesound = 'sound/items/crowbar.ogg'
 	flags = CONDUCT
 	slot_flags = ITEM_SLOT_BELT
-	force = 5
-	throwforce = 7
+	force = 10
+	throwforce = 10
 	materials = list(MAT_METAL = 300)
 	drop_sound = 'sound/items/handling/crowbar_drop.ogg'
 	pickup_sound =  'sound/items/handling/crowbar_pickup.ogg'
@@ -28,7 +28,7 @@
 	desc = "A hefty steel crowbar with red stripes. It'll hit a bit harder than a normal crowbar."
 	icon_state = "crowbar_red"
 	belt_icon = "crowbar_red"
-	force = 8
+	force = 13
 
 /obj/item/crowbar/brass
 	name = "brass crowbar"
@@ -52,7 +52,7 @@
 /obj/item/crowbar/large
 	name = "large crowbar"
 	desc = "A very large, quite heavy crowbar. It's got some real oomph behind it."
-	force = 12
+	force = 15
 	w_class = WEIGHT_CLASS_HUGE
 	throw_speed = 3
 	throw_range = 3
@@ -63,7 +63,7 @@
 /obj/item/crowbar/engineering
 	name = "engineering crowbar"
 	desc = "A large crowbar covered in Engineering hazard stripes and reflective material."
-	force = 12
+	force = 15
 	//w_class = WEIGHT_CLASS_NORMAL Commented out so it can fit in belts
 	throw_speed = 3
 	throw_range = 3
@@ -99,7 +99,6 @@
 	name = "hydraulic crowbar"
 	desc = "A powerful and compact hydraulic crowbar typically found in construction and engineering robots."
 	usesound = 'sound/items/jaws_pry.ogg'
-	force = 10
 	toolspeed = 0.5
 
 /obj/item/crowbar/cyborg/red

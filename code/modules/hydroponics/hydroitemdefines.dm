@@ -115,7 +115,7 @@
 	righthand_file = 'icons/mob/inhands/weapons_righthand.dmi'
 	belt_icon = "hatchet"
 	flags = CONDUCT
-	force = 12
+	force = 15
 	w_class = WEIGHT_CLASS_TINY
 	throwforce = 15
 	throw_speed = 3

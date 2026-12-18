@@ -7,8 +7,8 @@
 	usesound = 'sound/magic/fellowship_armory.ogg'
 	flags = CONDUCT
 	slot_flags = ITEM_SLOT_BELT
-	force = 10
-	throwforce = 7
+	force = 15
+	throwforce = 10
 	materials = list(MAT_METAL = 500)
 	origin_tech = "engineering=1;combat=1"
 	attack_verb = list("attacked", "hammered", "smashed", "bludgeoned", "whacked")
