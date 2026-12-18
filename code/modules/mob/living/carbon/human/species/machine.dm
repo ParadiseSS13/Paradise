@@ -26,6 +26,7 @@
 	bodyflags = HAS_SKIN_COLOR | HAS_HEAD_MARKINGS | HAS_HEAD_ACCESSORY | ALL_RPARTS | SHAVED
 	taste_category = TASTE_CATEGORY_SYNTHETIC
 	blood_color = COLOR_BLOOD_MACHINE
+
 	flesh_color = "#AAAAAA"
 
 	//Default styles for created mobs.

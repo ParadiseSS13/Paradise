@@ -37,19 +37,29 @@
 			if(BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
 				if(prob(5))
 					to_chat(src, SPAN_WARNING("You feel [word]."))
-				adjustOxyLoss(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.01, 1))
+				if(ismachineperson(src))
+					src.bodytemperature += 29.95
+				if(!ismachineperson(src))
+					apply_damage_type(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.01, 1), dna.species.blood_damage_type)
 			if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
-				adjustOxyLoss(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.02, 1))
+				if(ismachineperson(src))
+					src.bodytemperature += 59.87
+				if(!ismachineperson(src))
+					apply_damage_type(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.02, 1), dna.species.blood_damage_type)
 				if(prob(5))
 					EyeBlurry(12 SECONDS)
 					to_chat(src, SPAN_WARNING("You feel very [word]."))
 			if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
-				adjustOxyLoss(5)
+				if(ismachineperson(src))
+					src.bodytemperature += 89.82 // maxes out at heat level 2
+				if(!ismachineperson(src))
+					apply_damage_type(5, dna.species.blood_damage_type)
 				if(prob(15))
 					Paralyse(rand(2 SECONDS, 6 SECONDS))
 					to_chat(src, SPAN_WARNING("You feel extremely [word]."))
 			if(-INFINITY to BLOOD_VOLUME_SURVIVE)
-				death()
+				if(!ismachineperson(src))
+					death()
 
 		var/temp_bleed = 0
 		var/internal_bleeding_rate = 0
@@ -58,7 +68,7 @@
 			var/obj/item/organ/external/BP = X
 			var/brutedamage = BP.brute_dam
 
-			if(BP.is_robotic())
+			if(BP.is_robotic() && !ismachineperson(src))
 				continue
 
 			//We want an accurate reading of length()

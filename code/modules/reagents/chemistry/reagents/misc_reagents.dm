@@ -234,6 +234,20 @@
 	// don't do anything
 	return
 
+/datum/reagent/coolant
+	name = "Coolant"
+	id = "coolant"
+	description = "Liquid coolant used in many industrial and commercial applications for heavy equipment, machinery, and robotics."
+	reagent_state = LIQUID
+	color = "#e1c4c4"
+	shock_reduction = 25
+	view_true_health = TRUE
+	metabolization_rate = 0.1
+	taste_description = "cooling processors"
+	yuck_description = "motor oil"
+	taste_flag = SYNTHETIC
+	process_flags = SYNTHETIC
+
 /datum/reagent/iodine
 	name = "Iodine"
 	id = "iodine"
