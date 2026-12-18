@@ -56,25 +56,21 @@
 		// Taking a random player from the candidate list.
 		var/mob/P = pick_n_take(candidates)
 		max_spawn--
-		var/datum/tourist/T = pick(/datum/tourist/human,
-								/datum/tourist/unathi,
-								/datum/tourist/vulp,
-								/datum/tourist/ipc,
-								/datum/tourist/skrell,
-								/datum/tourist/grey,
-								/datum/tourist/nian)
 		if(!istype(P))
 			continue
-		var/mob/living/carbon/human/M = new T.tourist_species(picked_loc)
+		var/mob/living/carbon/human/M = new /mob/living/carbon/human(picked_loc)
 		// Picking a random objective, as all objectives are a subtype of /objective/tourist.
 		var/obj_tourist = pick(subtypesof(/datum/objective/tourist))
 		var/datum/objective/tourist/O = new obj_tourist()
 		// Handles outfit, account and other stuff.
+		var/species = pick("Human", "Tajaran", "Skrell", "Unathi", "Diona", "Vulpkanin", "Nian", "Drask", "Kidan", "Grey", "Skkulakin", "Slime People", "Machine")
+		var/datum/species/S = GLOB.all_species[species] // Need to do this to exclude vox and plasmamen
+		M.set_species(S.type, TRUE)
 		M.ckey = P.ckey
 		M.dna.species.after_equip_job(null, M)
 		M.age = rand(21, 50)
 		M.generate_random_appearance(prosthesis_prob = 0)
-		M.equipOutfit(T.tourist_outfit)
+		M.equipOutfit(/datum/outfit/admin/tourist)
 		GLOB.data_core.manifest_inject(M) // Proc checks if they have a special role before adding to the manifest, if they do, they aren't added. This needs to be done before adding the special role.
 		M.mind.special_role = SPECIAL_ROLE_TOURIST
 		// Rolls a 20% probability, checks if 3 tourists have been made into tot and check if there's space for a new tot!
@@ -109,37 +105,3 @@
 	greeting.Add(SPAN_NOTICE("<br>Your current objectives are:"))
 	greeting.Add(M.mind.prepare_announce_objectives(FALSE))
 	to_chat(M, chat_box_green(greeting.Join("<br>")))
-
-// Tourist datum stuff, mostly being species and outfit.
-/datum/tourist
-	var/tourist_outfit
-	var/tourist_species
-
-/datum/tourist/human
-	tourist_species = /mob/living/carbon/human
-	tourist_outfit = /datum/outfit/admin/tourist
-
-/datum/tourist/unathi
-	tourist_species = /mob/living/carbon/human/unathi
-	tourist_outfit = /datum/outfit/admin/tourist
-
-/datum/tourist/vulp
-	tourist_species = /mob/living/carbon/human/vulpkanin
-	tourist_outfit = /datum/outfit/admin/tourist
-
-/datum/tourist/ipc
-	tourist_species = /mob/living/carbon/human/machine
-	tourist_outfit = /datum/outfit/admin/tourist
-
-/datum/tourist/skrell
-	tourist_species = /mob/living/carbon/human/skrell
-	tourist_outfit = /datum/outfit/admin/tourist
-
-/datum/tourist/grey
-	tourist_species = /mob/living/carbon/human/grey
-	tourist_outfit = /datum/outfit/admin/tourist
-
-/datum/tourist/nian
-	tourist_species = /mob/living/carbon/human/moth
-	tourist_outfit = /datum/outfit/admin/tourist
-
