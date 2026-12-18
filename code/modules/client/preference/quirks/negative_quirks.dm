@@ -172,7 +172,7 @@
 	desc = "You're incapable of screaming, for whatever miraculous reason."
 	cost = -1
 	trait_to_apply = TRAIT_QUIET_ZONE
-  
+
 /datum/quirk/emp_weakness
 	name = "EMP Weakness"
 	desc = "Your assembly is especially vulnerable to electromagnetic pulses."
