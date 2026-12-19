@@ -622,7 +622,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "hotdog"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "ketchup" = 3, "protein" = 3)
+	list_reagents = list("bread" = 4, "protein" = 4, "ketchup" = 3)
 	tastes = list("bun" = 3, "meat" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -758,7 +758,7 @@
 	desc = "Made of butter instead of real dogs."
 	icon_state = "butter_dog"
 	filling_color = "#fff98f"
-	list_reagents = list("plantmatter" = 6, "vitamin" = 6, "butter" = 5)
+	list_reagents = list("bread" = 6, "butter" = 10)
 	tastes = list("bread" = 1)
 
 // ---------- END of imports from Hispania!
