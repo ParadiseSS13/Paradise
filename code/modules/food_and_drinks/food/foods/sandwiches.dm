@@ -461,7 +461,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "peanut_butter_banana_sandwich"
 	filling_color = "#D9BE29"
-	list_reagents = list("bread" = 2, "nutriment" = 5, "banana" = 5)
+	list_reagents = list("bread" = 2, "peanutbutter" = 5, "banana" = 5)
 	tastes = list("peanutbutter" = 3, "banana" = 3, "bread" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
