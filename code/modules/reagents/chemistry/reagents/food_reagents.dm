@@ -131,6 +131,11 @@
 	taste_description = "cheese?"
 	yuck_description = "grime in your gears"
 
+/datum/reagent/consumable/fake_cheese/on_mob_life(mob/living/M)
+	if(prob(60))
+		M.reagents.add_reagent("cholesterol", rand(1,2))
+	return ..()
+
 /datum/reagent/consumable/fake_cheese/overdose_process(mob/living/M, severity)
 	var/update_flags = STATUS_UPDATE_NONE
 	if(prob(8))
@@ -346,7 +351,6 @@
 	nutriment_factor = 2.5 * REAGENTS_METABOLISM
 	taste_description = "broth"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_CARN | DIET_OMNI
 
 /datum/reagent/consumable/nutriment/protein/egg
 	name = "Egg"
@@ -356,7 +360,6 @@
 	color = "#F0C814"
 	taste_description = "eggs"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_CARN | DIET_OMNI
 
 /datum/reagent/consumable/egg/on_mob_life(mob/living/M)
 	if(prob(15))
@@ -371,7 +374,6 @@
 	nutriment_factor = 15 * REAGENTS_METABOLISM
 	taste_description = "meat?"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_CARN | DIET_OMNI
 
 /datum/reagent/consumable/meatslurry/on_mob_life(mob/living/M)
 	if(prob(20))
@@ -427,7 +429,6 @@
 	color = "#684435"
 	taste_description = "burritos"
 	yuck_description = "clogs in your servos"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/blackpepper
 	name = "Black Pepper"
@@ -444,8 +445,6 @@
 	color = "#9C5013"
 	taste_description = "bread"
 	yuck_description = "grit in your tubes"
-	diet_flags = DIET_HERB | DIET_OMNI
-
 
 /datum/reagent/consumable/bread/reaction_turf(turf/T, volume)
 	if(volume >= 5 && !isspaceturf(T))
@@ -724,7 +723,6 @@
 	taste_description = "garlic"
 	metabolization_rate = 0.15 * REAGENTS_METABOLISM
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/garlic/on_mob_life(mob/living/carbon/M)
 	var/update_flags = STATUS_UPDATE_NONE
@@ -743,7 +741,6 @@
 	nutriment_factor = 5 * REAGENTS_METABOLISM
 	taste_description = "avocado"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/ketchup
 	name = "Ketchup"
@@ -763,7 +760,6 @@
 	color = "#D6D9C1"
 	taste_description = "potatoes"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/nutriment/plantmatter/mint
 	name = "Mint"
@@ -783,7 +779,6 @@
 	process_flags = ORGANIC | SYNTHETIC
 	taste_description = "tea"
 	yuck_description = "grit in your tubes"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/mugwort/on_mob_life(mob/living/M)
 	var/update_flags = STATUS_UPDATE_NONE
@@ -804,7 +799,6 @@
 	color = "#adcf77" //rgb: 173, 207, 119
 	taste_description = "mushy olives"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/oliveoil
 	name = "Olive Oil"
@@ -833,7 +827,6 @@
 	color = "#D9A066" // rgb: 217, 160, 102
 	taste_description = "peanuts"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/dry_ramen
 	name = "Dry Ramen"
@@ -883,7 +876,6 @@
 	color = "#FFFFFF" // rgb: 0, 0, 0
 	taste_description = "rice"
 	yuck_description = "stickiness in your tubes"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/soysauce
 	name = "Soysauce"
@@ -980,7 +972,6 @@
 	color = "#FEFEFE"
 	taste_description = "bitter vanilla"
 	yuck_description = "grime in your gears"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/nutriment/plantmatter/wasabi
 	name = "Wasabi"
@@ -989,7 +980,6 @@
 	color = "#80942F"
 	taste_description = "pungency"
 	yuck_description = "cosmetic component damage"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/wasabi/reaction_mob(mob/living/M, method=REAGENT_TOUCH, volume)
 	if(method == REAGENT_INGEST)
