@@ -691,7 +691,7 @@
 	icon_state = "applepie"
 	filling_color = "#E0EDC5"
 	bitesize = 3
-	list_reagents = list("bread" = 5, "plantmatter" = 5, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "applejuice" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "apple" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -703,7 +703,7 @@
 	icon_state = "cherrypie"
 	filling_color = "#FF525A"
 	bitesize = 3
-	list_reagents = list("bread" = 5, "plantmatter" = 5, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "cherryjelly" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "cherries" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -716,7 +716,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#F5B951"
-	list_reagents = list("bread" = 10, "plantmatter" = 5, "vitamin" = 5)
+	list_reagents = list("bread" = 10, "plantmatter" = 5, "pumpkinjuice" = 5, "vitamin" = 5)
 	tastes = list("pie" = 1, "pumpkin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -727,7 +727,7 @@
 	icon_state = "pumpkinpieslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#F5B951"
-	list_reagents = list("bread" = 2, "plantmatter" = 1, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 1, "pumpkinjuice" = 1, "vitamin" = 1)
 	tastes = list("pie" = 1, "pumpkin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -798,7 +798,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#5e4337"
-	list_reagents = list("bread" = 5, "plantmatter" = 10, "vitamin" = 5)
+	list_reagents = list("bread" = 5, "plantmatter" = 10, "bluecherryjelly" = 5, "vitamin" = 5)
 	tastes = list("mint" = 1, "pie" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -809,7 +809,7 @@
 	icon_state = "frosty_pie_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#338cb6"
-	list_reagents = list("bread" = 1, "plantmatter" = 2, "vitamin" = 1)
+	list_reagents = list("bread" = 1, "plantmatter" = 2, "bluecherryjelly" = 1, "vitamin" = 1)
 	tastes = list("mint" = 1, "pie" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
