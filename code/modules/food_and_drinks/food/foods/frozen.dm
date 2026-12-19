@@ -43,7 +43,7 @@
 	desc = "Delicious ice cream."
 	icon_state = "icecream_cone"
 	bitesize = 3
-	list_reagents = list("ice" = 2, "cream" = 2)
+	list_reagents = list("ice" = 2, "cream" = 2, "sugar" = 1)
 	tastes = list("ice cream" = 1)
 
 /obj/item/food/frozen/icecream/Initialize(mapload)
@@ -60,17 +60,17 @@
 
 /obj/item/food/frozen/icecream/icecreamcone
 	name = "ice cream cone"
-	list_reagents = list("nutriment" = 4, "ice" = 4, "cream" = 4)
+	list_reagents = list("nutriment" = 4, "ice" = 4, "cream" = 4, "sugar" = 1)
 
 /obj/item/food/frozen/icecream/wafflecone
 	name = "ice cream in a waffle cone"
 	icon_state = "icecream_cone_waffle"
-	list_reagents = list("nutriment" = 4, "ice" = 4, "cream" = 4)
+	list_reagents = list("nutriment" = 4, "ice" = 4, "cream" = 4, "sugar" = 1)
 
 /obj/item/food/frozen/icecream/icecreamcup
 	name = "chocolate ice cream cone"
 	icon_state = "icecream_cone_chocolate"
-	list_reagents = list("nutriment" = 4, "ice" = 4, "cream" = 4, "chocolate" = 8)
+	list_reagents = list("nutriment" = 4, "ice" = 4, "cream" = 4, "sugar" = 1, "chocolate" = 8)
 
 /obj/item/food/wafflecone
 	name = "waffle cone"
@@ -84,7 +84,7 @@
 	name = "icecream sandwich"
 	desc = "Portable ice cream in its own packaging."
 	icon_state = "icecreamsandwich"
-	list_reagents = list("ice" = 2, "cream" = 2)
+	list_reagents = list("ice" = 2, "cream" = 2, "sugar" = 1)
 	tastes = list("ice cream" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -100,7 +100,7 @@
 	name = "sundae"
 	desc = "A classic dessert."
 	icon_state = "sundae"
-	list_reagents = list("banana" = 5, "vitamin" = 4, "ice" = 3, "cream" = 3)
+	list_reagents = list("banana" = 5, "vitamin" = 4, "ice" = 3, "cream" = 3, "sugar" = 1)
 	tastes = list("ice cream" = 1, "banana" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -108,7 +108,7 @@
 	name = "honkdae"
 	desc = "The clown's favorite dessert."
 	icon_state = "honkdae"
-	list_reagents = list("banana" = 10, "vitamin" = 4, "ice" = 3, "cream" = 3)
+	list_reagents = list("banana" = 10, "vitamin" = 4, "ice" = 3, "cream" = 3, "sugar" = 1)
 	tastes = list("ice cream" = 1, "banana" = 1, "a bad joke" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -116,7 +116,7 @@
 	name = "cornuto"
 	desc = "A neapolitan vanilla and chocolate ice cream cone. It menaces with a sprinkling of caramelized nuts."
 	icon_state = "cornuto"
-	list_reagents = list("hot_coco" = 4, "ice" = 4, "cream" = 4, "vanilla" = 4, "chocolate" = 4)
+	list_reagents = list("hot_coco" = 4, "ice" = 4, "cream" = 4, "sugar" = 1, "vanilla" = 4, "chocolate" = 4)
 	tastes = list("chopped hazelnuts" = 3, "waffle" = 5)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -124,7 +124,7 @@
 	name = "peanut butter ice cream mochi"
 	desc = "A classic dessert at the Arabia Street Night Market in Prospect, peanut butter ice cream mochi is made with a peanut-butter flavoured ice cream as the main filling, and coated in crushed peanuts in the Taiwanese tradition."
 	icon_state = "pb_ice_cream_mochi"
-	list_reagents = list("peanutbutter" = 4, "ice" = 6, "cream" = 6)
+	list_reagents = list("peanutbutter" = 4, "ice" = 6, "cream" = 6, "sugar" = 1)
 	tastes = list("peanut butter" = 1, "mochi" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -132,7 +132,7 @@
 	name = "spacefreezy"
 	desc = "The best ice cream in space."
 	icon_state = "spacefreezy"
-	list_reagents = list("vitamin" = 8, "ice" = 4, "cream" = 4, "bluecherryjelly" = 5)
+	list_reagents = list("vitamin" = 8, "ice" = 4, "cream" = 4, "sugar" = 1, "bluecherryjelly" = 5)
 	tastes = list("blue cherries" = 2, "ice cream" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -277,7 +277,7 @@
 	desc = "A luxurious ice cream covered in rich chocolate. It seems smaller than you remember it being."
 	icon_state = "jumbo"
 	trash = /obj/item/trash/popsicle_stick
-	list_reagents = list("ice" = 5, "cream" = 5 ,"chocolate" = 5, "vanilla" = 2)
+	list_reagents = list("ice" = 5, "cream" = 5, "sugar" = 1,"chocolate" = 5, "vanilla" = 2)
 	tastes = list("ice cream" = 1, "chocolate" = 1, "vanilla" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -306,21 +306,21 @@
 	name = "licorice creamsicle"
 	desc = "A salty licorice ice cream. A salty frozen treat."
 	icon_state = "licorice_creamsicle"
-	list_reagents = list("ice" = 10, "cream" = 10, "vanilla" = 4, "sodiumchloride" = 4)
+	list_reagents = list("ice" = 10, "cream" = 10, "sugar" = 1, "vanilla" = 4, "sodiumchloride" = 4)
 	tastes = list("salty licorice" = 1)
 
 /obj/item/food/frozen/popsicle/orangecream
 	name = "orange creamsicle"
 	desc = "A classic orange creamsicle. A sunny frozen treat."
 	icon_state = "creamsicle_o"
-	list_reagents = list("ice" = 10, "cream" = 10, "orangejuice" = 10, "vanilla" = 2)
+	list_reagents = list("ice" = 10, "cream" = 10, "sugar" = 1, "orangejuice" = 10, "vanilla" = 2)
 	tastes = list("ice cream" = 1, "oranges" = 1, "vanilla" = 1)
 
 /obj/item/food/frozen/popsicle/berrycream
 	name = "berry creamsicle"
 	desc = "A vibrant berry creamsicle. A berry good frozen treat."
 	icon_state = "creamsicle_m"
-	list_reagents = list("ice" = 10, "cream" = 10, "berryjuice" = 10, "vanilla" = 2)
+	list_reagents = list("ice" = 10, "cream" = 10, "sugar" = 1, "berryjuice" = 10, "vanilla" = 2)
 	tastes = list("ice cream" = 1, "berries" = 1, "vanilla" = 1)
 
 /obj/item/food/frozen/popsicle/frozenpineapple
