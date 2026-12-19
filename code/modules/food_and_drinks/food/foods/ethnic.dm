@@ -481,14 +481,14 @@
 	bitesize = 5
 	desc = "A fresh garlic-avocado mix"
 	filling_color = "#E6EBD1"
-	list_reagents = list("plantmatter" = 4,  "vitamin" = 4)
+	list_reagents = list("garlic" = 4,  "guacamole" = 4, "plantmatter" = 4, "bread" = 2)
 
 /obj/item/food/avocadosandwich
 	name = "Avocado Sandwich"
 	desc = "Made of avocado and lots of mayonnaise."
 	icon_state = "avocado_sandwich"
 	filling_color = "#fff98f"
-	list_reagents = list("plantmatter" = 6, "vitamin" = 6, "mayonnaise" = 5)
+	list_reagents = list("bread" = 6, "plantmatter" = 6, "mayonnaise" = 5)
 	tastes = list("bread" = 1, "avocado" = 2)
 
 /obj/item/food/salmoncreamtoast
@@ -497,18 +497,18 @@
 	icon_state = "scc_toast"
 	filling_color = "#ff8c69"
 	bitesize = 3
-	list_reagents = list("protein" = 6, "vitamin" = 6, "cream_cheese" = 5)
+	list_reagents = list("bread" = 6, "protein" = 6, "cream_cheese" = 5)
 	tastes = list("bread" = 1, "avocado" = 2)
 
 /obj/item/food/soup/furamingosoup
-	name = "Furamingo Soup"
+	name = "Furamingo Soup" // I have no idea what this is supposed to be.
 	desc = "Black, white, pink or blue"
 	icon_state = "furamingosoup"
 	list_reagents = list("protien" = 4, "vitamin" = 4)
 
 /obj/item/food/salmoncurry
 	name = "Salmon Curry"
-	desc = "It uses a combination of spices and herbs to create a tasty meal"
+	desc = "It uses a combination of spices and herbs to create a tasty meal."
 	icon_state = "carpcurry"
 	trash = /obj/item/trash/snack_bowl
 	bitesize = 4
