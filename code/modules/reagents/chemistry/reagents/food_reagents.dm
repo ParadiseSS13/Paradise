@@ -371,7 +371,6 @@
 	id = "meatslurry"
 	description = "A paste comprised of highly-processed organic material. Uncomfortably similar to deviled ham spread."
 	color = "#EBD7D7"
-	nutriment_factor = 15 * REAGENTS_METABOLISM
 	taste_description = "meat?"
 	yuck_description = "grime in your gears"
 
@@ -768,7 +767,6 @@
 	color = "#A7EE9F"
 	taste_description = "mint"
 	yuck_description = "cool grit in your tubes"
-	diet_flags = DIET_HERB | DIET_OMNI
 
 /datum/reagent/consumable/nutriment/plantmatter/mugwort
 	name = "Mugwort"
