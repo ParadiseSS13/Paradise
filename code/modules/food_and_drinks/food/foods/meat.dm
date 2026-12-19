@@ -722,7 +722,7 @@
 	name = "Avocado Bacon Rolls"
 	desc = "Rolls of bacon filled up with avocado!"
 	icon_state = "bacon_roll"
-	list_reagents = list("protein" = 2, "vitamin" = 2)
+	list_reagents = list("protein" = 2, "plantmatter" = 2)
 	tastes = list("meat with vegetables" = 1)
 
 /obj/item/food/meatsteak_cactus
