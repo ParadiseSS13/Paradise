@@ -337,7 +337,7 @@
 	desc = "A garlic soup with an egg on top."
 	icon_state = "garlic_soup"
 	bitesize = 4
-	list_reagents = list("plantmatter" = 3, "protein" = 2, "egg" = 2, "vitamin" = 2, "water" = 5)
+	list_reagents = list("plantmatter" = 3, "protein" = 2, "egg" = 2, "garlic" = 2, "vitamin" = 2, "water" = 5)
 
 /obj/item/food/soup/elfs_poison
 	name = "Elf's poison"
