@@ -11,7 +11,7 @@
 	icon_grow = "plum-grow"
 	icon_dead = "plum-dead"
 	genes = list(/datum/plant_gene/trait/repeated_harvest)
-	reagents_add = list("nutriment" = 0.1, "vitamin" = 0.04, "plantmatter" = 0.1)
+	reagents_add = list("vitamin" = 0.04, "plantmatter" = 0.2)
 
 /obj/item/food/grown/plum
 	seed = /obj/item/seeds/plum
