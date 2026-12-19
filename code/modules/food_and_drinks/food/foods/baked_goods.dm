@@ -14,7 +14,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#FFD675"
-	list_reagents = list("nutriment" = 20, "oculine" = 10, "vitamin" = 5)
+	list_reagents = list("plantmatter" = 15, "oculine" = 10, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 2, "carrot" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -25,7 +25,7 @@
 	icon_state = "carrotcake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#FFD675"
-	list_reagents = list("nutriment" = 4, "oculine" = 2, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 3, "oculine" = 1, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 2, "carrot" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -39,7 +39,7 @@
 	slices_num = 5
 	filling_color = "#E6AEDB"
 	bitesize = 3
-	list_reagents = list("protein" = 10, "nutriment" = 10, "mannitol" = 10, "vitamin" = 5)
+	list_reagents = list("protein" = 15, "mannitol" = 10, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 2, "brains" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -50,7 +50,7 @@
 	icon_state = "braincakeslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#E6AEDB"
-	list_reagents = list("protein" = 2, "nutriment" = 2, "mannitol" = 2, "vitamin" = 1)
+	list_reagents = list("protein" = 3, "mannitol" = 2, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 2, "brains" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -63,7 +63,7 @@
 	slices_num = 5
 	filling_color = "#FAF7AF"
 	bitesize = 3
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("cheese" = 20, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 4, "cream cheese" = 3)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -74,7 +74,7 @@
 	icon_state = "cheesecake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#FAF7AF"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("cheese" = 5, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 4, "cream cheese" = 3)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -87,7 +87,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#F7EDD5"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("bread" = 20, "vitamin" = 5)
 	tastes = list("cake" = 5, "vanilla" = 1, "sweetness" = 2)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -98,7 +98,7 @@
 	icon_state = "plaincake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#F7EDD5"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("bread" = 5, "vitamin" = 1)
 	tastes = list("cake" = 5, "vanilla" = 1, "sweetness" = 2)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -111,7 +111,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#FADA8E"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("plantmatter" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 2, "oranges" = 2)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -122,7 +122,7 @@
 	icon_state = "orangecake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#FADA8E"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 2, "oranges" = 2)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -135,7 +135,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#FADA8E"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("banana" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 2, "banana" = 2)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -146,7 +146,7 @@
 	icon_state = "bananacake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#FADA8E"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("banana" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 2, "banana" = 2)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -159,7 +159,7 @@
 	slice_path = /obj/item/food/sliced/lime_cake
 	slices_num = 5
 	filling_color = "#CBFA8E"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("plantmatter" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 2, "unbearable sourness" = 2)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -170,7 +170,7 @@
 	icon_state = "limecake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#CBFA8E"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 2, "unbearable sourness" = 2)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -183,7 +183,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#FAFA8E"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("plantmatter" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 2, "sourness" = 2)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -194,7 +194,7 @@
 	icon_state = "lemoncake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#FAFA8E"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 2, "sourness" = 2)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -207,7 +207,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#805930"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("chocolate" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 1, "chocolate" = 4)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -218,7 +218,7 @@
 	icon_state = "chocolatecake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#805930"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("chocolate" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 1, "chocolate" = 4)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -231,7 +231,7 @@
 	slices_num = 5
 	filling_color = "#FFD6D6"
 	bitesize = 3
-	list_reagents = list("nutriment" = 20, "sprinkles" = 10, "vitamin" = 5)
+	list_reagents = list("sprinkles" = 20, "bread" = 10, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -242,7 +242,7 @@
 	icon_state = "birthdaycakeslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#FFD6D6"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("sprinkles" = 4, "bread" = 2, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -255,7 +255,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#EBF5B8"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("plantmatter" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 1, "apple" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -266,7 +266,7 @@
 	icon_state = "applecakeslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#EBF5B8"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 1, "apple" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -279,7 +279,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#ffffff"
-	list_reagents = list("nutriment" = 5, "vitamin" = 5, "holywater" = 10)
+	list_reagents = list("bread" = 5, "vitamin" = 5, "holywater" = 10)
 	tastes = list("cake" = 5, "sweetness" = 1, "clouds" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -290,7 +290,7 @@
 	icon_state = "holy_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#ffffff"
-	list_reagents = list("nutriment" = 1, "vitamin" = 1, "holywater" = 2)
+	list_reagents = list("bread" = 1, "vitamin" = 1, "holywater" = 2)
 	tastes = list("cake" = 5, "sweetness" = 1, "clouds" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -303,7 +303,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#240606c7"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5, "cocoa" = 5)
+	list_reagents = list("chocolate" = 15, "plantmatter" = 10, "bread" = 5, "vitamin" = 5)
 	tastes = list("blackberry" = 2, "strawberries" = 2, "chocolate" = 2, "sweetness" = 2, "cake" = 3)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -315,7 +315,7 @@
 	icon_state = "liars_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#ffffff"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "cocoa" = 1)
+	list_reagents = list("chocolate" = 3, "plantmatter" = 2, "bread" = 1, "vitamin" = 1)
 	tastes = list("strawberries" = 2, "chocolate" = 2, "sweetness" = 2, "cake" = 3)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -328,7 +328,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#f0e3e3c7"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5, "vanilla" = 5)
+	list_reagents = list("chocolate" = 15, "plantmatter" = 10, "bread" = 5, "vitamin" = 5)
 	tastes = list("blackberry" = 2, "strawberries" = 2, "vanilla" = 2, "sweetness" = 2, "cake" = 3)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -339,7 +339,7 @@
 	icon_state = "vanilla_berry_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#ffffff"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "vanilla" = 1)
+	list_reagents = list("chocolate" = 3, "plantmatter" = 2, "bread" = 1, "vitamin" = 1)
 	tastes = list("blackberry" = 2, "strawberries" = 2, "vanilla" = 2, "sweetness" = 2, "cake" = 3)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -352,7 +352,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#4ac25e"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5, "sacid" = 15, "oil" = 15)
+	list_reagents = list("bread" = 20, "iron" = 5, "sacid" = 15, "oil" = 15)
 	tastes = list("acid" = 3, "metal" = 4, "glass" = 5)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -363,7 +363,7 @@
 	icon_state = "hardware_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#4ac25e"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "sacid" = 3, "oil" = 3)
+	list_reagents = list("bread" = 4, "iron" = 1, "sacid" = 3, "oil" = 3)
 	tastes = list("acid" = 3, "metal" = 4, "glass" = 5)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -376,7 +376,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#a128c5"
-	list_reagents = list("nutriment" = 20, "vitamin" = 10)
+	list_reagents = list("plantmatter" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 1, "plum" = 2)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -387,7 +387,7 @@
 	icon_state = "plum_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#a128c5"
-	list_reagents = list("nutriment" = 4, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 1, "plum" = 2)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -400,7 +400,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#c4cab7"
-	list_reagents = list("nutriment" = 60, "vitamin" = 20)
+	list_reagents = list("bread" = 40, "vitamin" = 10)
 	tastes = list("cake" = 5, "sweetness" = 5, "batter" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -411,7 +411,7 @@
 	icon_state = "pound_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#ffffff"
-	list_reagents = list("nutriment" = 12, "vitamin" = 4)
+	list_reagents = list("bread" = 8, "vitamin" = 2)
 	tastes = list("cake" = 5, "sweetness" = 5, "batter" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -424,7 +424,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#ee710a"
-	list_reagents = list("nutriment" = 20, "vitamin" = 10)
+	list_reagents = list("plantmatter" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 1, "pumpkin" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -435,7 +435,7 @@
 	icon_state = "pumpkin_spice_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#ee710a"
-	list_reagents = list("nutriment" = 4, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 1, "pumpkin" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -448,7 +448,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#0adfee"
-	list_reagents = list("nutriment" = 20, "vitamin" = 10)
+	list_reagents = list("slimejelly" = 15, "bread" = 5, "vitamin" = 5)
 	tastes = list("cake" = 5, "sweetness" = 1, "slime" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -459,7 +459,7 @@
 	icon_state = "slime_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#0adfee"
-	list_reagents = list("nutriment" = 4, "vitamin" = 2)
+	list_reagents = list("slimejelly" = 3, "bread" = 1, "vitamin" = 1)
 	tastes = list("cake" = 5, "sweetness" = 1, "slime" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -472,7 +472,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#610977"
-	list_reagents = list("nutriment" = 20, "vitamin" = 10, "cream" = 5, "berryjuice" = 5)
+	list_reagents = list("plantmatter" = 15, "bread" = 5, "vitamin" = 5, "berryjuice" = 5)
 	tastes = list("cake" = 4, "violets" = 2, "jam" = 2)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -483,7 +483,7 @@
 	icon_state = "trumpet_cake_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#610977"
-	list_reagents = list("nutriment" = 4, "vitamin" = 2, "cream" = 1, "berryjuice" = 1)
+	list_reagents = list("plantmatter" = 3, "bread" = 1, "vitamin" = 1, "berryjuice" = 1)
 	tastes = list("cake" = 4, "violets" = 2, "jam" = 2)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -496,7 +496,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#ece7ee"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5, "sugar" = 15, "vanilla" = 15)
+	list_reagents = list("bread" = 15, "vanilla" = 10, "vitamin" = 5)
 	tastes = list("cake" = 1, "sugar" = 1, "vanilla" = 10)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -506,20 +506,20 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "vanilla_cake_slice"
 	filling_color = "#ece7ee"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "sugar" = 3, "vanilla" = 3)
+	list_reagents = list("bread" = 3, "vanilla" = 2, "vitamin" = 1)
 	tastes = list("cake" = 1, "sugar" = 1, "vanilla" = 10)
 	goal_difficulty = FOOD_GOAL_EASY
 
 /obj/item/food/sliceable/mothmallow
 	name = "mothmallow tray"
-	desc = "A light and fluffy vegan marshmallow flavoured with vanilla and rum and topped with soft chocolate. These are known to the moths as höllflöfstarkken: cloud squares." //höllflöf = cloud (höll = wind, flöf = cotton), starkken = squares
+	desc = "A light and fluffy vegan marshmallow flavoured with vanilla and rum and topped with soft chocolate. These are known to the moths as höllflöfstarkken: cloud squares." // Höllflöf = cloud (höll = wind, flöf = cotton), starkken = squares.
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "mothmallow_tray"
 	slice_path = /obj/item/food/sliced/mothmallow
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#eebe98"
-	list_reagents = list("nutriment" = 20, "sugar" = 20)
+	list_reagents = list("sugar" = 20, "plantmatter" = 5, "vanilla" = 5, "rum" = 5, "chocolate" = 5)
 	tastes = list("vanilla" = 1, "clouds" = 1, "chocolate" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -530,7 +530,7 @@
 	icon_state = "mothmallow_slice"
 	filling_color = "#ece7ee"
 	filling_color = "#eebe98"
-	list_reagents = list("nutriment" = 4, "sugar" = 4)
+	list_reagents = list("sugar" = 4, "plantmatter" = 1, "vanilla" = 1, "rum" = 1, "chocolate" = 1)
 	tastes = list("vanilla" = 1, "clouds" = 1, "chocolate" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -546,7 +546,7 @@
 	icon_state = "COOKIE!!!"
 	bitesize = 1
 	filling_color = "#DBC94F"
-	list_reagents = list("nutriment" = 1, "sugar" = 3, "hot_coco" = 5 )
+	list_reagents = list("bread" = 3, "chocolate" = 3, "sugar" = 3)
 	tastes = list("cookie" = 1, "crunchy chocolate" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -556,7 +556,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "fortune_cookie"
 	filling_color = "#E8E79E"
-	list_reagents = list("nutriment" = 3)
+	list_reagents = list("bread" = 3, "sugar" = 3)
 	trash = /obj/item/paper/fortune
 	tastes = list("cookie" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
@@ -566,7 +566,7 @@
 	desc = "Just like your little sister used to make."
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "sugarcookie"
-	list_reagents = list("nutriment" = 1, "sugar" = 3)
+	list_reagents = list("sugar" = 3)
 	tastes = list("sweetness" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -575,7 +575,7 @@
 	desc = "The best of both cookie and oat."
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "oatmeal_cookie"
-	list_reagents = list("nutriment" = 6, "vitamin" = 2)
+	list_reagents = list("bread" = 3, "plantmatter" = 2)
 	tastes = list("cookie" = 2, "oat" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -584,7 +584,7 @@
 	desc = "Why would you put raisins on a cookie?"
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "raisin_cookie"
-	list_reagents = list("nutriment" = 6, "vitamin" = 2)
+	list_reagents = list("bread" = 3, "plantmatter" = 2)
 	tastes = list("cookie" = 1, "raisins" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -593,7 +593,7 @@
 	desc = "A tasty, chewy peanut butter cookie."
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "peanut_butter_cookie"
-	list_reagents = list("nutriment" = 6, "peanutbutter" = 5)
+	list_reagents = list("bread" = 3, "peanutbutter" = 3)
 	tastes = list("cookie" = 1, "peanut butter" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -609,7 +609,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#FBFFB8"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "banana" = 5, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "banana" = 5,  "vitamin" = 2)
 	tastes = list("pie" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -627,7 +627,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#948051"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "protein" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "meat" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -639,7 +639,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#FFFEE0"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "tofu" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -650,26 +650,26 @@
 	icon_state = "amanita_pie"
 	filling_color = "#FFCCCC"
 	bitesize = 4
-	list_reagents = list("nutriment" = 6, "amanitin" = 3, "psilocybin" = 1, "vitamin" = 4)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "amanitin" = 3, "psilocybin" = 1, "vitamin" = 2)
 	tastes = list("pie" = 1, "mushroom" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/plump_pie
-	name = "plump pie"
-	desc = "I bet you love stuff made out of plump helmets!"
+	name = "plump helmet pie"
+	desc = "This is a finely-prepared plump helmet pie. The ingredients are well-minced dwarven wheat flour, and exceptionally-baked plump helmet."
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "plump_pie"
 	filling_color = "#B8279B"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "mushroom" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/plump_pie/Initialize(mapload)
 	. = ..()
 	if(prob(10))
-		name = "exceptional plump pie"
-		desc = "Microwave is taken by a fey mood! It has cooked an exceptional plump pie!" // What
+		name = "exceptional plump helmet pie"
+		desc = "The oven is taken by a fey mood! It has cooked an exceptional plump helmet pie!"
 		reagents.add_reagent("omnizine", 5)
 
 /obj/item/food/xemeatpie
@@ -679,7 +679,7 @@
 	desc = "A delicious meatpie. Probably heretical."
 	trash = /obj/item/trash/plate
 	filling_color = "#43DE18"
-	list_reagents = list("nutriment" = 10, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "protein" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "meat" = 1, "acid" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -691,7 +691,7 @@
 	icon_state = "applepie"
 	filling_color = "#E0EDC5"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "apple" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -703,7 +703,7 @@
 	icon_state = "cherrypie"
 	filling_color = "#FF525A"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "cherries" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -716,7 +716,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#F5B951"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("bread" = 10, "plantmatter" = 5, "vitamin" = 5)
 	tastes = list("pie" = 1, "pumpkin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -727,7 +727,7 @@
 	icon_state = "pumpkinpieslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#F5B951"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 1, "vitamin" = 1)
 	tastes = list("pie" = 1, "pumpkin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -737,7 +737,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "beary_pie"
 	filling_color = "#F5B951"
-	list_reagents = list("nutriment" = 12, "vitamin" = 5, "protein" = 5)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "protein" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "meat" = 1, "salmon" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -750,7 +750,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#102d8b"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5, "blumpkinjuice" = 5)
+	list_reagents = list("bread" = 10, "plantmatter" = 10, "vitamin" = 5, "blumpkinjuice" = 5)
 	tastes = list("pie" = 1, "a mouthful of pool water" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -761,7 +761,7 @@
 	icon_state = "blumpkin_pie_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#102d8b"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "blumpkinjuice" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "vitamin" = 1, "blumpkinjuice" = 1)
 	tastes = list("pie" = 1, "a mouthful of pool water" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -774,7 +774,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#5e4337"
-	list_reagents = list("nutriment" = 15, "vitamin" = 5)
+	list_reagents = list("bread" = 5, "chocolate" = 10, "vitamin" = 5)
 	tastes = list("pie" = 1, "smooth chocolate" = 1, "whipped cream" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -785,7 +785,7 @@
 	icon_state = "french_silk_pie_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#5e4337"
-	list_reagents = list("nutriment" = 3, "vitamin" = 1)
+	list_reagents = list("bread" = 1, "chocolate" = 2, "vitamin" = 1)
 	tastes = list("pie" = 1, "smooth chocolate" = 1, "whipped cream" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -798,7 +798,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#5e4337"
-	list_reagents = list("nutriment" = 15, "vitamin" = 5)
+	list_reagents = list("bread" = 5, "plantmatter" = 10, "vitamin" = 5)
 	tastes = list("mint" = 1, "pie" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -809,7 +809,7 @@
 	icon_state = "frosty_pie_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#338cb6"
-	list_reagents = list("nutriment" = 3, "vitamin" = 1)
+	list_reagents = list("bread" = 1, "plantmatter" = 2, "vitamin" = 1)
 	tastes = list("mint" = 1, "pie" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -823,7 +823,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "donut1"
 	bitesize = 5
-	list_reagents = list("nutriment" = 3, "sugar" = 2)
+	list_reagents = list("bread" = 3, "sugar" = 2)
 	var/extra_reagent = null
 	filling_color = "#D2691E"
 	var/randomized_sprinkles = TRUE
@@ -842,7 +842,7 @@
 /obj/item/food/donut/sprinkles
 	name = "frosted donut"
 	icon_state = "donut2"
-	list_reagents = list("nutriment" = 3, "sugar" = 2, "sprinkles" = 2)
+	list_reagents = list("bread" = 3, "sugar" = 2, "sprinkles" = 2)
 	filling_color = "#FF69B4"
 	donut_sprite_type = DONUT_FROSTED
 	randomized_sprinkles = FALSE
@@ -896,7 +896,7 @@
 	name = "apple donut"
 	desc = "Goes great with a shot of cinnamon schnapps."
 	icon_state = "donut_green"
-	list_reagents = list("nutriment" = 3, "sugar" = 2, "applejuice" = 2)
+	list_reagents = list("bread" = 3, "sugar" = 2, "applejuice" = 2)
 	filling_color = "#24d21e"
 	tastes = list("donut" = 1, "apples" = 1)
 	randomized_sprinkles = FALSE
@@ -916,7 +916,7 @@
 	name = "jelly pink donut"
 	desc = "Goes great with a soy latte."
 	icon_state = "donut_pink"
-	list_reagents = list("nutriment" = 3, "sugar" = 2, "berryjuice" = 3)
+	list_reagents = list("bread" = 3, "sugar" = 2, "berryjuice" = 3)
 	tastes = list("donut" = 1, "berries" = 1)
 	randomized_sprinkles = FALSE
 
@@ -934,7 +934,7 @@
 	name = "blumpkin donut"
 	desc = "Goes great with a mug of soothing drunken blumpkin."
 	icon_state = "donut_blue"
-	list_reagents = list("nutriment" = 3, "sugar" = 2, "blumpkinjuice" = 2)
+	list_reagents = list("bread" = 3, "sugar" = 2, "blumpkinjuice" = 2)
 	tastes = list("donut" = 1, "blumpkin" = 1)
 	randomized_sprinkles = FALSE
 
@@ -953,7 +953,7 @@
 	name = "caramel donut"
 	desc = "Goes great with a mug of hot cocoa."
 	icon_state = "donut_beige"
-	list_reagents = list("nutriment" = 3, "sugar" = 2)
+	list_reagents = list("bread" = 3, "sugar" = 2)
 	tastes = list("donut" = 1, "buttery sweetness" = 1)
 	randomized_sprinkles = FALSE
 
@@ -972,7 +972,7 @@
 	name = "chocolate donut"
 	desc = "Goes great with a glass of warm milk."
 	icon_state = "donut_choc"
-	list_reagents = list("nutriment" = 3, "sugar" = 2, "hot_coco" = 3)
+	list_reagents = list("bread" = 3, "sugar" = 2, "chocolate" = 3)
 	tastes = list("donut" = 1, "bitterness" = 1)
 	randomized_sprinkles = FALSE
 
@@ -991,7 +991,7 @@
 	name = "matcha donut"
 	desc = "Goes great with a cup of tea."
 	icon_state = "donut_olive"
-	list_reagents = list("nutriment" = 3, "sugar" = 2, "teapowder" = 2)
+	list_reagents = list("bread" = 3, "sugar" = 2, "teapowder" = 2)
 	tastes = list("donut" = 1, "matcha" = 1)
 	randomized_sprinkles = FALSE
 
@@ -1010,7 +1010,7 @@
 	name = "bungo donut"
 	desc = "Goes great with a mason jar of hippie's delight."
 	icon_state = "donut_yellow"
-	list_reagents = list("nutriment" = 3, "sugar" = 2, "bungojuice" = 3)
+	list_reagents = list("bread" = 3, "sugar" = 2, "bungojuice" = 3)
 	tastes = list("donut" = 1, "tropical sweetness" = 1, "an acidic, poisonous tang" = 1)
 	randomized_sprinkles = FALSE
 
@@ -1029,7 +1029,7 @@
 	name = "spaceman's donut"
 	desc = "Goes great with a cold beaker of malk."
 	icon_state = "donut_purple"
-	list_reagents = list("nutriment" = 3, "sugar" = 2)
+	list_reagents = list("bread" = 3, "sugar" = 2)
 	tastes = list("donut" = 1, "violets" = 1)
 	randomized_sprinkles = FALSE
 
@@ -1048,7 +1048,7 @@
 	name = "Meat Donut"
 	desc = "Tastes as gross as it looks."
 	icon_state = "donut_meat"
-	list_reagents = list("nutriment" = 3, "protein" = 3, "ketchup" = 3)
+	list_reagents = list("bread" = 3, "protein" = 3, "ketchup" = 3)
 	tastes = list("meat" = 1, "ketchup" = 1)
 	randomized_sprinkles = FALSE
 
@@ -1063,7 +1063,7 @@
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "pancake"
 	filling_color = "#E7D8AB"
-	list_reagents = list("nutriment" = 3, "sugar" = 3)
+	list_reagents = list("bread" = 3, "sugar" = 3)
 	tastes = list("sweet cake" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1072,7 +1072,7 @@
 		to_chat(user, SPAN_NOTICE("You start channeling psychic energy into [src]."))
 		visible_message(SPAN_DANGER("The syrup on [src] starts to boil..."))
 		if(do_after_once(user, 4 SECONDS, target = src))
-			visible_message(SPAN_DANGER("[src] suddenly combust!"))
+			visible_message(SPAN_DANGER("[src] suddenly combusts!"))
 			to_chat(user, SPAN_WARNING("You combust [src] with your mind!"))
 			explosion(get_turf(src), light_impact_range = 2, flash_range = 2, cause = "[user.ckey]: blows up pancakes with mind")
 			add_attack_logs(user, src, "blew up [src] with TK", ATKLOG_ALL)
@@ -1086,14 +1086,14 @@
 	name = "berry pancake"
 	desc = "A pancake loaded with berries."
 	icon_state = "berry_pancake"
-	list_reagents = list("nutriment" = 3, "sugar" = 3, "berryjuice" = 3)
+	list_reagents = list("bread" = 3, "sugar" = 3, "berryjuice" = 3)
 	tastes = list("sweet cake" = 2, "berries" = 2)
 
 /obj/item/food/pancake/choc_chip_pancake
 	name = "choc-chip pancake"
 	desc = "A pancake loaded with chocolate chips."
 	icon_state = "choc_chip_pancake"
-	list_reagents = list("nutriment" = 3, "sugar" = 3, "cocoa" = 3)
+	list_reagents = list("bread" = 3, "sugar" = 3, "chocolate" = 3)
 	tastes = list("sweet cake" = 2, "chocolate" = 3)
 
 //////////////////////
@@ -1106,7 +1106,7 @@
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "muffin"
 	filling_color = "#E0CF9B"
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("bread" = 6)
 	tastes = list("muffin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1116,7 +1116,7 @@
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "berry_muffin"
 	filling_color = "#ad2bbe"
-	list_reagents = list("nutriment" = 6, "berryjuice" = 2)
+	list_reagents = list("bread" = 6, "berryjuice" = 2)
 	tastes = list("muffin" = 3, "berry" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1127,7 +1127,7 @@
 	alpha = 125
 	icon_state = "berry_muffin"
 	filling_color = "#d9b6f5"
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("bread" = 6, "berryjuice" = 2, "ectoplasm" = 10)
 	tastes = list("muffin" = 3, "spookiness" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1137,7 +1137,7 @@
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "moffin"
 	filling_color = "#c7ab56"
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("bread" = 6)
 	tastes = list("muffin" = 3, "dust" = 1, "lint" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1148,7 +1148,7 @@
 	icon_state = "berryclafoutis"
 	trash = /obj/item/trash/plate
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "berryjuice" = 5, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "berryjuice" = 5, "vitamin" = 2)
 	tastes = list("pie" = 1, "blackberries" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1159,17 +1159,17 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "poppypretzel"
 	filling_color = "#916E36"
-	list_reagents = list("nutriment" = 5)
+	list_reagents = list("bread" = 5, "plantmatter" = 2)
 	tastes = list("pretzel" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/plumphelmetbiscuit
 	name = "plump helmet biscuit"
-	desc = "This is a finely-prepared plump helmet biscuit. The ingredients are exceptionally minced plump helmet, and well-minced dwarven wheat flour."
+	desc = "This is a finely-prepared plump helmet biscuit. The ingredients are exceptionally-minced plump helmet, and well-minced dwarven wheat flour."
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "phelmbiscuit"
 	filling_color = "#CFB4C4"
-	list_reagents = list("nutriment" = 5)
+	list_reagents = list("bread" = 5, "plantmatter" = 5)
 	tastes = list("mushroom" = 1, "biscuit" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1188,7 +1188,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#FFFF00"
 	bitesize = 3
-	list_reagents = list("nutriment" = 8, "gold" = 5, "vitamin" = 4)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "gold" = 5, "vitamin" = 4)
 	tastes = list("pie" = 1, "apple" = 1, "expensive metal" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1200,7 +1200,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#8c00ff"
 	bitesize = 3
-	list_reagents = list("nutriment" = 4, "vitamin" = 4)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "vitamin" = 4)
 	tastes = list("pie" = 1, "grape" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1212,7 +1212,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#8c00ff"
 	bitesize = 3
-	list_reagents = list("nutriment" = 5, "vitamin" = 5, "nothing" = 5)
+	list_reagents = list("bread" = 5, "vitamin" = 5, "nothing" = 5)
 	tastes = list("nothing" = 3)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1222,7 +1222,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "cherry_cupcake"
 	filling_color = "#8b1236"
-	list_reagents = list("nutriment" = 6, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "cherryjelly" = 5, "vitamin" = 2)
 	tastes = list("cake" = 3, "cherry" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1231,6 +1231,7 @@
 	desc = "Blue cherries inside a delicious cupcake."
 	icon_state = "bluecherry_cupcake"
 	filling_color = "#0d1694"
+	list_reagents = list("bread" = 5, "bluecherryjelly" = 5, "vitamin" = 2)
 	tastes = list("cake" = 3, "bluecherry" = 1)
 
 /obj/item/food/honey_bun
@@ -1239,7 +1240,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "honey_bun"
 	filling_color = "#d88e06"
-	list_reagents = list("nutriment" = 6, "honey" = 6)
+	list_reagents = list("bread" = 5, "honey" = 5)
 	tastes = list("pastry" = 1, "sweetness" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1249,7 +1250,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "cannoli"
 	filling_color = "#d88e06"
-	list_reagents = list("nutriment" = 6, "vitamin" = 2)
+	list_reagents = list("bread" = 6, "vitamin" = 2)
 	tastes = list("pastry" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1259,7 +1260,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "coco_lava_tart"
 	filling_color = "#411b02"
-	list_reagents = list("nutriment" = 4, "vitamin" = 4)
+	list_reagents = list("bread" = 5, "chocolate" = 5, "slimejelly" = 5, "vitamin" = 4)
 	tastes = list("pie" = 1, "dark chocolate" = 3)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1269,7 +1270,7 @@
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "choco_cornet"
 	filling_color = "#411b02"
-	list_reagents = list("nutriment" = 6, "vitamin" = 2)
+	list_reagents = list("bread" = 5, "chocolate" = 5, "vitamin" = 2)
 	tastes = list("biscuit" = 3, "chocolate" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1282,7 +1283,7 @@
 	slices_num = 5
 	bitesize = 3
 	filling_color = "#411b02"
-	list_reagents = list("nutriment" = 15, "vitamin" = 10)
+	list_reagents = list("plantmatter" = 15, "vitamin" = 10)
 	tastes = list("jelly" = 1, "sweet potato" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1293,17 +1294,18 @@
 	icon_state = "dulce_de_batata_slice"
 	trash = /obj/item/trash/plate
 	filling_color = "#411b02"
-	list_reagents = list("nutriment" = 3, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 3, "vitamin" = 2)
 	tastes = list("jelly" = 1, "sweet potato" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/cheese_balls
-	name = "\improper ælorölen" //ælo = cheese, rölen = balls
-	desc = "Ælorölen (cheese balls) are a traditional mothic dessert, made of soft cheese, powdered sugar and flour, rolled into balls, battered and then deep fried. They're often served with either chocolate sauce or honey, or sometimes both!"
+	name = "\improper ælorölen" // Ælo = cheese, rölen = balls.
+	desc = "Ælorölen (cheese balls) are a traditional mothic dessert, made of soft cheese, powdered sugar and flour, rolled into balls, battered and then deep fried. \
+	They're often served with either chocolate sauce or honey, or sometimes both!"
 	icon = 'icons/obj/food/bakedgoods.dmi'
 	icon_state = "moth_cheese_cakes"
 	filling_color = "#411b02"
-	list_reagents = list("protein" = 8, "sugar" = 12)
+	list_reagents = list("bread" = 5, "chocolate" = 5, "cheese" = 5, "sugar" = 5)
 	tastes = list("cheesecake" = 1, "chocolate" = 1, "honey" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1314,7 +1316,7 @@
 	icon_state = "cracker"
 	bitesize = 1
 	filling_color = "#F5DEB8"
-	list_reagents = list("nutriment" = 1)
+	list_reagents = list("bread" = 1, "sodiumchloride" = 1)
 	tastes = list("cracker" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -1325,15 +1327,15 @@
 	icon_state = "croissant"
 	bitesize = 4
 	filling_color = "#ecb54f"
-	list_reagents = list("nutriment" = 4, "sugar" = 2)
+	list_reagents = list("bread" = 4, "sugar" = 2)
 	tastes = list("croissant" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/croissant/throwing
 	throwforce = 20
-	throw_range = 9 //now with extra throwing action
+	throw_range = 9 // Now with extra throwing action!
 	tastes = list("croissant" = 2, "butter" = 1, "metal" = 1)
-	list_reagents = list("nutriment" = 4, "sugar" = 2, "iron" = 1)
+	list_reagents = list("bread" = 4, "sugar" = 2, "iron" = 1)
 
 /obj/item/food/croissant/throwing/Initialize(mapload)
 	. = ..()
@@ -1349,7 +1351,7 @@
 	icon_state = "tapioca_flatbread"
 	bitesize = 4
 	filling_color = "#ecb54f"
-	list_reagents = list("nutriment" = 4, "sugar" = 2)
+	list_reagents = list("tapioca" = 4, "sugar" = 2)
 	tastes = list("tapioca" = 0.5, "flat" = 0.25, "bread" = 0.25)
 	goal_difficulty = FOOD_GOAL_HARD
 
@@ -1364,14 +1366,14 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#FBFFB8"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 5)
+	list_reagents = list("bread" = 5, "honey" = 5, "vitamin" = 5)
 
-// further adapted to fit our existing pancake profiles -- alfalfascout
+// Further adapted to fit our existing pancake profiles -- alfalfascout
 /obj/item/food/pancake/mermelada_pancake
 	name = "fluffy mermelada pancake"
 	desc = "A fluffy pancake. The softer, superior relative of the waffle. This time with a top of a jelly made of nispero and citrus."
 	icon_state = "mermelada_pancake"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "sugar" = 6)
+	list_reagents = list("bread" = 4, "plantmatter" = 2, "vitamin" = 1, "sugar" = 6)
 	tastes = list("soft dough" = 10, "sweet jelly" = 10)
 
 //Stuffed mushrooms//
@@ -1379,7 +1381,7 @@
 	name = "Stuffed Mushrooms"
 	desc = "Two mushrooms stuffed with bacon and cheese, delicious!"
 	icon_state = "stuffed_mushrooms"
-	list_reagents = list("nutriment" = 3, "vitamin" = 2)
-	tastes = list("bacon" = 1,"cheesy" = 1,"earthy" = 1)
+	list_reagents = list("plantmatter" = 2, "protein" = 2, "cheese" = 2, "vitamin" = 2)
+	tastes = list("bacon" = 1, "cheese" = 1, "earthy notes" = 1)
 
 // ----------- END of imports from Hispania!

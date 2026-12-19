@@ -5,14 +5,14 @@
 
 /obj/item/food/chips
 	name = "chips"
-	desc = "Commander Riker's What-The-Crisps."
+	desc = "Commander Riker's What-The-Crisps. Salt and vinegar flavor."
 	icon_state = "chips"
 	bitesize = 1
 	trash = /obj/item/trash/chips
 	filling_color = "#E8C31E"
 	junkiness = 20
 	antable = FALSE
-	list_reagents = list("nutriment" = 1, "sodiumchloride" = 1, "sugar" = 3)
+	list_reagents = list("plantmatter" = 4, "sodiumchloride" = 1, "sugar" = 1, "vinegar" = 1)
 	tastes = list("crisps" = 1)
 
 /obj/item/food/sosjerky
@@ -23,7 +23,7 @@
 	filling_color = "#631212"
 	junkiness = 25
 	antable = FALSE
-	list_reagents = list("protein" = 1, "sugar" = 3)
+	list_reagents = list("protein" = 4, "sugar" = 2)
 	tastes = list("chewy beef" = 1)
 
 /obj/item/food/pistachios
@@ -34,7 +34,7 @@
 	filling_color = "#BAD145"
 	junkiness = 20
 	antable = FALSE
-	list_reagents = list("plantmatter" = 2, "sodiumchloride" = 1, "sugar" = 4)
+	list_reagents = list("plantmatter" = 4, "sodiumchloride" = 1)
 	tastes = list("pistachios" = 1)
 
 /obj/item/food/no_raisin
@@ -45,17 +45,17 @@
 	filling_color = "#343834"
 	junkiness = 25
 	antable = FALSE
-	list_reagents = list("plantmatter" = 2, "sugar" = 4)
+	list_reagents = list("plantmatter" = 3, "sugar" = 2)
 	tastes = list("dried raisins" = 1)
 
 /obj/item/food/spacetwinkie
 	name = "Space Twinkie"
 	icon_state = "space_twinkie"
-	desc = "Guaranteed to survive longer then you will."
+	desc = "A soft snack cake consisting of an outer shell of sponge surrounding a creamy filling. Guaranteed to survive longer then you will."
 	trash = /obj/item/trash/spacetwinkie
 	filling_color = "#FFE591"
 	junkiness = 25
-	list_reagents = list("sugar" = 4)
+	list_reagents = list("bread" = 2, "sugar" = 2, "vhfcs" = 2)
 	tastes = list("twinkies" = 1)
 
 /obj/item/food/cheesiehonkers
@@ -82,13 +82,13 @@
 
 /obj/item/food/tastybread
 	name = "bread tube"
-	desc = "Bread in a tube. Chewy and surprisingly tasty."
+	desc = "Bread in a tube. Chewy and surprisingly tasty. Sweetened with high-fructose corn syrup!"
 	icon_state = "tastybread"
 	trash = /obj/item/trash/tastybread
 	filling_color = "#A66829"
 	junkiness = 20
 	antable = FALSE
-	list_reagents = list("nutriment" = 2, "sugar" = 4)
+	list_reagents = list("bread" = 2, "vhfcs" = 4)
 	tastes = list("bread" = 1)
 
 /obj/item/food/stroopwafel
@@ -97,7 +97,7 @@
 	icon_state = "stroopwafel"
 	filling_color = "#EDB878"
 	junkiness = 5
-	list_reagents = list("nutriment" = 10, "sugar" = 4)
+	list_reagents = list("bread" = 6, "sugar" = 8)
 	tastes = list("syrup" = 3, "waffle" = 2)
 
 /obj/item/food/twimsts
@@ -108,7 +108,7 @@
 	antable = FALSE
 	filling_color = "#E31818"
 	junkiness = 5
-	list_reagents = list("nutriment" = 2, "sugar" = 10)
+	list_reagents = list("sugar" = 12)
 	tastes = list("sweetness" = 3, "liquorice" = 2)
 
 /obj/item/food/twimsts/activate_self(mob/user)
@@ -126,8 +126,9 @@
 	return ITEM_INTERACT_COMPLETE
 
 /obj/item/food/deluxe_chocolate_bar
-	name = "Deluxe Chocolate-bar"
-	desc = "Crafted from premium cacao and infused with quantum nutrients, this luxury chocolate bar is wrapped in nanofoil for ultimate freshness. Experience the essence of culinary supremacy with every bite."
+	name = "Deluxe Chocolate bar"
+	desc = "Crafted from premium cacao and infused with quantum nutrients, this luxury chocolate bar is wrapped in nanofoil for ultimate freshness. \
+	Experience the essence of culinary supremacy with every bite."
 	icon = 'icons/obj/food/candy.dmi'
 	icon_state = "choco"
 	filling_color = "#7D5F46"
@@ -143,11 +144,11 @@
 /obj/item/food/sosjerky/healthy
 	name = "homemade beef jerky"
 	desc = "Homemade beef jerky made from the finest space cows."
-	list_reagents = list("nutriment" = 3, "vitamin" = 1)
+	list_reagents = list("protein" = 4, "vitamin" = 3)
 	junkiness = 0
 
 /obj/item/food/no_raisin/healthy
 	name = "homemade raisins"
 	desc = "homemade raisins, the best in all of spess."
-	list_reagents = list("nutriment" = 3, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 4, "vitamin" = 3)
 	junkiness = 0

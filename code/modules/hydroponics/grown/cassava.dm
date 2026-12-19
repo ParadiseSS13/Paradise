@@ -14,7 +14,7 @@
 	icon_grow = "cassava-grow"
 	icon_dead = "cassava-dead"
 	mutatelist = list(/obj/item/seeds/cassava/iron)
-	reagents_add = list("tapioca" = 0.4, "nutriment" = 0.1)
+	reagents_add = list("tapioca" = 0.4, "plantmatter" = 0.1)
 
 /obj/item/food/grown/cassava
 	seed = /obj/item/seeds/cassava

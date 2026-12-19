@@ -29,7 +29,7 @@
 	desc = "Like regular dope, but for the health conscious consumer."
 	trash = /obj/item/trash/plate
 	filling_color = "#C4BF76"
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("plantmatter" = 2)
 	tastes = list("soy" = 1)
 
 
@@ -44,7 +44,7 @@
 	slice_path = /obj/item/food/sliced/cheesewedge
 	slices_num = 5
 	filling_color = "#FFF700"
-	list_reagents = list("nutriment" = 16, "vitamin" = 4, "cheese" = 20)
+	list_reagents = list("cheese" = 30)
 	tastes = list("cheese" = 1)
 
 /obj/item/food/sliced/cheesewedge
@@ -52,7 +52,7 @@
 	desc = "A wedge of delicious Cheddar. The cheese wheel it was cut from can't have gone far."
 	icon_state = "cheesewedge"
 	filling_color = "#FFF700"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "cheese" = 5)
+	list_reagents = list("cheese" = 6)
 	tastes = list("cheese" = 1)
 
 /obj/item/food/sliceable/cheesewheel/smoked
@@ -61,14 +61,14 @@
 	icon_state = "cheesewheel-smoked"
 	slice_path = /obj/item/food/sliced/cheesewedge/smoked
 	slices_num = 4
-	list_reagents = list("nutriment" = 16, "vitamin" = 4, "cheese" = 20)
+	list_reagents = list("cheese" = 24)
 	tastes = list("cheese" = 1, "smoke" = 2)
 
 /obj/item/food/sliced/cheesewedge/smoked
 	name = "smoked cheese wedge"
 	desc = "A wedge of fancy smoked cheese."
 	icon_state = "cheesewedge-smoked"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "cheese" = 5)
+	list_reagents = list("cheese" = 6)
 	tastes = list("cheese" = 1, "smoke" = 2)
 
 /obj/item/food/sliceable/cheesewheel/edam
@@ -77,14 +77,14 @@
 	icon_state = "cheesewheel-edam"
 	slice_path = /obj/item/food/sliced/cheesewedge/edam
 	slices_num = 4
-	list_reagents = list("nutriment" = 16, "vitamin" = 4, "cheese" = 20)
+	list_reagents = list("cheese" = 24)
 	tastes = list("cheese" = 1, "salt" = 2, "almonds" = 2)
 
 /obj/item/food/sliced/cheesewedge/edam
 	name = "edam cheese wedge"
 	desc = "A wedge of mild edam cheese. It's said to have a nutty flavor."
 	icon_state = "cheesewedge-edam"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1, "cheese" = 5)
+	list_reagents = list("cheese" = 6)
 	tastes = list("cheese" = 1, "salt" = 2, "almonds" = 2)
 
 /obj/item/food/sliceable/cheesewheel/blue
@@ -93,14 +93,14 @@
 	icon_state = "cheesewheel-blue"
 	slice_path = /obj/item/food/sliced/cheesewedge/blue
 	slices_num = 4
-	list_reagents = list("nutriment" = 4, "vitamin" = 4, "cheese" = 12)
+	list_reagents = list("cheese" = 24)
 	tastes = list("strong cheese" = 2, "salt" = 1, "bitter mold" = 1)
 
 /obj/item/food/sliced/cheesewedge/blue
 	name = "blue cheese wedge"
 	desc = "A wedge of pungent blue cheese. The flavor is... intense."
 	icon_state = "cheesewedge-blue"
-	list_reagents = list("nutriment" = 1, "vitamin" = 1, "cheese" = 3)
+	list_reagents = list("cheese" = 6)
 	tastes = list("strong cheese" = 2, "salt" = 1, "bitter mold" = 1)
 
 /obj/item/food/sliceable/cheesewheel/camembert
@@ -109,14 +109,14 @@
 	icon_state = "cheesewheel-camembert"
 	slice_path = /obj/item/food/sliced/cheesewedge/camembert
 	slices_num = 2
-	list_reagents = list("nutriment" = 4, "vitamin" = 4, "cheese" = 8)
+	list_reagents = list("cheese" = 12)
 	tastes = list("mild cheese" = 3, "gooeyness" = 1)
 
 /obj/item/food/sliced/cheesewedge/camembert
 	name = "camembert cheese slice"
 	desc = "A piece of camembert. It's soft and gooey."
 	icon_state = "cheesewedge-camembert"
-	list_reagents = list("nutriment" = 2, "vitamin" = 2, "cheese" = 4)
+	list_reagents = list("cheese" = 6)
 	tastes = list("mild cheese" = 3, "gooeyness" = 1)
 
 /obj/item/food/sliced/cheesewedge/checkpass(passflag)
@@ -129,14 +129,14 @@
 	desc = "Some kind of... gooey, messy, gloopy thing. Similar to cheese, but only in the broad sense of the word."
 	icon_state = "weirdcheesewedge"
 	filling_color = "#00FF33"
-	list_reagents = list("mercury" = 5, "lsd" = 5, "ethanol" = 5, "weird_cheese" = 5)
+	list_reagents = list("weird_cheese" = 5, "mercury" = 5, "lsd" = 5, "ethanol" = 5)
 
 /obj/item/food/cheese_curds
 	name = "cheese curds"
 	desc = "Known by many names throughout human cuisine, curd cheese is useful for a wide variety of dishes."
 	icon_state = "cheese_curds"
 	filling_color = "#FFF700"
-	list_reagents = list("cheese_curds" = 4, "nutriment" = 3, "vitamin" = 1)
+	list_reagents = list("cheese_curds" = 4, "vitamin" = 1)
 
 //////////////////////
 //		Plants		//
@@ -185,7 +185,7 @@
 	desc = "A piece of dough."
 	icon = 'icons/obj/food/food_ingredients.dmi'
 	icon_state = "dough"
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("bread" = 6)
 	tastes = list("dough" = 1)
 
 /obj/item/food/dough/corn
@@ -214,7 +214,7 @@
 	icon_state = "flat dough"
 	slice_path = /obj/item/food/sliced/dough
 	slices_num = 3
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("bread" = 6)
 	tastes = list("dough" = 1)
 
 
@@ -223,7 +223,7 @@
 	desc = "The building block of an impressive dish."
 	icon = 'icons/obj/food/food_ingredients.dmi'
 	icon_state = "doughslice"
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("bread" = 2)
 	tastes = list("dough" = 1)
 
 
@@ -235,7 +235,7 @@
 	icon = 'icons/obj/food/food_ingredients.dmi'
 	desc = "The base for tasty cookies."
 	icon_state = "cookiedough"
-	list_reagents = list("nutriment" = 5, "sugar" = 5)
+	list_reagents = list("plantmatter" = 5, "sugar" = 5)
 	tastes = list("dough" = 1, "sugar" = 1)
 
 /obj/item/food/cookiedough/update_name()
@@ -285,7 +285,7 @@
 	desc = "Ready for oven!"
 	icon = 'icons/obj/food/food_ingredients.dmi'
 	icon_state = "unbaked_cookies"
-	list_reagents = list("nutriment" = 5, "sugar" = 5)
+	list_reagents = list("bread" = 5, "sugar" = 5)
 
 /obj/item/food/rawcookies/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(!istype(used, /obj/item/food) && !istype(used, /obj/item/reagent_containers))
@@ -338,26 +338,26 @@
 	name = "raw chocolate chip cookies"
 	desc = "Ready for oven! They have little pieces of chocolate all over them."
 	icon_state = "unbaked_cookies_choco"
-	list_reagents = list("nutriment" = 5, "sugar" = 5, "chocolate" = 5)
+	list_reagents = list("bread" = 5, "sugar" = 5, "chocolate" = 5)
 	tastes = list("dough" = 1, "sugar" = 1, "chocolate" = 1)
 
 /obj/item/food/rawcookies/raisin
 	name = "raw raisin cookies"
 	desc = "Ready for oven! They have raisins all over them."
 	icon_state = "unbaked_cookies_choco"
-	list_reagents = list("nutriment" = 5, "sugar" = 5, "grapejuice" = 2)
+	list_reagents = list("bread" = 5, "sugar" = 5, "grapejuice" = 2)
 	tastes = list("dough" = 1, "sugar" = 1, "raisins" = 1)
 
 /obj/item/food/rawcookies/oat
 	name = "raw oatmeal cookies"
 	desc = "Ready for oven! They smell like oats."
-	list_reagents = list("nutriment" = 5, "sugar" = 5)
+	list_reagents = list("bread" = 5, "sugar" = 5)
 	tastes = list("dough" = 1, "sugar" = 1, "oatmeal" = 1)
 
 /obj/item/food/rawcookies/peanut_butter
 	name = "raw peanut butter cookies"
 	desc = "Ready for oven! They have peanut butter mixed into the batter."
-	list_reagents = list("nutriment" = 5, "sugar" = 5, "peanutbutter" = 5)
+	list_reagents = list("bread" = 5, "sugar" = 5, "peanutbutter" = 5)
 	tastes = list("dough" = 1, "sugar" = 1, "peanut butter" = 1)
 
 /obj/item/food/tapiocadough
