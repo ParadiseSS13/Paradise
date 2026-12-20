@@ -41,7 +41,6 @@
 	. = ..()
 	initial_state = icon_state
 	recalculate_atmos_connectivity()
-	AddComponent(/datum/component/debris, DEBRIS_SPARKS, -20, 10)
 	var/direction = get_current_direction()
 	dir = direction ? direction : NORTH
 	update_icon()
