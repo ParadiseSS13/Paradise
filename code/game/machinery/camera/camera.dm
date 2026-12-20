@@ -44,7 +44,7 @@
 	/// If this camera doesnt add to camera chunks. Used by camera bugs.
 	var/non_chunking_camera = FALSE
 
-/obj/machinery/camera/Initialize(mapload, should_add_to_cameranet = TRUE, obj/item/camera_assembly/use_assembly = null)
+/obj/machinery/camera/Initialize(mapload, ndir, building, should_add_to_cameranet = TRUE, obj/item/camera_assembly/use_assembly = null)
 	. = ..()
 	wires = new(src)
 	if(istype(use_assembly))
@@ -66,6 +66,27 @@
 	if(is_station_level(z) && prob(3) && !start_active)
 		turn_off(null, FALSE)
 		wires.cut_all()
+	offset_by_dir()
+	update_icon(UPDATE_ICON_STATE)
+
+/obj/machinery/camera/setDir(newdir)
+	. = ..()
+	offset_by_dir()
+
+/obj/machinery/camera/proc/offset_by_dir()
+	switch(dir)
+		if(NORTH)
+			pixel_x = 0
+			pixel_y = 0
+		if(SOUTH)
+			pixel_x = 0
+			pixel_y = 20
+		if(EAST)
+			pixel_x = -8
+			pixel_y = 4
+		if(WEST)
+			pixel_x = 8
+			pixel_y = 4
 
 /obj/machinery/camera/proc/set_area_motion(area/A)
 	area_motion = A
