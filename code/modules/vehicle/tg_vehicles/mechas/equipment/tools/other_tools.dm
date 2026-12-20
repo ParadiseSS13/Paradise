@@ -375,7 +375,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/generator/action(mob/living/user, target)
 	if(chassis)
-		var/result = load_fuel(target)
+		load_fuel(target)
 
 /obj/item/mecha_parts/mecha_equipment/generator/proc/load_fuel(obj/item/I)
 	if(istype(I) && (fuel_type in I.materials))
