@@ -17,6 +17,7 @@
 	var/afrozen = FALSE
 	/// Are we able to walk through objects
 	var/phasing = FALSE
+	/// Amount of power we use while phasing, in kw
 	var/phase_power = 200
 
 	/// DMI containing greyscale emissive overlays, responsible for what parts of the mech glow in the dark
