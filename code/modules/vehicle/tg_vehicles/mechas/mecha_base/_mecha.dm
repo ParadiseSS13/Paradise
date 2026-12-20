@@ -39,12 +39,6 @@
 
 	/// How long between each step
 	var/step_delay = 0.5 SECONDS
-	/// Are we currently strafing - NOTE: Strafing behavior is currently unable to be toggled by players for the sake of keeping this as a refactor, but does exist.
-	var/strafing = FALSE
-	/// Multiplier for `step_energy_drain` while strafing
-	var/strafing_power_mult = 2
-	/// Multiplier for `step_delay while` strafing
-	var/strafing_step_mult = 1.25
 
 	/// Multiplier applied to step_delay, for abilities/whatever that affects time between steps.
 	var/step_delay_mult = 1
@@ -522,11 +516,10 @@
 		for(var/obj/item/mecha_parts/mecha_equipment/thrusters/T in equipment)
 			thruster_count++
 	COOLDOWN_START(src, cooldown_vehicle_move, (step_delay * step_delay_mult / (thruster_count ? thruster_count : 1)))
-	if(!strafing)
-		if(dir != direction)
-			dir = direction
-			playsound(get_turf(src), turnsound, 100, TRUE)
-			return
+	if(dir != direction)
+		dir = direction
+		playsound(get_turf(src), turnsound, 100, TRUE)
+		return
 	if(!phasing)
 		var/did_step = step(src, direction)
 		if(did_step)
@@ -608,22 +601,6 @@
 		else if(ismob(obstacle))
 			step(obstacle, dir)
 			vehicle_move(dir, TRUE)
-
-/obj/tgvehicle/sealed/mecha/proc/toggle_strafe()
-	if(!strafing)
-		step_delay_mult *= strafing_step_mult
-		step_power_mult *= strafing_power_mult
-		strafing = TRUE
-	else
-		if(!step_delay_mult) // We're 0 or something horribly fucked up, we dont want to divide that.
-			step_delay_mult = 1
-		else
-			step_delay_mult /= strafing_step_mult
-		if(!step_power_mult)
-			step_power_mult = 1
-		else
-			step_power_mult /= strafing_power_mult
-		strafing = FALSE
 
 /obj/tgvehicle/sealed/mecha/proc/toggle_phase(forced = null)
 	if(forced)
