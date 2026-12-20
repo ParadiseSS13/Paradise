@@ -73,10 +73,11 @@
 )
 
 	var/tone_name = tgui_input_list(user, "Select a skin tone (light-dark)", "Skin Tones", tones)
+	selected_tone = tones[tone_name]
 	if(!selected_tone)
 		to_chat(user, SPAN_NOTICE("You decide not to select a skin tone. Maybe another day..."))
 		return
-	selected_tone = tones[tone_name]
+
 
 /obj/item/epidermal_applicator/attack(mob/living/M, mob/living/user, params)
 	. = ..(M, user, params)
