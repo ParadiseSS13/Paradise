@@ -250,8 +250,7 @@
 	pixel_x = -4;
 	pixel_y = 1
 	},
-/obj/item/radio/intercom/pirate{
-	pixel_y = -32;
+/obj/item/radio/intercom/pirate/directional/south{
 	name = "syndicate radio intercom"
 	},
 /turf/simulated/floor/plasteel/dark,
@@ -591,8 +590,7 @@
 /obj/structure/table/glass/reinforced/plastitanium,
 /obj/item/paper_bin,
 /obj/item/pen/multi/syndicate,
-/obj/item/radio/intercom/pirate{
-	pixel_y = -32;
+/obj/item/radio/intercom/pirate/directional/south{
 	name = "syndicate radio intercom"
 	},
 /turf/simulated/floor/plasteel/dark,
@@ -624,8 +622,7 @@
 /obj/machinery/computer/message_monitor{
 	dir = 1
 	},
-/obj/item/radio/intercom/pirate{
-	pixel_y = -32;
+/obj/item/radio/intercom/pirate/directional/south{
 	name = "syndicate radio intercom"
 	},
 /turf/simulated/floor/plasteel/dark,

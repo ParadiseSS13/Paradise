@@ -3258,10 +3258,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "Vg" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "Vh" = (
