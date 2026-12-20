@@ -4,8 +4,8 @@
 /turf/simulated/floor/plasteel,
 /area/game_test)
 "bw" = (
-/obj/structure/extinguisher_cabinet/directional/south,
-/turf/simulated/wall/r_wall,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/simulated/floor/plasteel,
 /area/game_test)
 "cf" = (
 /obj/structure/fermenting_barrel,
@@ -433,8 +433,8 @@ Od
 rT
 lH
 rT
+Od
 bw
-rT
 tQ
 rT
 Ye

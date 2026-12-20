@@ -571,8 +571,11 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "cc" = (
-/obj/structure/extinguisher_cabinet/directional/south,
-/turf/simulated/wall/mineral/titanium,
+/obj/structure/chair/comfy/shuttle{
+	dir = 8
+	},
+/obj/structure/extinguisher_cabinet/directional/east,
+/turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "cd" = (
 /obj/item/radio/intercom{
@@ -798,6 +801,13 @@
 "cH" = (
 /turf/simulated/wall/mineral/plastitanium,
 /area/shuttle/escape)
+"Ar" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
+	},
+/obj/structure/extinguisher_cabinet/directional/west,
+/turf/simulated/floor/plasteel,
+/area/shuttle/escape)
 "Bf" = (
 /obj/machinery/door/airlock/command/glass{
 	name = "Escape Shuttle Cockpit";
@@ -936,11 +946,11 @@ ba
 bQ
 bQ
 bQ
-bQ
+cc
 bQ
 ba
 bQ
-bQ
+cc
 bQ
 bQ
 bQ
@@ -968,11 +978,11 @@ ba
 bR
 aD
 bY
-cc
+ab
 bR
 ba
 bY
-cc
+ab
 bR
 bX
 bY
@@ -1096,11 +1106,11 @@ ba
 bR
 bX
 bY
-cc
+ab
 bR
 ba
 bY
-cc
+ab
 bR
 aD
 bY
@@ -1128,11 +1138,11 @@ ba
 cr
 cr
 cr
-cr
+Ar
 cr
 ba
 cr
-cr
+Ar
 cr
 cr
 cr
