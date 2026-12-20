@@ -202,6 +202,8 @@ SUBSYSTEM_DEF(garbage)
 				#endif
 				I.failures++
 			if(GC_QUEUE_HARDDELETE)
+				// del() takes way longer if the queue is still holding onto this
+				L.Cut()
 				HardDelete(D)
 				if(MC_TICK_CHECK)
 					return
