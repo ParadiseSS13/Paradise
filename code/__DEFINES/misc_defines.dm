@@ -790,6 +790,6 @@ do { \
 #define DECAL_PAINTER_CATEGORY_SQUARE "Square Borders"
 #define DECAL_PAINTER_CATEGORY_ALPHANUM "Alphanumeric"
 
-#define ABSTRACT_TYPE_DESC "This is an abstract base type and not an item that should appear in the game. If you found this somewhere, make a bug report or tell an admin. If you spawned this in manually, don't do that again."
+#define ABSTRACT_TYPE_DESC "This is an abstract base type and not an item that should appear in the game. If you found this somewhere, make a bug report or tell an admin. If you spawned this in manually, don't do that again; consult a coder on how to spawn items of this type."
 
 #define DECAL_PAINTER_CATEGORY_TILES "Tiles"
