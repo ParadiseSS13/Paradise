@@ -64,9 +64,9 @@
 		INVOKE_ASYNC(src, TYPE_PROC_REF(/obj/structure, start_climb), user)
 		return TRUE
 
-/obj/structure/proc/density_check()
+/obj/structure/proc/density_check(atom/movable/mover)
 	for(var/obj/O in orange(0, src))
-		if(O.density && !istype(O, /obj/machinery/door/window)) //Ignores windoors, as those already block climbing, otherwise a windoor on the opposite side of a table would prevent climbing.
+		if(!O.CanPass(mover, get_dir(src, mover)))
 			return O
 	var/turf/T = get_turf(src)
 	if(T.density)
@@ -76,7 +76,7 @@
 /obj/structure/proc/do_climb(mob/living/user)
 	if(!can_touch(user) || !climbable)
 		return FALSE
-	var/blocking_object = density_check()
+	var/blocking_object = density_check(user)
 	if(blocking_object)
 		to_chat(user, SPAN_WARNING("You cannot climb onto [src], as it is blocked by \a [blocking_object]!"))
 		return FALSE

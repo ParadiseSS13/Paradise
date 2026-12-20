@@ -133,6 +133,19 @@
 	..()
 	owner.dna.species.hunger_drain += 0.03
 
+/datum/quirk/hungrier
+	name = "Hungrier"
+	desc = "You get hungry WAY faster."
+	cost = -1
+
+/datum/quirk/hungrier/apply_quirk_effects(mob/living/carbon/human/quirky)
+	. = ..()
+	owner.dna.species.hunger_drain += 0.06
+
+/datum/quirk/hungrier/remove_quirk_effects()
+	. = ..()
+	owner.dna.species.hunger_drain += 0.06
+
 /datum/quirk/colorblind
 	name = "Monochromacy"
 	desc = "You can't see any color."
