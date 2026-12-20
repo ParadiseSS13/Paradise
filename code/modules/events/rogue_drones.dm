@@ -11,7 +11,7 @@
 	for(var/thing in GLOB.carplist)
 		possible_spawns.Add(thing)
 
-	for(var/i = 0, i < num_spawned, i++)
+	for(var/i in 1 to num_spawned)
 		new /mob/living/basic/malf_drone(get_turf(pick(possible_spawns)))
 
 
