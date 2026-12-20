@@ -1206,7 +1206,6 @@
 /obj/effect/landmark/start/ai,
 /obj/item/radio/intercom/directional/west,
 /obj/item/radio/intercom/directional/north,
-/obj/item/radio/intercom/directional/north,
 /obj/machinery/door_control{
 	id = "ailockdown";
 	name = "AI Asteroid Lockdown";
@@ -1221,6 +1220,7 @@
 	pixel_x = 5;
 	req_access = list(56)
 	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel{
 	icon_state = "bcircuit"
 	},

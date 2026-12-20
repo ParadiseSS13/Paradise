@@ -14654,6 +14654,8 @@
 	pixel_x = 24;
 	pixel_y = 24
 	},
+/obj/item/radio/intercom/directional/north,
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/greengrid,
 /area/station/turret_protected/ai)
 "bML" = (
@@ -45306,10 +45308,6 @@
 "sBW" = (
 /turf/simulated/wall,
 /area/station/service/hydroponics)
-"sCB" = (
-/obj/item/radio/intercom/directional/south,
-/turf/simulated/wall/r_wall,
-/area/station/turret_protected/ai)
 "sCC" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/plasteel/dark,
@@ -104915,7 +104913,7 @@ lFY
 aih
 uuq
 maC
-sCB
+agt
 bMJ
 aho
 qDb
