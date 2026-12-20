@@ -144,7 +144,7 @@
 
 /datum/quirk/hungrier/remove_quirk_effects()
 	. = ..()
-	owner.dna.species.hunger_drain += 0.06
+	owner.dna.species.hunger_drain -= 0.06
 
 /datum/quirk/colorblind
 	name = "Monochromacy"
