@@ -26,6 +26,9 @@
 
 /proc/get_open_turf_in_dir(atom/center, dir)
 	var/turf/T = get_ranged_target_turf(center, dir, 1)
+	// MILLA has no tiles until atmos starts. Check the turf and what's on it.
+	if(T && !SSair.initialized)
+		return T.CanAtmosPass(dir) ? T : null
 	if(T)
 		var/list/milla = new/list(MILLA_TILE_SIZE)
 		get_tile_atmos(T, milla)
