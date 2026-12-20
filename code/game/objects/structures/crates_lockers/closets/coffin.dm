@@ -11,6 +11,9 @@
 	close_sound = 'sound/machines/wooden_closet_close.ogg'
 	open_sound_volume = 25
 
+/obj/structure/closet/coffin/welder_act(mob/user, obj/item/I)
+	return // come back when you're a little mmm hammers and nails er
+
 /obj/structure/closet/coffin/sarcophagus
 	name = "sarcophagus"
 	icon_state = "sarc"
