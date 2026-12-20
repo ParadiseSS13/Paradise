@@ -96,6 +96,12 @@
 		for(var/obj/item/mecha_parts/mecha_equipment/drill/drill in equipment)
 			drill.equip_cooldown = initial(drill.equip_cooldown)
 
+/obj/tgvehicle/sealed/mecha/working/ripley/emag_act(mob/user)
+	if(!emag_proof && !emagged)
+		emagged = TRUE
+	return ..()
+
+
 // MARK: Firefighter
 /obj/tgvehicle/sealed/mecha/working/ripley/firefighter
 	name = "APLU \"Firefighter\""
@@ -182,8 +188,3 @@
 	else
 		var/obj/item/mecha_parts/mecha_equipment/weapon/energy/plasma/P = new
 		P.attach(src)
-
-/obj/tgvehicle/sealed/mecha/working/ripley/emag_act(mob/user)
-	if(!emag_proof && !emagged)
-		emagged = TRUE
-	return ..()

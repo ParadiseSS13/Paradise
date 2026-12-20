@@ -85,9 +85,9 @@
 	drill.move_ores()
 
 /obj/item/mecha_parts/mecha_equipment/drill/proc/move_ores()
-	if((locate(/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp) in chassis.equipment) && istype(chassis, /obj/tgvehicle/sealed/mecha/working/ripley))
-		var/obj/tgvehicle/sealed/mecha/working/ripley/R = chassis //we could assume that it's a ripley because it has a clamp, but that's ~unsafe~ and ~bad practice~
-//		R.collect_ore() MIXTODO - Fix
+	if(istype(chassis, /obj/tgvehicle/sealed/mecha/working/ripley))
+		var/obj/tgvehicle/sealed/mecha/working/ripley/R = chassis
+		R.collect_ore()
 
 /obj/item/mecha_parts/mecha_equipment/drill/can_attach(obj/tgvehicle/sealed/mecha/M)
 	if(..())
