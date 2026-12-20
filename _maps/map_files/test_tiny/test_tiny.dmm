@@ -11,10 +11,28 @@
 /obj/effect/landmark/spawner/late/crew,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/arrival/station)
+"c" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/mineral/titanium/blue,
+/area/shuttle/arrival/station)
+"q" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/mineral/titanium/blue,
+/area/shuttle/arrival/station)
 "u" = (
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/arrival/station)
 "x" = (
+/turf/simulated/floor/mineral/titanium/blue,
+/area/shuttle/arrival/station)
+"z" = (
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/arrival/station)
 "F" = (
@@ -31246,11 +31264,11 @@ u
 x
 x
 x
+z
 x
 x
 x
-x
-x
+z
 x
 x
 x
@@ -31507,7 +31525,7 @@ x
 x
 x
 x
-u
+x
 x
 x
 x
@@ -31764,7 +31782,7 @@ x
 x
 x
 x
-u
+x
 x
 x
 x
@@ -32014,6 +32032,7 @@ a
 a
 a
 u
+q
 x
 x
 x
@@ -32021,7 +32040,6 @@ x
 x
 x
 x
-u
 x
 x
 F
@@ -32278,7 +32296,7 @@ x
 x
 x
 x
-u
+x
 x
 x
 x
@@ -32535,7 +32553,7 @@ x
 x
 b
 x
-u
+x
 x
 x
 x
@@ -32792,7 +32810,7 @@ x
 x
 x
 x
-u
+x
 x
 x
 x
@@ -33042,6 +33060,7 @@ a
 a
 a
 u
+q
 x
 x
 x
@@ -33049,7 +33068,6 @@ x
 x
 x
 x
-u
 x
 x
 F
@@ -33306,7 +33324,7 @@ x
 x
 x
 x
-u
+x
 x
 x
 x
@@ -33563,7 +33581,7 @@ x
 x
 x
 x
-u
+x
 x
 x
 x
@@ -33816,11 +33834,11 @@ u
 x
 x
 x
+c
 x
 x
 x
-x
-x
+c
 x
 x
 x
