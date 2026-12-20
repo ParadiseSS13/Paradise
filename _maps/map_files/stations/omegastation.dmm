@@ -23330,7 +23330,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/brig)
 "glj" = (
-/obj/machinery/power/reactor_power,
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
