@@ -59,6 +59,10 @@
 		[SPAN_WARNING("It appears impervious to everything but lasers and fire! Especially fire!")]"
 	vampire = user
 
+/obj/structure/closet/coffin/vampire/crowbar_act(mob/living/user, obj/item/I)
+	to_chat(user, SPAN_DANGER("Something wicked holds the coffin together!"))
+	return
+
 /obj/structure/closet/coffin/vampire/welder_act(mob/user, obj/item/I)
 	if(igniting)
 		return ITEM_INTERACT_COMPLETE
