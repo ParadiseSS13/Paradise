@@ -164,10 +164,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
 "aV" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/bed/roller,
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 4
@@ -260,10 +257,7 @@
 /turf/simulated/floor/plating,
 /area/shuttle/escape)
 "bj" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/light/spot{
 	dir = 8
 	},

@@ -69,11 +69,8 @@
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "at" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 29;
-	pixel_y = -60
+/obj/item/radio/intercom/directional/east{
+	name = "Station Intercom (General)"
 	},
 /obj/structure/flora/rock/pile/largejungle,
 /turf/simulated/floor/grass,
@@ -208,10 +205,7 @@
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "aW" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/chair/sofa/bamboo/left{
 	dir = 4
 	},
@@ -450,10 +444,7 @@
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "cd" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/recharge_station,
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
@@ -611,11 +602,8 @@
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "cF" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 29;
-	pixel_y = -30
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /obj/structure/bed/roller,
 /turf/simulated/floor/grass,

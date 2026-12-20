@@ -2281,15 +2281,11 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "id" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 32
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "ie" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -32
-	},
+/obj/item/radio/intercom/syndicate/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "if" = (
@@ -2663,7 +2659,9 @@
 /area/syndicate_mothership)
 "jm" = (
 /obj/structure/table/wood,
-/obj/item/radio/intercom/syndicate,
+/obj/item/radio/intercom/syndicate/directional/north{
+	pixel_y = 0
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "jn" = (
@@ -3812,9 +3810,7 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "mH" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/syndicate/directional/south,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "mI" = (
@@ -3832,9 +3828,7 @@
 /turf/simulated/floor/carpet/arcade,
 /area/ghost_bar)
 "mM" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_y = 25
-	},
+/obj/item/radio/intercom/syndicate/directional/north,
 /obj/item/kirbyplants/large,
 /obj/effect/turf_decal/tiles/jobs/bar/checker,
 /turf/simulated/floor/plasteel,
@@ -5499,9 +5493,7 @@
 /obj/machinery/light/spot{
 	dir = 8
 	},
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/syndicate/directional/west,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "rQ" = (
@@ -5533,9 +5525,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/transport)
 "rZ" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/syndicate/directional/west,
 /obj/machinery/economy/vending/boozeomat,
 /turf/simulated/floor/wood,
 /area/syndicate_mothership)
@@ -5774,9 +5764,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/tdome/tdomeadmin)
 "sX" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/carpet/red,
 /area/wizard_station)
 "sY" = (
@@ -7404,9 +7392,7 @@
 /turf/simulated/floor/plasteel,
 /area/admin)
 "yp" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/carpet/black,
 /area/wizard_station)
 "yq" = (
@@ -9755,9 +9741,7 @@
 /turf/simulated/floor/wood,
 /area/centcom/control)
 "Gv" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/carpet/purple,
 /area/wizard_station)
 "Gx" = (
@@ -9814,9 +9798,7 @@
 /area/centcom/specops)
 "GG" = (
 /obj/structure/rack,
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/syndicate/directional/west,
 /obj/item/kitchen/knife/shiv/carrot,
 /turf/simulated/floor/wood,
 /area/wizard_station)
@@ -11123,9 +11105,7 @@
 /obj/machinery/computer/communications{
 	dir = 1
 	},
-/obj/item/radio/intercom/specops{
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/specops/directional/south,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/specops)
 "La" = (
@@ -15387,7 +15367,9 @@
 /turf/simulated/floor/carpet/black,
 /area/ghost_bar)
 "Za" = (
-/obj/item/radio/intercom/private,
+/obj/item/radio/intercom/private/directional/north{
+	pixel_y = 0
+	},
 /turf/simulated/wall,
 /area/centcom/control)
 "Zb" = (

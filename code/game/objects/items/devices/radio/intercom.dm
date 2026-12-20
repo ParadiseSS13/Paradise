@@ -1,6 +1,7 @@
 /obj/item/radio/intercom
 	name = "station intercom (General)"
 	desc = "A reliable form of communication even during local communication blackouts."
+	icon = 'icons/obj/wallbumps/intercom.dmi'
 	icon_state = "intercom"
 	layer = ABOVE_WINDOW_LAYER
 	anchored = TRUE
@@ -12,43 +13,6 @@
 	var/buildstage = 0
 	var/custom_name
 	dog_fashion = null
-
-/obj/item/radio/intercom/custom
-	name = "station intercom (Custom)"
-	custom_name = TRUE
-	listening = FALSE
-
-/obj/item/radio/intercom/interrogation
-	name = "station intercom (Interrogation)"
-	custom_name = TRUE
-	frequency  = INTERROGATION_FREQ
-
-/obj/item/radio/intercom/private
-	name = "station intercom (Private)"
-	custom_name = TRUE
-	frequency = AI_FREQ
-
-/obj/item/radio/intercom/command
-	name = "station intercom (Command)"
-	custom_name = TRUE
-	frequency = COM_FREQ
-
-/obj/item/radio/intercom/specops
-	name = "\improper Special Operations intercom"
-	custom_name = TRUE
-	frequency = ERT_FREQ
-
-/obj/item/radio/intercom/department
-	canhear_range = 5
-	custom_name = TRUE
-
-/obj/item/radio/intercom/department/medbay
-	name = "station intercom (Medbay)"
-	frequency = MED_I_FREQ
-
-/obj/item/radio/intercom/department/security
-	name = "station intercom (Security)"
-	frequency = SEC_I_FREQ
 
 /obj/item/radio/intercom/Initialize(mapload, direction, building = 3)
 	. = ..()
@@ -76,37 +40,6 @@
 	internal_channels = list(
 		num2text(PUB_FREQ) = list(),
 		num2text(SEC_I_FREQ) = list(ACCESS_SECURITY)
-	)
-
-/obj/item/radio/intercom/syndicate
-	name = "illicit intercom"
-	desc = "Communicate with your minions. Evilly"
-	frequency = SYND_FREQ
-	syndiekey = new /obj/item/encryptionkey/syndicate/nukeops
-
-/obj/item/radio/intercom/syndicate/Initialize(mapload, direction, building)
-	. = ..()
-	internal_channels[num2text(SYND_FREQ)] = list(ACCESS_SYNDICATE)
-
-/obj/item/radio/intercom/pirate
-	name = "pirate radio intercom"
-	desc = "You wouldn't steal a space shuttle. Piracy. It's a crime!"
-
-/obj/item/radio/intercom/pirate/Initialize(mapload, direction, building)
-	. = ..()
-	internal_channels.Cut()
-	internal_channels = list(
-		num2text(PUB_FREQ) = list(),
-		num2text(AI_FREQ)  = list(),
-		num2text(COM_FREQ)= list(),
-		num2text(ENG_FREQ) = list(),
-		num2text(MED_FREQ) = list(),
-		num2text(MED_I_FREQ)=list(),
-		num2text(SEC_FREQ) = list(),
-		num2text(SEC_I_FREQ)=list(),
-		num2text(SCI_FREQ) = list(),
-		num2text(SUP_FREQ) = list(),
-		num2text(SRV_FREQ) = list()
 	)
 
 /obj/item/radio/intercom/Destroy()
@@ -285,6 +218,8 @@
 	origin_tech = "engineering=2;programming=1"
 	usesound = 'sound/items/deconstruct.ogg'
 
+// MARK: Intercom Variants
+
 /obj/item/radio/intercom/locked
 	freqlock = TRUE
 	custom_name = TRUE
@@ -304,3 +239,87 @@
 /obj/item/radio/intercom/locked/prison/Initialize(mapload, direction, building)
 	. = ..()
 	wires.cut(WIRE_RADIO_TRANSMIT)
+
+/obj/item/radio/intercom/custom
+	name = "station intercom (Custom)"
+	custom_name = TRUE
+	listening = FALSE
+
+/obj/item/radio/intercom/interrogation
+	name = "station intercom (Interrogation)"
+	custom_name = TRUE
+	frequency  = INTERROGATION_FREQ
+
+/obj/item/radio/intercom/private
+	name = "station intercom (Private)"
+	custom_name = TRUE
+	frequency = AI_FREQ
+
+/obj/item/radio/intercom/command
+	name = "station intercom (Command)"
+	custom_name = TRUE
+	frequency = COM_FREQ
+
+/obj/item/radio/intercom/specops
+	name = "\improper Special Operations intercom"
+	custom_name = TRUE
+	frequency = ERT_FREQ
+
+/obj/item/radio/intercom/department
+	canhear_range = 5
+	custom_name = TRUE
+
+/obj/item/radio/intercom/department/medbay
+	name = "station intercom (Medbay)"
+	frequency = MED_I_FREQ
+
+/obj/item/radio/intercom/department/security
+	name = "station intercom (Security)"
+	frequency = SEC_I_FREQ
+
+/obj/item/radio/intercom/syndicate
+	name = "illicit intercom"
+	desc = "Communicate with your minions. Evilly"
+	frequency = SYND_FREQ
+	syndiekey = new /obj/item/encryptionkey/syndicate/nukeops
+
+/obj/item/radio/intercom/syndicate/Initialize(mapload, direction, building)
+	. = ..()
+	internal_channels[num2text(SYND_FREQ)] = list(ACCESS_SYNDICATE)
+
+/obj/item/radio/intercom/pirate
+	name = "pirate radio intercom"
+	desc = "You wouldn't steal a space shuttle. Piracy. It's a crime!"
+
+/obj/item/radio/intercom/pirate/Initialize(mapload, direction, building)
+	. = ..()
+	internal_channels.Cut()
+	internal_channels = list(
+		num2text(PUB_FREQ) = list(),
+		num2text(AI_FREQ)  = list(),
+		num2text(COM_FREQ)= list(),
+		num2text(ENG_FREQ) = list(),
+		num2text(MED_FREQ) = list(),
+		num2text(MED_I_FREQ)=list(),
+		num2text(SEC_FREQ) = list(),
+		num2text(SEC_I_FREQ)=list(),
+		num2text(SCI_FREQ) = list(),
+		num2text(SUP_FREQ) = list(),
+		num2text(SRV_FREQ) = list()
+	)
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/command, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/custom, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/department/medbay, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/department/security, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/interrogation, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/locked, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/locked/ai_private, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/locked/confessional, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/locked/prison, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/pirate, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/private, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/specops, 32, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/item/radio/intercom/syndicate, 32, 32)
+

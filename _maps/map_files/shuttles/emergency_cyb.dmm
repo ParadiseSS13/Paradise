@@ -154,11 +154,8 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "aB" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 29;
-	pixel_y = -32
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
@@ -243,10 +240,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "aW" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/chair/comfy/shuttle{
 	dir = 4
 	},
@@ -577,10 +571,7 @@
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/escape)
 "cd" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/recharge_station,
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
@@ -779,11 +770,8 @@
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
 "cF" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 29;
-	pixel_y = -30
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/iv_bag/blood/o_minus,

@@ -342,8 +342,7 @@
 /area/template_noop)
 "FD" = (
 /obj/machinery/economy/vending/snack/trapped,
-/obj/item/radio/intercom{
-	pixel_x = -28;
+/obj/item/radio/intercom/directional/west{
 	broadcasting = 1
 	},
 /obj/structure/environmental_storytelling_holopad/vendor,
@@ -479,8 +478,7 @@
 /area/template_noop)
 "Vd" = (
 /obj/machinery/economy/vending/snack/trapped,
-/obj/item/radio/intercom{
-	pixel_x = -28;
+/obj/item/radio/intercom/directional/west{
 	broadcasting = 1
 	},
 /obj/structure/environmental_storytelling_holopad/vendor,

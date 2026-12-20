@@ -19,10 +19,7 @@
 /obj/effect/turf_decal/delivery/hollow,
 /obj/structure/closet/crate,
 /obj/effect/spawner/random/maintenance,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plating,
 /area/shuttle/escape)
 "h" = (
@@ -61,10 +58,7 @@
 /obj/machinery/recharger/wallcharger{
 	pixel_y = 28
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/table/reinforced,
 /obj/item/restraints/handcuffs{
 	pixel_x = 3;

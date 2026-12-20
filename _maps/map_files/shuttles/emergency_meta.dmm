@@ -61,10 +61,8 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/escape)
 "ax" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_y = 27
+/obj/item/radio/intercom/directional/north{
+	name = "Station Intercom (General)"
 	},
 /obj/structure/chair/comfy/shuttle,
 /turf/simulated/floor/mineral/titanium,
@@ -315,9 +313,8 @@
 /area/shuttle/escape)
 "bb" = (
 /obj/structure/table,
-/obj/item/radio/intercom{
-	name = "Station Intercom (General)";
-	pixel_y = -28
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /obj/item/paper_bin{
 	pixel_x = -3;
@@ -556,9 +553,8 @@
 	pixel_x = -4;
 	pixel_y = 4
 	},
-/obj/item/radio/intercom{
-	name = "Station Intercom (General)";
-	pixel_y = -28
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /turf/simulated/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
@@ -595,10 +591,8 @@
 	},
 /obj/item/clothing/gloves/color/latex,
 /obj/item/clothing/mask/surgical,
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_y = -27
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
@@ -682,9 +676,8 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "cd" = (
-/obj/item/radio/intercom{
-	name = "Station Intercom (General)";
-	pixel_y = -28
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /obj/machinery/atmospherics/portable/canister/oxygen,
 /obj/effect/turf_decal/delivery/hollow,
@@ -772,9 +765,8 @@
 /obj/structure/chair/comfy/shuttle{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "Station Intercom (General)";
-	pixel_y = -28
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
 	},
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/escape)

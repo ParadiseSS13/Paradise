@@ -392,10 +392,7 @@
 /turf/simulated/floor/carpet/purple,
 /area/shuttle/escape)
 "cF" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/chair/comfy/shuttle{
 	dir = 8
 	},
@@ -427,10 +424,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "gH" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "hO" = (
@@ -802,10 +796,7 @@
 "HV" = (
 /obj/effect/turf_decal/delivery/hollow,
 /obj/structure/chair/comfy/shuttle,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "IJ" = (
@@ -824,10 +815,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
 "JC" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -836,10 +824,7 @@
 /obj/machinery/computer/security{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/woodsiding{
 	dir = 1
 	},
@@ -909,10 +894,7 @@
 /obj/structure/chair/comfy/shuttle{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/carpet/royalblack,
 /area/shuttle/escape)
 "NC" = (
@@ -965,10 +947,7 @@
 /turf/simulated/floor/carpet/royalblack,
 /area/shuttle/escape)
 "PS" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "Qp" = (
