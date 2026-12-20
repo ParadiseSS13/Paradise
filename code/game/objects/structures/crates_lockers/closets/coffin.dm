@@ -14,12 +14,31 @@
 /obj/structure/closet/coffin/welder_act(mob/user, obj/item/I)
 	return // come back when you're a little mmm hammers and nails er
 
+/obj/structure/closet/coffin/crowbar_act(mob/living/user, obj/item/I)
+	. = TRUE
+	if(!I.use_tool(src, user, 20, volume = I.tool_volume))
+		return TRUE
+	deconstruct(TRUE)
+	user.visible_message(SPAN_NOTICE("[user] pries [src] apart."), \
+						SPAN_NOTICE("You pry apart [src]."), \
+						SPAN_NOTICE("You hear splitting wood."))
+
 /obj/structure/closet/coffin/sarcophagus
 	name = "sarcophagus"
 	icon_state = "sarc"
 	open_sound = 'sound/effects/stonedoor_openclose.ogg'
 	close_sound = 'sound/effects/stonedoor_openclose.ogg'
 	material_drop = /obj/item/stack/sheet/mineral/sandstone
+
+/obj/structure/closet/coffin/sarcophagus/crowbar_act(mob/living/user, obj/item/I)
+	. = TRUE
+	if(!I.use_tool(src, user, 20, volume = I.tool_volume))
+		return TRUE
+	deconstruct(TRUE)
+	user.visible_message(SPAN_NOTICE("[user] pries [src] apart."), \
+						SPAN_NOTICE("You pry apart [src]."), \
+						SPAN_NOTICE("You hear sliding stones."))
+
 
 /obj/structure/closet/coffin/vampire
 	max_integrity = 500
