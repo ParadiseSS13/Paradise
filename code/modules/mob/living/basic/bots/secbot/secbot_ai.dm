@@ -6,7 +6,6 @@
 	)
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/generic_resist,
-		/datum/ai_planning_subtree/target_retaliate,
 		/datum/ai_planning_subtree/respond_to_summon,
 		/datum/ai_planning_subtree/simple_find_target/target_allies,
 		/datum/ai_planning_subtree/arrest_target,
@@ -36,7 +35,7 @@
 	var/mob/living/basic/bot/secbot/my_bot = living_mob
 	if((human_target.handcuffed && !(my_bot.bot_access_flags & BOT_COVER_EMAGGED)) || human_target.stat != CONSCIOUS)
 		return FALSE
-	if(locate(human_target) in my_controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST])
+	if(human_target in my_controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST])
 		return TRUE
 	if(human_target.IsWeakened() && !(my_bot.security_mode_flags & SECBOT_HANDCUFF_TARGET))
 		return FALSE
