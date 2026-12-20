@@ -122,7 +122,6 @@
 			ME.rearm()
 		if("e_detach")
 			var/equip_pos = params["position"]
-			log_debug("Equip position was [equip_pos]")
 			if(!equip_pos || !isnum(equip_pos))
 				return
 			var/obj/item/mecha_parts/mecha_equipment/ME = equipment[equip_pos]
