@@ -469,34 +469,31 @@
 	range = 0
 	energy_drain = 20
 	selectable = FALSE
-/*
+
 /obj/item/mecha_parts/mecha_equipment/thrusters/attach(obj/tgvehicle/sealed/mecha/M)
 	. = ..()
 	START_PROCESSING(SSobj, src)
-	M.add_thrusters()
-	M.thruster_count++
 
 /obj/item/mecha_parts/mecha_equipment/thrusters/detach(atom/moveto)
-	chassis.thruster_count--
-	chassis.remove_thrusters()
 	. = ..()
 	STOP_PROCESSING(SSobj, src)
+
+/obj/item/mecha_parts/mecha_equipment/thrusters/give_targeted_action()
+	var/list/operators = chassis.return_controllers_with_flag(VEHICLE_CONTROL_DRIVE)
+	for(var/mob/living/L in operators)
+		chassis.thrust_action.Grant(L)
+
+/obj/item/mecha_parts/mecha_equipment/thrusters/remove_targeted_action()
+	var/list/operators = chassis.return_controllers_with_flag(VEHICLE_CONTROL_DRIVE)
+	for(var/mob/living/L in operators)
+		chassis.thrust_action.Remove(L)
 
 /obj/item/mecha_parts/mecha_equipment/thrusters/process()
 	if(!chassis)
 		STOP_PROCESSING(SSobj, src)
-	if(!energy_drain || !chassis.thrusters_active)
+	if(!energy_drain || !chassis.thrusting)
 		return
 	chassis.use_power(energy_drain)
-
-/obj/tgvehicle/sealed/mecha/proc/add_thrusters()
-	if(occupant)
-		thrusters_action.Grant(occupant, src)
-
-/obj/tgvehicle/sealed/mecha/proc/remove_thrusters()
-	if(occupant && !thruster_count)
-		thrusters_action.Remove(occupant)
-*/
 
 #undef MECH_GRAVCAT_MODE_GRAVSLING
 #undef MECH_GRAVCAT_MODE_GRAVPUSH

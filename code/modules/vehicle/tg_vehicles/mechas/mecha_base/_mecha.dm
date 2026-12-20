@@ -72,8 +72,14 @@
 	var/list/equipment = list()
 	var/obj/item/mecha_parts/mecha_equipment/selected
 	var/max_equip = 3
+	/// List of equipment select actions for easy refreshing, Equipment = Select Action
 	var/list/select_actions = list()
 	var/list/default_equipment = list()
+
+	/// Are we currently using our thrusters, if any?
+	var/thrusting = FALSE
+	/// Our thruster action, we only have one regardless of how many thrusters we have.
+	var/datum/action/vehicle/sealed/mecha/thrusters/thrust_action
 
 	// You need all of these access types to use the mech.
 	req_access = list()
@@ -183,6 +189,8 @@
 		if(ME.can_attach(src))
 			ME.attach(src)
 
+	thrust_action = new()
+	thrust_action.chassis = src
 	update_icon()
 	handle_ui_theme()
 
@@ -289,8 +297,11 @@
 /obj/tgvehicle/sealed/mecha/proc/clear_dna()
 	dna = null
 
-/obj/tgvehicle/sealed/mecha/proc/toggle_headlights()
-	headlights_toggle = !headlights_toggle
+/obj/tgvehicle/sealed/mecha/proc/toggle_headlights(forced)
+	if(!forced)
+		headlights_toggle = !headlights_toggle
+	else
+		headlights_toggle = forced
 	if(headlights_toggle)
 		set_light(headlight_range, headlight_power)
 	else
@@ -298,8 +309,25 @@
 	playsound(src, headlights_toggle ? 'sound/weapons/gun_interactions/pistol_magin.ogg' : 'sound/weapons/gun_interactions/pistol_magout.ogg', 40, TRUE)
 	update_actions()
 
-/obj/tgvehicle/sealed/mecha/proc/toggle_tank()
-	use_internal_tank = !use_internal_tank
+/obj/tgvehicle/sealed/mecha/proc/toggle_tank(forced)
+	if(!forced)
+		use_internal_tank = !use_internal_tank
+	else
+		use_internal_tank = forced
+	update_actions()
+
+/obj/tgvehicle/sealed/mecha/proc/toggle_thrusters(forced)
+	var/has_thruster = FALSE
+	for(var/obj/item/mecha_parts/mecha_equipment/thrusters in equipment)
+		has_thruster = TRUE
+		break
+	if(!has_thruster)
+		pilot_message(SPAN_WARNING("[src] has no thrusters!"))
+		return
+	if(!forced)
+		thrusting = !thrusting
+	else
+		thrusting = forced
 	update_actions()
 
 /obj/tgvehicle/sealed/mecha/proc/update_actions()
@@ -310,6 +338,7 @@
 			if(!istype(M))
 				continue
 			M.update()
+	thrust_action.update()
 
 /obj/tgvehicle/sealed/mecha/proc/handle_ui_theme(new_theme)
 	if(new_theme)
@@ -483,7 +512,16 @@
 /obj/tgvehicle/sealed/mecha/vehicle_move(direction, ignore_cooldown = FALSE)
 	if(!COOLDOWN_FINISHED(src, cooldown_vehicle_move) && !ignore_cooldown)
 		return FALSE
-	COOLDOWN_START(src, cooldown_vehicle_move, (step_delay * step_delay_mult))
+	if(thrusting && has_gravity(src))
+		toggle_thrusters(FALSE)
+		pilot_message(SPAN_NOTICE("Thrusters automatically disabled."))
+	if(!Process_Spacemove(direction))
+		return FALSE
+	var/thruster_count = 0
+	if(thrusting)
+		for(var/obj/item/mecha_parts/mecha_equipment/thrusters/T in equipment)
+			thruster_count++
+	COOLDOWN_START(src, cooldown_vehicle_move, (step_delay * step_delay_mult / (thruster_count ? thruster_count : 1)))
 	if(!strafing)
 		if(dir != direction)
 			dir = direction
@@ -501,6 +539,21 @@
 /obj/tgvehicle/sealed/mecha/after_move()
 	playsound(get_turf(src), stepsound, 100, TRUE)
 	use_power(step_energy_drain * step_power_mult)
+
+/obj/tgvehicle/sealed/mecha/Process_Spacemove(movement_dir, continuous_move)
+	. = ..()
+	if(.)
+		return TRUE
+	if(thrusting && movement_dir)
+		new /obj/effect/particle_effect/ion_trails(get_turf(src), dir)
+		return TRUE
+
+	var/atom/movable/backup = get_spacemove_backup()
+	if(backup)
+		if(istype(backup) && movement_dir && !backup.anchored)
+			if(backup.newtonian_move(turn(movement_dir, 180)))
+				pilot_message(SPAN_NOTICE("You push off of [backup] to propel yourself."))
+		return TRUE
 
 /obj/tgvehicle/sealed/mecha/air_push(direction, strength)
 	return // We're technically unanchored but we're also a wall of metal so nuh uh.

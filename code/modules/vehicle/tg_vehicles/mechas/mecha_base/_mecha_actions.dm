@@ -62,14 +62,29 @@
 	background_icon_state = "mech_bg_[chassis.headlights_toggle ? "on" : "off"]"
 	..()
 
-/datum/action/vehicle/sealed/mecha/diagnostics // MIXTODO - TGUI Mech panel
+/datum/action/vehicle/sealed/mecha/diagnostics
 	name = "Open Diagnostics Computer"
-	desc = "Bring up a detailed control and diagnostics panel for your mech."
+	desc = "Display a detailed control and diagnostics panel for your mech."
 	button_icon_state = "mech_panel"
 
 /datum/action/vehicle/sealed/mecha/diagnostics/Trigger(left_click)
-	if(..() && istype(chassis))
-		chassis.ui_interact(owner)
+	if(!(..()) || !istype(chassis))
+		return
+	chassis.ui_interact(owner)
+
+/datum/action/vehicle/sealed/mecha/thrusters
+	name = "Toggle Exosuit Thrusters"
+	desc = "Heavy duty thrusters capable of propelling exosuits through space."
+	button_icon_state = "mech_thrusters"
+
+/datum/action/vehicle/sealed/mecha/thrusters/Trigger(left_click)
+	if(!(..()) || !istype(chassis))
+		return
+	chassis.toggle_thrusters()
+
+/datum/action/vehicle/sealed/mecha/thrusters/update()
+	background_icon_state = "mech_bg_[chassis.thrusting ? "on" : "off"]"
+	..()
 
 /datum/action/vehicle/sealed/mecha/equipment
 	name = "you shouldnt see this."
