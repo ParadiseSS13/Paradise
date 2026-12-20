@@ -2,6 +2,8 @@
 /obj/item/clothing/head/hardhat
 	name = "hard hat"
 	desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight."
+	icon = 'icons/obj/clothing/head/utility.dmi'
+	worn_icon = 'icons/mob/clothing/head/utility.dmi'
 	icon_state = "hardhat0_yellow"
 	var/brightness_on = 4 //luminosity when on
 	var/on = FALSE
@@ -12,8 +14,10 @@
 	dog_fashion = /datum/dog_fashion/head/hardhat
 	icon_monitor = 'icons/mob/clothing/species/machine/monitor/helmet.dmi'
 	sprite_sheets = list(
-		"Grey" = 'icons/mob/clothing/species/grey/head.dmi',
-		"Vox" = 'icons/mob/clothing/species/vox/head.dmi'
+		"Grey" = 'icons/mob/clothing/species/grey/head/utility.dmi',
+		"Vox" = 'icons/mob/clothing/species/vox/head/utility.dmi',
+		"Drask" = 'icons/mob/clothing/species/drask/head/utility.dmi',
+		"Kidan" = 'icons/mob/clothing/species/kidan/head/utility.dmi'
 	)
 	/// Determines used sprites: hardhat[on]_[hat_color]
 	var/hat_color = "yellow"
@@ -82,14 +86,12 @@
 
 /obj/item/clothing/head/hardhat/dblue
 	name = "blue hard hat"
-	icon_state = "hardhat0_dblue"
-	hat_color = "dblue"
+	icon_state = "hardhat0_blue"
+	hat_color = "blue"
 
 /obj/item/clothing/head/hardhat/atmos
 	name = "atmospheric technician's firefighting helmet"
 	desc = "A firefighter's helmet, able to keep the user cool in any situation."
-	icon = 'icons/obj/clothing/head/utility.dmi'
-	worn_icon = 'icons/mob/clothing/head/utility.dmi'
 	icon_state = "hardhat0_atmos"
 	hat_color = "atmos"
 	flags = STOPSPRESSUREDMAGE
@@ -120,10 +122,4 @@
 	hat_color = "durathread"
 	desc = "A hard hat made from durathread, leather, and light fixture components."
 	armor = list(MELEE = 10, BULLET = 5, LASER = 20, ENERGY = 5, BOMB = 10, RAD = 0, FIRE = 35, ACID = 50)
-	sprite_sheets = list(
-		"Drask" = 'icons/mob/clothing/species/drask/head.dmi',
-		"Grey" = 'icons/mob/clothing/species/grey/head.dmi',
-		"Kidan" = 'icons/mob/clothing/species/kidan/head.dmi',
-		"Vox" = 'icons/mob/clothing/species/vox/head.dmi'
-	)
 	dog_fashion = null
