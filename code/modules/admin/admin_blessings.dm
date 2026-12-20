@@ -72,7 +72,7 @@
 	var/mob/living/carbon/human/H = M
 	var/obj/item/guardiancreator/biological/scarab = new /obj/item/guardiancreator/biological(H)
 	var/list/possible_guardians = list("Chaos", "Standard", "Ranged", "Support", "Explosive", "Random")
-	var/typechoice = input("Select Guardian Type", "Type") as null|anything in possible_guardians
+	var/typechoice = direct_input_list(usr, "Select Guardian Type", "Type", possible_guardians)
 	if(isnull(typechoice))
 		return null
 	if(typechoice != "Random")
@@ -91,7 +91,7 @@
 /datum/admin_blessing/sentient_pet/apply(mob/living/M)
 	var/mob/living/carbon/human/H = M
 	var/pets = subtypesof(/mob/living/simple_animal)
-	var/petchoice = input("Select pet type", "Pets") as null|anything in pets
+	var/petchoice = direct_input_list(usr, "Select pet type", "Pets", pets)
 	if(isnull(petchoice))
 		return null
 	var/list/mob/dead/observer/candidates = SSghost_spawns.poll_candidates("Play as the special event pet [H]?", poll_time = 20 SECONDS, min_hours = 10, source = petchoice)
@@ -115,7 +115,7 @@
 			D.assignment = "Pet"
 			C.access_id = D
 		spawn(30)
-			var/newname = sanitize(copytext_char(input(P, "You are [P], special event pet of [H]. Change your name to something else?", "Name change", P.name) as null|text, 1, MAX_NAME_LEN))
+			var/newname = stripped_input(P, "You are [P], special event pet of [H]. Change your name to something else?", "Name change", P.name)
 			if(newname && newname != P.name)
 				P.name = newname
 				if(P.mind)

@@ -67811,7 +67811,7 @@
 /area/station/science/xenobiology)
 "nNQ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/purple,
-/obj/item/pipe_meter,
+/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "nOo" = (
@@ -77649,8 +77649,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
 "rWB" = (
-/obj/item/pipe_meter,
 /obj/machinery/atmospherics/pipe/manifold/visible/red,
+/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "rWJ" = (
