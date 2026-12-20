@@ -72,7 +72,7 @@
 /area/shuttle/abandoned)
 "qK" = (
 /obj/structure/table/reinforced,
-/obj/item/whiteship_port_generator,
+/obj/item/port_generator/whiteship,
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/abandoned)
 "ri" = (
