@@ -37,6 +37,7 @@ jobs:
 
       - run: pip install -r tools/requirements.txt
       - name: Run Linters
+        id: linters
         run: |
           tools/ci/check_json.sh
           python -m pytest tools/ci/pytest
@@ -47,18 +48,30 @@ jobs:
           # They delete and reinstall node_modules, so they have to start after the checks above, which look through every file
           tgui/bin/tgui --ci > "$RUNNER_TEMP/tgui.log" 2>&1 &
           tgui_pid=$!
-          python -m tools.maplint.source --github
+          maplint_result=0
+          python -m tools.maplint.source --github || { maplint_result=$?; echo "maplint_failed=true" >> "$GITHUB_OUTPUT"; }
           tgui_result=0
           wait $tgui_pid || tgui_result=$?
           echo "TGUI checks:"
           cat "$RUNNER_TEMP/tgui.log"
           # Files prettier would change are shown on the PR's changed files
           sed -E 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/tgui.log" | sed -nE 's|^\[warn\] (packages/[^ ]+)$|::error file=tgui/\1::Code style issues found, run prettier --write on this file|p'
+          [ $maplint_result -eq 0 ] || exit $maplint_result
           exit $tgui_result
 
       - name: Run DreamChecker
         shell: bash
         run: ~/dreamchecker 2>&1 | bash tools/ci/annotate_dm.sh
+
+      - name: Draw Map Problems
+        if: failure() && steps.linters.outputs.maplint_failed == 'true'
+        run: docker run --rm -v "$PWD:/w" -w /w python:3.13-slim-trixie sh -c "pip install -q Pillow==13.0.0 PyYaml==6.0.2 && python -m tools.ci.map_problem_pictures -o data/maplint_problems.html"
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure() && hashFiles('data/maplint_problems.html') != ''
+        with:
+          path: data/maplint_problems.html
+          archive: false
 
   odlint:
     name: Lint with OpenDream
@@ -183,6 +196,16 @@ jobs:
           mkdir -p data
           echo '/datum/map/${{ matrix.station }}' > data/next_map.txt
           tools/ci/run_server.sh
+
+      - name: Draw Map Problems
+        if: failure()
+        run: docker run --rm -v "$PWD:/w" -w /w python:3.13-slim-trixie sh -c "pip install -q Pillow==13.0.0 PyYaml==6.0.2 && python -m tools.ci.map_problem_pictures --station ${{ matrix.station }} -o data/map_problems_${{ matrix.station }}.html"
+
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure() && hashFiles('data/map_problems_*.html') != ''
+        with:
+          path: data/map_problems_${{ matrix.station }}.html
+          archive: false
 
   sql_validation:
     name: SQL Validation
