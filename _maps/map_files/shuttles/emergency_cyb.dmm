@@ -771,7 +771,8 @@
 /area/shuttle/escape)
 "cF" = (
 /obj/item/radio/intercom/directional/south{
-	name = "Station Intercom (General)"
+	name = "Station Intercom (General)";
+	pixel_x = 32
 	},
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/iv_bag/blood/o_minus,

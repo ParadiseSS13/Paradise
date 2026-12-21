@@ -17354,7 +17354,9 @@
 	icon_state = "1-2"
 	},
 /obj/effect/turf_decal/delivery,
-/obj/item/radio/intercom/directional/west,
+/obj/item/radio/intercom/directional/west{
+	pixel_y = 4
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/xenobiology)
 "dgw" = (
@@ -17598,7 +17600,9 @@
 	},
 /obj/item/radio/intercom/private/directional/west,
 /obj/item/radio/intercom/custom/directional/north,
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /turf/simulated/floor/plasteel{
 	icon_state = "bcircuit"
 	},
@@ -23271,7 +23275,9 @@
 	pixel_x = -24;
 	pixel_y = -8
 	},
-/obj/item/radio/intercom/directional/west,
+/obj/item/radio/intercom/directional/west{
+	pixel_y = 4
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "gnr" = (
@@ -35812,7 +35818,9 @@
 	icon_state = "AI";
 	name = "tripai"
 	},
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/private/directional/east,
 /obj/item/radio/intercom/custom/directional/north,
 /turf/simulated/floor/plasteel{

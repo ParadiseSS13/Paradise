@@ -19615,7 +19615,9 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison/cell_block/a)
 "bCT" = (
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/private/directional/west,
 /obj/item/radio/intercom/custom/directional/north,
 /obj/effect/landmark{
@@ -19649,8 +19651,12 @@
 /area/station/turret_protected/ai)
 "bCX" = (
 /obj/effect/landmark/start/ai,
-/obj/item/radio/intercom/directional/west,
-/obj/item/radio/intercom/private/directional/east,
+/obj/item/radio/intercom/directional/west{
+	pixel_y = 10
+	},
+/obj/item/radio/intercom/private/directional/east{
+	pixel_y = 10
+	},
 /obj/item/radio/intercom/custom/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/ai)
@@ -19676,7 +19682,9 @@
 /turf/simulated/floor/greengrid,
 /area/station/turret_protected/ai)
 "bDa" = (
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/private/directional/east,
 /obj/item/radio/intercom/custom/directional/north,
 /obj/effect/landmark{

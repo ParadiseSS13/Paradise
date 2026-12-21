@@ -1204,8 +1204,12 @@
 /area/station/turret_protected/ai)
 "aii" = (
 /obj/effect/landmark/start/ai,
-/obj/item/radio/intercom/directional/west,
-/obj/item/radio/intercom/directional/north,
+/obj/item/radio/intercom/directional/west{
+	pixel_y = 8
+	},
+/obj/item/radio/intercom/directional/north{
+	pixel_y = 23
+	},
 /obj/machinery/door_control{
 	id = "ailockdown";
 	name = "AI Asteroid Lockdown";
@@ -1220,7 +1224,9 @@
 	pixel_x = 5;
 	req_access = list(56)
 	},
-/obj/item/radio/intercom/directional/east,
+/obj/item/radio/intercom/directional/east{
+	pixel_y = 8
+	},
 /turf/simulated/floor/plasteel{
 	icon_state = "bcircuit"
 	},
@@ -78259,7 +78265,9 @@
 	name = "tripai"
 	},
 /obj/item/radio/intercom/custom/directional/north,
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/private/directional/east,
 /turf/simulated/floor/plasteel{
 	icon_state = "bcircuit"
@@ -97461,7 +97469,9 @@
 	name = "tripai"
 	},
 /obj/item/radio/intercom/custom/directional/north,
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/private/directional/west,
 /turf/simulated/floor/plasteel{
 	icon_state = "bcircuit"

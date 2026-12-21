@@ -5493,7 +5493,6 @@
 /obj/machinery/light/spot{
 	dir = 8
 	},
-/obj/item/radio/intercom/syndicate/directional/west,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "rQ" = (
@@ -11360,6 +11359,13 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/admin)
+"LO" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
+	},
+/obj/item/radio/intercom/syndicate/directional/west,
+/turf/simulated/floor/mineral/plastitanium/red,
+/area/shuttle/syndicate)
 "LQ" = (
 /obj/machinery/door/poddoor/impassable{
 	name = "Heavy Supply";
@@ -61755,7 +61761,7 @@ nx
 gx
 gx
 gx
-gx
+LO
 rP
 KX
 KX

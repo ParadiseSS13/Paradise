@@ -194,6 +194,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/mine/laborcamp)
+"bA" = (
+/obj/item/mounted/frame/intercom,
+/turf/simulated/wall/mineral/titanium,
+/area/lavaland/surface/gulag_rock)
 "bG" = (
 /obj/effect/turf_decal/box,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -5296,13 +5300,12 @@
 /area/mine/outpost/smith_workshop)
 "Ds" = (
 /obj/structure/table,
-/obj/item/gps/mining{
-	pixel_x = 5;
-	gpstag = "QM"
-	},
 /obj/item/flashlight/lamp{
 	pixel_x = -8;
 	pixel_y = 8
+	},
+/obj/item/radio/intercom/directional/north{
+	pixel_y = 0
 	},
 /turf/simulated/floor/carpet,
 /area/mine/outpost/quartermaster)
@@ -7941,11 +7944,15 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/item/radio/intercom/directional/west,
 /obj/structure/sign/poster/official/random/directional/east,
 /obj/item/pen/multi{
 	pixel_x = -9;
 	pixel_y = -1
+	},
+/obj/item/gps/mining{
+	gpstag = "QM";
+	pixel_x = -5;
+	pixel_y = 7
 	},
 /turf/simulated/floor/carpet,
 /area/mine/outpost/quartermaster)
@@ -9681,7 +9688,6 @@
 /turf/simulated/floor/plasteel/white,
 /area/mine/laborcamp)
 "ZZ" = (
-/obj/item/mounted/frame/intercom,
 /obj/item/stack/cable_coil{
 	amount = 1
 	},
@@ -11484,7 +11490,7 @@ sO
 sO
 Nd
 ZZ
-pZ
+bA
 sO
 sO
 sO

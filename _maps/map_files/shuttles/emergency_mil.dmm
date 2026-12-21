@@ -256,16 +256,6 @@
 /obj/structure/closet/walllocker/emerglocker/directional/east,
 /turf/simulated/floor/plating,
 /area/shuttle/escape)
-"bj" = (
-/obj/item/radio/intercom/directional/west,
-/obj/machinery/light/spot{
-	dir = 8
-	},
-/obj/structure/chair/comfy/shuttle{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/shuttle/escape)
 "bk" = (
 /obj/structure/chair/comfy/shuttle{
 	dir = 8
@@ -363,6 +353,13 @@
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/plating,
 /area/shuttle/escape)
+"Ac" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
+	},
+/obj/item/radio/intercom/directional/west,
+/turf/simulated/floor/plating,
+/area/shuttle/escape)
 "LF" = (
 /obj/machinery/door/airlock/security/glass{
 	name = "Escape Shuttle Cell";
@@ -411,8 +408,8 @@ aO
 aO
 ae
 aI
-bj
-bl
+bn
+Ac
 bl
 bl
 bn

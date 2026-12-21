@@ -4561,6 +4561,7 @@
 /area/station/security/lobby)
 "asR" = (
 /obj/effect/turf_decal/tiles/department/security/side,
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/lobby)
 "asV" = (
@@ -4579,8 +4580,6 @@
 /area/station/security/lobby)
 "asY" = (
 /obj/structure/chair/office/dark,
-/obj/item/radio/intercom/directional/south,
-/obj/item/radio/intercom/department/security/directional/south,
 /obj/machinery/door_control{
 	desc = "A remote control switch for the brig foyer.";
 	id = "BrigEast";
@@ -4614,6 +4613,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 6
 	},
+/obj/item/radio/intercom/department/security/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/lobby)
 "ata" = (
@@ -5068,7 +5068,9 @@
 	dir = 4;
 	pixel_y = -22
 	},
-/obj/item/radio/intercom/department/security/directional/west,
+/obj/item/radio/intercom/department/security/directional/west{
+	pixel_y = -5
+	},
 /obj/machinery/button/windowtint/offset/west{
 	id = "Processing"
 	},
@@ -10790,9 +10792,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/legal/courtroom/gallery)
 "aPE" = (
-/obj/item/radio/intercom/directional/south,
-/obj/machinery/light_switch/directional/south,
+/obj/item/radio/intercom/directional/south{
+	pixel_x = -8
+	},
 /obj/effect/turf_decal/tiles/department/medical/side,
+/obj/machinery/light_switch/offset/southeast,
 /turf/simulated/floor/plasteel,
 /area/station/legal/courtroom/gallery)
 "aPF" = (
@@ -13240,7 +13244,6 @@
 /area/station/security/checkpoint/secondary)
 "aZb" = (
 /obj/item/radio,
-/obj/item/radio/intercom/department/security/directional/south,
 /obj/machinery/hologram/holopad,
 /obj/machinery/newscaster/security_unit/directional/east,
 /obj/effect/turf_decal/tiles/department/security/side{
@@ -13807,13 +13810,6 @@
 /obj/item/stack/package_wrap,
 /turf/simulated/floor/plasteel,
 /area/station/public/storage/tools)
-"bbr" = (
-/obj/item/radio/intercom/directional/west,
-/obj/effect/turf_decal/tiles/department/medical/corner{
-	dir = 8
-	},
-/turf/simulated/floor/plasteel,
-/area/station/hallway/primary/central/north)
 "bbs" = (
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
@@ -14696,6 +14692,7 @@
 /area/station/hallway/primary/central/nw)
 "bev" = (
 /obj/effect/turf_decal/tiles/department/medical/corner,
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/north)
 "bex" = (
@@ -18366,7 +18363,7 @@
 	},
 /obj/item/stack/tape_roll,
 /obj/item/stack/tape_roll,
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/public/storage/tools/auxiliary)
 "bqL" = (
@@ -41729,8 +41726,9 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/item/radio/intercom/locked/ai_private/directional/south{
-	broadcasting = 1
+/obj/item/radio/intercom/locked/ai_private/directional/west{
+	broadcasting = 1;
+	pixel_y = -32
 	},
 /turf/simulated/floor/catwalk/black,
 /area/station/aisat/hall)
@@ -42608,7 +42606,9 @@
 /area/station/turret_protected/ai)
 "drS" = (
 /obj/item/radio/intercom/custom/directional/north,
-/obj/item/radio/intercom/private/directional/south,
+/obj/item/radio/intercom/private/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/directional/west,
 /obj/effect/landmark{
 	icon = 'icons/effects/spawner_icons.dmi';
@@ -42618,16 +42618,24 @@
 /turf/simulated/floor/bluegrid,
 /area/station/turret_protected/ai)
 "drT" = (
-/obj/item/radio/intercom/custom/directional/west,
-/obj/item/radio/intercom/private/directional/east,
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/custom/directional/west{
+	pixel_y = -8
+	},
+/obj/item/radio/intercom/private/directional/east{
+	pixel_y = -8
+	},
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /obj/effect/landmark/start/ai,
 /obj/machinery/newscaster/security_unit/directional/west,
 /turf/simulated/floor/bluegrid,
 /area/station/turret_protected/ai)
 "drV" = (
 /obj/item/radio/intercom/custom/directional/north,
-/obj/item/radio/intercom/private/directional/south,
+/obj/item/radio/intercom/private/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/directional/east,
 /obj/effect/landmark{
 	icon = 'icons/effects/spawner_icons.dmi';
@@ -58528,10 +58536,10 @@
 /obj/machinery/computer/crew{
 	dir = 1
 	},
-/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/medical/corner{
 	dir = 1
 	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/paramedic)
 "jVv" = (
@@ -120311,7 +120319,7 @@ bdF
 aSN
 aSN
 wcx
-bbr
+bkz
 dcb
 bdv
 bhc

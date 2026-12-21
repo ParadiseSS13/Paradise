@@ -2443,7 +2443,6 @@
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 8
 	},
-/obj/item/radio/intercom/directional/east,
 /obj/machinery/camera{
 	c_tag = "Engine East";
 	dir = 9;
@@ -4971,6 +4970,7 @@
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 8
 	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "VJ" = (

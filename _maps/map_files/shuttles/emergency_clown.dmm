@@ -132,10 +132,6 @@
 /obj/item/bedsheet/rainbow,
 /turf/simulated/floor/noslip,
 /area/shuttle/escape)
-"aL" = (
-/obj/item/radio/intercom/directional/east,
-/turf/simulated/floor/mineral/plastitanium/red/brig,
-/area/shuttle/escape)
 "aP" = (
 /obj/docking_port/mobile/emergency{
 	dwidth = 11;
@@ -309,6 +305,10 @@
 /obj/structure/shuttle/engine/propulsion,
 /turf/simulated/floor/plating/airless,
 /area/shuttle/escape)
+"lg" = (
+/obj/item/radio/intercom/directional/west,
+/turf/simulated/floor/mineral/plastitanium/red/brig,
+/area/shuttle/escape)
 "nG" = (
 /obj/machinery/door/airlock/public/glass{
 	dir = 4
@@ -383,7 +383,7 @@ aa
 Dr
 aB
 aG
-aB
+lg
 tH
 am
 aQ
@@ -435,7 +435,7 @@ as
 Dr
 aB
 aB
-aL
+aB
 tH
 am
 aD

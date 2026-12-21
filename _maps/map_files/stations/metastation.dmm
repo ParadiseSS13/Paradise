@@ -9068,7 +9068,9 @@
 /area/station/turret_protected/ai)
 "bjW" = (
 /obj/item/radio/intercom/custom/directional/north,
-/obj/item/radio/intercom/private/directional/south,
+/obj/item/radio/intercom/private/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/directional/west,
 /obj/effect/landmark{
 	icon = 'icons/effects/spawner_icons.dmi';
@@ -9303,7 +9305,9 @@
 /area/station/maintenance/fore2)
 "blJ" = (
 /obj/item/radio/intercom/custom/directional/north,
-/obj/item/radio/intercom/private/directional/south,
+/obj/item/radio/intercom/private/directional/south{
+	pixel_y = -34
+	},
 /obj/item/radio/intercom/directional/east,
 /obj/effect/landmark{
 	icon = 'icons/effects/spawner_icons.dmi';
@@ -9333,9 +9337,15 @@
 	pixel_x = 23;
 	pixel_y = -23
 	},
-/obj/item/radio/intercom/custom/directional/west,
-/obj/item/radio/intercom/private/directional/east,
-/obj/item/radio/intercom/directional/south,
+/obj/item/radio/intercom/custom/directional/west{
+	pixel_y = -8
+	},
+/obj/item/radio/intercom/private/directional/east{
+	pixel_y = -8
+	},
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
+	},
 /obj/effect/landmark/start/ai,
 /turf/simulated/floor/bluegrid,
 /area/station/turret_protected/ai)
@@ -9610,6 +9620,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
 	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard)
 "bnk" = (
@@ -18150,6 +18161,10 @@
 	pixel_x = -2;
 	pixel_y = 12
 	},
+/obj/item/storage/fancy/cigarettes/cigpack_robustgold{
+	pixel_x = -8;
+	pixel_y = -7
+	},
 /turf/simulated/floor/carpet,
 /area/station/legal/magistrate)
 "cdZ" = (
@@ -20171,10 +20186,6 @@
 /obj/machinery/phone{
 	pixel_y = 8
 	},
-/obj/item/storage/fancy/cigarettes/cigpack_robustgold{
-	pixel_x = -8;
-	pixel_y = -7
-	},
 /obj/machinery/newscaster/security_unit/directional/north,
 /obj/machinery/door_control{
 	id = "magistrateofficedoor";
@@ -20187,6 +20198,9 @@
 /obj/machinery/light_switch/offset/northeast,
 /obj/machinery/button/windowtint/offset/east{
 	id = "Magistrate"
+	},
+/obj/item/radio/intercom/department/security/directional/north{
+	pixel_y = -4
 	},
 /turf/simulated/floor/carpet,
 /area/station/legal/magistrate)
@@ -35068,7 +35082,9 @@
 	pixel_y = 3
 	},
 /obj/structure/table,
-/obj/item/radio/intercom/directional/west,
+/obj/item/radio/intercom/directional/west{
+	pixel_y = -10
+	},
 /obj/effect/turf_decal/tiles/department/medical,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
@@ -52795,7 +52811,6 @@
 "lgU" = (
 /obj/structure/disposalpipe/segment,
 /obj/item/radio/intercom/directional/west,
-/obj/item/radio/intercom/department/security/directional/south,
 /turf/simulated/floor/carpet,
 /area/station/legal/magistrate)
 "lhl" = (
@@ -83677,7 +83692,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint)
 "vtx" = (
-/obj/item/radio/intercom/directional/north,
 /obj/machinery/firealarm/directional/north,
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
