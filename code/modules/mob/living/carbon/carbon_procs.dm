@@ -911,7 +911,7 @@ GLOBAL_LIST_INIT(ventcrawl_machinery, list(/obj/machinery/atmospherics/unary/ven
 
 	if(istype(restraints, /obj/item/clothing/suit/straight_jacket))
 		var/obj/item/clothing/suit/straight_jacket/jacket = restraints
-		jacket.breakouttime = breakout_time
+		breakout_time = jacket.breakouttime
 
 	else if(istype(restraints, /obj/item/restraints))
 		var/obj/item/restraints/cuffs = restraints
