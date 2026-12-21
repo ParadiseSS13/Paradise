@@ -86,10 +86,6 @@
 				t_suit = "armor"
 			standing.overlays	+= image("icon" = 'icons/effects/blood.dmi', "icon_state" = "[t_suit]blood")
 
-		if(wear_suit.breakouttime) // crazy
-			drop_r_hand()
-			drop_l_hand()
-
 		overlays_standing[X_SUIT_LAYER]	= standing
 	else
 		overlays_standing[X_SUIT_LAYER]	= null
