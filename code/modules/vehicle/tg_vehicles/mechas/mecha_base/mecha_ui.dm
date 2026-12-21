@@ -29,6 +29,7 @@
 	data["tank_temperature"] = "[internal_tank.return_temperature()] K | [internal_tank.return_temperature() - T0C] C"
 	data["cabin_pressure"] = "[cabin_air.return_pressure()] kPa"
 	data["cabin_temperature"] = "[cabin_air.temperature()] K | [cabin_air.temperature() - T0C] C"
+	data["air_connector"] = connected_port ? TRUE : FALSE
 
 	data["lights"] = headlights_toggle
 
@@ -88,6 +89,8 @@
 			sample_dna()
 		if("b_tank")
 			toggle_tank()
+		if("b_connector")
+			toggle_connector()
 		if("b_lights")
 			toggle_headlights()
 		if("b_mic")

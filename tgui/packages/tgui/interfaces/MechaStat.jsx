@@ -154,6 +154,7 @@ const TankInfo = (props, context) => {
     tank_temperature,
     cabin_pressure,
     cabin_temperature,
+    air_connector,
   } = data;
   return (
     <Section>
@@ -178,6 +179,19 @@ const TankInfo = (props, context) => {
         </LabeledList.Item>
         <LabeledList.Item label="Cabin Temperature">
           {cabin_temperature}
+        </LabeledList.Item>
+        <LabeledList.Divider />
+        <LabeledList.Item label="Connector">
+          <Button
+            icon={air_connector ? "circle-up" : "circle-down"}
+            selected={air_connector}
+            content={air_connector ? 'Disconnect' : 'Connect'}
+            onClick={() => act('b_connector')}
+            tooltip={air_connector ?
+              "Connect to an atmospherics connector below the exosuit" :
+              "Disconnect from an atmospherics connector below the exosuit"
+            }
+            />
         </LabeledList.Item>
       </LabeledList>
     </Section>

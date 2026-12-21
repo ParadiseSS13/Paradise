@@ -269,6 +269,8 @@
 	update_icon()
 	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
 		ME.give_targeted_action()
+	update_actions()
+	give_alerts(M)
 
 /obj/tgvehicle/sealed/mecha/remove_occupant(mob/M)
 	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
@@ -276,7 +278,21 @@
 	. = ..()
 
 /obj/tgvehicle/sealed/mecha/after_remove_occupant(mob/M)
+	remove_alerts(M)
 	update_icon()
+
+/obj/tgvehicle/sealed/mecha/give_alerts(mob/M)
+	if(state)
+		M.throw_alert("locked", /atom/movable/screen/alert/mech_maintenance)
+	if(connected_port)
+		M.throw_alert("mechaport", /atom/movable/screen/alert/mech_port)
+	if(!cell)
+		M.throw_alert("charge", /atom/movable/screen/alert/mech_nocell)
+
+/obj/tgvehicle/sealed/mecha/remove_alerts(mob/M)
+	M.clear_alert("locked")
+	M.clear_alert("mechaport")
+	M.clear_alert("charge")
 
 // MARK: Misc
 /obj/tgvehicle/sealed/mecha/proc/sample_dna()
@@ -446,7 +462,7 @@
 		var/delta = cabin_air.temperature() - T20C
 		cabin_air.set_temperature(cabin_air.temperature() - max(-10, min(10, round(delta / 4, 0.1))))
 
-/obj/tgvehicle/sealed/mecha/proc/give_air() // code carried over for now because i fear touching gas code.
+/obj/tgvehicle/sealed/mecha/proc/give_air()
 	if(!internal_tank)
 		return
 
@@ -478,6 +494,62 @@
 				else
 					qdel(removed)
 
+// Is this all stupid and i hate it? yes, do i have the knowledge to change it? fuck no.
+/obj/tgvehicle/sealed/mecha/return_obj_air()
+	RETURN_TYPE(/datum/gas_mixture)
+	if(use_internal_tank)
+		return cabin_air
+	return null
+
+/obj/tgvehicle/sealed/mecha/return_analyzable_air()
+	if(use_internal_tank)
+		return cabin_air
+	return null
+
+/obj/tgvehicle/sealed/mecha/proc/toggle_connector()
+	if(!connected_port)
+		var/obj/machinery/atmospherics/unary/portables_connector/possible_port = locate(/obj/machinery/atmospherics/unary/portables_connector) in loc
+		if(!possible_port)
+			pilot_message(SPAN_NOTICE("There is no port to connect to!"))
+			return
+		connect(possible_port)
+	else
+		disconnect()
+
+/obj/tgvehicle/sealed/mecha/proc/connect(obj/machinery/atmospherics/unary/portables_connector/new_port)
+	//Make sure not already connected to something else
+	if(connected_port || !istype(new_port) || new_port.connected_device)
+		return FALSE
+
+	//Make sure are close enough for a valid connection
+	if(new_port.loc != loc)
+		return FALSE
+
+	//Perform the connection
+	connected_port = new_port
+	connected_port.connected_device = src
+	connected_port.parent.reconcile_air()
+
+	for(var/mob/M in occupants)
+		M.throw_alert("mechaport", /atom/movable/screen/alert/mech_port)
+
+	log_message("Connected to gas port.")
+	return TRUE
+
+/obj/tgvehicle/sealed/mecha/proc/disconnect()
+	if(!connected_port)
+		return FALSE
+
+	connected_port.connected_device = null
+	connected_port = null
+	log_message("Disconnected from gas port.")
+	for(var/mob/M in occupants)
+		M.clear_alert("mechaport")
+	return TRUE
+
+/obj/tgvehicle/sealed/mecha/portableConnectorReturnAir()
+	return internal_tank.return_obj_air()
+
 /obj/tgvehicle/sealed/mecha/proc/update_huds()
 	diag_hud_set_mechhealth()
 	diag_hud_set_mechcell()
@@ -490,7 +562,17 @@
 		return
 	if(anchored)
 		if(world.time - last_message > 20)
-			pilot_message(SPAN_DANGER("Unable to move while anchored."))
+			pilot_message(SPAN_DANGER("Unable to move while anchored!"))
+			last_message = world.time
+		return
+	if(state)
+		if(world.time - last_message > 20)
+			pilot_message(SPAN_DANGER("Unable to move with maintenance protocols in effect!"))
+			last_message = world.time
+		return
+	if(connected_port)
+		if(world.time - last_message > 20)
+			pilot_message(SPAN_DANGER("Unable to move while connected to an air port!"))
 			last_message = world.time
 		return
 	if(!get_charge())
@@ -729,12 +811,12 @@
 // MARK: Power
 /obj/tgvehicle/sealed/mecha/proc/get_charge()
 	if(!cell)
-		return
+		return 1
 	return cell.charge
 
 /obj/tgvehicle/sealed/mecha/proc/get_max_charge()
 	if(!cell)
-		return
+		return 1 // Return 1 for both of these in the event of a missing cell so we never end up accidentally dividing by 0 or null, at worst we get a fake value.
 	return cell.maxcharge
 
 /obj/tgvehicle/sealed/mecha/proc/has_charge(amount)
@@ -746,12 +828,39 @@
 	if(amount > cell.charge)
 		amount = cell.charge
 	cell.use(amount)
+	update_cell()
 	return amount
 
 /obj/tgvehicle/sealed/mecha/proc/give_power(amount)
 	if(!cell)
 		return
 	. = cell.give(amount)
+
+/obj/tgvehicle/sealed/mecha/proc/update_cell()
+	if(cell)
+		var/cellcharge = get_charge() / get_max_charge()
+		switch(cellcharge)
+			if(0.75 to INFINITY)
+				clear_alert("charge")
+			if(0.5 to 0.75)
+				throw_alert("charge", /atom/movable/screen/alert/mech_lowcell, 1)
+			if(0.25 to 0.5)
+				throw_alert("charge", /atom/movable/screen/alert/mech_lowcell, 2)
+				if(power_warned)
+					power_warned = FALSE
+			if(0.01 to 0.25)
+				throw_alert("charge", /atom/movable/screen/alert/mech_lowcell, 3)
+				if(!power_warned)
+					send_power_warning()
+					power_warned = TRUE
+			else
+				throw_alert("charge", /atom/movable/screen/alert/mech_emptycell)
+	else
+		throw_alert("charge", /atom/movable/screen/alert/mech_nocell)
+
+/obj/tgvehicle/sealed/mecha/proc/send_power_warning()
+	for(var/mob/M in occupants)
+		SEND_SOUND(M, sound(voice_kit.lowpowersound, volume = 50))
 
 // MARK: Interactions
 /obj/tgvehicle/sealed/mecha/item_interaction(mob/living/user, obj/item/used, list/modifiers)
@@ -766,6 +875,7 @@
 			to_chat(user, SPAN_NOTICE("You insert the cell into [src]."))
 		else
 			to_chat(user, SPAN_NOTICE("[src] already has a powercell!"))
+		update_cell()
 		return ITEM_INTERACT_COMPLETE
 
 	if(istype(used, /obj/item/card/id))
