@@ -83,6 +83,13 @@
 
 	var/autohiss_mode = AUTOHISS_OFF
 
+/datum/mind/vv_edit_var(var_name, var_value)
+	if(var_name == "destroyed_body_json") // fuck off
+		return FALSE
+
+	return ..()
+
+
 /datum/mind/New(new_key)
 	key = new_key
 	objective_holder = new(src)
