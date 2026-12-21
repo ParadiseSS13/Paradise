@@ -314,6 +314,14 @@
 	containername = "Forged Premium Nuclear Rods crate"
 	containertype = /obj/structure/closet/crate/secure/radiation
 
+/datum/supply_packs/engineering/engine/nuclear_rod_chambers
+	name = "NGCR Reactor Rod Housing 4-pack"
+	contains = list(
+		/obj/item/storage/box/large/rod_chamber_boards
+	)
+	cost = 150
+	containername = "rod housing pack crate"
+
 /* Commented out as the TEG is fully problematic. If the syndie base is changed to be dependant on another powersource, we can look at a rework.
 /datum/supply_packs/engineering/engine/teg
 	name = "Thermo-Electric Generator Crate"
