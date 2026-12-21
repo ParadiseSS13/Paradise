@@ -39,6 +39,13 @@
 	cost = list(RESEARCH_POINT_STANDARD = 2500)
 
 // MARK: Bluespace
+/datum/technode/rnd/basic_bs
+	name = "Basic Teleportation"
+	desc = "Equipment used to teleport between set locations."
+	id = "basic_bs"
+	unlocks = list("telesci_Gps", "telepad_beacon", "rcs", "beacon")
+	starting_node = TRUE
+
 /datum/technode/rnd/arti_bs
 	name = "Bluespace Synthesis"
 	desc = "Artifical synthesis of extremely fragile bluespace crystals and experimental space compression technology."
@@ -54,6 +61,14 @@
 	prereqs = list("arti_bs")
 	unlocks = list("bag_holding", "bluespace_belt", "bluespace_closet", "bluespace_cell")
 	cost = list(RESEARCH_POINT_STANDARD = 4000)
+
+/datum/technode/rnd/adv_bs
+	name = "Advanced Teleportation"
+	desc = "Teleportation designs allowing for easy teleportation between two locations."
+	id = "adv_bs"
+	prereqs = list("arti_bs")
+	unlocks = list("quantumpad", "tele_hub", "tele_station", "tele_perma")
+	cost = list(RESEARCH_POINT_STANDARD = 1500)
 
 // MARK: Mechs
 /datum/technode/rnd/firefighter
@@ -207,7 +222,7 @@
 	desc = "Equipment used to create space pods."
 	#warn very creative, i know
 	id = "space_pod"
-	unlocks = list("podfab", "space_pod_wing", "spapce_pod_frame", "space_pod_nacelle", "space_pod_cockpit", "space_pod_engine", "spacepod_main", "spacepod_peri", "plate_basic", "plate_explorer", "plate_sec")
+	unlocks = list("podfab", "space_pod_wing", "spacepods_parts_frame", "space_pod_nacelle", "space_pod_cockpit", "space_pod_engine", "spacepod_main", "spacepod_peri", "plate_basic", "plate_explorer", "plate_sec", "pod_board_etcher")
 	starting_node = TRUE
 
 // MARK: Mining
@@ -264,7 +279,7 @@
 	name = "Personal Equipment"
 	desc = "Break glass incase of broken glass."
 	id = "personal_equip"
-	unlocks = list("breathmask", "emergencyoxygen", "oxygentank")
+	unlocks = list("breathmask", "emergencyoxygen", "oxygentank", "magboots")
 	starting_node = TRUE
 
 // MARK: Engineering
@@ -273,7 +288,7 @@
 	desc = "Advanced tools that are much faster then their standard counterparts."
 	id = "power_tools"
 	prereqs = list("superparts")
-	unlocks = list("exwelder", "handdrill", "bolter_wrench") // Jaws are in emergency medicine as that is their ""intended"" purpose.
+	unlocks = list("exwelder", "handdrill", "bolter_wrench", "minicrowbar", "welding_mask") // Jaws are in emergency medicine as that is their ""intended"" purpose.
 	cost = list(RESEARCH_POINT_STANDARD = 8000)
 
 /datum/technode/rnd/porta_power
@@ -329,7 +344,7 @@
 	desc = "Equipment and Machinery for use in bending gas to your will.. or fixing the raging plasmafire in toxins."
 	id = "atmospherics"
 	prereqs = list("emergency_equip", "advparts")
-	unlocks = list("thermomachine", "space_heater", "oxygen_grenade", "extendedoxygen", "electrolyzer")
+	unlocks = list("thermomachine", "space_heater", "oxygen_grenade", "extendedoxygen", "electrolyzer", "air_management", "atmosalerts", "tankcontrol")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
 /datum/technode/rnd/opt_tanks
@@ -349,13 +364,21 @@
 	unlocks = list("advmop", "blutrash", "holosign", "light_replacer")
 	cost = list(RESEARCH_POINT_STANDARD = 800)
 
+/datum/technode/rnd/hydroponics
+	name = "Hydroponics Equipment"
+	desc = "Hydroponics and botanical machinery for growing and processing plants."
+	id = "hydroponics"
+	prereqs = list("advparts")
+	unlocks = list("biogenerator", "hydro_tray", "seed_extractor", "portaseeder", "flora_gun")
+	cost = list(RESEARCH_POINT_STANDARD = 500)
+
 // MARK: Medical
 /datum/technode/rnd/med_analysis
 	name = "Medical Analysis"
 	desc = "Body and reagent analysis equipment for diagnosis and reagent synthesis."
 	id = "med_analysis"
 	prereqs = list("personal_equip")
-	unlocks = list("adv_reagent_scanner", "healthanalyzer_upgrade", "sleeper", "bodyscanner")
+	unlocks = list("adv_reagent_scanner", "healthanalyzer_upgrade", "sleeper", "bodyscanner", "reagent_scanner", "machine_analyzer", "sensor_device", "dna_scanner", "cryotube")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
 /datum/technode/rnd/cloning
@@ -363,7 +386,7 @@
 	desc = "Cloning technology able to completely replicate most biological humanoids from DNA."
 	id = "cloning"
 	prereqs = list("chem")
-	unlocks = list("clonepod", "clonescanner", "clonecontrol", "dissection_manager_upgraded")
+	unlocks = list("clonepod", "clonescanner", "clonecontrol", "dissection_manager_upgraded", "mmi", "mmi_robotic", "mmi_radio_upgrade")
 	cost = list(RESEARCH_POINT_STANDARD = 2500)
 
 /datum/technode/rnd/chem
@@ -379,7 +402,7 @@
 	desc = "Legal breaking and entering that sometimes saves a life!"
 	id = "em_medicine"
 	prereqs = list("power_tools")
-	unlocks = list("jawsoflife", "holo_stretcher", "compact_defib", "scalpel_laser")
+	unlocks = list("jawsoflife", "holo_stretcher", "compact_defib", "scalpel_laser", "handheld_defib", "defib", "defib_mount")
 	cost = list(RESEARCH_POINT_STANDARD = 500) // Given the amount of nodes you need to reach this, pretty fair.
 
 /datum/technode/rnd/adv_med
@@ -387,7 +410,7 @@
 	desc = "If Nanotrasen didn't give all employees coverage you'd probably have to sell a kidney for the bill."
 	id = "adv_med"
 	prereqs = list("em_medicine")
-	unlocks = list("scalpel_manager", "automender", "bluespacebeaker") // MIXTODO - Maybe make automender a prototype
+	unlocks = list("scalpel_manager", "automender", "bluespacebeaker", "nanopaste", "crutches") // MIXTODO - Maybe make automender a prototype
 	cost = list(RESEARCH_POINT_STANDARD = 1000)
 
 /datum/technode/rnd/biochip
@@ -541,7 +564,7 @@
 	desc = "Nanotrasen, pioneering ethical practices since 2080!"
 	id = "ai"
 	prereqs = list("borg_uni")
-	unlocks = list("aicore", "aifixer", "aiupload", "intellicard", "reset_module", "purge_module", "boris_ai_controller")
+	unlocks = list("aicore", "aifixer", "aiupload", "intellicard", "reset_module", "purge_module", "boris_ai_controller", "borgupload")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
 /datum/technode/rnd/standard_ai
@@ -560,12 +583,19 @@
 	unlocks = list("freeformcore_module", "protectstation_module", "quarantine_module", "safeguard_module", "pranksimov_module", "asimov_module", "paladin_module")
 	cost = list(RESEARCH_POINT_STANDARD = 750)
 
+/datum/technode/rnd/unconventional_ai
+	name = "Unconventional AI Lawsets"
+	id = "unconventional_ai"
+	prereqs = list("standard_ai")
+	unlocks = list("onecrewmember_module", "oxygen_module", "antimov_module", "tyrant_module")
+	cost = list(RESEARCH_POINT_STANDARD = 1000)
+
 /datum/technode/rnd/borg_uni
 	name = "Universal Cyborg Enhancements"
 	desc = "Upgrades for all types of cyborg."
 	id = "borg_uni"
 	prereqs = list("advparts")
-	unlocks = list("borg_upgrade_vtec", "borg_upgrade_thrusters", "borg_upgrade_selfrepair")
+	unlocks = list("borg_upgrade_vtec", "borg_upgrade_thrusters", "borg_upgrade_selfrepair", "borg_upgrade_reset", "borg_upgrade_rename", "borg_upgrade_restart")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
 /datum/technode/rnd/borg_engi
@@ -614,7 +644,7 @@
 	desc = "Customisable 'Modular Outerwear Device' suits capable of EVA while offering extra functionality in the form of modules."
 	id = "mod"
 	prereqs = list("superparts")
-	unlocks = list("mod_shell", "mod_helmet", "mod_chestplate", "mod_gauntlets", "mod_boots", "mod_plating_standard", "mod_storage")
+	unlocks = list("mod_shell", "mod_helmet", "mod_chestplate", "mod_gauntlets", "mod_boots", "mod_plating_standard", "mod_storage", "mod_scryer")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
 /datum/technode/rnd/mod_plating
@@ -630,7 +660,7 @@
 	desc = "General use MODsuit modules."
 	id = "module_gen"
 	prereqs = list("mod")
-	unlocks = list("mod_visor_diaghud", "mod_visor_meson", "mod_t_ray", "mod_flashlight", "mod_reagent_scanner", "mod_gps", "mod_tether", "mod_bikehorn", "mod_waddle")
+	unlocks = list("mod_visor_diaghud", "mod_visor_meson", "mod_t_ray", "mod_flashlight", "mod_reagent_scanner", "mod_gps", "mod_tether", "mod_bikehorn", "mod_waddle", "mod_compression")
 	cost = list(RESEARCH_POINT_STANDARD = 300)
 
 /datum/technode/rnd/module_spec
@@ -646,12 +676,12 @@
 	desc = "MODsuit modules specialised for medical purposes."
 	id = "module_med"
 	prereqs = list("module_gen")
-	unlocks = list("mod_visor_medhud", "mod_injector", "mod_monitor", "mod_defib", "mod_analyzer")
+	unlocks = list("mod_visor_medhud", "mod_injector", "mod_monitor", "mod_defib", "mod_analyzer", "mod_emp_shield")
 	cost = list(RESEARCH_POINT_STANDARD = 300)
 
 /datum/technode/rnd/module_sup
 	name = "Supply Modules"
-	desc = "MODsuit modules specialised for supply, salvage and mining purposes."
+	desc = "MODsuit modules specialised for supply and mining purposes."
 	id = "module_sup"
 	prereqs = list("module_gen")
 	unlocks = list("mod_clamp", "mod_drill", "mod_orebag")
@@ -662,7 +692,7 @@
 	desc = "MODsuit modules specialised for security and combat purposes."
 	id = "module_sec"
 	prereqs = list("module_gen")
-	unlocks = list("mod_holster", "mod_sonar", "mod_smokegrenade", "mod_visor_sechud")
+	unlocks = list("mod_holster", "mod_sonar", "mod_smokegrenade", "mod_visor_sechud", "mod_stealth")
 	cost = list(RESEARCH_POINT_STANDARD = 300)
 
 /datum/technode/rnd/module_engi
@@ -672,3 +702,121 @@
 	prereqs = list("module_gen")
 	unlocks = list("mod_jetpack", "mod_magboot", "mod_rad_protection", "mod_welding")
 	cost = list(RESEARCH_POINT_STANDARD = 300)
+
+// MARK: Station Computer Boards
+/datum/technode/rnd/station_boards
+	name = "Station Computer Boards"
+	desc = "Circuit boards for general station computer systems."
+	id = "station_boards"
+	prereqs = list("advparts")
+	unlocks = list("comconsole", "crewconsole", "rdconsole", "rdnetworkcontrol", "rdbackup", "idcardconsole", "mechapower", "scan_console", "teleconsole")
+	cost = list(RESEARCH_POINT_STANDARD = 500)
+
+/datum/technode/rnd/security_boards
+	name = "Security Computer Boards"
+	desc = "Circuit boards for keeping crew members in line."
+	id = "security_boards"
+	prereqs = list("station_boards")
+	unlocks = list("seccamera", "prisonmanage", "brigcells", "secdata")
+	cost = list(RESEARCH_POINT_STANDARD = 500)
+
+/datum/technode/rnd/medical_boards
+	name = "Medical Computer Boards"
+	desc = "Circuit boards for keeping crew members alive."
+	id = "medical_boards"
+	prereqs = list("med_analysis")
+	unlocks = list("med_data", "operating", "pandemic")
+	cost = list(RESEARCH_POINT_STANDARD = 500)
+
+/datum/technode/rnd/engineering_boards
+	name = "Engineering Computer Boards"
+	desc = "Circuit boards for engineering and power monitoring."
+	id = "engineering_boards"
+	prereqs = list("indus_power")
+	unlocks = list("powermonitor", "solarcontrol", "sm_monitor", "issu")
+	cost = list(RESEARCH_POINT_STANDARD = 500)
+
+/datum/technode/rnd/supply_boards
+	name = "Supply Computer Boards"
+	desc = "Circuit boards for supply and cargo systems."
+	id = "supply_boards"
+	prereqs = list("station_boards")
+	unlocks = list("ordercomp", "supplycomp", "mining_shuttle")
+	cost = list(RESEARCH_POINT_STANDARD = 500)
+
+/datum/technode/rnd/robotics_boards
+	name = "Robotics Computer Boards"
+	desc = "Circuit boards for robotics and drone control systems."
+	id = "robotics_boards"
+	prereqs = list("ai")
+	unlocks = list("dronecontrol", "mechacontrol", "robocontrol")
+	cost = list(RESEARCH_POINT_STANDARD = 500)
+
+/datum/technode/rnd/science_fab
+	name = "Science Fabrication"
+	desc = "Various scientific equipment to assist in research."
+	id = "science_fab"
+	prereqs = list("advparts")
+	unlocks = list("anomalyrefinery", "scientific_analyzer", "mechfab", "mech_recharger", "protolathe")
+	cost = list(RESEARCH_POINT_STANDARD = 1000)
+
+// MARK: Cyborg Parts & Upgrades
+/datum/technode/rnd/cyborg_parts
+	name = "Cyborg and IPC Parts"
+	desc = "Replacement parts and chassis for cyborgs and IPCs."
+	id = "cyborg_parts"
+	starting_node = TRUE
+	unlocks = list("borg_suit", "borg_chest", "borg_head", "borg_l_arm", "borg_r_arm", "borg_l_leg", "borg_r_leg", "ipc_head", "ipc_cell", "ipc_cahrger", "ipc_optics", "ipc_microphone", "integrated_robotic_chassis", "cyborgrecharger")
+	cost = list(RESEARCH_POINT_STANDARD = 1000)
+
+/datum/technode/rnd/cyborg_upgrades
+	name = "Miscellaneous Cyborg Upgrades"
+	desc = "Cyborg components uses in repair."
+	id = "cyborg_repairs"
+	prereqs = list("borg_uni")
+	unlocks = list("borg_binary_communication", "borg_radio", "borg_actuator", "borg_diagnosis_unit", "borg_camera", "borg_armor")
+	cost = list(RESEARCH_POINT_STANDARD = 750)
+
+// MARK: Station Machinery & Amenities
+/datum/technode/rnd/station_machinery
+	name = "Station Machinery"
+	desc = "General purpose station machinery and fabrication equipment."
+	id = "station_machinery"
+	prereqs = list("advparts")
+	unlocks = list("laser_terminal", "recharger", "cell_charger", "ssu", "autolathe", "circuit_imprinter", "gibber", "papershredder", "smartfridge", "dishdrive", "monkey_recycler", "processor", "recycler", "holopad")
+	cost = list(RESEARCH_POINT_STANDARD = 1000)
+
+/datum/technode/rnd/station_amenities
+	name = "Station Amenities & Vending"
+	desc = "Vending machines, food preparation equipment, and station amenities."
+	id = "station_amenities"
+	prereqs = list("station_machinery")
+	unlocks = list("arcademachinebattle", "microwave", "oven", "grill", "ice_cream_mixer", "deepfryer", "stove", "arcademachineonion", "arcademachinerecruiter", "ore_redemption", "salvage_redemption", "smart_hopper", "magma_crucible", "casting_bench", "power_hammer", "lava_furnace", "kinetic_assembler", "scientific_assembler", "mining_equipment_vendor", "explorer_equipment_vendor", "clawgame", "prize_counter", "gameboard", "plantgenes", "slotmachine", "bottlers", "merch", "processing_node", "network_node", "ai_resource_console", "autochef", "organ_analyzer", "dnaforensics", "microscope")
+	cost = list(RESEARCH_POINT_STANDARD = 750)
+
+// MARK: Miscellaneous
+#warn yeah
+// /datum/technode/rnd/basic_stock_parts
+// 	name = "Basic Stock Parts"
+// 	desc = "Tier 1 basic machine parts used in early construction."
+// 	id = "basic_stock_parts"
+// 	prereqs = list()
+// 	unlocks = list("basic_capacitor", "basic_sensor", "micro_mani", "basic_micro_laser", "basic_matter_bin")
+// 	cost = list(RESEARCH_POINT_STANDARD = 100)
+
+#warn desperately needs to be broken up
+/datum/technode/rnd/misc_items
+	name = "Miscellaneous Items"
+	desc = "Disks, cards, cameras, and other miscellaneous items."
+	id = "misc_items"
+	prereqs = list("advparts")
+	unlocks = list("airhorn", "design_disk", "diskplantgene", "paicard", "tech_disk", "backup_disk", "training_nad", "digitalcamera", "videocamera", "safetymuzzle", "shockmuzzle", "datadisk", "autochef_remote", "aac_device")
+	cost = list(RESEARCH_POINT_STANDARD = 300)
+
+/datum/technode/rnd/weapon_exotics
+	name = "Exotic Weapons"
+	desc = "Unusual and specialised weaponry."
+	id = "weapon_exotics"
+	prereqs = list("laser_basic")
+	unlocks = list("techshotshell")
+	cost = list(RESEARCH_POINT_STANDARD = 600)

@@ -172,6 +172,7 @@
 	ui_interact(user)
 
 /obj/machinery/rnd_server/proc/overheat()
+	overheating = TRUE
 	active = FALSE
 	atom_say("ERROR: Heat critical!")
 	change_power_mode(IDLE_POWER_USE)
@@ -357,3 +358,6 @@
 		return
 	if(server.overheat_counter)
 		server.overheat_counter--
+		if(!server.overheat_counter)
+			server.overheating = FALSE
+			server.update_icon()

@@ -32,3 +32,5 @@
 	id = "weap_illegal"
 	prereqs = list()
 	unlocks = list("largecrossbow", "silencer")
+
+#warn "borg_upgrade_syndie_soap" needs to be somewhere

@@ -20,12 +20,12 @@
 /datum/technode/New()
 	if(prereqs.len == 0 && !starting_node)
 		log_debug("Technode [src] and its designs are inaccessable!")
-	if(unlocks.len == 0)
-		log_debug("Technode [src] has no design unlocks!")
-	if(cost["Research"] <= 250 || cost.len == 0 && !starting_node)
-		log_debug("Technode [src] has a 250 or less cost but is not a starting node!") // MIXTODO - Remove some of this logging.
 
-#warn REMAINING TECHNODES: Illegal and Alien tech, Sort various circuitboards into relevent technodes.
 #warn SPACE POD STUFF and paper shredder
 #warn mech teleporter
 #warn aac_device - maybe have a misc equipment for stuff like AAC and paper shredder (communication things)
+#warn AI program that generates points instead of a strict level increase
+#warn make sure basic parts are printable
+#warn ghost UI for the server
+#warn make the RPED not hit the server
+#warn give a warning the server has to be off to unscrew it
