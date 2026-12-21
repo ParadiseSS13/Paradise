@@ -896,8 +896,10 @@
 	var/list/hide_tail_by_species = null
 	/// Maximum weight class of an item in the suit storage slot.
 	var/max_suit_w = WEIGHT_CLASS_BULKY
-	///How long to break out of the suits
+	/// How long it takes to break out of a suit
 	var/breakouttime
+	/// Alert associated with straight jacket types of suits
+	var/resist_alert
 	/// How many inserts can you put into the suit
 	var/insert_max = 1
 	/// Currently applied inserts
@@ -1003,6 +1005,14 @@
 		else
 			if(!(initial(flags_inv) & HIDETAIL) && (flags_inv & HIDETAIL)) //Otherwise, remove the HIDETAIL flag if it wasn't already in the flags_inv to start with.
 				flags_inv &= ~HIDETAIL
+
+	if(slot_flags & slot && resist_alert)
+		user.throw_alert(src.name, resist_alert, new_master = src)
+
+/obj/item/clothing/suit/dropped(mob/user)
+	if(resist_alert)
+		user.clear_alert(src.name)
+	return ..()
 
 /obj/item/clothing/suit/ui_action_click(mob/user) //This is what happens when you click the HUD action button to adjust your suit.
 	if(!ignore_suitadjust)

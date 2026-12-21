@@ -851,8 +851,10 @@
 	clothing_traits = list(TRAIT_RESTRAINED)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS|HANDS
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
+	put_on_delay = 60 // So we can't just table someone into a straightjacket.
 	strip_delay = 60
 	breakouttime = 3000
+	resist_alert = /atom/movable/screen/alert/restrained/straightjacketed
 	insert_max = 0
 
 /obj/item/clothing/suit/ianshirt
