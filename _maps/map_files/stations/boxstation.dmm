@@ -23797,7 +23797,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 10
 	},
-/obj/machinery/rnd/protolathe/loaded,
+/obj/machinery/r_n_d/protolathe/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "bNu" = (
@@ -30244,8 +30244,8 @@
 /area/station/medical/storage)
 "cpD" = (
 /obj/machinery/atmospherics/unary/portables_connector,
+/obj/machinery/atmospherics/portable/canister/nitrogen,
 /obj/effect/turf_decal/delivery/white/hollow,
-/obj/machinery/atmospherics/portable/canister/carbon_dioxide,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/server)
 "cpE" = (
@@ -48008,18 +48008,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/supply/qm)
 "fob" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/effect/turf_decal/delivery/white/hollow,
-/obj/effect/turf_decal/tiles/department/command,
-/obj/machinery/rnd_server/station,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 4
 	},
@@ -48027,9 +48015,6 @@
 /obj/effect/turf_decal/tiles/department/command,
 /obj/machinery/ai_node/processing_node,
 /obj/effect/landmark/spawner/flock,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "fof" = (
@@ -59851,18 +59836,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
 "knN" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/effect/turf_decal/delivery/white/hollow,
-/obj/effect/turf_decal/tiles/department/command,
-/obj/machinery/rnd_server/station,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 4
 	},
@@ -59870,9 +59843,6 @@
 /obj/effect/turf_decal/tiles/department/command,
 /obj/machinery/ai_node/network_node,
 /obj/effect/landmark/spawner/flock,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "knT" = (
@@ -63580,7 +63550,7 @@
 /turf/simulated/floor/carpet,
 /area/station/supply/qm)
 "lTr" = (
-/obj/machinery/rnd/scientific_analyzer,
+/obj/machinery/r_n_d/scientific_analyzer,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 5
 	},
@@ -64716,7 +64686,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/obj/machinery/computer/camera_advanced/xenobio/station{
+/obj/machinery/computer/camera_advanced/xenobio{
 	dir = 8
 	},
 /obj/effect/turf_decal/tiles/department/science,
@@ -64836,24 +64806,6 @@
 /turf/simulated/floor/catwalk,
 /area/station/command/teleporter)
 "muq" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/machinery/light_switch{
-	name = "north bump";
-	pixel_y = 24
-	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
-/obj/effect/turf_decal/tiles/department/science/corner{
-	dir = 4
-	},
-/obj/machinery/rnd/circuit_imprinter/loaded,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
 /obj/machinery/light_switch/directional/north,
 /obj/item/radio/intercom{
 	name = "east bump";
@@ -64863,9 +64815,6 @@
 	dir = 4
 	},
 /obj/machinery/r_n_d/circuit_imprinter/loaded,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/science/robotics)
 "muD" = (
@@ -67989,7 +67938,7 @@
 /area/station/science/xenobiology)
 "nNQ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/purple,
-/obj/machinery/atmospherics/meter,
+/obj/item/pipe_meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "nOo" = (
@@ -71946,25 +71895,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/medical/virology)
 "pyp" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/machinery/computer/guestpass{
-	pixel_y = 30
-	},
-/obj/machinery/button/windowtint{
-	id = "rnd";
-	pixel_x = -24;
-	pixel_y = -9;
-	dir = 4
-	},
-/obj/effect/turf_decal/tiles/department/science/side{
-	dir = 9
-	},
-/obj/machinery/rnd/circuit_imprinter/loaded,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
 /obj/machinery/computer/guestpass/directional/north,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 9
@@ -71972,9 +71902,6 @@
 /obj/machinery/r_n_d/circuit_imprinter/loaded,
 /obj/machinery/button/windowtint/offset/west{
 	id = "rnd"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
@@ -77899,8 +77826,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
 "rWB" = (
+/obj/item/pipe_meter,
 /obj/machinery/atmospherics/pipe/manifold/visible/red,
-/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "rWJ" = (
@@ -83059,7 +82986,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
 "umH" = (
-/obj/machinery/computer/camera_advanced/xenobio/station{
+/obj/machinery/computer/camera_advanced/xenobio{
 	dir = 4
 	},
 /obj/effect/turf_decal/tiles/department/science,
