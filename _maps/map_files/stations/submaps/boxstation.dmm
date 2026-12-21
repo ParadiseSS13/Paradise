@@ -319,9 +319,8 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor{
-	dir = 4;
-	name = "Supermatter Power Monitoring Computer"
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)

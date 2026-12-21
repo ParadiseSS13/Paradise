@@ -5364,6 +5364,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "aPS" = (
@@ -5848,6 +5851,9 @@
 	icon_state = "2-4"
 	},
 /obj/effect/spawner/window/reinforced/grilled,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plating,
 /area/station/engineering/smes)
 "aTa" = (
@@ -6108,6 +6114,9 @@
 /obj/machinery/computer/station_alert,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
@@ -6523,6 +6532,9 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 5
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "aWY" = (
@@ -6802,9 +6814,6 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/smes/engineering,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
 /obj/machinery/camera{
 	c_tag = "Engineering - SMES Room";
 	network = list("SS13","Engineering");
@@ -29035,11 +29044,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/processing)
 "dCg" = (
-/obj/machinery/computer/monitor{
-	dir = 4
-	},
 /obj/structure/cable{
 	icon_state = "0-4"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/fore_port)
@@ -29775,17 +29784,14 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/procedure/trainer_office)
 "dQT" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/computer/monitor{
-	name = "Engineering Power Monitoring Console";
+/obj/effect/turf_decal/tiles/department/engineering/side,
+/obj/machinery/computer/monitor/named/localgrid{
 	dir = 1
 	},
 /obj/structure/cable{
-	icon_state = "0-4"
+	icon_state = "1-8"
 	},
-/obj/effect/turf_decal/tiles/department/engineering/side,
+/obj/structure/cable,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "dRt" = (
@@ -53523,6 +53529,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "loa" = (
@@ -54547,12 +54556,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/supply/sorting)
 "lGd" = (
-/obj/machinery/computer/monitor{
-	dir = 4;
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/structure/cable{
 	icon_state = "0-4"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/port)
@@ -63262,6 +63270,9 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "oFz" = (
@@ -65193,11 +65204,11 @@
 /area/station/supply/sorting)
 "plY" = (
 /obj/machinery/alarm/directional/east,
-/obj/machinery/computer/monitor{
-	dir = 8
-	},
 /obj/structure/cable{
 	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 8
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/aft_starboard)
@@ -68051,9 +68062,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/xenobio_north)
 "qiF" = (
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
@@ -68063,6 +68071,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
 	},
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/controlroom)
 "qiK" = (
@@ -72554,15 +72563,11 @@
 /area/station/medical/morgue)
 "rFw" = (
 /obj/machinery/firealarm/directional/south,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/computer/monitor{
-	name = "Engineering Power Monitoring Console";
-	dir = 1
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tiles/department/engineering/side,
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 1
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "rFD" = (
@@ -77434,11 +77439,11 @@
 /turf/simulated/floor/grass/no_creep,
 /area/station/medical/virology)
 "tkg" = (
-/obj/machinery/computer/monitor{
-	dir = 8
-	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 8
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/aft_starboard)
@@ -78775,14 +78780,14 @@
 /turf/space,
 /area/space/nearstation)
 "tFM" = (
-/obj/machinery/computer/monitor{
-	dir = 4
-	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-4"
 	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-4"
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/fore_port)
@@ -87771,12 +87776,11 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor{
-	dir = 4;
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/machinery/light/small{
 	dir = 8
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/port)

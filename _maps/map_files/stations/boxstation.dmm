@@ -2609,12 +2609,11 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/machinery/computer/monitor{
-	dir = 8;
-	name = "Backup Power Monitoring Console"
-	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/fore_starboard)
@@ -12019,12 +12018,11 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor{
-	dir = 1;
-	name = "Backup Power Monitoring Console"
-	},
 /obj/structure/cable{
 	icon_state = "1-4"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/fore_starboard)
@@ -37764,12 +37762,10 @@
 /obj/machinery/camera{
 	c_tag = "Engineering North-West"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/hardsuitstorage)
 "cUk" = (
@@ -38220,12 +38216,11 @@
 	name = "west bump";
 	pixel_x = -28
 	},
-/obj/machinery/computer/monitor{
-	dir = 4;
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/structure/cable/yellow{
 	icon_state = "0-4"
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/hardsuitstorage)
@@ -50525,14 +50520,12 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/machinery/computer/security/telescreen/engine{
 	dir = 8;
 	layer = 4;
 	pixel_y = 30
 	},
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/controlroom)
 "gpN" = (
@@ -54311,9 +54304,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "hVI" = (
@@ -69116,11 +69107,11 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/server)
 "ooM" = (
-/obj/machinery/computer/monitor{
-	dir = 8
-	},
 /obj/structure/cable{
 	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/fore_port)
@@ -80142,9 +80133,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "tcm" = (
@@ -87711,11 +87700,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/legal/courtroom/gallery)
 "wsl" = (
-/obj/machinery/computer/monitor{
-	dir = 8
-	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/fore_port)

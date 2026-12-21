@@ -8248,12 +8248,11 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
 	},
-/obj/machinery/computer/monitor{
-	dir = 8;
-	name = "Engineering Power Monitoring Console"
-	},
 /obj/structure/cable{
 	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 8
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
@@ -8616,12 +8615,11 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer";
-	dir = 8
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
@@ -48134,12 +48132,10 @@
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "tws" = (

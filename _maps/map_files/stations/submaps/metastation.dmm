@@ -3107,11 +3107,10 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "FV" = (
-/obj/machinery/computer/monitor{
-	dir = 1;
-	name = "Supermatter Power Monitoring Computer"
-	},
 /obj/structure/cable/yellow,
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 1
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "FX" = (
