@@ -458,8 +458,6 @@ GLOBAL_LIST_EMPTY(antagonists)
 #define ASS_OBJECTIVE "ASS"
 #define ASS_PET "ASS_PET"
 
-#define INFIL_SEC_OBJECTIVE "INFILTRATE_SEC"
-
 /**
  * Create and assign a single randomized human traitor objective.
  * Step one: Seperate your objectives into objectives that lead to people dying, and objectives that do not.
@@ -471,7 +469,7 @@ GLOBAL_LIST_EMPTY(antagonists)
 	var/datum/objective/objective_to_add
 
 	var/list/static/the_objective_list = list(KILL_OBJECTIVE = 47, THEFT_OBJECTIVE = 42, INCRIMINATE_OBJECTIVE = 5, PROTECT_OBJECTIVE = 6)
-	var/list/the_nonstatic_kill_list = list(DEBRAIN_OBJECTIVE = 39, MAROON_OBJECTIVE = 202, ASS_ONCE_OBJECTIVE = 138, ASS_OBJECTIVE = 293, ASS_PET = 138, INFIL_SEC_OBJECTIVE = 190)
+	var/list/the_nonstatic_kill_list = list(DEBRAIN_OBJECTIVE = 39, MAROON_OBJECTIVE = 202, ASS_ONCE_OBJECTIVE = 138, ASS_OBJECTIVE = 293, ASS_PET = 138)
 
 	// If our org has an objectives list or unique objective, give one to us if we pass a roll on the org's focus
 	if(!isnull(organization) && length(organization.unique_targets) && prob(organization.focus) && !has_unique_obj)
@@ -515,28 +513,21 @@ GLOBAL_LIST_EMPTY(antagonists)
 					if(ASS_OBJECTIVE)
 						objective_to_add = /datum/objective/assassinate
 
-					if(INFIL_SEC_OBJECTIVE)
-						// Prevent duplicate infiltrate objectives
-						if(locate(/datum/objective/infiltrate_sec) in owner.get_all_objectives())
-							objective_to_add = roll_single_human_objective()
-						// Mutual exclusivity with protecting someone
-						else if(locate(/datum/objective/protect) in owner.get_all_objectives())
-							objective_to_add = roll_single_human_objective()
-						else
-							objective_to_add = /datum/objective/infiltrate_sec
+<<<<<<< Updated upstream
 
+
+=======
+>>>>>>> Stashed changes
 			if(THEFT_OBJECTIVE)
 				objective_to_add = /datum/objective/steal
 			if(INCRIMINATE_OBJECTIVE)
 				objective_to_add = /datum/objective/incriminate
 
-			if(PROTECT_OBJECTIVE)
-				// Mutual exclusivity with infiltrating Sec
-				if(locate(/datum/objective/infiltrate_sec) in owner.get_all_objectives())
-					objective_to_add = roll_single_human_objective()
-				else
-					objective_to_add = /datum/objective/protect
+<<<<<<< Updated upstream
 
+
+=======
+>>>>>>> Stashed changes
 	if(delayed_objectives && !objective_to_add.is_delayed)
 		objective_to_add = new /datum/objective/delayed(objective_to_add)
 
@@ -557,7 +548,6 @@ GLOBAL_LIST_EMPTY(antagonists)
 #undef ASS_OBJECTIVE
 #undef ASS_PET
 
-#undef INFIL_SEC_OBJECTIVE
 
 //Individual roundend report
 /datum/antagonist/proc/roundend_report()
