@@ -103,7 +103,7 @@
 	icon = 'icons/obj/supermatter.dmi'
 	icon_state = "darkmatter"
 	density = TRUE
-	layer = ABOVE_MOB_LAYER + 0.01
+	layer = ABOVE_MOB_LAYER
 	appearance_flags = PIXEL_SCALE|LONG_GLIDE
 	flags_2 = RAD_PROTECT_CONTENTS_2 | RAD_NO_CONTAMINATE_2 | IMMUNE_TO_SHUTTLECRUSH_2 | NO_MALF_EFFECT_2 | CRITICAL_ATOM_2
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
@@ -116,7 +116,7 @@
 	///Tracks the bolt color we are using
 	var/zap_icon = DEFAULT_ZAP_ICON_STATE
 	///The portion of the gasmix we're on that we should remove
-	var/gasefficency = 0.35
+	var/gasefficency = 0.30
 
 	///Are we exploding?
 	var/final_countdown = FALSE
@@ -400,8 +400,10 @@
 		if(atoms_share_level(T, mob_turf))
 			SEND_SOUND(M, super_matter_charge_sound)
 
-			if(atoms_share_level(M, src))
+			if(atoms_share_level(M, src) || (istype(M.loc, /obj/item/aicard) && atoms_share_level(M.loc, src)))
 				to_chat(M, SPAN_BOLDANNOUNCEIC("You feel reality distort for a moment..."))
+			else if(istype(M.loc, /obj/item/aicard))
+				to_chat(M, SPAN_BOLDANNOUNCEIC("You sit safely in your intelliCard as reality distorts around you."))
 			else
 				to_chat(M, SPAN_BOLDANNOUNCEIC("You hold onto \the [M.loc] as hard as you can, as reality distorts around you. You feel safe."))
 
@@ -531,7 +533,7 @@
 		h2comp = max(removed.hydrogen() / combined_gas, 0)
 		h2ocomp = max(removed.water_vapor() / combined_gas, 0)
 
-		gasmix_power_ratio = min(max(plasmacomp + o2comp + co2comp + h2comp + h2ocomp - n2comp, 0), 1)
+		gasmix_power_ratio = clamp(plasmacomp + o2comp + co2comp + h2comp + h2ocomp - n2comp, 0, 1)
 
 		dynamic_heat_modifier = max((plasmacomp * PLASMA_HEAT_PENALTY) + (o2comp * OXYGEN_HEAT_PENALTY) + (co2comp * CO2_HEAT_PENALTY) + (n2comp * NITROGEN_HEAT_PENALTY) + (h2comp * HYDROGEN_HEAT_PENALTY) + (h2ocomp * H2O_HEAT_PENALTY), 0.5)
 		dynamic_heat_resistance = max(n2ocomp * N2O_HEAT_RESISTANCE, 1)
@@ -1081,9 +1083,7 @@
 	base_icon_state = "darkmatter_shard"
 	icon_state = "darkmatter_shard"
 	anchored = FALSE
-	gasefficency = 0.125
 	explosion_power = 12
-	layer = ABOVE_MOB_LAYER
 	moveable = TRUE
 
 /obj/machinery/atmospherics/supermatter_crystal/shard/engine

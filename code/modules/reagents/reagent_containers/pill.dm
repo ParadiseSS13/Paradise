@@ -14,7 +14,7 @@
 /obj/item/reagent_containers/pill/Initialize(mapload)
 	. = ..()
 	if(!icon_state)
-		icon_state = "pill[rand(1, 20)]"
+		icon_state = "pill[rand(1, 28)]"
 
 /obj/item/reagent_containers/pill/activate_self(mob/user)
 	if(..())
@@ -79,13 +79,13 @@
 /obj/item/reagent_containers/pill/tox
 	name = "\improper Toxin pill"
 	desc = "Highly toxic."
-	icon_state = "pill21"
+	icon_state = "pill_skull"
 	list_reagents = list("toxin" = 50)
 
 /obj/item/reagent_containers/pill/initropidril
 	name = "\improper Initropidril pill"
 	desc = "Don't swallow this."
-	icon_state = "pill21"
+	icon_state = "pill_skull"
 	list_reagents = list("initropidril" = 50)
 
 /obj/item/reagent_containers/pill/fakedeath
@@ -118,21 +118,23 @@
 	icon_state = "pill8"
 	list_reagents = list("haloperidol" = 15)
 
-/obj/item/reagent_containers/pill/happy_psych
+/obj/item/reagent_containers/pill/happiness_psych
 	name = "mood stabilizer pill"
 	desc = "Used to temporarily alleviate anxiety and depression. Take only as prescribed."
 	icon_state = "pill_happy"
 	list_reagents = list("happiness" = 15, "mannitol" = 5)
 
-/obj/item/reagent_containers/pill/happy
-	name = "happy pill"
-	desc = "They have little happy faces on them and smell like marker pens."
-	icon_state = "pill_happy"
+/obj/item/reagent_containers/pill/space_drugs
+	name = "space drug pill"
+	desc = "Contains one of many novel highs commonly known as \"space drugs\". Uniquely, they can be taken by and affect both organics and synthetics alike. \
+	They smell like marker pens. Commonly contains large amounts of sugar to mask the taste of the active drug."
+	icon_state = "pill21"
 	list_reagents = list("space_drugs" = 15, "sugar" = 15)
 
 /obj/item/reagent_containers/pill/happy/happiness
-	name = "fun pill"
-	desc = "Makes you feel real good!"
+	name = "happiness pill"
+	desc = "Happiness is a street drug that fills the user with ecstatic numbness and suppresses negative emotions."
+	icon_state = "pill_happy"
 	list_reagents = list("happiness" = 15)
 
 /obj/item/reagent_containers/pill/zoom
@@ -154,7 +156,7 @@
 	list_reagents = list("epinephrine" = 50)
 
 /obj/item/reagent_containers/pill/salicylic
-	name = "\improper Salicylic Acid pill"
+	name = "\improper Acetylsalicylic Acid pill"
 	desc = "Commonly used to treat moderate pain and fevers."
 	icon_state = "pill4"
 	list_reagents = list("sal_acid" = 20)
@@ -164,6 +166,12 @@
 	desc = "Used to treat respiratory distress."
 	icon_state = "pill8"
 	list_reagents = list("salbutamol" = 20)
+
+/obj/item/reagent_containers/pill/spaceacillin
+	name = "\improper Spaceacillin pill"
+	desc = "Used to treat bacterial infections."
+	icon_state = "pill3"
+	list_reagents = list("spaceacillin" = 5)
 
 /obj/item/reagent_containers/pill/hydrocodone
 	name = "\improper Hydrocodone pill"
@@ -204,7 +212,7 @@
 /obj/item/reagent_containers/pill/lazarus_reagent
 	name = "\improper Lazarus Reagent pill"
 	desc = "Miraculous drug used for revival. Use with caution. Improper use may cause bodies to violently blow apart."
-	icon_state = "pill9"
+	icon_state = "pill26"
 	list_reagents = list("lazarus_reagent" = 1)
 
 /obj/item/reagent_containers/pill/rezadone

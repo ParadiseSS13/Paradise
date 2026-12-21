@@ -16,7 +16,7 @@
 	Nanotrasen Science Directorate"}
 
 /datum/station_goal/bluespace_tap/on_report()
-	var/datum/supply_packs/engineering/bluespace_tap/P = SSeconomy.supply_packs["[/datum/supply_packs/engineering/bluespace_tap]"]
+	var/datum/supply_packs/engineering/goal/bluespace_tap/P = SSeconomy.supply_packs["[/datum/supply_packs/engineering/goal/bluespace_tap]"]
 	P.cost = 1000
 
 /datum/station_goal/bluespace_tap/check_completion()
@@ -25,7 +25,7 @@
 	var/highscore = 0
 	for(var/obj/machinery/power/bluespace_tap/T in SSmachines.get_by_type(/obj/machinery/power/bluespace_tap))
 		highscore = max(highscore, T.total_points)
-	to_chat(world, "<b>Bluespace Harvester Highscore</b>: [highscore >= goal ? "<span class='greenannounce'>": "<span class='boldannounceic'>"][highscore]</span>")
+	to_chat(world, "<b>Bluespace Harvester Highscore</b>: [highscore >= goal ? SPAN_GREENANNOUNCE(highscore) : SPAN_BOLDANNOUNCEIC(highscore)]")
 	if(highscore >= goal)
 		return TRUE
 	return FALSE
@@ -297,6 +297,8 @@
 			stabilizer_power =\
 			min(max(mining_power - max(NEAREST_MW(mining_power / 2), NEAREST_MW((mining_power + 30 MW) / 3)), 0), \
 			clamp(desired_mining_power - clamp((30 MW) - desired_mining_power, 0, 15 MW), 0, desired_mining_power))
+
+			// Someone PLEASE make the above min(max()) into a clamp() if you can
 
 			// Stabilizers take priority so we subtract them from the available total straight away
 			mining_power = mining_power - stabilizer_power

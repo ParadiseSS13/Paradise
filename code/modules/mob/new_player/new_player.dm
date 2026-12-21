@@ -377,7 +377,10 @@
 	character = SSjobs.EquipRank(character, rank, 1)					//equips the human
 	SSticker.equip_cuis(character) // Gives them their CUIs
 
-	SSticker.mode.latespawn(character)
+	if(!IsAdminJob(rank))
+		SSticker.mode.latespawn(character)
+	else
+		log_dynamic("Admin joined. Budget remains unchanged.", TRUE)
 
 	if(character.mind.assigned_role == "Cyborg")
 		AnnounceCyborg(character, rank, join_message)
@@ -566,6 +569,7 @@
 		H.flavor_text = ""
 	stop_sound_channel(CHANNEL_LOBBYMUSIC)
 
+	mind.autohiss_mode = client.prefs.active_character.autohiss_mode
 	mind.set_original_mob(new_character)
 	mind.transfer_to(new_character)
 

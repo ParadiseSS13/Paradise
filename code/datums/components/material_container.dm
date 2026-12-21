@@ -450,6 +450,16 @@
 	sheet_type = /obj/item/stack/sheet/mineral/iridium
 	ore_type = /obj/item/stack/ore/iridium
 
+/datum/material/gnesis
+	name = "gnesis"
+	id = MAT_GNESIS
+	sheet_type = /obj/item/stack/sheet/gnesis
+
+/datum/material/gnesis_glass
+	name = "translucent gnesis"
+	id = MAT_GNESIS_GLASS
+	sheet_type = /obj/item/stack/sheet/gnesis_glass
+
 /datum/material/bananium
 	name = "Bananium"
 	id = MAT_BANANIUM
@@ -488,3 +498,13 @@
 	name = "Cardboard"
 	id = MAT_CARDBOARD
 	sheet_type = /obj/item/stack/sheet/cardboard
+
+GLOBAL_LIST_INIT(materials_by_id, generate_materials_by_id())
+
+/proc/generate_materials_by_id()
+	var/list/materials = list()
+	for(var/type_ in subtypesof(/datum/material))
+		var/datum/material/material_type = type_
+		materials[material_type::id] = material_type
+
+	return materials

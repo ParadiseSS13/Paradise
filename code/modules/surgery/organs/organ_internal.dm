@@ -14,15 +14,15 @@
 	/// How much is this organ worth in the xenobiology organ analyzer?
 	var/analyzer_price = 10
 	/// what quality is this organ? Only useful for xeno organs
-	var/organ_quality = ORGAN_NORMAL
+	var/organ_quality = ORGAN_PRISTINE
 	/// Does this organ originate from the xenobiology dissection loop?
 	var/is_xeno_organ = FALSE
 	/// Does this organ give a warning upon being inserted?
 	var/warning = FALSE
-	/// Does this organ show outside the mob, and what is the icon state?
-	var/augment_state = null
-	/// Does this organ actually have a sprite for it being on the arm? And what is the path of it.
+	/// The icon file for the augment that shows outside the mob, if any.
 	var/augment_icon = null
+	/// The icon state for the augment that shows outside the mob, if any.
+	var/augment_state = null
 	/// Does this organ have a extra render mechanic?
 	var/do_extra_render = FALSE
 	/// Does this organ ignore skin covers?
@@ -53,11 +53,11 @@
 /obj/item/organ/internal/examine(mob/user)
 	. = ..()
 	if(is_xeno_organ)
-		. += "<span class='info'>It looks like it would replace \the [slot]."
+		. += SPAN_INFO("It looks like it would replace \the [slot].")
 	if(self_augmented_skin_level)
-		. += "<span class='info'>It seems to have level-[self_augmented_skin_level] synthetic skin applied."
+		. += SPAN_INFO("It seems to have level-[self_augmented_skin_level] synthetic skin applied.")
 
-/obj/item/organ/internal/proc/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0)
+/obj/item/organ/internal/proc/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	if(!iscarbon(M) || owner == M)
 		return
 
@@ -174,13 +174,25 @@
 	// No EMP handling was done, lets just give em damage
 	switch(severity)
 		if(EMP_HEAVY)
-			receive_damage(20, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(20, 1)
+			else
+				receive_damage(10, 1)
 		if(EMP_RESIST_ORGAN)
-			receive_damage(12, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(12, 1)
+			else
+				receive_damage(6, 1)
 		if(EMP_LIGHT)
-			receive_damage(7, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(7, 1)
+			else
+				receive_damage(3, 1)
 		if(EMP_WEAKENED)
-			receive_damage(3, 1)
+			if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+				receive_damage(3, 1)
+			else
+				receive_damage(1, 1)
 
 /obj/item/organ/internal/replaced(mob/living/carbon/human/target)
 	insert(target)
@@ -240,7 +252,8 @@
 	if(our_parent.augmented_skin_cover_level && !always_show_augment)
 		return FALSE
 
-	return TRUE
+	var/mutable_appearance/default_appearance = mutable_appearance(augment_icon, augment_state, layer = -INTORGAN_LAYER)
+	return default_appearance
 
 // An extra render used in certain situations.
 /obj/item/organ/internal/proc/extra_render()
@@ -252,31 +265,30 @@
 	if(our_parent.augmented_skin_cover_level && !always_show_augment)
 		return FALSE
 
-	return TRUE
+	var/mutable_appearance/default_appearance = mutable_appearance(augment_icon, augment_state, layer = -INTORGAN_LAYER)
+	return default_appearance
 
-/obj/item/organ/internal/attack__legacy__attackchain(mob/living/carbon/M, mob/user)
-	if(M == user && ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(is_xeno_organ)
-			to_chat(user, SPAN_WARNING("It wouldnt be a very good idea to eat this."))
-			return ..()
-		var/obj/item/food/S = prepare_eat()
-		if(S)
-			H.drop_item()
-			H.put_in_active_hand(S)
-			S.interact_with_atom(H, H)
-			qdel(src)
-	else
-		..()
+/obj/item/organ/internal/interact_with_atom(atom/target, mob/living/carbon/human/user, list/modifiers)
+	if(!(target == user && ishuman(user)))
+		return ..()
+	if(is_xeno_organ)
+		to_chat(user, SPAN_WARNING("It wouldnt be a very good idea to eat this."))
+		return ITEM_INTERACT_COMPLETE
+	var/obj/item/food/organ_to_eat = prepare_eat()
+	if(organ_to_eat)
+		user.drop_item()
+		user.put_in_active_hand(organ_to_eat)
+		qdel(src)
+		return organ_to_eat.interact_with_atom(user, user)
 
-/obj/item/organ/internal/attackby__legacy__attackchain(obj/item/I, mob/user, params)
-	if(is_robotic() && istype(I, /obj/item/stack/synthetic_skin))
-		var/obj/item/stack/synthetic_skin/skin = I
-		skin.use(1)
-		self_augmented_skin_level = skin.skin_level
-		to_chat(user, SPAN_NOTICE("You apply [skin] to [src]."))
-		return
-	return ..()
+/obj/item/organ/internal/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(!(is_robotic() && istype(used, /obj/item/stack/synthetic_skin)))
+		return ..()
+	var/obj/item/stack/synthetic_skin/skin = used
+	skin.use(1)
+	self_augmented_skin_level = skin.skin_level
+	to_chat(user, SPAN_NOTICE("You apply [skin] to [src]."))
+	return ITEM_INTERACT_COMPLETE
 
 
 /****************************************************
@@ -316,7 +328,7 @@
 	update_icon()
 	. = ..()
 
-/obj/item/organ/internal/appendix/insert(mob/living/carbon/M, special = 0)
+/obj/item/organ/internal/appendix/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	..()
 	if(inflamed)
 		M.AddDisease(new /datum/disease/appendicitis)
@@ -344,7 +356,7 @@
 	var/suffering_delay = 900
 	var/datum/component/squeak
 
-/obj/item/organ/internal/honktumor/insert(mob/living/carbon/M, special = 0)
+/obj/item/organ/internal/honktumor/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 	..()
 	M.dna.SetSEState(GLOB.clumsyblock, TRUE, TRUE)
 	M.dna.SetSEState(GLOB.comicblock, TRUE, TRUE)
@@ -407,7 +419,7 @@
 
 	var/datum/component/squeak
 
-/obj/item/organ/internal/honkbladder/insert(mob/living/carbon/M, special = 0)
+/obj/item/organ/internal/honkbladder/insert(mob/living/carbon/M, special = 0, dont_remove_slot = 0, silent = FALSE)
 
 	squeak = M.AddComponent(/datum/component/squeak, list('sound/effects/clownstep1.ogg'=1,'sound/effects/clownstep2.ogg'=1), 50, falloff_exponent = 20)
 

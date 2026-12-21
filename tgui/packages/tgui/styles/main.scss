@@ -34,6 +34,7 @@
 @include meta.load-css('./interfaces/ColorPicker.scss');
 @include meta.load-css('./interfaces/Contractor.scss');
 @include meta.load-css('./interfaces/CrewMonitor.scss');
+@include meta.load-css('./interfaces/ERTLoadoutManager.scss');
 @include meta.load-css('./interfaces/ExosuitFabricator.scss');
 @include meta.load-css('./interfaces/GeneModder.scss');
 @include meta.load-css('./interfaces/KitchenMachine.scss');
@@ -53,6 +54,7 @@
 @include meta.load-css('./interfaces/SecureStorage.scss');
 @include meta.load-css('./interfaces/SecurityRecords.scss');
 @include meta.load-css('./interfaces/SeedExtractor.scss');
+@include meta.load-css('./interfaces/ShuttleManager.scss');
 @include meta.load-css('./interfaces/MedicalRecords.scss');
 @include meta.load-css('./interfaces/MaterialContainer.scss');
 

@@ -53,7 +53,7 @@ USER_VERB(play_server_sound, R_SOUNDS, "Play Server Sound", "Send a sound to pla
 	var/list/sounds = file2list("sound/serversound_list.txt")
 	sounds += GLOB.sounds_cache
 
-	var/melody = input(client, "Select a sound from the server to play", "Server sound list") as null|anything in sounds
+	var/melody = direct_input_list(client, "Select a sound from the server to play", "Server sound list", sounds)
 	if(!melody)	return
 
 	SSuser_verbs.invoke_verb(client, /datum/user_verb/play_local_sound, melody)
@@ -69,11 +69,11 @@ USER_VERB(play_intercomm_sound, \
 	var/list/sounds = file2list("sound/serversound_list.txt")
 	sounds += GLOB.sounds_cache
 
-	var/melody = input(client, "Select a sound from the server to play", "Server sound list") as null|anything in sounds
+	var/melody = direct_input_list(client, "Select a sound from the server to play", "Server sound list", sounds)
 	if(!melody)	return
 
 	var/cvol = 35
-	var/inputvol = input(client, "How loud would you like this to be? (1-70)", "Volume", "35") as num | null
+	var/inputvol = direct_input_number(client, "How loud would you like this to be? (1-70)", "Volume", "35")
 	if(!inputvol)	return
 	if(inputvol && inputvol >= 1 && inputvol <= 70)
 		cvol = inputvol
@@ -136,10 +136,17 @@ USER_VERB(play_sound_tgchat, R_SOUNDS, "Play Global Sound", "Play a sound to be 
 
 		// Prepare the body
 		var/list/request_body = list("url" = web_sound_input)
+		// Patch around the YTDLP server breaking in its current form
+		// Making these empty dicts overrides the default on the YTDLP server where it tries to parse with invalid args
+		request_body["opts"] = alist()
+		request_body["opts"]["extractor_args"] = alist()
+		// Needs to be application/json for flask to understand that this is infact, JSON
+		var/list/req_headers = list("Content-Type" = "application/json")
+
 		// Send the request off
 		var/datum/http_request/media_poll_request = new()
 		// The fact we are using GET with a body offends me
-		media_poll_request.prepare(RUSTLIBS_HTTP_METHOD_GET, GLOB.configuration.system.ytdlp_url, json_encode(request_body))
+		media_poll_request.prepare(RUSTLIBS_HTTP_METHOD_GET, GLOB.configuration.system.ytdlp_url, json_encode(request_body), req_headers)
 		// Start it off and wait
 		media_poll_request.begin_async()
 		UNTIL(media_poll_request.is_complete())
@@ -163,7 +170,7 @@ USER_VERB(play_sound_tgchat, R_SOUNDS, "Play Global Sound", "Play a sound to be 
 				return
 			must_send_assets = TRUE
 
-		var/soundfile = input(client, "Choose an MP3 file to play", "Upload Sound") as null|file
+		var/soundfile = direct_input_sound(client, "Choose an MP3 file to play", "Upload Sound")
 		if(!soundfile)
 			return
 

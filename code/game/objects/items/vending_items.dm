@@ -16,6 +16,7 @@
 	var/list/products
 	var/list/contraband
 	var/list/premium
+	new_attack_chain = TRUE
 
 /obj/item/vending_refill/Initialize(mapload)
 	. = ..()
@@ -151,6 +152,10 @@
 
 /obj/item/vending_refill/smith
 	machine_name = "Castivend"
+	icon_state = "refill_custom"
+
+/obj/item/vending_refill/dye
+	machine_name = "Dye Generator"
 	icon_state = "refill_custom"
 
 //Departmental clothing vendors

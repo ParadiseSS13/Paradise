@@ -305,6 +305,11 @@
 	path = /obj/item/toy/plushie/nianplushie
 	sort_category = "Plushies"
 
+/datum/gear/slimeplushie
+	display_name = "Slime plushie"
+	path = /obj/item/toy/plushie/slimeplushie
+	sort_category = "Plushies"
+
 /datum/gear/borgplushie
 	display_name = "Borg plushie"
 	path = /obj/item/toy/plushie/borgplushie
@@ -313,6 +318,11 @@
 /datum/gear/sharkplushie
 	display_name = "Shark plushie"
 	path = /obj/item/toy/plushie/shark
+	sort_category = "Plushies"
+
+/datum/gear/spacewhaleplushie
+	display_name = "Space whale plushie"
+	path = /obj/item/toy/plushie/spacewhale
 	sort_category = "Plushies"
 
 /datum/gear/cryaonbox
@@ -326,6 +336,10 @@
 /datum/gear/blindcane
 	display_name = "Blind cane"
 	path = /obj/item/blindcane
+
+/datum/gear/aac_device
+	display_name = "Alternative communication device"
+	path = /obj/item/aac_device
 
 /datum/gear/cards
 	display_name = "Deck of standard cards"
@@ -421,6 +435,11 @@
 	display_name = "Flask"
 	description = "A flask for drink transportation. You'll need to supply your own beverage, though."
 	path = /obj/item/reagent_containers/drinks/flask/barflask
+
+/datum/gear/mug/teacup
+	display_name = "Teacup"
+	description = "A simple porcelain teacup. You can put other liquids in too, they don't check."
+	path = /obj/item/reagent_containers/drinks/teacup
 
 /datum/gear/mug/department
 	main_typepath = /datum/gear/mug/department

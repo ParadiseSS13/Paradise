@@ -4,7 +4,7 @@
 /obj/item/reagent_containers/drinks
 	name = "drink"
 	desc = "yummy!"
-	icon = 'icons/obj/drinks.dmi'
+	icon = 'icons/obj/drinks/misc_drinks.dmi'
 	icon_state = null
 	container_type = OPENCONTAINER
 	possible_transfer_amounts = list(5,10,15,20,25,30,50)
@@ -189,14 +189,27 @@
 	icon_state = "icecup"
 	list_reagents = list("ice" = 30)
 
-/obj/item/reagent_containers/drinks/tea
-	name = "Duke Purple tea"
-	desc = "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea."
+/obj/item/reagent_containers/drinks/teacup
+	name = "teacup"
+	desc = "A simple ceramic teacup."
 	icon_state = "teacup"
 	inhand_icon_state = "coffee"
+
+/obj/item/reagent_containers/drinks/teacup/on_reagent_change()
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/reagent_containers/drinks/teacup/update_overlays()
+	. = ..()
+	var/image/drink_image = image('icons/obj/reagentfillings.dmi', src, "teacup")
+	drink_image.icon += mix_color_from_reagents(reagents.reagent_list)
+	. += drink_image
+
+/obj/item/reagent_containers/drinks/teacup/tea
+	name = "Duke Purple tea"
+	desc = "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea."
 	list_reagents = list("tea" = 30)
 
-/obj/item/reagent_containers/drinks/tea/Initialize(mapload)
+/obj/item/reagent_containers/drinks/teacup/tea/Initialize(mapload)
 	. = ..()
 	if(prob(20))
 		reagents.add_reagent("mugwort", 3)
@@ -204,6 +217,7 @@
 /obj/item/reagent_containers/drinks/mugwort
 	name = "mugwort tea"
 	desc = "A bitter herbal tea."
+	icon = 'icons/obj/drinks/drinkingglass.dmi'
 	icon_state = "manlydorfglass"
 	inhand_icon_state = "coffee"
 	list_reagents = list("mugwort" = 30)
@@ -211,6 +225,7 @@
 /obj/item/reagent_containers/drinks/h_chocolate
 	name = "Dutch hot coco"
 	desc = "Made in Space South America."
+	icon = 'icons/obj/drinks/drinkingglass.dmi'
 	icon_state = "hot_coco"
 	inhand_icon_state = "coffee"
 	list_reagents = list("hot_coco" = 30, "sugar" = 5)
@@ -219,6 +234,7 @@
 /obj/item/reagent_containers/drinks/chocolate
 	name = "hot chocolate"
 	desc = "Made in Space Switzerland."
+	icon = 'icons/obj/drinks/drinkingglass.dmi'
 	icon_state = "hot_coco"
 	inhand_icon_state = "coffee"
 	list_reagents = list("hot_coco" = 15, "chocolate" = 6, "water" = 9)
@@ -227,6 +243,7 @@
 /obj/item/reagent_containers/drinks/weightloss
 	name = "weight-loss shake"
 	desc = "A shake designed to cause weight loss, now in a berry-flavored formulation. The package proudly proclaims that it is 'tapeworm free.'"
+	icon = 'icons/obj/drinks/cans.dmi'
 	icon_state = "weightshake"
 	list_reagents = list("lipolicide" = 30, "berryjuice" = 5)
 
@@ -244,6 +261,7 @@
 /obj/item/reagent_containers/drinks/chicken_soup
 	name = "canned chicken soup"
 	desc = "A delicious and soothing can of chicken noodle soup; just like spessmom used to microwave it."
+	icon = 'icons/obj/drinks/cans.dmi'
 	icon_state = "soupcan"
 	list_reagents = list("chicken_soup" = 30)
 
@@ -321,6 +339,7 @@
 /obj/item/reagent_containers/drinks/flask
 	name = "flask"
 	desc = "Every good spaceman knows it's a good idea to bring along a couple of pints of whiskey wherever they go."
+	icon = 'icons/obj/drinks/flasks.dmi'
 	icon_state = "flask"
 	materials = list(MAT_METAL=250)
 	volume = 60
@@ -394,3 +413,4 @@
 
 /obj/item/reagent_containers/drinks/oilcan/full
 	list_reagents = list("oil" = 100)
+

@@ -100,7 +100,9 @@
 
 
 /obj/item/areaeditor/blueprints/Topic(href, href_list)
-	..()
+	if(..())
+		return
+
 	if(href_list["edit_area"])
 		if(get_area_type()!=AREA_STATION)
 			return
@@ -113,7 +115,8 @@
 		clear_viewer(usr)
 		set_viewer(usr)
 
-	attack_self__legacy__attackchain(usr)
+	if(!QDELETED(src))
+		attack_self__legacy__attackchain(usr)
 
 /obj/item/areaeditor/blueprints/proc/get_images(turf/central_turf, viewsize)
 	. = list()
@@ -179,7 +182,7 @@
 				to_chat(usr, SPAN_WARNING("Error! Please notify administration."))
 				return area_created
 	var/list/turf/turfs = res
-	var/str = tgui_input_text(usr, "New area name:", "Blueprint Editing", max_length = MAX_NAME_LEN, encode = FALSE)
+	var/str = tgui_input_text(usr, "New area name:", "Blueprint Editing", max_length = MAX_NAME_LEN)
 	if(!str || !length(str)) // Cancel
 		return area_created
 	var/area/A = new
@@ -211,7 +214,7 @@
 /obj/item/areaeditor/proc/edit_area()
 	var/area/our_area = get_area(src)
 	var/prevname = "[sanitize(our_area.name)]"
-	var/str = tgui_input_text(usr, "New area name:", "Blueprint Editing", prevname, MAX_NAME_LEN, encode = FALSE)
+	var/str = tgui_input_text(usr, "New area name:", "Blueprint Editing", prevname, MAX_NAME_LEN)
 	if(!str || !length(str) || str == prevname) // Cancel
 		return
 	set_area_machinery_title(our_area, str, prevname)

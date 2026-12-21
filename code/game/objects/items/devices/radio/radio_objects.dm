@@ -3,7 +3,7 @@ GLOBAL_LIST_INIT(default_internal_channels, list(
 	num2text(AI_FREQ)  = list(ACCESS_CAPTAIN),
 	num2text(ERT_FREQ) = list(ACCESS_CENT_SPECOPS),
 	num2text(COM_FREQ)= list(ACCESS_HEADS),
-	num2text(ENG_FREQ) = list(ACCESS_ENGINE, ACCESS_ATMOSPHERICS),
+	num2text(ENG_FREQ) = list(ACCESS_ENGINEERING_GENERAL),
 	num2text(MED_FREQ) = list(ACCESS_MEDICAL),
 	num2text(MED_I_FREQ)=list(ACCESS_MEDICAL),
 	num2text(SEC_FREQ) = list(ACCESS_SECURITY),
@@ -61,8 +61,12 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 	var/obj/item/encryptionkey/syndicate/syndiekey = null
 	/// How many times this is disabled by EMPs
 	var/disable_timer = 0
+	/// Is the radio a syndie one?
+	var/syndie = FALSE
 	/// Areas in which this radio cannot send messages
 	var/static/list/blacklisted_areas = list(/area/adminconstruction, /area/tdome, /area/ruin/space/bubblegum_arena)
+	/// Is this radio built into something, ie: an intercom
+	var/stationary = FALSE
 
 	flags = CONDUCT
 	slot_flags = ITEM_SLOT_BELT
@@ -84,6 +88,9 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 
 	/// A timer that, when going off, will turn this radio on again
 	var/radio_enable_timer
+	/// Wheather or not the messages should be muffeled.
+	var/should_be_muffled = FALSE
+	new_attack_chain = TRUE
 
 /obj/item/radio/proc/set_frequency(new_frequency)
 	SSradio.remove_object(src, frequency)
@@ -118,12 +125,16 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 /obj/item/radio/attack_ghost(mob/user)
 	return interact(user)
 
-/obj/item/radio/attack_self__legacy__attackchain(mob/user)
+/obj/item/radio/activate_self(mob/user)
+	if(..())
+		return ITEM_INTERACT_COMPLETE
 	interact(user)
+	add_fingerprint(user)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/radio/interact(mob/user)
 	if(!user)
-		return 0
+		return FALSE
 	if(b_stat)
 		wires.Interact(user)
 		return
@@ -131,6 +142,12 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 
 /obj/item/radio/AltClick(mob/user)
 	if(!istype(user) || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED) || !Adjacent(user))
+		return
+	if((user.get_active_hand() != src && user.get_inactive_hand() != src) && !issilicon(user) && !stationary)
+		to_chat(user, SPAN_WARNING("[src] needs to be in your hands to switch its hotmic [broadcasting ? "off" : "on"]!"))
+		return
+
+	if(!iscarbon(user) && !issilicon(user))
 		return
 
 	ToggleBroadcast()
@@ -203,6 +220,9 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 		if("listen")
 			listening = !listening
 		if("broadcast")
+			if((ui.user.get_active_hand() != src && ui.user.get_inactive_hand() != src) && !issilicon(ui.user) && !stationary) // I'm pretty sure there is a easier way to check this, but i'm no tgui wizard.
+				to_chat(ui.user, SPAN_WARNING("[src] needs to be in your hands to switch its hotmic [broadcasting ? "off" : "on"]!"))
+				return
 			broadcasting = !broadcasting
 		if("channel") // For keyed channels on headset radios only
 			var/channel = params["channel"]
@@ -401,6 +421,9 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 	if(jammed && !syndiekey)
 		Gibberish_all(message_pieces, 100, 70)
 
+	if(should_be_muffled)
+		Gibberish_all(message_pieces, 70, 46)
+
 	// --- Human: use their actual job ---
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -546,12 +569,6 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 
 	return is_listening
 
-/obj/item/radio/proc/send_announcement()
-	if(is_listening())
-		return get_mobs_in_view(canhear_range, src, ai_eyes = AI_EYE_REQUIRE_HEAR)
-
-	return null
-
 /obj/item/radio/proc/show_examine_hotkeys()
 	. = list()
 	. += SPAN_NOTICE("<b>Alt-Click</b> to toggle [src]'s hotmic.")
@@ -620,6 +637,14 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 	/// Exists so that borg radios and headsets can override it.
 	stack_trace("recalculateChannels() called on a radio which does not implement the proc.")
 
+/obj/item/radio/on_enter_storage(obj/item/storage/S)
+	. = ..()
+	should_be_muffled = TRUE
+
+/obj/item/radio/on_exit_storage(obj/item/storage/S)
+	. = ..()
+	should_be_muffled = FALSE
+
 ///////////////////////////////
 //////////Borg Radios//////////
 ///////////////////////////////
@@ -672,22 +697,20 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 /obj/item/radio/borg/ert/specops
 	keyslot = new /obj/item/encryptionkey/centcom
 
-/obj/item/radio/borg/attackby__legacy__attackchain(obj/item/W as obj, mob/user as mob, params)
-	if(istype(W, /obj/item/encryptionkey/))
+/obj/item/radio/borg/item_interaction(mob/user, obj/item/used, list/modifiers)
+	if(!istype(used, /obj/item/encryptionkey))
+		return NONE
 
-		if(keyslot)
-			to_chat(user, "The radio can't hold another key!")
-			return
+	if(keyslot)
+		to_chat(user, SPAN_WARNING("The radio can't hold another key!"))
+		return ITEM_INTERACT_COMPLETE
 
-		if(!keyslot)
-			user.drop_item()
-			W.loc = src
-			keyslot = W
+	user.drop_item()
+	used.forceMove(src)
+	keyslot = used
 
-		recalculateChannels()
-		return
-
-	return ..()
+	recalculateChannels()
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/radio/borg/screwdriver_act(mob/user, obj/item/I)
 	. = TRUE
@@ -699,19 +722,17 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 			SSradio.remove_object(src, SSradio.radiochannels[ch_name])
 			secure_radio_connections[ch_name] = null
 
-
-		if(keyslot)
-			var/turf/T = get_turf(user)
-			if(T)
-				keyslot.loc = T
-				keyslot = null
+		var/turf/T = get_turf(user)
+		if(T)
+			keyslot.forceMove(T)
+			keyslot = null
 
 		recalculateChannels()
-		to_chat(user, "You pop out the encryption key in the radio!")
+		to_chat(user, SPAN_NOTICE("You pop out the encryption key in the radio!"))
 		I.play_tool_sound(user, I.tool_volume)
 
 	else
-		to_chat(user, "This radio doesn't have any encryption keys!")
+		to_chat(user, SPAN_WARNING("This radio doesn't have any encryption keys!"))
 
 /obj/item/radio/borg/recalculateChannels()
 	channels = list()

@@ -26,3 +26,6 @@
 		log_debug("Technode [src] has a 250 or less cost but is not a starting node!") // MIXTODO - Remove some of this logging.
 
 #warn REMAINING TECHNODES: Illegal and Alien tech, Sort various circuitboards into relevent technodes.
+#warn SPACE POD STUFF and paper shredder
+#warn mech teleporter
+#warn aac_device - maybe have a misc equipment for stuff like AAC and paper shredder (communication things)

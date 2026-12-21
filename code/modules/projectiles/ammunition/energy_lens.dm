@@ -45,8 +45,8 @@
 	select_name = "scatter"
 
 /obj/item/ammo_casing/energy/laser/eshotgun
-	projectile_type = /obj/projectile/beam/scatter/eshotgun
-	pellets = 6
+	projectile_type = /obj/projectile/beam/scatter
+	pellets = 8
 	variance = 25
 	delay = 1 SECONDS
 
@@ -260,6 +260,13 @@
 /obj/item/ammo_casing/energy/bolt/large
 	projectile_type = /obj/projectile/energy/bolt/large
 	select_name = "heavy bolt"
+
+/obj/item/ammo_casing/energy/blizzard
+	projectile_type = /obj/projectile/blizzard
+	e_cost = 500
+	pellets = 6
+	variance = 25
+	fire_sound = 'sound/weapons/thermalpistol.ogg'
 
 /obj/item/ammo_casing/energy/instakill
 	projectile_type = /obj/projectile/beam/instakill

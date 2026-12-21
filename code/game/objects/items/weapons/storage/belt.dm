@@ -97,6 +97,7 @@
 		/obj/item/hammer,
 		/obj/item/stack/cable_coil/rcl,
 		/obj/item/melee/sickly_blade/lock,
+		/obj/item/lightreplacer,
 	)
 
 /obj/item/storage/belt/utility/full/populate_contents()
@@ -158,7 +159,7 @@
 /obj/item/storage/belt/utility/syndi_researcher/populate_contents()
 	new /obj/item/screwdriver(src, "red")
 	new /obj/item/wrench(src)
-	new /obj/item/weldingtool/largetank(src)
+	new /obj/item/weldingtool/hugetank/syndicate(src)
 	new /obj/item/crowbar/red(src)
 	new /obj/item/wirecutters(src, "red")
 	new /obj/item/multitool/red(src)
@@ -203,6 +204,8 @@
 		/obj/item/lighter/zippo,
 		/obj/item/storage/fancy/cigarettes,
 		/obj/item/storage/pill_bottle,
+		/obj/item/storage/suture_pack,
+		/obj/item/storage/mesh_pack,
 		/obj/item/stack/medical,
 		/obj/item/flashlight/pen,
 		/obj/item/clothing/mask/surgical,
@@ -444,6 +447,26 @@
 		/obj/item/clothing/mask/luchador
 		)
 
+/obj/item/storage/belt/champion/attackby__legacy__attackchain(obj/item/I, mob/user, params)
+	if(istype(I, /obj/item/ninja_scanner))
+		var/list/obj_list = user.mind.get_all_objectives()
+		for(var/datum/objective/ninja/ninja_obj in obj_list)
+			if(ninja_obj.completed)
+				continue
+			if(!istype(ninja_obj, /datum/objective/ninja/steal_champ_belt))
+				continue
+
+			to_chat(user, SPAN_NOTICE("You begin to teleport [src]!"))
+			if(!do_after_once(user, 10 SECONDS, target = src, allow_moving = FALSE, attempt_cancel_message = "You stop triangulating a teleport for [src]."))
+				return ITEM_INTERACT_COMPLETE
+			do_sparks(3, TRUE, src)
+			qdel(src)
+			to_chat(user, SPAN_NOTICE("Contract complete. Good work - your cut of the pay has been forwarded to your uplink."))
+			ninja_obj.completed = TRUE
+			ninja_obj.complete_objective()
+			return ITEM_INTERACT_COMPLETE
+	. = ..()
+
 /obj/item/storage/belt/military
 	name = "military belt"
 	desc = "A syndicate belt designed to be used by boarding parties. Its style is modelled after the hardsuits they wear."
@@ -458,7 +481,8 @@
 		/obj/item/wirecutters,
 		/obj/item/wrench,
 		/obj/item/multitool,
-		/obj/item/rpd/bluespace
+		/obj/item/rpd/bluespace,
+		/obj/item/stack/cable_coil/rcl,
 	)
 
 /obj/item/storage/belt/military/sst
@@ -474,7 +498,7 @@
 /obj/item/storage/belt/military/traitor/hacker/populate_contents()
 	new /obj/item/screwdriver(src, "red")
 	new /obj/item/wrench(src)
-	new /obj/item/weldingtool/largetank(src)
+	new /obj/item/weldingtool/hugetank/syndicate(src)
 	new /obj/item/crowbar/small(src)
 	new /obj/item/wirecutters(src, "red")
 	new /obj/item/stack/cable_coil(src, 30, COLOR_RED)
@@ -1052,6 +1076,8 @@
 		/obj/item/t_scanner/adv_mining_scanner,
 		/obj/item/reagent_containers/pill,
 		/obj/item/storage/pill_bottle,
+		/obj/item/storage/suture_pack,
+		/obj/item/storage/mesh_pack,
 		/obj/item/stack/ore,
 		/obj/item/reagent_containers/drinks,
 		/obj/item/organ/internal/regenerative_core,
@@ -1061,8 +1087,7 @@
 		/obj/item/grenade/plastic/miningcharge,
 		/obj/item/grenade/turret/mining)
 
-/obj/item/storage/belt/mining/vendor/Initialize(mapload)
-	. = ..()
+/obj/item/storage/belt/mining/vendor/populate_contents()
 	new /obj/item/survivalcapsule(src)
 
 /obj/item/storage/belt/mining/alt

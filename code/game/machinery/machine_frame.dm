@@ -249,6 +249,8 @@
 		return TRUE
 	I.play_tool_sound(src)
 	var/obj/machinery/new_machine = new circuit.build_path(loc)
+	if(QDELETED(new_machine))
+		return TRUE
 	new_machine.on_construction()
 	for(var/obj/O in new_machine.component_parts)
 		qdel(O)
@@ -325,7 +327,9 @@ to destroy them and players will be able to make replacements.
 		"TrainDrobe" =							/obj/machinery/economy/vending/traindrobe,
 		"Castivend" =							/obj/machinery/economy/vending/smith,
 		"ChapDrobe" =							/obj/machinery/economy/vending/chapdrobe,
-		"CrewVend 3000" =						/obj/machinery/economy/vending/custom)
+		"CrewVend 3000" =						/obj/machinery/economy/vending/custom,
+		"Dye Generator" =		/obj/machinery/economy/vending/dye_generator,
+		)
 	var/static/list/unique_vendors = list(
 		"ShadyCigs Ultra" =						/obj/machinery/economy/vending/cigarette/beach,
 		"SyndiMed Plus" =						/obj/machinery/economy/vending/wallmed/syndicate)
@@ -599,6 +603,17 @@ to destroy them and players will be able to make replacements.
 							/obj/item/stock_parts/matter_bin = 1,
 							/obj/item/stock_parts/manipulator = 1)
 
+/obj/item/circuitboard/papershredder
+	board_name = "Paper Shredder"
+	icon_state = "service"
+	build_path = /obj/machinery/papershredder
+	board_type = "machine"
+	origin_tech = "programming=3; engineering=1"
+	req_components = list(
+							/obj/item/stock_parts/micro_laser = 1,
+							/obj/item/stock_parts/matter_bin = 1,
+							/obj/item/stack/cable_coil = 5)
+
 /obj/item/circuitboard/tesla_coil
 	board_name = "Tesla Coil"
 	icon_state = "engineering"
@@ -824,6 +839,18 @@ to destroy them and players will be able to make replacements.
 							/obj/item/stock_parts/manipulator = 2,
 							/obj/item/reagent_containers/glass/beaker = 2)
 
+/obj/item/circuitboard/podfabricator
+	name = "\improper Space Pod Fabricator - Engineering"
+	board_type = "machine"
+	origin_tech = "engineering=2;programming=2"
+	build_path = /obj/machinery/rnd/protolathe/pod_fabricator
+	req_components = list(
+		/obj/item/stock_parts/matter_bin = 2,
+		/obj/item/stock_parts/manipulator = 1,
+		/obj/item/stock_parts/micro_laser = 1,
+		/obj/item/stack/sheet/glass = 1
+	)
+
 /obj/item/circuitboard/dish_drive
 	board_name = "Dish Drive"
 	icon_state = "service"
@@ -841,7 +868,9 @@ to destroy them and players will be able to make replacements.
 	. += SPAN_NOTICE("Its suction function is [suction ? "enabled" : "disabled"]. Use it in-hand to switch.")
 	. += SPAN_NOTICE("Its disposal auto-transmit function is [transmit ? "enabled" : "disabled"]. Alt-click it to switch.")
 
-/obj/item/circuitboard/dish_drive/attack_self__legacy__attackchain(mob/living/user)
+/obj/item/circuitboard/dish_drive/activate_self(mob/living/user)
+	if(..())
+		return ITEM_INTERACT_COMPLETE
 	suction = !suction
 	to_chat(user, SPAN_NOTICE("You [suction ? "enable" : "disable"] the board's suction function."))
 
@@ -871,6 +900,18 @@ to destroy them and players will be able to make replacements.
 							/obj/item/stock_parts/matter_bin = 1,
 							/obj/item/stock_parts/manipulator = 1,
 							/obj/item/reagent_containers/glass/beaker = 2)
+
+/obj/item/circuitboard/pod_board_etcher
+	board_name = "Pod Circuit Etcher"
+	icon_state = "science"
+	build_path = /obj/machinery/rnd/circuit_imprinter/pod_board_etcher
+	board_type = "machine"
+	origin_tech = "engineering=2;programming=2"
+	req_components = list(
+		/obj/item/stock_parts/matter_bin = 1,
+		/obj/item/stock_parts/manipulator = 1,
+		/obj/item/reagent_containers/glass/beaker = 2,
+	)
 
 /obj/item/circuitboard/pacman
 	board_name = "PACMAN-type Generator"
@@ -1006,14 +1047,13 @@ to destroy them and players will be able to make replacements.
 							/obj/item/stock_parts/matter_bin = 1)
 	var/target
 
-/obj/item/circuitboard/teleporter_perma/attackby__legacy__attackchain(obj/item/I, mob/living/user, params)
-	if(istype(I, /obj/item/gps))
-		var/obj/item/gps/L = I
-		if(L.locked_location)
-			target = get_turf(L.locked_location)
-			to_chat(user, SPAN_CAUTION("You upload the data from [L]"))
-		return
-	return ..()
+/obj/item/circuitboard/teleporter_perma/item_interaction(mob/living/user, obj/item/gps/used, list/modifiers)
+	if(!istype(used))
+		return ..()
+	if(used.locked_location)
+		target = get_turf(used.locked_location)
+		to_chat(user, SPAN_CAUTION("You upload the data from [used]."))
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/circuitboard/telesci_pad
 	board_name = "Telepad"

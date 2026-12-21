@@ -3,6 +3,13 @@
 #define HAS_AI_CONTROLLER_TYPE(thing, type) istype(thing?.ai_controller, type)
 
 //AI controller flags
+
+#ifdef DEBUG_AI
+#define DEBUG_AI_LOG(controller, message) if(controller.debug_focus) { to_chat(world, span_debug("AI DBG: [message]")) }
+#else
+#define DEBUG_AI_LOG(...)
+#endif
+
 //If you add a new status, be sure to add it to the ai_controllers subsystem's ai_controllers_by_status list.
 /// The AI is currently active.
 #define AI_STATUS_ON "ai_on"
@@ -51,6 +58,9 @@
 /// Does this behavior NOT block planning?
 #define AI_BEHAVIOR_CAN_PLAN_DURING_EXECUTION (1<<4)
 
+/// Magic value to tell the G.O.A.P selector to ignore a behavior.
+#define AI_GOAP_SKIP_BEHAVIOR (-1000001)
+
 // AI flags
 
 /// Don't move if being pulled
@@ -71,7 +81,8 @@
 
 ///For JPS pathing, the maximum length of a path we'll try to generate. Should be modularized depending on what we're doing later on
 #define AI_MAX_PATH_LENGTH 30 // 30 is possibly overkill since by default we lose interest after 14 tiles of distance, but this gives wiggle room for weaving around obstacles
-#define AI_BOT_PATH_LENGTH 60
+#define AI_BOT_PATH_LENGTH 120
+#define AI_MULEBOT_PATH_LENGTH 150 // we making a pilgramage sometimes...
 
 /// probability that the pawn should try resisting out of restraints
 #define RESIST_SUBTREE_PROB 50

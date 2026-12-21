@@ -267,7 +267,7 @@ GLOBAL_LIST_EMPTY(rnd_network_managers)
 					servers -= params["uid"]
 					if(S)
 						S.unlink()
-						to_chat(usr, "<span class='notice'>Successfully unlinked <code>[S.name]</code> from the network <code>[network_name]</code>")
+						to_chat(usr, SPAN_NOTICE("Successfully unlinked <code>[S.name]</code> from the network <code>[network_name]</code>"))
 						return
 
 				if("RDC")
@@ -283,7 +283,7 @@ GLOBAL_LIST_EMPTY(rnd_network_managers)
 					consoles -= params["uid"]
 					if(RDC)
 						RDC.unlink()
-						to_chat(usr, "<span class='notice'>Successfully unlinked <code>[RDC.name]</code> from the network <code>[network_name]</code>")
+						to_chat(usr, SPAN_NOTICE("Successfully unlinked <code>[RDC.name]</code> from the network <code>[network_name]</code>"))
 						return
 
 				if("MFB")
@@ -299,7 +299,7 @@ GLOBAL_LIST_EMPTY(rnd_network_managers)
 					mechfabs -= params["uid"]
 					if(MPF)
 						MPF.unlink()
-						to_chat(usr, "<span class='notice'>Successfully unlinked <code>[MPF.name]</code> from the network <code>[network_name]</code>")
+						to_chat(usr, SPAN_NOTICE("Successfully unlinked <code>[MPF.name]</code> from the network <code>[network_name]</code>"))
 						return
 
 				if("BCK")
@@ -318,6 +318,17 @@ GLOBAL_LIST_EMPTY(rnd_network_managers)
 						to_chat(usr, SPAN_NOTICE("Successfully unlinked <code>[RB.name]</code> from the network <code>[network_name]</code>"))
 						return
 
+/obj/machinery/computer/rnd_network_controller/proc/malware_disconnect()
+	for(var/uid in consoles)
+		var/obj/machinery/computer/rdconsole/RDC = locateUID(uid)
+		consoles -= uid
+		if(RDC)
+			RDC.unlink()
+	for(var/uid in mechfabs)
+		var/obj/machinery/mecha_part_fabricator/MPF = locateUID(uid)
+		mechfabs -= uid
+		if(MPF)
+			MPF.unlink()
 
 // Presets
 /obj/machinery/computer/rnd_network_controller/station

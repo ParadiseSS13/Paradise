@@ -20,6 +20,7 @@ SLIME SCANNER
 	materials = list(MAT_METAL = 300)
 	origin_tech = "magnets=1;engineering=1"
 	var/on = FALSE
+	new_attack_chain = TRUE
 
 /obj/item/t_scanner/Destroy()
 	if(on)
@@ -34,8 +35,12 @@ SLIME SCANNER
 	else
 		STOP_PROCESSING(SSobj, src)
 
-/obj/item/t_scanner/attack_self__legacy__attackchain(mob/user)
+/obj/item/t_scanner/activate_self(mob/user)
+	if(..())
+		return ITEM_INTERACT_COMPLETE
 	toggle_on()
+	add_fingerprint(user)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/t_scanner/process()
 	if(!on)
@@ -91,11 +96,15 @@ SLIME SCANNER
 
 /obj/item/reagent_scanner/interact_with_atom(atom/target, mob/living/user, list/modifiers)
 	. = ..()
+	if(isstorage(target) || is_surface(target))
+		return NONE
 	do_scan(target, user)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/reagent_scanner/ranged_interact_with_atom(atom/target, mob/living/user, list/modifiers)
 	. = ..()
 	do_scan(target, user)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/reagent_scanner/proc/do_scan(atom/target, mob/living/user)
 	if(user.stat != CONSCIOUS)
@@ -103,6 +112,8 @@ SLIME SCANNER
 	if(!user.IsAdvancedToolUser())
 		to_chat(user, SPAN_WARNING("You don't have the dexterity to do this!"))
 		return
+
+	add_fingerprint(user)
 
 	if(!target.reagents)
 		to_chat(user, SPAN_NOTICE("No significant chemical agents found in [target]."))
@@ -170,15 +181,21 @@ SLIME SCANNER
 	w_class = WEIGHT_CLASS_SMALL
 	flags = CONDUCT
 	throw_speed = 3
-	materials = list(MAT_METAL=30, MAT_GLASS=20)
+	materials = list(MAT_METAL = 30, MAT_GLASS = 20)
+	new_attack_chain = TRUE
 
-/obj/item/slime_scanner/attack__legacy__attackchain(mob/living/M, mob/living/user)
+/obj/item/slime_scanner/interact_with_atom(atom/target, mob/living/user, list/modifiers)
 	if(user.incapacitated() || user.AmountBlinded())
-		return
-	if(!isslime(M))
+		return ..()
+	if(isstorage(target) || is_surface(target))
+		return NONE
+	if(!isslime(target))
 		to_chat(user, SPAN_WARNING("This device can only scan slimes!"))
-		return
-	slime_scan(M, user)
+		return ITEM_INTERACT_COMPLETE
+
+	slime_scan(target, user)
+	add_fingerprint(user)
+	return ITEM_INTERACT_COMPLETE
 
 // While this being a global proc greatly pains me it works.
 /proc/slime_scan(mob/living/simple_animal/slime/T, mob/living/user, network_manager_uid)
@@ -210,3 +227,59 @@ SLIME SCANNER
 		scan_output.Add("No connected research server, cannot award points.")
 
 	to_chat(user, chat_box_notice(scan_output.Join("<br>")))
+
+// MARK: Research Scanner
+/obj/item/research_scanner
+	name = "research scanner"
+	desc = "A hand-held scanner that can analyze the material composition and research testing potentials of any object and identify the components inside machinery. \
+	Newer versions can seamlessly fit into the frames of eyewear, but these older versions are rugged, cheap, and far easier to manufacture."
+	icon = 'icons/obj/device.dmi'
+	icon_state = "detective_scanner" // Detective scanner is unused, sprite is cool.
+	worn_icon_state = "electronic"
+	inhand_icon_state = "electronic"
+	origin_tech = "magnets=2;engineering=1"
+	slot_flags = ITEM_SLOT_BELT
+	w_class = WEIGHT_CLASS_SMALL
+	materials = list(MAT_METAL = 210, MAT_GLASS = 140)
+	new_attack_chain = TRUE
+
+/obj/item/research_scanner/interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	if(scan_object(target, user))
+		return ITEM_INTERACT_COMPLETE
+
+	return NONE
+
+/obj/item/research_scanner/ranged_interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	if(scan_object(target, user))
+		return ITEM_INTERACT_COMPLETE
+
+	return NONE
+
+/obj/item/research_scanner/proc/scan_object(atom/target, mob/living/user)
+	if(ismachinery(target))
+		var/obj/machinery/machine = target
+		if(machine.component_parts)
+			to_chat(user, machine.display_parts(user))
+		return TRUE
+
+	if(isitem(target))
+		var/obj/item/I = target
+		var/list/message = list()
+		if(I.origin_tech)
+			message += "[SPAN_NOTICE("Testing potentials:")]"
+			var/list/tech_levels = params2list(I.origin_tech)
+			for(var/T in tech_levels)
+				message += "Tech: [GLOB.rnd_technode_id_to_name[T]] | Magnitude: [tech_levels[T]]"
+		else
+			message += "[SPAN_DANGER("No tech origins detected.")]"
+
+		if(length(I.materials))
+			message += "[SPAN_NOTICE("Extractable materials:")]"
+			for(var/material_id in I.materials)
+				message += "Material: [CallMaterialName(material_id)] | Quantity: [I.materials[material_id]] cm<sup>3</sup>" // Capitize first word, remove the "$".
+		else
+			message += "[SPAN_DANGER("No extractable materials detected.")]"
+		to_chat(user, chat_box_examine(message.Join("<br>")))
+		return TRUE
+
+	return FALSE

@@ -112,8 +112,12 @@
 	//Admin PM
 	if(href_list["priv_msg"])
 		var/ckey_txt = href_list["priv_msg"]
+		var/pm_type = href_list["type"]
+		var/list/valid_pm_types = list("PM", "Mentorhelp", "", null, "Adminhelp") // sanity check this
+		if(!(pm_type in valid_pm_types))
+			return
 
-		cmd_admin_pm(ckey_txt, null, href_list["type"], ticket_id = text2num(href_list["ticket_id"]))
+		cmd_admin_pm(ckey_txt, null, pm_type, ticket_id = text2num(href_list["ticket_id"]))
 		return
 
 	if(href_list["discord_msg"])
@@ -141,10 +145,6 @@
 		to_chat(src, SPAN_NOTICE("SSD warning acknowledged."))
 		return
 
-	if(href_list["link_forum_account"])
-		link_forum_account()
-		return // prevents a recursive loop where the ..() 5 lines after this makes the proc endlessly re-call itself
-
 	if(href_list["withdraw_consent"])
 		var/choice = tgui_alert(usr, "Are you SURE you want to withdraw your consent to the Terms of Service?\nYou will be instantaneously removed from the server and will have to re-accept the Terms of Service.", "Warning", list("Yes", "No"))
 		if(choice == "Yes")
@@ -154,8 +154,10 @@
 			))
 
 			if(!query.warn_execute())
+				qdel(query)
 				to_chat(usr, "Well, this is embarassing. We tried to save your ToS withdrawal but the DB failed. Please contact the server host")
 				return
+			qdel(query)
 
 			// I know its a very rare occurance, but I wouldnt doubt people using this to withdraw consent right when sec captures them
 			message_admins("[key_name_admin(usr)] was disconnected due to withdrawing their ToS consent.")
@@ -357,6 +359,7 @@
 
 	// Setup widescreen
 	view = prefs.viewrange
+	INVOKE_ASYNC(src, PROC_REF(load_viewport_layout))
 
 	prefs.init_keybindings(prefs.keybindings_overrides) //The earliest sane place to do it where prefs are not null, if they are null you can't do crap at lobby
 	fps = prefs.clientfps
@@ -502,6 +505,7 @@
 	if(obj_window)
 		QDEL_NULL(obj_window)
 
+	SSmouse_entered.hovers -= src
 	SSambience.ambience_listening_clients -= src
 	SSinput.processing -= src
 	SSping.current_run -= src
@@ -679,7 +683,7 @@
 
 
 /client/proc/check_forum_link()
-	if(!GLOB.configuration.url.forum_link_url || !prefs || prefs.fuid)
+	if(!GLOB.configuration.system.is_production || !prefs || prefs.fuid)
 		return
 
 	if(GLOB.configuration.jobs.enable_exp_tracking)
@@ -687,84 +691,8 @@
 		if(living_hours < 20)
 			return
 
-	to_chat(src, "<B>You have no verified forum account. <a href='byond://?src=[UID()];link_forum_account=true'>VERIFY FORUM ACCOUNT</a></B>")
-
-/client/proc/create_oauth_token()
-	var/datum/db_query/query_find_token = SSdbcore.NewQuery("SELECT token FROM oauth_tokens WHERE ckey=:ckey limit 1", list(
-		"ckey" = ckey
-	))
-
-	// These queries have log_error=FALSE to avoid auth tokens being in plaintext logs
-	if(!query_find_token.warn_execute(log_error=FALSE))
-		qdel(query_find_token)
-		return
-
-	if(query_find_token.NextRow())
-		var/tkn = query_find_token.item[1]
-		qdel(query_find_token)
-		return tkn
-
-	qdel(query_find_token)
-
-	var/tokenstr = md5("[rand(0,9999)][world.time][rand(0,9999)][ckey][rand(0,9999)][address][rand(0,9999)][computer_id][rand(0,9999)]")
-
-	var/datum/db_query/query_insert_token = SSdbcore.NewQuery("INSERT INTO oauth_tokens (ckey, token) VALUES(:ckey, :tokenstr)", list(
-		"ckey" = ckey,
-		"tokenstr" = tokenstr,
-	))
-
-	// These queries have log_error=FALSE to avoid auth tokens being in plaintext logs
-	if(!query_insert_token.warn_execute(log_error = FALSE))
-		qdel(query_insert_token)
-		return
-
-	qdel(query_insert_token)
-	return tokenstr
-
-/client/proc/link_forum_account(fromban)
-	if(!GLOB.configuration.url.forum_link_url)
-		return
-
-	if(IsGuestKey(key))
-		to_chat(src, "Guest keys cannot be linked.")
-		return
-
-	if(prefs && prefs.fuid)
-		if(!fromban)
-			to_chat(src, "Your forum account is already set.")
-		return
-
-	var/datum/db_query/query_find_link = SSdbcore.NewQuery("SELECT fuid FROM player WHERE ckey=:ckey LIMIT 1", list(
-		"ckey" = ckey
-	))
-
-	if(!query_find_link.warn_execute())
-		qdel(query_find_link)
-		return
-
-	if(query_find_link.NextRow())
-		if(query_find_link.item[1])
-			if(!fromban)
-				to_chat(src, "Your forum account is already set. ([query_find_link.item[1]])")
-			qdel(query_find_link)
-			return
-
-	qdel(query_find_link)
-	var/tokenid = create_oauth_token()
-	if(!tokenid)
-		to_chat(src, "link_forum_account: unable to create token")
-		return
-
-	var/url = "[GLOB.configuration.url.forum_link_url][tokenid]"
-	if(fromban)
-		url += "&fwd=appeal"
-		to_chat(src, {"Now opening a window to verify your information with the forums, so that you can appeal your ban. If the window does not load, please copy/paste this link: <a href="[url]">[url]</a>"})
-		to_chat(src, SPAN_BOLDANNOUNCEOOC("If you are screenshotting this screen for your ban appeal, please blur/draw over the token in the above link."))
-	else
-		to_chat(src, {"Now opening a window to verify your information with the forums. If the window does not load, please go to: <a href="[url]">[url]</a>"})
-
-	src << link(url)
-	return
+	to_chat(src, "<b>You have not linked your BYOND account to your Paradise account. <a href='[GLOB.configuration.url.wiki_url]/Guide_to_account_linkage'>Click here for more information.</a></b>")
+	to_chat(src, SPAN_NOTICE("If you have linked your account in the past hour, please ignore the above. If you are still seeing this message with a linked account, please inform the server host."))
 
 #undef TOPIC_SPAM_DELAY
 #undef UPLOAD_LIMIT
@@ -868,7 +796,7 @@
 	var/const/adminckey = "CID-Error"
 
 	// Check for notes in the last day - only 1 note per 24 hours
-	var/datum/db_query/query_get_notes = SSdbcore.NewQuery("SELECT id from notes WHERE ckey=:ckey AND adminckey=:adminckey AND timestamp + INTERVAL 1 DAY < NOW()", list(
+	var/datum/db_query/query_get_notes = SSdbcore.NewQuery("SELECT id from notes WHERE ckey=:ckey AND adminckey=:adminckey AND timestamp + INTERVAL 1 DAY > NOW()", list(
 		"ckey" = ckey,
 		"adminckey" = adminckey
 	))
@@ -898,7 +826,8 @@
 			return
 
 	qdel(query_get_note)
-	add_note(ckey, "Detected as using a cid randomizer.", null, adminckey, logged = FALSE)
+	// No rights check, the connecting player is not an admin
+	add_note(ckey, "Detected as using a cid randomizer.", null, adminckey, logged = FALSE, checkrights = FALSE)
 
 /client/proc/cid_check_reconnect()
 	var/token = md5("[rand(0,9999)][world.time][rand(0,9999)][ckey][rand(0,9999)][address][rand(0,9999)][computer_id][rand(0,9999)]")
@@ -1206,6 +1135,8 @@
 	return max(screensize[1], screensize[2])
 
 /client/Click(object, location, control, params)
+	if(pile_right_click(object, control, params))
+		return
 	. = ..()
 	// please yell at me if this is Too Much
 	SEND_SIGNAL(src, COMSIG_CLIENT_CLICK, object, location, control, params, usr)
@@ -1306,7 +1237,7 @@
 		winset(usr, "mainwindow", "menu=menu")
 	var/fullscreen_state = fullscreen ? "on" : "off"
 	to_chat(usr, "Toggled fullscreen [fullscreen_state]. To Toggle fullscreen; Go to the tab OOC -> Toggle fullscreen or press F11")
-	fit_viewport()
+	queue_viewport_fit(TRUE)
 
 /client/proc/try_open_reagent_editor(atom/target)
 	var/target_UID = target.UID()

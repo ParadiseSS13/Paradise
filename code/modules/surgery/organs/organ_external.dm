@@ -60,7 +60,7 @@
 	var/malfdamage
 
 	var/splinted_count = 0 //Time when this organ was last splinted
-	///If this organ's max HP is reduced by the IPC magnetic joints implant
+	///If this organ's max HP is reduced by the IPC magnetic joints implant or by the Frail Trait for IPCs
 	var/fragile = FALSE
 	///The level of false skin used to cover robotic organs on the limb. Updated when too damaged, when installed, or when an organ with it is installed.
 	var/augmented_skin_cover_level = 0
@@ -70,6 +70,8 @@
 	var/synthetic_skin_identity = null
 	/// Stored skin color for synthetic skin
 	var/synthetic_skin_colour = null
+	/// Stored tone for IPC synthetic skin (because they're so special)
+	var/synthetic_skin_robot_tone = 'icons/mob/human_races/r_human.dmi'
 
 // When the limb is not on a person, make sure it faces south so it's always visible.
 /obj/item/organ/external/setDir()
@@ -176,20 +178,20 @@
 	if(!HAS_TRAIT(owner, TRAIT_IB_IMMUNE))
 		limb_flags &= ~CANNOT_INT_BLEED
 
-/obj/item/organ/external/attack__legacy__attackchain(mob/M, mob/living/user)
-	if(!ishuman(M))
+/obj/item/organ/external/interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	if(!ishuman(target))
 		return ..()
-	var/mob/living/carbon/human/C = M
-	if(is_robotic() && HAS_TRAIT(C, TRAIT_IPC_JOINTS_MAG) && isnull(C.bodyparts_by_name[limb_name]))
+	var/mob/living/carbon/human/patient = target
+	if(is_robotic() && HAS_TRAIT(patient, TRAIT_IPC_JOINTS_MAG) && isnull(patient.bodyparts_by_name[limb_name]))
 		user.drop_item_to_ground(src)
-		replaced(C)
-		C.update_body()
-		C.updatehealth()
-		C.UpdateDamageIcon()
+		replaced(patient)
+		patient.update_body()
+		patient.updatehealth()
+		patient.UpdateDamageIcon()
 		user.visible_message(
-			SPAN_NOTICE("[user] has attached [C]'s [src] to the [amputation_point]."),
-			SPAN_NOTICE("You have attached [C]'s [src] to the [amputation_point]."))
-		return TRUE
+			SPAN_NOTICE("[user] has attached [patient]'s [src] to the [amputation_point]."),
+			SPAN_NOTICE("You have attached [patient]'s [src] to the [amputation_point]."))
+		return ITEM_INTERACT_COMPLETE
 	return ..()
 
 /obj/item/organ/external/replaced(mob/living/carbon/human/target)
@@ -230,7 +232,10 @@
 	if(owner && fragile)
 		max_limb_damage -= (HAS_TRAIT(owner, TRAIT_IPC_JOINTS_MAG) ? max_damage * 0.25 : 0)
 	if(owner && HAS_TRAIT(owner, TRAIT_FRAIL))
-		max_limb_damage /= 2
+		if(ismachineperson(owner) && !fragile) //check for the upper and lower body when it's an IPC
+			max_limb_damage = max_damage //keep upper and lower body health the same to prevent immortality
+		else
+			max_limb_damage /= 2
 	if(tough && !ignore_resists)
 		brute = max(0, brute - 5)
 		burn = max(0, burn - 4)
@@ -382,17 +387,33 @@
 	else if(emp_resistant) // IPC limbs
 		switch(severity)
 			if(EMP_HEAVY)
-				// 5.9 burn damage, 64.9 damage with 11 limbs.
-				receive_damage(0, 5.9)
+				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+					// 5.9 burn damage, 64.9 damage with 11 limbs.
+					receive_damage(0, 5.9)
+				else
+					// 2.3 burn damage, 25.3 damage with 11 limbs.
+					receive_damage(0, 2.3)
 			if(EMP_LIGHT)
-				// 3.63 burn damage, 39.93 damage with 11 limbs.
-				receive_damage(0, 3.63)
+				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+					// 3.63 burn damage, 39.93 damage with 11 limbs.
+					receive_damage(0, 3.63)
+				else
+					// 1.1 burn damage, 12.1 damage with 11 limbs.
+					receive_damage(0, 1.1)
 			if(EMP_RESIST_BODY)
-				// 1.9 burn damage, 20.9 damage with 11 limbs.
-				receive_damage(0, 1.9)
+				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+					// 1.9 burn damage, 20.9 damage with 11 limbs.
+					receive_damage(0, 1.9)
+				else
+					// 0.9 burn damage, 9.9 damage with 11 limbs.
+					receive_damage(0, 0.9)
 			if(EMP_WEAKENED)
-				// 1.32 (2 * .66 burn mod) burn damage, 14.52 damage with 11 limbs.
-				receive_damage(0, 2)
+				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
+					// 1.32 (2 * .66 burn mod) burn damage, 14.52 damage with 11 limbs.
+					receive_damage(0, 2)
+				else
+					// 0.6 burn damage, 6.6 damage with 11 limbs.
+					receive_damage(0, 0.6)
 	else // Basic prosthetic limbs
 		switch(severity)
 			if(EMP_HEAVY)
@@ -824,21 +845,21 @@ Note that amputating the affected organ does in fact remove the infection from t
 	if(disembowel("groin"))
 		return TRUE
 
-/obj/item/organ/external/attackby__legacy__attackchain(obj/item/I, mob/user, params)
-	if(I.sharp)
-		add_fingerprint(user)
-		if(!length(contents))
-			to_chat(user, SPAN_WARNING("There is nothing left inside [src]!"))
-			return
-		playsound(loc, 'sound/weapons/slice.ogg', 50, TRUE, -1)
-		user.visible_message(SPAN_WARNING("[user] begins to cut open [src]."),\
-			SPAN_NOTICE("You begin to cut open [src]..."))
-		if(do_after(user, 5.4 SECONDS, target = src))
-			drop_organs(user)
-			drop_embedded_objects()
-			open = ORGAN_ORGANIC_VIOLENT_OPEN
-	else
+/obj/item/organ/external/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(!used.sharp)
 		return ..()
+	add_fingerprint(user)
+	if(!length(contents))
+		to_chat(user, SPAN_WARNING("There is nothing left inside [src]!"))
+		return ITEM_INTERACT_COMPLETE
+	playsound(loc, 'sound/weapons/slice.ogg', 50, TRUE, -1)
+	user.visible_message(SPAN_WARNING("[user] begins to cut open [src]."),\
+		SPAN_NOTICE("You begin to cut open [src]..."))
+	if(do_after(user, 5.4 SECONDS, target = src))
+		drop_organs(user)
+		drop_embedded_objects()
+		open = ORGAN_ORGANIC_VIOLENT_OPEN
+	return ITEM_INTERACT_COMPLETE
 
 //empties the bodypart from its organs and other things inside it
 /obj/item/organ/external/proc/drop_organs(mob/user)
@@ -876,7 +897,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 	if(owner && !silent)
 		owner.audible_message(
 			SPAN_WARNING("You hear a sickening crack coming from \the [owner]."),
-			SPAN_DANGER("[owner]'s [name] appears to buckle unnaturally!")
+			deaf_message = SPAN_DANGER("[owner]'s [name] appears to buckle unnaturally!")
 		)
 		to_chat(owner, SPAN_USERDANGER("Something feels like it shattered in your [name]!"))
 		playsound(owner, "bonebreak", 150, 1)

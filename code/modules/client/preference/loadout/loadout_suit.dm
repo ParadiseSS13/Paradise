@@ -116,10 +116,90 @@
 	allowed_roles = list("Quartermaster", "Explorer")
 
 //LABCOATS
-/datum/gear/suit/labcoat_emt
+/datum/gear/suit/labcoat
+	main_typepath = /datum/gear/suit/labcoat
+
+/datum/gear/suit/labcoat/generic
+	display_name = "Labcoat"
+	path = /obj/item/clothing/suit/storage/labcoat
+
+/datum/gear/suit/labcoat/mad
+	display_name = "Labcoat, mad scientist"
+	path = /obj/item/clothing/suit/storage/labcoat/mad
+
+/datum/gear/suit/labcoat/job
+	main_typepath = /datum/gear/suit/labcoat/job
+	subtype_selection_cost = FALSE
+
+/datum/gear/suit/labcoat/job/med
+	display_name = "Labcoat, medical"
+	path = /obj/item/clothing/suit/storage/labcoat/medical
+	allowed_roles = list("Chief Medical Officer", "Medical Doctor", "Chemist", "Psychiatrist", "Paramedic", "Virologist", "Coroner")
+
+/datum/gear/suit/labcoat/job/med/cmo
+	display_name = "Labcoat, cmo"
+	path = /obj/item/clothing/suit/storage/labcoat/cmo
+	allowed_roles = list("Chief Medical Officer")
+
+/datum/gear/suit/labcoat/job/med/chemist
+	display_name = "Labcoat, chemist"
+	path = /obj/item/clothing/suit/storage/labcoat/chemist
+	allowed_roles = list("Chief Medical Officer", "Chemist")
+
+/datum/gear/suit/labcoat/job/med/virologist
+	display_name = "Labcoat, virologist"
+	path = /obj/item/clothing/suit/storage/labcoat/virologist
+	allowed_roles = list("Chief Medical Officer", "Virologist")
+
+/datum/gear/suit/labcoat/job/med/mortician
+	display_name = "Labcoat, coroner"
+	path = /obj/item/clothing/suit/storage/labcoat/mortician
+	allowed_roles = list("Chief Medical Officer", "Coroner")
+
+/datum/gear/suit/labcoat/job/med/emt
 	display_name = "Labcoat, paramedic"
 	path = /obj/item/clothing/suit/storage/labcoat/emt
 	allowed_roles = list("Chief Medical Officer", "Paramedic")
+
+/datum/gear/suit/labcoat/job/med/psych
+	display_name = "Labcoat, psychiatrist"
+	path = /obj/item/clothing/suit/storage/labcoat/psych
+	allowed_roles = list("Chief Medical Officer", "Psychiatrist")
+
+/datum/gear/suit/labcoat/job/sci
+	display_name = "Labcoat, science"
+	path = /obj/item/clothing/suit/storage/labcoat/science
+	allowed_roles = list("Research Director", "Scientist", "Roboticist", "Geneticist", "Xenobiologist")
+
+/datum/gear/suit/labcoat/job/sci/genetics
+	display_name = "Labcoat, geneticist"
+	path = /obj/item/clothing/suit/storage/labcoat/genetics
+	allowed_roles = list("Research Director", "Geneticist")
+
+/datum/gear/suit/labcoat/job/sci/robowhite
+	display_name = "Labcoat, roboticist"
+	path = /obj/item/clothing/suit/storage/labcoat/robowhite
+	allowed_roles = list("Research Director", "Roboticist")
+
+/datum/gear/suit/labcoat/job/sci/roboblack
+	display_name = "Labcoat, biomechanical engineer"
+	path = /obj/item/clothing/suit/storage/labcoat/roboblack
+	allowed_roles = list("Research Director", "Roboticist")
+
+/datum/gear/suit/labcoat/job/sci/rd
+	display_name = "Labcoat, rd"
+	path = /obj/item/clothing/suit/storage/labcoat/rd
+	allowed_roles = list("Research Director")
+
+/datum/gear/suit/labcoat/job/hydro
+	display_name = "Labcoat, botanist"
+	path = /obj/item/clothing/suit/storage/labcoat/hydro
+	allowed_roles = list("Head of Personnel", "Botanist")
+
+/datum/gear/suit/labcoat/job/hydro/alt
+	display_name = "Labcoat, hydroponicist"
+	path = /obj/item/clothing/suit/storage/labcoat/hydro/alt
+	allowed_roles = list("Head of Personnel", "Botanist")
 
 //BOMBER JACKETS
 /datum/gear/suit/bomber
@@ -206,6 +286,22 @@
 /datum/gear/suit/motojacket
 	display_name = "Leather motorcycle jacket"
 	path = /obj/item/clothing/suit/jacket/motojacket
+
+/datum/gear/suit/varsity
+	display_name = "Varsity jacket"
+	path = /obj/item/clothing/suit/jacket/varsity
+
+/datum/gear/suit/varsity_sport
+	display_name = "Varsity jacket, sport"
+	path = /obj/item/clothing/suit/jacket/varsity_sport
+
+/datum/gear/suit/varsity_blood
+	display_name = "Varsity jacket, blood"
+	path = /obj/item/clothing/suit/jacket/varsity_blood
+
+/datum/gear/suit/driver
+	display_name = "Driver jacket"
+	path = /obj/item/clothing/suit/jacket/driver
 
 /datum/gear/suit/br_tcoat
 	display_name = "Trenchcoat, brown"
@@ -299,6 +395,54 @@
 	display_name = "Suit jacket, purple"
 	path = /obj/item/clothing/suit/storage/iaa/purplejacket
 
+/datum/gear/suit/victcoat
+	display_name = "Coat, ladies' victorian, black"
+	path = /obj/item/clothing/suit/victcoat
+
+/datum/gear/suit/victcoat_red
+	display_name = "Coat, ladies' victorian, red"
+	path = /obj/item/clothing/suit/victcoat/red
+
+/datum/gear/suit/tailcoat
+	display_name = "Victorian tailcoat"
+	path = /obj/item/clothing/suit/tailcoat
+
+/datum/gear/suit/oversuit
+	display_name = "Oversuit, white"
+	path = /obj/item/clothing/suit/oversuit
+
+/datum/gear/suit/oversuit_black
+	display_name = "Oversuit, black"
+	path = /obj/item/clothing/suit/oversuit/black
+
+/datum/gear/suit/oversuit_red
+	display_name = "Oversuit, red"
+	path = /obj/item/clothing/suit/oversuit/red
+
+/datum/gear/suit/oversuit_orange
+	display_name = "Oversuit, orange"
+	path = /obj/item/clothing/suit/oversuit/orange
+
+/datum/gear/suit/oversuit_yellow
+	display_name = "Oversuit, yellow"
+	path = /obj/item/clothing/suit/oversuit/yellow
+
+/datum/gear/suit/oversuit_green
+	display_name = "Oversuit, green"
+	path = /obj/item/clothing/suit/oversuit/green
+
+/datum/gear/suit/oversuit_cyan
+	display_name = "Oversuit, cyan"
+	path = /obj/item/clothing/suit/oversuit/cyan
+
+/datum/gear/suit/oversuit_darkblue
+	display_name = "Oversuit, dark blue"
+	path = /obj/item/clothing/suit/oversuit/darkblue
+
+/datum/gear/suit/oversuit_purple
+	display_name = "Oversuit, purple"
+	path = /obj/item/clothing/suit/oversuit/purple
+
 //Robes!
 
 /datum/gear/suit/witch
@@ -391,3 +535,8 @@
 /datum/gear/suit/job/chef/darkgreen
 	display_name = "Chef's dark coat"
 	path = /obj/item/clothing/suit/chef/darkgreen
+
+// Misc
+/datum/gear/suit/overalls
+	display_name = "Overalls"
+	path = /obj/item/clothing/suit/apron/overalls

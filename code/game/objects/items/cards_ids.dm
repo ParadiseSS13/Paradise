@@ -188,6 +188,14 @@
 		victim.remove_status_effect(STATUS_EFFECT_OFFERING_EFTPOS)
 		eftpos.scan_card(src, user)
 		return ITEM_INTERACT_COMPLETE
+	if(victim.has_status_effect(STATUS_EFFECT_OFFERING_BARCODE_SCANNER))
+		var/obj/item/barcodescanner/scanner = victim.is_holding_item_of_type(/obj/item/barcodescanner)
+		if(!scanner)
+			to_chat(user, SPAN_WARNING("They don't seem to have it in hand anymore."))
+			return ITEM_INTERACT_COMPLETE
+		victim.remove_status_effect(STATUS_EFFECT_OFFERING_BARCODE_SCANNER)
+		scanner.scanID(src, user)
+		return ITEM_INTERACT_COMPLETE
 	return NONE
 
 /obj/item/card/id/proc/UpdateName()
@@ -197,7 +205,7 @@
 	if(!H || !H.dna)
 		return
 
-	sex = capitalize(H.gender)
+	sex = H.gender == PLURAL ? "Genderless" : capitalize(H.gender)
 	age = H.age
 	blood_type = H.dna.blood_type
 	dna_hash = H.dna.unique_enzymes
@@ -514,6 +522,18 @@
 	icon_state = "internalaffairsagent"
 	access = list(ACCESS_INTERNAL_AFFAIRS, ACCESS_COURT, ACCESS_SEC_DOORS, ACCESS_MAINT_TUNNELS, ACCESS_RESEARCH, ACCESS_MEDICAL, ACCESS_ENGINEERING_GENERAL, ACCESS_MAILSORTING)
 
+/obj/item/card/id/brig_pilot
+	name = "Brig Pilot ID"
+	registered_name = "Brig Pilot"
+	icon_state = "brig_pilot"
+	access = list(
+		ACCESS_BRIG_PILOT,
+		ACCESS_MAINT_TUNNELS,
+		ACCESS_SEC_DOORS,
+		ACCESS_SECURITY,
+		ACCESS_WEAPONS,
+	)
+
 // MARK: Medical
 /obj/item/card/id/medical
 	name = "Medical ID"
@@ -632,18 +652,31 @@
 	access = list(ACCESS_EVA, ACCESS_ENGINE, ACCESS_ENGINE_EQUIP, ACCESS_TECH_STORAGE, ACCESS_MAINT_TUNNELS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_ENGINEERING_GENERAL, ACCESS_ATMOSPHERICS)
 	skeleton_access = list(ACCESS_STATION_ENGINEER, ACCESS_ENGINE_EQUIP)
 
+/obj/item/card/id/shipwright
+	name = "Shipwright ID"
+	registered_name = "Shipwright"
+	icon_state = "shipwright"
+	access = list(
+		ACCESS_ENGINEERING_GENERAL,
+		ACCESS_EVA,
+		ACCESS_MAINT_TUNNELS,
+		ACCESS_MINERAL_STOREROOM,
+		ACCESS_SHIPWRIGHT,
+		ACCESS_TECH_STORAGE,
+	)
+
 // MARK: Command
 /obj/item/card/id/captains_spare/assigned
 	name = "Captain ID"
 	icon_state = "captain"
 
 /obj/item/card/id/hop
-	name = "Head of Personal ID"
+	name = "Head of Personnel ID"
 	registered_name = "HoP"
 	icon_state = "HoP"
 	access = list(ACCESS_SECURITY, ACCESS_SEC_DOORS, ACCESS_BRIG, ACCESS_COURT, ACCESS_FORENSICS_LOCKERS, ACCESS_MEDICAL, ACCESS_ENGINE, ACCESS_CHANGE_IDS,
 				ACCESS_AI_UPLOAD, ACCESS_EVA, ACCESS_HEADS, ACCESS_ALL_PERSONAL_LOCKERS, ACCESS_MAINT_TUNNELS, ACCESS_BAR, ACCESS_JANITOR, ACCESS_ENGINEERING_GENERAL,
-				ACCESS_MORGUE, ACCESS_CREMATORIUM, ACCESS_KITCHEN, ACCESS_CARGO, ACCESS_CARGO_BOT, ACCESS_MAILSORTING, ACCESS_QM, ACCESS_HYDROPONICS, 
+				ACCESS_MORGUE, ACCESS_CREMATORIUM, ACCESS_KITCHEN, ACCESS_CARGO, ACCESS_CARGO_BOT, ACCESS_MAILSORTING, ACCESS_QM, ACCESS_HYDROPONICS,
 				ACCESS_INTERNAL_AFFAIRS, ACCESS_THEATRE, ACCESS_CHAPEL_OFFICE, ACCESS_LIBRARY, ACCESS_RESEARCH, ACCESS_MINING, ACCESS_HEADS_VAULT, ACCESS_MINING_STATION,
 				ACCESS_CLOWN, ACCESS_MIME, ACCESS_HOP, ACCESS_RC_ANNOUNCE, ACCESS_KEYCARD_AUTH, ACCESS_EXPEDITION, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
 
@@ -729,14 +762,14 @@
 	access = list(ACCESS_MAINT_TUNNELS)
 
 /obj/item/card/id/clown
-	name = "Pink ID"
+	name = "Clown ID"
 	registered_name = "HONK!"
 	icon_state = "clown"
 	desc = "Even looking at the card strikes you with deep fear."
 	access = list(ACCESS_CLOWN, ACCESS_THEATRE, ACCESS_MAINT_TUNNELS)
 
 /obj/item/card/id/mime
-	name = "Black and White ID"
+	name = "Mime ID"
 	registered_name = "..."
 	icon_state = "mime"
 	desc = "..."
@@ -978,7 +1011,7 @@
 	override_name = 1
 
 /proc/get_station_card_skins()
-	return list("data", "id", "gold", "silver", "security", "detective", "warden", "internalaffairsagent", "medical", "coroner", "chemist", "virologist", "paramedic", "psychiatrist", "geneticist", "research", "roboticist", "quartermaster", "cargo", "shaftminer", "engineering", "atmostech", "captain", "HoP", "HoS", "CMO", "RD", "CE", "assistant", "clown", "mime", "botanist", "librarian", "chaplain", "bartender", "chef", "janitor", "rainbow", "prisoner", "explorer", "nctrainer")
+	return list("data", "id", "gold", "silver", "security", "detective", "warden", "internalaffairsagent", "medical", "coroner", "chemist", "virologist", "paramedic", "psychiatrist", "geneticist", "research", "roboticist", "quartermaster", "cargo", "shaftminer", "smith", "engineering", "atmostech", "captain", "HoP", "HoS", "CMO", "RD", "CE", "assistant", "clown", "mime", "botanist", "librarian", "chaplain", "bartender", "chef", "janitor", "rainbow", "prisoner", "explorer", "nctrainer")
 
 /proc/get_centcom_card_skins()
 	return list("centcom", "blueshield", "magistrate", "ntrep", "ERT_leader", "ERT_empty", "ERT_security", "ERT_engineering", "ERT_medical", "ERT_janitorial", "ERT_paranormal", "deathsquad", "commander", "syndie", "TDred", "TDgreen")

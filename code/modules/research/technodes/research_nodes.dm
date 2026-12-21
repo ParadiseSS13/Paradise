@@ -126,7 +126,7 @@
 	desc = "Industrial engineering equipment for use on exosuits."
 	id = "mech_equip_engineering"
 	prereqs = list("mech_aplu")
-	unlocks = list("mech_rcd", "mech_extinguisher", "mech_cable_layer")
+	unlocks = list("mech_rcd", "mech_extinguisher", "mech_cable_layer", "mech_teleporter")
 	cost = list(RESEARCH_POINT_STANDARD = 300)
 
 /datum/technode/rnd/mech_equip_medical
@@ -201,6 +201,14 @@
 	prereqs = list("mech_weap_heavylaser")
 	unlocks = list("mech_ion", "mech_tesla", "mech_missile_rack")
 	cost = list(RESEARCH_POINT_STANDARD = 1000)
+
+/datum/technode/rnd/spacepod
+	name = "Space Pod Equipment"
+	desc = "Equipment used to create space pods."
+	#warn very creative, i know
+	id = "space_pod"
+	unlocks = list("podfab", "space_pod_wing", "spapce_pod_frame", "space_pod_nacelle", "space_pod_cockpit", "space_pod_engine", "spacepod_main", "spacepod_peri", "plate_basic", "plate_explorer", "plate_sec")
+	starting_node = TRUE
 
 // MARK: Mining
 /datum/technode/rnd/mining
@@ -321,7 +329,7 @@
 	desc = "Equipment and Machinery for use in bending gas to your will.. or fixing the raging plasmafire in toxins."
 	id = "atmospherics"
 	prereqs = list("emergency_equip", "advparts")
-	unlocks = list("thermomachine", "space_heater", "oxygen_grenade", "extendedoxygen")
+	unlocks = list("thermomachine", "space_heater", "oxygen_grenade", "extendedoxygen", "electrolyzer")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
 /datum/technode/rnd/opt_tanks
@@ -533,7 +541,7 @@
 	desc = "Nanotrasen, pioneering ethical practices since 2080!"
 	id = "ai"
 	prereqs = list("borg_uni")
-	unlocks = list("aicore", "aifixer", "aiupload", "intellicard", "reset_module", "purge_module")
+	unlocks = list("aicore", "aifixer", "aiupload", "intellicard", "reset_module", "purge_module", "boris_ai_controller")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
 /datum/technode/rnd/standard_ai
@@ -630,7 +638,7 @@
 	desc = "Advanced general use MODsuit modules."
 	id = "module_spec"
 	prereqs = list("module_gen")
-	unlocks = list("mod_storage_expanded", "mod_status_readout", "mod_plasmastable", "mod_thermal_regulator", "mod_dna_lock", "mod_pathfinder")
+	unlocks = list("mod_storage_expanded", "mod_status_readout", "mod_plasmastable", "mod_thermal_regulator", "mod_dna_lock", "mod_pathfinder", "mod_springlock")
 	cost = list(RESEARCH_POINT_STANDARD = 300)
 
 /datum/technode/rnd/module_med

@@ -54,6 +54,9 @@ SUBSYSTEM_DEF(http)
   * These should be used as they do not lock the entire DD process up as they execute inside their own thread pool inside RUSTG
   */
 /datum/controller/subsystem/http/proc/create_async_request(method, url, body = "", list/headers, datum/callback/proc_callback)
+	if(IsAdminAdvancedProcCall())
+		return // no thanks
+
 	var/datum/http_request/req = new()
 	req.prepare(method, url, body, headers)
 	if(proc_callback)
@@ -122,5 +125,5 @@ SUBSYSTEM_DEF(http)
 	SShttp.create_async_request(RUSTG_HTTP_METHOD_GET, "http://site.domain/page.html", proc_callback=cb)
 
 /client/proc/response(mob/user, datum/http_response/response)
-	to_chat(user, "<span class='notice'>Code: [response.status_code] | Content: [response.body]")
+	to_chat(user, SPAN_NOTICE("Code: [response.status_code] | Content: [response.body]"))
 */

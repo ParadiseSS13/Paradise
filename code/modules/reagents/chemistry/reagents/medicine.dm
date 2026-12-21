@@ -17,7 +17,7 @@
 /datum/reagent/medicine/hydrocodone
 	name = "Hydrocodone"
 	id = "hydrocodone"
-	description = "An extremely effective painkiller; may have long term abuse consequences."
+	description = "An extremely effective painkiller."
 	reagent_state = LIQUID
 	color = "#C805DC"
 	metabolization_rate = 0.3 // Lasts 1.5 minutes for 15 units
@@ -32,7 +32,7 @@
 /datum/reagent/medicine/sterilizine
 	name = "Sterilizine"
 	id = "sterilizine"
-	description = "Sterilizes wounds in preparation for surgery."
+	description = "Sterilizes wounds in preparation for surgery. Sterilizes liquid vessels and syringes as well."
 	reagent_state = LIQUID
 	color = "#C8A5DC" // rgb: 200, 165, 220
 	taste_description = "antiseptic"
@@ -140,7 +140,7 @@
 /datum/reagent/medicine/mitocholide
 	name = "Mitocholide"
 	id = "mitocholide"
-	description = "A specialized drug that stimulates the mitochondria of cells to encourage healing of internal organs."
+	description = "A specialized drug that stimulates the mitochondria of cells to encourage healing of internal organs. Ineffective against internal bleeding."
 	reagent_state = LIQUID
 	color = "#8523be"
 	taste_description = "nurturing"
@@ -269,7 +269,7 @@
 /datum/reagent/medicine/salglu_solution
 	name = "Saline-Glucose Solution"
 	id = "salglu_solution"
-	description = "This saline and glucose solution can help stabilize critically injured patients and cleanse wounds."
+	description = "This saline and glucose solution can help stabilize critically injured patients and those in shock. It can also be used as a fluid replacement to treat minor blood loss."
 	reagent_state = LIQUID
 	color = "#cbc6ce"
 	penetrates_skin = TRUE
@@ -337,7 +337,7 @@
 /datum/reagent/medicine/heal_on_apply/synthflesh
 	name = "Synthflesh"
 	id = "synthflesh"
-	description = "A resorbable microfibrillar collagen and protein mixture that can rapidly heal injuries when applied topically."
+	description = "A resorbable microfibrillar collagen and protein mixture that can rapidly heal injuries when applied topically. At sufficient saturation, reverses husking from burns."
 	reagent_state = LIQUID
 	color = "#FFEBEB"
 	penetrates_skin = TRUE
@@ -378,7 +378,7 @@
 /datum/reagent/medicine/heal_on_apply/styptic_powder
 	name = "Styptic Powder"
 	id = "styptic_powder"
-	description = "Styptic (aluminum sulfate) powder helps control bleeding and heal physical wounds."
+	description = "Styptic (aluminum sulfate) powder helps to control bleeding and heal physical wounds."
 	reagent_state = LIQUID
 	color = "#FF9696"
 	metabolization_rate = 3
@@ -447,7 +447,7 @@
 /datum/reagent/medicine/charcoal
 	name = "Charcoal"
 	id = "charcoal"
-	description = "Activated charcoal helps to absorb toxins."
+	description = "Activated charcoal slowly absorbs toxins in the body."
 	reagent_state = LIQUID
 	taste_description = "dust"
 	taste_flag = ORGANIC | SYNTHETIC
@@ -466,7 +466,7 @@
 /datum/reagent/medicine/omnizine
 	name = "Omnizine"
 	id = "omnizine"
-	description = "Omnizine is a highly potent healing medication that can be used to treat a wide range of injuries."
+	description = "Omnizine is a highly potent healing medication that can be used to treat a wide range of injuries. May be habit forming. Overdose may cause dizziness, tremors, confusion, and sudden loss of muscle strength."
 	reagent_state = LIQUID
 	color = "#d6047f"
 	metabolization_rate = 0.2
@@ -531,15 +531,22 @@
 	id = "omnizine_no_addiction"
 	overdose_threshold = 0
 	addiction_chance = 0
-	addiction_chance_additional = 100
+	addiction_chance_additional = 0
 	addiction_threshold = 0
 
-// Used in the IPC supercharge implant - because IPCs deserve the little bit of healing too.
-/datum/reagent/medicine/omnizine/no_addict/synthetic
+/datum/reagent/medicine/omnizine/synthetic
 	name = "Smart Metal"
-	id = "synthetic_omnizine_no_addiction"
+	id = "synthetic_omnizine"
 	description = "An exotic liquid metal alloy that flows into cracks, fractures, and other surface imperfections before solidifying to patch up damaged components."
 	process_flags = SYNTHETIC
+
+// Used in the IPC supercharge implant - because IPCs deserve the little bit of healing too.
+/datum/reagent/medicine/omnizine/synthetic/no_addict
+	id = "synthetic_omnizine_no_addiction"
+	overdose_threshold = 0
+	addiction_chance = 0
+	addiction_chance_additional = 0
+	addiction_threshold = 0
 
 /datum/reagent/medicine/calomel
 	name = "Calomel"
@@ -566,7 +573,7 @@
 /datum/reagent/medicine/potass_iodide
 	name = "Potassium Iodide"
 	id = "potass_iodide"
-	description = "Potassium Iodide is a medicinal drug used to counter the effects of radiation poisoning."
+	description = "Potassium iodide is a medicinal drug used to counter the effects of radiation poisoning. Works slowly, but is very well-tolerated in clinical trials."
 	reagent_state = LIQUID
 	color = "#B4DCBE"
 	taste_description = "cleansing"
@@ -600,9 +607,9 @@
 	return ..() | update_flags
 
 /datum/reagent/medicine/sal_acid
-	name = "Salicylic Acid"
+	name = "Acetylsalicylic Acid"
 	id = "sal_acid"
-	description = "This is a is a standard salicylate pain reliever and fever reducer."
+	description = "This is a standard salicylate pain reliever and fever reducer."
 	reagent_state = LIQUID
 	color = "#B54848"
 	metabolization_rate = 0.1
@@ -688,7 +695,7 @@
 /datum/reagent/medicine/ephedrine
 	name = "Ephedrine"
 	id = "ephedrine"
-	description = "Ephedrine is a plant-derived stimulant."
+	description = "Ephedrine is a plant-derived stimulant that can also assist the stabilisation of critical patients (in combination with other treatments). May cause vomiting, dizziness, and muscle weakness in excessive doses."
 	reagent_state = LIQUID
 	color = "#a185b1"
 	metabolization_rate = 0.3
@@ -742,7 +749,7 @@
 /datum/reagent/medicine/diphenhydramine
 	name = "Diphenhydramine"
 	id = "diphenhydramine"
-	description = "Anti-allergy medication. May cause drowsiness, do not operate heavy machinery while using this."
+	description = "Anti-allergy medication. May cause drowsiness. Do not operate heavy machinery while using this. Higher doses may cause hallucinations."
 	reagent_state = LIQUID
 	color = "#5BCBE1"
 	addiction_chance = 1
@@ -806,14 +813,15 @@
 /datum/reagent/medicine/morphine
 	name = "Morphine"
 	id = "morphine"
-	description = "A strong but highly addictive opiate painkiller with sedative side effects."
+	description = "An analgesic opioid used for treating severe acute and chronic pain. Common side effects include diziness, drowsiness, confusion, and euphoria. \
+	In serious cases, may cause dangerous respiritory depression. It has a high risk of addiction and abuse."
 	reagent_state = LIQUID
 	color = "#700258"
 	overdose_threshold = 20
 	addiction_chance = 10
-	addiction_threshold = 15
-	metabolization_rate = 0.25 //Lasts for 120 seconds
-	shock_reduction = 50
+	addiction_threshold = 10
+	metabolization_rate = 0.25 // 30u lasts for 120 seconds.
+	shock_reduction = 300
 	harmless = FALSE
 	taste_description = "a delightful numbing"
 	allowed_overdose_process = TRUE
@@ -825,17 +833,48 @@
 		if(1 to 15)
 			if(prob(7))
 				M.emote("yawn")
+			if(prob(10))
+				to_chat(M, SPAN_NOTICE("[pick("You feel a comforting warmth come over you...", "You begin to feel more cozy...", "You begin to relax...", "Everything feels a little bit better.")]"))
 		if(16 to 35)
-			M.Drowsy(40 SECONDS)
+			M.Drowsy(20 SECONDS)
+			if(prob(20))
+				M.AdjustConfused(2 SECONDS)
+			if(prob(15))
+				to_chat(M, SPAN_NOTICE("[pick("You feel wonderful.", "Everything feels so much better.", "All your unhappy thoughts begin to melt away...", "All pain feels so far away...")]"))
 		if(36 to INFINITY)
-			M.Paralyse(30 SECONDS)
 			M.Drowsy(40 SECONDS)
+			if(prob(40))
+				M.AdjustConfused(5 SECONDS)
+			if(prob(10))
+				to_chat(M, SPAN_NOTICE("[pick("You feel absolutely incredible!", "The world feels perfect.", "You are awash in a sea of bliss.", "You've never felt so good in your life!", "Nothing will ever beat this.")]"))
 	return ..() | update_flags
+
+/datum/reagent/medicine/morphine/overdose_process(mob/living/M, severity)
+	var/update_flags = STATUS_UPDATE_NONE
+	if(current_cycle < 5)
+		return update_flags
+
+	if(prob(20))
+		M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // Respiritory depression.
+	if(M.get_drunkenness())
+		M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // Alcohol and opioids are a bad mix.
+
+	if(prob(10) && !M.stat == UNCONSCIOUS)
+		M.AdjustStunned(4 SECONDS)
+		to_chat(M, SPAN_WARNING("You stare off into space and let the world fade away..."))
+
+	if(prob(5) && !M.stat == UNCONSCIOUS)
+		to_chat(M, SPAN_WARNING("You feel so warm and cozy... You could just nap for a while..."))
+		M.AdjustSleeping(10 SECONDS, bound_upper = 2 MINUTES)
+		if(prob(50))
+			M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // MORE respiritory depression.
+
+	return update_flags
 
 /datum/reagent/medicine/oculine
 	name = "Oculine"
 	id = "oculine"
-	description = "Oculine is a saline eye medication with mydriatic and antibiotic effects."
+	description = "Oculine is a saline eye medication with mydriatic and antibiotic effects. Well-tolerated in clinical trials."
 	reagent_state = LIQUID
 	color = "#757377"
 	taste_description = "clarity"
@@ -866,7 +905,7 @@
 /datum/reagent/medicine/atropine
 	name = "Atropine"
 	id = "atropine"
-	description = "Atropine is a potent cardiac resuscitant but it can causes confusion, dizzyness and hyperthermia."
+	description = "Atropine is a potent cardiac resuscitant. May cause confusion, dizziness and hyperthermia."
 	reagent_state = LIQUID
 	metabolization_rate = 0.2
 	overdose_threshold = 25
@@ -895,9 +934,10 @@
 /datum/reagent/medicine/epinephrine
 	name = "Epinephrine"
 	id = "epinephrine"
-	description = "Epinephrine is a potent neurotransmitter, used in medical emergencies to halt anaphylactic shock and prevent cardiac arrest."
+	description = "Epinephrine is a potent neurotransmitter, used in medical emergencies to halt anaphylactic shock and prevent cardiac arrest. Overdose may cause weakness, vomiting, and dizziness."
 	reagent_state = LIQUID
 	color = "#96B1AE"
+
 	metabolization_rate = 0.2
 	overdose_threshold = 20
 	harmless = FALSE
@@ -939,6 +979,72 @@
 			M.fakevomit(no_text = 1)
 		else if(effect <= 5)
 			M.visible_message(SPAN_WARNING("[M] staggers and drools, [M.p_their()] eyes bloodshot!"))
+			M.Dizzy(4 SECONDS)
+			M.Weaken(6 SECONDS)
+		if(effect <= 15)
+			M.emote("collapse")
+	return list(effect, update_flags)
+
+/datum/reagent/medicine/emr_microbots
+	name = "EMR microbots"
+	id = "emr_microbots"
+	description = "Emergency Mechanical Repair microbots, designed for use in synthetics. These are cheap microscopic repair machines that lack the capabilities of contemporary nanomachines, \
+	but make up for it in economics and ease of mass production. They autonomously migrate to critical systems and attempt to stabilize them before irreparable damage occurs. \
+	Due to their limited capabilities, they cannot affect full repairs on their own, and will instead attempt to sustain the user and restore enough locomotive function to allow them to seek further repair. \
+	WARNING: Buildup of significant amounts of active EMR microbots on cogngnition components may cause temporary malfunctions in cognitive processing due to interference from intra-swarm communication."
+	color = "#48545a"
+	process_flags = SYNTHETIC
+	taste_flag = SYNTHETIC
+	metabolization_rate = 0.2
+	overdose_threshold = 20
+	harmless = FALSE
+	taste_description = "borrowed time"
+	yuck_description = "iron filings"
+
+/datum/reagent/medicine/emr_microbots/on_mob_add(mob/living/L)
+	. = ..()
+	if(!ismachineperson(L))
+		return
+
+	var/mob/living/carbon/human/machine/H = L
+	if(H.health <= HEALTH_THRESHOLD_CRIT)
+		to_chat(H, SPAN_USERDANGER("You feel a jolt across your actuators as they regain some function!"))
+
+/datum/reagent/medicine/emr_microbots/on_mob_delete(mob/living/M)
+	. = ..()
+	if(!ismachineperson(M))
+		return
+
+	var/mob/living/carbon/human/machine/H = M
+	if(H.health <= HEALTH_THRESHOLD_CRIT)
+		to_chat(H, SPAN_USERDANGER("Your actuators suddenly give out!"))
+
+/datum/reagent/medicine/emr_microbots/on_mob_life(mob/living/M)
+	var/update_flags = STATUS_UPDATE_NONE
+	var/mob/living/carbon/human/H = M
+	H.AdjustDrowsy(-10 SECONDS)
+	if(prob(5))
+		H.SetSleeping(0)
+	if(prob(5))
+		update_flags |= H.adjustBrainLoss(-1 * REAGENTS_EFFECT_MULTIPLIER, FALSE)
+	holder.remove_reagent("surge", 15)
+	if(M.health <= HEALTH_THRESHOLD_CRIT)
+		update_flags |= H.adjustBruteLoss(-2 * REAGENTS_EFFECT_MULTIPLIER, FALSE, robotic = TRUE) // Heals 2 because oldcrit damage.
+		update_flags |= H.adjustFireLoss(-1 * REAGENTS_EFFECT_MULTIPLIER, FALSE, robotic = TRUE)
+	return ..() | update_flags
+
+/datum/reagent/medicine/emr_microbots/overdose_process(mob/living/M, severity)
+	var/list/overdose_info = ..()
+	var/effect = overdose_info[REAGENT_OVERDOSE_EFFECT]
+	var/update_flags = overdose_info[REAGENT_OVERDOSE_FLAGS]
+	if(severity == 1)
+		if(effect <= 3)
+			M.emote(pick("groan", "moan"))
+		if(effect <= 8)
+			M.emote("collapse")
+	else if(severity == 2)
+		if(effect <= 5)
+			M.visible_message(SPAN_WARNING("[M] staggers and unpleasently whirrs, unable to keep their focus on a single point!"))
 			M.Dizzy(4 SECONDS)
 			M.Weaken(6 SECONDS)
 		if(effect <= 15)
@@ -1015,7 +1121,7 @@
 /datum/reagent/medicine/sanguine_reagent
 	name = "Sanguine Reagent"
 	id = "sanguine_reagent"
-	description = "A deeply crimson almost-gel that can mimic blood, regardless of type."
+	description = "A deeply crimson almost-gel that can mimic blood, regardless of type. Overdose may cause shortness of breath and blood vomiting."
 	color = "#770101"
 	taste_description = "coppery fuel"
 	harmless = FALSE
@@ -1072,7 +1178,7 @@
 /datum/reagent/medicine/osseous_reagent
 	name = "Osseous Reagent"
 	id = "osseous_reagent"
-	description = "A solution of pinkish gel with white shards floating in it, which is supposedly able to be processed into bone gel."
+	description = "A solution of pinkish gel with white shards floating in it, which is supposedly able to be processed into bone gel. Toxic and may cause bone tumors when applied directly to patients."
 	color = "#c9abab"
 	taste_description = "chunky marrow"
 	harmless = FALSE
@@ -1102,7 +1208,7 @@
 /datum/reagent/medicine/mannitol
 	name = "Mannitol"
 	id = "mannitol"
-	description = "Mannitol is a sugar alcohol that can help alleviate cranial swelling."
+	description = "Mannitol is a sugar alcohol that can help alleviate cranial swelling. Well-tolerated in clinical trials."
 	color = "#D1D1F1"
 	taste_description = "sweetness"
 	yuck_description = "stickiness in your tubes"
@@ -1147,9 +1253,13 @@
 /datum/reagent/medicine/antihol
 	name = "Antihol"
 	id = "antihol"
-	description = "A medicine which quickly eliminates alcohol in the body."
+	description = "Antihol is a substance that was developed centuries ago by the Skrell. It aggressively binds with and chemically inactivates alcohol in the body through enzyme-driven reactions, \
+	removing it from the bloodstream and stripping it away from any chemical receptors it has bound to. Administration will rapidly reverse the effects of alcohol intoxication. \
+	In addition, it can bolster the body's ability to heal from damage caused by toxins, provided that the damage is not too extensive."
 	color = "#009CA8"
 	taste_description = "sobriety"
+	drink_name = "Glass of Antihol"
+	drink_desc = "Be very careful, this glass contains the concentrated essence of pure sobriety! It'll kill your buzz faster than a pay cut, and leave you with the same empty feeling in your gut."
 	goal_difficulty = REAGENT_GOAL_EASY
 
 /datum/reagent/medicine/antihol/on_mob_life(mob/living/M)
@@ -1207,7 +1317,7 @@
 /datum/reagent/medicine/stimulative_agent
 	name = "Stimulative Agent"
 	id = "stimulative_agent"
-	description = "Increases run speed and eliminates stuns, can heal minor damage. If overdosed it will deal toxin damage and be less effective for healing stamina."
+	description = "A military-grade psychostimulant that dramatically improves muscular performance, eliminates lactic acid buildup, sharpens reaction times, and promotes the regeneration of damaged tissues. Above the teraputic dose, positive effects are reduced and cytotoxic effects are known to occur."
 	color = "#96210de3"
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	overdose_threshold = 60
@@ -1250,8 +1360,8 @@
 /datum/reagent/medicine/stimulative_agent/surge_plus
 	name = "Surge Plus"
 	id = "surge_plus"
-	description = "A high quality, low-viscocity gel that both supercharges processors and massively increases the efficincy of synthetic locomotive systems, allowing the user to run faster whilst also clearing stuns. \
-	If overdosed, it will cause short-circuits that will inflict damage and reduce locomotive efficiancy gains."
+	description = "A high quality, low-viscocity gel that both supercharges processors and massively increases the efficiency of synthetic locomotive systems, allowing the user to run faster and increasing component processing speed. \
+	If overdosed, it will cause short-circuits that will inflict damage and reduce locomotive efficiency gains."
 	reagent_state = LIQUID
 	color = "#28b581"
 	process_flags = SYNTHETIC
@@ -1424,7 +1534,7 @@
 /datum/reagent/medicine/omnizine_diluted
 	name = "Diluted Omnizine"
 	id = "weak_omnizine"
-	description = "Slowly heals all damage types. A far weaker substitute than actual omnizine."
+	description = "A stereoisomer of omnizine. It has the same range of medical applications, but structural differences make it bind less effectively to therapeutic targets. It is, however, known to be far less addictive."
 	reagent_state = LIQUID
 	color = "#c173c4"
 	overdose_threshold = 30
@@ -1435,7 +1545,7 @@
 /datum/reagent/medicine/omnizine_diluted/godblood
 	name = "Godblood"
 	id = "godblood"
-	description = "Slowly heals all damage types. Has a rather high overdose threshold. Glows with mysterious power."
+	description = "A strange ichor that glows with mysterious power. It miracuously heals a wide range of injuries through unknown mechanisms, albeit slowly."
 	overdose_threshold = 150
 
 /datum/reagent/medicine/omnizine_diluted/on_mob_life(mob/living/M)
@@ -1493,7 +1603,7 @@
 /datum/reagent/medicine/liquid_solder
 	name = "Liquid Solder"
 	id = "liquid_solder"
-	description = "A solution formulated to clean and repair damaged connections in posibrains while in use."
+	description = "A solution formulated to clean and repair damaged connections in positronic brains while in use."
 	reagent_state = LIQUID
 	color = "#D7B395"
 	process_flags = SYNTHETIC
@@ -1513,7 +1623,7 @@
 /datum/reagent/medicine/bicaridine
 	name = "Bicaridine"
 	id = "bicaridine"
-	description = "Restores bruising. Overdose causes it instead."
+	description = "A plant-derived drug that promotes tissue repair and wound healing. High concentrations will cause harmful inflammation and lesions."
 	reagent_state = LIQUID
 	color = "#bb3805"
 	overdose_threshold = 30
@@ -1533,7 +1643,7 @@
 /datum/reagent/medicine/kelotane
 	name = "Kelotane"
 	id = "kelotane"
-	description = "Restores fire damage. Overdose causes it instead."
+	description = "A plant-derived drug that promotes the regrowth of tissues damaged or destroyed by burns. High concentrations are corrosive and will cause chemical burns."
 	reagent_state = LIQUID
 	color = "#dae907"
 	overdose_threshold = 30
@@ -1555,7 +1665,7 @@
 /datum/reagent/medicine/earthsblood
 	name = "Earthsblood"
 	id = "earthsblood"
-	description = "Ichor from an extremely powerful plant. Great for restoring wounds, but it's a little heavy on the brain."
+	description = "A strange ichor derived from <i>Ambrosia gaia</i>. It can treat an extremely broad range of injuries through unknown mechanisms, but is known to cause harmful changes in brain chemistry, which incidentally also inhibit violent impulses."
 	color = "#FFAF00"
 	overdose_threshold = 25
 	addiction_threshold = 50
@@ -1691,7 +1801,7 @@
 /datum/reagent/medicine/lavaland_extract
 	name = "Lavaland Extract"
 	id = "lavaland_extract"
-	description = "An extract of lavaland atmospheric and mineral elements. Heals the user in small doses, but is extremely toxic otherwise."
+	description = "An extremely potent drug that supercharges the body's natural healing mechanisms. It is highly toxic outside of its recommended dosage. Nanotrasen continues to strongly assert that it is purified from natural minerials and trace atmospheric gasses found on Lavaland. Any statements you make to the contrary during your gainful employment are grounds for demotion, reassignment, or termination at the discretion of Nanotrasen."
 	color = "#5a2323"
 	overdose_threshold = 3 //To prevent people stacking massive amounts of a very strong healing reagent
 	harmless = FALSE

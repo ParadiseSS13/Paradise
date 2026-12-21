@@ -7,7 +7,7 @@ GLOBAL_VAR_INIT(disable_explosions, FALSE)
 
 ////////////////////////////////
 /proc/message_admins(msg)
-	msg = SPAN_ADMIN(SPAN_PREFIX("ADMIN LOG:</span> <span class='message'>[msg]") )
+	msg = SPAN_ADMIN("[SPAN_PREFIX("ADMIN LOG:")] [SPAN_MESSAGE(msg)]")
 	for(var/client/C in GLOB.admins)
 		if(R_ADMIN & C.holder.rights)
 			if(C.prefs && !(C.prefs.toggles & PREFTOGGLE_CHAT_NO_ADMINLOGS))
@@ -22,7 +22,7 @@ GLOBAL_VAR_INIT(disable_explosions, FALSE)
 
 /proc/msg_admin_attack(text, loglevel)
 	if(!GLOB.nologevent)
-		var/rendered = SPAN_ADMIN(SPAN_PREFIX("ATTACK:</span> <span class='message'>[text]") )
+		var/rendered = SPAN_ADMIN("[SPAN_PREFIX("ATTACK:")] [SPAN_MESSAGE(text)]")
 		for(var/client/C in GLOB.admins)
 			if((C.holder.rights & R_ADMIN) && (C.prefs?.atklog <= loglevel))
 				to_chat(C, rendered, MESSAGE_TYPE_ATTACKLOG, confidential = TRUE)
@@ -93,7 +93,6 @@ GLOBAL_VAR_INIT(disable_explosions, FALSE)
 		dat += "<p><a href='byond://?src=[cached_UID];f_dynamic=1'>(Force Dynamic Rulesets)</a><br></p>"
 	dat += "<hr><br>"
 	dat += "<p><a href='byond://?src=[cached_UID];create_object=1'>Create Object</a><br></p>"
-	dat += "<p><a href='byond://?src=[cached_UID];quick_create_object=1'>Quick Create Object</a><br></p>"
 	dat += "<p><a href='byond://?src=[cached_UID];create_turf=1'>Create Turf</a><br></p>"
 	dat += "<p><a href='byond://?src=[cached_UID];create_mob=1'>Create Mob</a></p>"
 
@@ -413,7 +412,7 @@ USER_CONTEXT_MENU(update_mob_sprite, R_ADMIN, "\[Admin\] Update Mob Sprite", mob
 
 	possible_targets = sortAtom(possible_targets)
 
-	var/mob/new_target = input(caller_mob, "Select target:", "Objective target", default_target) as null|anything in possible_targets
+	var/mob/new_target = direct_input_list(caller_mob, "Select target:", "Objective target", possible_targets, default_target)
 	if(!QDELETED(new_target))
 		return new_target.mind
 

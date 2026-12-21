@@ -927,10 +927,10 @@
 
 /datum/outfit/admin/trader/grey
 	name = "Technocracy Trader"
-	uniform = /obj/item/clothing/under/costume/psyjump
-	suit = /obj/item/clothing/suit/jacket/bomber/robo
+	uniform = /obj/item/clothing/under/grey/clonesuit
+	suit = /obj/item/clothing/suit/hooded/technocracy_robes
 	belt = /obj/item/melee/classic_baton/telescopic
-	back = /obj/item/storage/backpack/robotics
+	back = /obj/item/storage/backpack
 
 /datum/outfit/admin/trader/nian
 	name = "Merchant Guild Trader"
@@ -1621,7 +1621,7 @@
 
 /datum/outfit/admin/tourist
 	name = "Tourist"
-	uniform = /obj/item/clothing/under/misc/redhawaiianshirt
+	uniform = /obj/item/clothing/under/misc/randomhawaiianshirt
 	back = /obj/item/storage/backpack/satchel/withwallet
 	belt = /obj/item/storage/belt/fannypack
 	head = /obj/item/clothing/head/boaterhat
@@ -1693,7 +1693,7 @@
 		if(!H.put_in_any_hand_if_possible(internal_tank))
 			H.drop_item_to_ground(H.l_hand)
 			H.equip_or_collect(internal_tank, ITEM_SLOT_LEFT_HAND)
-			to_chat(H, "<span class='boldannounceooc'>Could not find an empty slot for internals! Please report this as a bug</span>")
+			to_chat(H, SPAN_BOLDANNOUNCEOOC("Could not find an empty slot for internals! Please report this as a bug."))
 	H.internal = internal_tank
 
 /datum/outfit/admin/vox_war_drone
@@ -1722,7 +1722,7 @@
 		if(!H.put_in_any_hand_if_possible(internal_tank))
 			H.drop_item_to_ground(H.l_hand)
 			H.equip_or_collect(internal_tank, ITEM_SLOT_LEFT_HAND)
-			to_chat(H, "<span class='boldannounceooc'>Could not find an empty slot for internals! Please report this as a bug</span>")
+			to_chat(H, SPAN_BOLDANNOUNCEOOC("Could not find an empty slot for internals! Please report this as a bug."))
 	H.internal = internal_tank
 
 /datum/outfit/admin/supreme

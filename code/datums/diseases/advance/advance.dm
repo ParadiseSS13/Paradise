@@ -385,6 +385,10 @@ GLOBAL_LIST_INIT(plant_cures,list(
 	if(!(disease_flags & VIRUS_CURABLE))
 		return 0
 
+	for(var/datum/reagent/vaccine in affected_mob.reagents.reagent_list)
+		if(GetDiseaseID() in vaccine.data)
+			return TRUE
+
 	var/cures_found = 0
 	for(var/C_id in cures)
 		if(C_id == "ethanol")
@@ -556,7 +560,7 @@ GLOBAL_LIST_INIT(plant_cures,list(
 	var/base_props = list("resistance" = 1, "stealth" = 0, "stage rate" = 1, "transmissibility" = 1)
 
 	for(var/prop in base_props)
-		var/current_prop = input(user, "Enter base [prop]", "Base Stats", null)
+		var/current_prop = direct_input_number(user, "Enter base [prop]", "Base Stats")
 		if(current_prop)
 			admin_disease.base_properties[prop] = text2num(current_prop)
 

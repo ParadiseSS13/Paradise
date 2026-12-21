@@ -158,6 +158,8 @@ SUBSYSTEM_DEF(ticker)
 					if(istype(SSmapping.map_datum, M)) // Random will never choose the same map twice in a row.
 						continue
 					if(initial(M.voteable) && length(GLOB.clients) >= initial(M.min_players_random))
+						if(length(GLOB.clients) > initial(M.max_players_random))
+							continue
 						pickable_types += M
 
 				var/datum/map/target_map = pick(pickable_types)
@@ -395,9 +397,17 @@ SUBSYSTEM_DEF(ticker)
 	cinematic = new /atom/movable/screen(src)
 	cinematic.icon = 'icons/effects/station_explosion.dmi'
 	cinematic.icon_state = "station_intact"
-	cinematic.layer = 21
+	cinematic.plane = SPLASHSCREEN_PLANE
+	cinematic.layer = SPLASHSCREEN_LAYER
 	cinematic.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	cinematic.screen_loc = "1,1"
+	cinematic.screen_loc = "CENTER-7,CENTER-7"
+	// Big black square behind the picture so you never see the map around it
+	var/mutable_appearance/backdrop = mutable_appearance('icons/mob/screen_gen.dmi', "black")
+	backdrop.transform = matrix(80, 0, 0, 0, 80, 0)
+	cinematic.underlays += backdrop
+	// Unzoom any ghosts so it fills their screen
+	for(var/client/C in GLOB.clients)
+		C.end_ghost_zoom()
 
 	if(nuke_site == NUKE_SITE_ON_STATION)
 		// Kill everyone on z-level 1 except for mobs in freezers and
@@ -676,7 +686,7 @@ SUBSYSTEM_DEF(ticker)
 			continue
 		for(var/m in GLOB.player_list)
 			var/mob/M = m
-			antag_hud.add_hud_to(M)
+			antag_hud.add_hud_to(M, "round end")
 
 	var/static/list/base_encouragement_messages = list(
 		"Keep on keeping on!",
@@ -723,8 +733,8 @@ SUBSYSTEM_DEF(ticker)
 	for(var/feed_channel_type in subtypesof(/datum/feed_channel))
 		GLOB.news_network.channels += new feed_channel_type
 
-	for(var/loc_type in subtypesof(/datum/trade_destination))
-		var/datum/trade_destination/D = new loc_type
+	for(var/loc_type in subtypesof(/datum/lore_location))
+		var/datum/lore_location/D = new loc_type
 		GLOB.weighted_randomevent_locations[D] = length(D.viable_random_events)
 		GLOB.weighted_mundaneevent_locations[D] = length(D.viable_mundane_events)
 

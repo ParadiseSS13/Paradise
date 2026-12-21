@@ -217,7 +217,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 	var/desired_num_sheets = 0
 	if(amount == "custom")
-		desired_num_sheets = input("How many sheets would you like to eject from the machine?", "How much?", 1) as null|num
+		desired_num_sheets = tgui_input_number(usr, "How many sheets would you like to eject from the machine?", "How much?", 1)
 		if(isnull(desired_num_sheets))
 			desired_num_sheets = 0
 	else
@@ -441,7 +441,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				SSblackbox.record_feedback("tally", "station_protolathe_production", amount, "[being_built.type]")
 			for(var/i in 1 to amount)
 				var/obj/item/new_item = new being_built.build_path(src)
-				new_item.scatter_atom()
+				if(new_item.pixel_x == 0 && new_item.pixel_y == 0)
+					new_item.scatter_atom()
 				if(istype(new_item, /obj/item/storage/backpack/holding))
 					new_item.investigate_log("built by [key]",INVESTIGATE_SINGULO)
 				if(!istype(new_item, /obj/item/stack/sheet)) // To avoid materials dupe glitches
@@ -505,7 +506,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			if(istype(C, /obj/machinery/computer/rnd_network_controller))
 				if(!atoms_share_level(C, src))
 					return
-				var/user_pass = input(usr, "Please enter network password", "Password Entry")
+				var/user_pass = tgui_input_text(usr, "Please enter network password", "Password Entry")
 				// Check the password
 				if(user_pass == C.network_password)
 					C.consoles += UID()
@@ -700,7 +701,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 						submenu_imprinter = SUBMENU_PRINTER_MAIN
 
 		if("search") //Search for designs with name matching pattern
-			var/query = params["to_search"]
+			var/query = lesser_html_encode(params["to_search"])
 			var/compare
 
 
@@ -744,7 +745,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				return
 			var/obj/machinery/computer/rnd_network_controller/C = locateUID(params["target_controller"])
 			if(istype(C, /obj/machinery/computer/rnd_network_controller))
-				var/user_pass = input(usr, "Please enter network password", "Password Entry")
+				var/user_pass = tgui_input_text(usr, "Please enter network password", "Password Entry")
 				// Check the password
 				if(user_pass == C.network_password)
 					network_manager_uid = C.UID()
@@ -1094,7 +1095,6 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		data["loaded_item"] = loaded_item_list
 		data["can_discover"] = istype(linked_analyzer.loaded_item, /obj/item/relic)
 		loaded_item_list["name"] = linked_analyzer.loaded_item.name
-		var/list/temp_tech = linked_analyzer.ConvertReqString2List(linked_analyzer.loaded_item.origin_tech)
 		var/list/tech_levels = list()
 		data["tech_levels"] = tech_levels
 /*		for(var/v in files.known_tech) - MIXTODO
@@ -1143,6 +1143,9 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	name = "core R&D console"
 	desc = "A console used to interface with R&D tools."
 	autolink_id = "station_rnd"
+
+/obj/machinery/computer/rdconsole/core/shipwright
+	req_one_access = list(ACCESS_SHIPWRIGHT)
 
 /obj/machinery/computer/rdconsole/public
 	name = "public R&D console"

@@ -138,7 +138,7 @@
 	desc = "A chamber used to house nuclear rods of various types to facilitate a fission reaction."
 	id = "reactor_chamber"
 	build_type = IMPRINTER
-	materials = list(MAT_GLASS = 2000, MAT_PLASMA = 4000, MAT_TITANIUM = 4000)
+	materials = list(MAT_GLASS = 2000)
 	build_path = /obj/item/circuitboard/machine/reactor_chamber
 	category = list("Power", "Engineering Machinery", "Misc")
 

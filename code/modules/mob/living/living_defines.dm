@@ -99,8 +99,6 @@
 	/// This can either be a numerical direction or a soft object reference (UID). It makes the mob always face towards the selected thing.
 	var/forced_look = null
 
-	var/datum/language/default_language
-
 	var/datum/middle_click_override/middleClickOverride = null
 
 	/// Famous last words -- if succumbing, what the user's last words were
@@ -144,3 +142,30 @@
 
 	/// How long does it take to harvest a mob?
 	var/butcher_time = 8 SECONDS
+
+	/// Soul links we are the owner of.
+	var/list/ownedSoullinks
+	/// Soul links we are the sharer of.
+	var/list/sharedSoullinks
+
+
+	// Bloopers
+
+
+	var/sound/blooper
+	/// The current mob's stored ID for their blooper. ID of a datum.
+	var/blooper_id
+	/// The pitch pre-variation.
+	var/blooper_pitch = 1
+	/// The +/- modifier for the pitch.
+	var/blooper_pitch_range = 0.2
+	/// The time between each bloop.
+	var/blooper_speed = BLOOPER_SPEED_BASELINE
+	/// The bloop volume 0-100.
+	var/blooper_volume = 50
+	/// The time of the last fired blooper.
+	var/blooper_last_start_time
+	/// LAZYLIST
+	var/list/blooper_queue // Subsystem related, theory is that for mobs, we store what they hear in this queue and have a subsystem tick over it. Possible? I think.
+	/// LAZYLIST
+	var/list/blooper_listeners // Who can hear the blooper, for muting.

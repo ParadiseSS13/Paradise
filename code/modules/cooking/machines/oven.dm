@@ -46,12 +46,13 @@
 		las_rating += M.rating
 
 /obj/machinery/cooking/oven/attack_hand(mob/user as mob, params)
-	var/input = clickpos_to_surface(params2list(params))
+	var/input_value = clickpos_to_surface(params2list(params))
 
-	var/datum/cooking_surface/surface = surfaces[input]
+	var/datum/cooking_surface/surface = surfaces[input_value]
 	if(surface && surface.container)
 		user.put_in_hands(surface.container)
 		surface.UnregisterSignal(surface.container, COMSIG_PARENT_EXAMINE)
+		surface.container.surface = null
 		surface.container = null
 		update_appearance(UPDATE_ICON)
 
@@ -104,6 +105,7 @@
 	for(var/i in 1 to length(surfaces))
 		var/datum/cooking_surface/surface = surfaces[i]
 		surface.container = new /obj/item/reagent_containers/cooking/oven(src)
+		surface.container.surface = surface
 	update_appearance()
 
 /obj/machinery/cooking/oven/loaded/upgraded/InitializeParts()

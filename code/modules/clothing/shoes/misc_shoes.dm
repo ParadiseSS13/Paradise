@@ -21,7 +21,7 @@
 	desc = "High speed, no drag combat boots."
 	permeability_coefficient = 0.01
 	armor = list(MELEE = 35, BULLET = 20, LASER = 15, ENERGY = 15, BOMB = 50, RAD = 20, FIRE = 450, ACID = 50)
-	no_slip = TRUE
+	clothing_traits = list(TRAIT_NOSLIP)
 
 /obj/item/clothing/shoes/sandal
 	name = "sandals"
@@ -48,7 +48,7 @@
 	desc = "A pair of yellow rubber boots, designed to prevent slipping on wet surfaces."
 	icon_state = "galoshes"
 	permeability_coefficient = 0.05
-	no_slip = TRUE
+	clothing_traits = list(TRAIT_NOSLIP)
 	slowdown = SHOES_SLOWDOWN+1
 	strip_delay = 50
 	put_on_delay = 50
@@ -80,7 +80,7 @@
 
 /obj/item/clothing/shoes/clown_shoes
 	name = "clown shoes"
-	desc = "The prankster's standard-issue clowning shoes. Damn they're huge! <span class='notice'>Alt-click to toggle the waddle dampeners!</span>"
+	desc = "The prankster's standard-issue clowning shoes. Damn they're huge!"
 	icon_state = "clown"
 	inhand_icon_state = "clown_shoes"
 	slowdown = SHOES_SLOWDOWN+1
@@ -89,6 +89,10 @@
 	// shoes, but the functionality of clown shoes.
 
 	var/enabled_waddle = TRUE
+
+/obj/item/clothing/shoes/clown_shoes/examine()
+	. = ..()
+	. += SPAN_NOTICE("<b>Alt-click</b> to toggle the waddle dampeners!")
 
 /obj/item/clothing/shoes/clown_shoes/Initialize(mapload)
 	. = ..()

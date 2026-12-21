@@ -166,7 +166,8 @@
 		user.unequip(src)	//so icons update :[
 		Post_Consume(M)
 		var/obj/item/trash_item = generate_trash(user)
-		user.put_in_hands(trash_item)
+		if(trash_item)
+			user.put_in_hands(trash_item)
 		qdel(src)
 
 /obj/item/food/proc/Post_Consume(mob/living/M)
@@ -202,7 +203,7 @@
 	if(istype(used, /obj/item/kitchen/utensil))
 		var/obj/item/kitchen/utensil/U = used
 		if(length(U.contents) >= U.max_contents)
-			to_chat(user, "<span class='warning'>You cannot fit anything else on your [U].")
+			to_chat(user, SPAN_WARNING("You cannot fit anything else on your [U]!"))
 			return ITEM_INTERACT_COMPLETE
 
 		user.visible_message(
@@ -214,22 +215,20 @@
 		var/image/I = new(U.icon, "loadedfood")
 		I.color = filling_color
 		U.overlays += I
-		var/obj/item/food/collected = new type
+		var/obj/item/food/collected = new type(U)
 		collected.name = name
-		collected.loc = U
 		collected.reagents.remove_any(collected.reagents.total_volume)
 		collected.trash = null
 		if(reagents.total_volume > bitesize)
 			reagents.trans_to(collected, bitesize)
 		else
 			reagents.trans_to(collected, reagents.total_volume)
-			if(trash)
-				var/obj/item/TrashItem
-				if(ispath(trash,/obj/item))
-					TrashItem = new trash(src)
-				else if(isitem(trash))
-					TrashItem = trash
-				TrashItem.forceMove(loc)
+			var/obj/item/trash_item = generate_trash(user)
+			if((user.l_hand == src || user.r_hand == src) && trash_item)
+				user.drop_item_to_ground(src)
+				user.put_in_hands(trash_item)
+			else if(trash_item)
+				trash_item.forceMove(get_turf(loc))
 			qdel(src)
 		return ITEM_INTERACT_COMPLETE
 

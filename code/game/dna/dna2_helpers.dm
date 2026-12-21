@@ -133,7 +133,7 @@
 // Simpler. Don't specify UI in order for the mob to use its own.
 /mob/proc/UpdateAppearance(list/UI = null)
 	if(ishuman(src)) // WHY?!
-		if(UI!=null)
+		if(UI != null)
 			dna.UI = UI
 			dna.UpdateUI()
 		dna.check_integrity()
@@ -169,17 +169,17 @@
 				H.change_gender(PLURAL, FALSE)
 
 		//Head Markings
-		var/head_marks = dna.GetUIValueRange(DNA_UI_HEAD_MARK_STYLE, length(GLOB.marking_styles_list))
-		if((head_marks > 0) && (head_marks <= length(GLOB.marking_styles_list)))
-			H.m_styles["head"] = GLOB.marking_styles_list[head_marks]
+		var/head_marks = dna.GetUIValueRange(DNA_UI_HEAD_MARK_STYLE, length(GLOB.marking_styles_full_list))
+		if((head_marks > 0) && (head_marks <= length(GLOB.marking_styles_full_list)))
+			H.m_styles["head"] = GLOB.marking_styles_full_list[head_marks]
 		//Body Markings
-		var/body_marks = dna.GetUIValueRange(DNA_UI_BODY_MARK_STYLE, length(GLOB.marking_styles_list))
-		if((body_marks > 0) && (body_marks <= length(GLOB.marking_styles_list)))
-			H.m_styles["body"] = GLOB.marking_styles_list[body_marks]
+		var/body_marks = dna.GetUIValueRange(DNA_UI_BODY_MARK_STYLE, length(GLOB.marking_styles_full_list))
+		if((body_marks > 0) && (body_marks <= length(GLOB.marking_styles_full_list)))
+			H.m_styles["body"] = GLOB.marking_styles_full_list[body_marks]
 		//Tail Markings
-		var/tail_marks = dna.GetUIValueRange(DNA_UI_TAIL_MARK_STYLE, length(GLOB.marking_styles_list))
-		if((tail_marks > 0) && (tail_marks <= length(GLOB.marking_styles_list)))
-			H.m_styles["tail"] = GLOB.marking_styles_list[tail_marks]
+		var/tail_marks = dna.GetUIValueRange(DNA_UI_TAIL_MARK_STYLE, length(GLOB.marking_styles_full_list))
+		if((tail_marks > 0) && (tail_marks <= length(GLOB.marking_styles_full_list)))
+			H.m_styles["tail"] = GLOB.marking_styles_full_list[tail_marks]
 
 		// Physique (examine fluff)
 		var/new_physique = dna.GetUIValueRange(DNA_UI_PHYSIQUE, length(GLOB.character_physiques))
@@ -211,6 +211,10 @@
 
 // This proc applies the DNA's information to the given head
 /datum/dna/proc/write_head_attributes(obj/item/organ/external/head/head_organ)
+
+	head_organ.dna.UI = UI
+	head_organ.dna.UpdateUI()
+	head_organ.dna.check_integrity()
 
 	//Hair
 	var/hair = GetUIValueRange(DNA_UI_HAIR_STYLE,length(GLOB.hair_styles_full_list))
@@ -254,6 +258,9 @@
 
 // This proc gives the DNA info for eye color to the given eyes
 /datum/dna/proc/write_eyes_attributes(obj/item/organ/internal/eyes/eyes_organ)
+	eyes_organ.dna.UI = UI
+	eyes_organ.dna.UpdateUI()
+	eyes_organ.dna.check_integrity()
 	eyes_organ.eye_color = rgb(eyes_organ.dna.GetUIValueRange(DNA_UI_EYES_R, 255), eyes_organ.dna.GetUIValueRange(DNA_UI_EYES_G, 255), eyes_organ.dna.GetUIValueRange(DNA_UI_EYES_B, 255))
 
 /*

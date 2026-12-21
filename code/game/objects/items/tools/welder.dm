@@ -40,6 +40,7 @@
 	var/progress_flash_divisor = 1 SECONDS
 	/// If FALSE, welding tools wont appear prefilled by default
 	var/prefilled = TRUE
+	new_attack_chain = TRUE
 
 /obj/item/weldingtool/Initialize(mapload)
 	. = ..()
@@ -89,18 +90,22 @@
 		return
 	remove_fuel(maximum_fuel)
 
-/obj/item/weldingtool/attack_self__legacy__attackchain(mob/user)
-	if(tool_enabled) //Turn off the welder if it's on
+/obj/item/weldingtool/activate_self(mob/user)
+	if(..())
+		return ITEM_INTERACT_COMPLETE
+	if(tool_enabled) // Turn off the welder if it's on.
 		to_chat(user, SPAN_NOTICE("You switch off [src]."))
 		toggle_welder()
-		return
-	else if(GET_FUEL) //The welder is off, but we need to check if there is fuel in the tank
+		return ITEM_INTERACT_COMPLETE
+	if(GET_FUEL) // The welder is off, but we need to check if there is fuel in the tank.
 		to_chat(user, SPAN_NOTICE("You switch on [src]."))
 		toggle_welder()
-	else //The welder is off and unfuelled
-		to_chat(user, SPAN_NOTICE("[src] is out of fuel!"))
+		return ITEM_INTERACT_COMPLETE
+	// The welder is off and out of fuel.
+	to_chat(user, SPAN_NOTICE("[src] is out of fuel!"))
+	return ITEM_INTERACT_COMPLETE
 
-/obj/item/weldingtool/proc/toggle_welder(turn_off = FALSE) //Turn it on or off, forces it to deactivate
+/obj/item/weldingtool/proc/toggle_welder(turn_off = FALSE) // Turn it on or off, forces it to deactivate.
 	tool_enabled = turn_off ? FALSE : !tool_enabled
 	if(tool_enabled)
 		START_PROCESSING(SSobj, src)
@@ -140,7 +145,8 @@
 /obj/item/weldingtool/tool_start_check(atom/target, mob/living/user, amount=0)
 	. = tool_use_check(user, amount)
 	if(. && user && !ismob(target)) // Don't flash the user if they're repairing robo limbs or repairing a borg etc. Only flash them if the target is an object
-		user.flash_eyes(light_intensity)
+		if(user.flash_eyes(light_intensity))
+			user.AdjustConfused(10 SECONDS)
 
 /obj/item/weldingtool/use(amount)
 	amount = amount * bit_efficiency_mod
@@ -149,17 +155,16 @@
 	remove_fuel(amount)
 	return TRUE
 
-/obj/item/weldingtool/afterattack__legacy__attackchain(atom/target, mob/user, proximity, params)
+/obj/item/weldingtool/interact_with_atom(atom/target, mob/living/user, list/modifiers)
 	. = ..()
 	if(!tool_enabled)
 		return
-	if(!proximity || isturf(target)) // We don't want to take away fuel when we hit something far away
-		return
+	if(cigarette_lighter_act(user, target))
+		remove_fuel(0.5)
+		return ITEM_INTERACT_COMPLETE
 	remove_fuel(0.5)
 
-/obj/item/weldingtool/attack__legacy__attackchain(mob/living/target, mob/living/user, def_zone)
-	if(cigarette_lighter_act(user, target))
-		return
+/obj/item/weldingtool/attack(mob/living/target, mob/living/user, params)
 	if(tool_enabled && target.IgniteMob())
 		message_admins("[key_name_admin(user)] set [key_name_admin(target)] on fire")
 		log_game("[key_name(user)] set [key_name(target)] on fire")
@@ -201,7 +206,8 @@
 	. = ..()
 	if(!. && user)
 		if(progress_flash_divisor == 0)
-			user.flash_eyes(min(light_intensity, 1))
+			if(user.flash_eyes(min(light_intensity, 1)))
+				user.AdjustConfused(4 SECONDS, bound_upper = 10 SECONDS)
 			progress_flash_divisor = initial(progress_flash_divisor)
 		else
 			progress_flash_divisor--
@@ -286,7 +292,7 @@
 
 	user.visible_message(SPAN_SUICIDE("[user] is tinkering with [src]! It looks like [user.p_theyre()] trying to commit suicide!"))
 
-	to_chat(user, "<span class='notice'>You begin tinkering with [src]...")
+	to_chat(user, SPAN_NOTICE("You begin tinkering with [src]..."))
 	user.Immobilize(10 SECONDS)
 	sleep(2 SECONDS)
 	add_fingerprint(user)
@@ -321,6 +327,13 @@
 
 /obj/item/weldingtool/hugetank/empty
 	prefilled = FALSE
+
+/obj/item/weldingtool/hugetank/syndicate
+	name = "suspicious welding tool"
+	desc = "A large industrial welding tool with an evil-looking colour scheme. It has a very large fuel reservoir."
+	icon_state = "upindwelder_syndi"
+	inhand_icon_state = "welder"
+	belt_icon = "welder_upg_syndi"
 
 /obj/item/weldingtool/experimental
 	name = "experimental welding tool"

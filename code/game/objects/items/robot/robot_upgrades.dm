@@ -122,17 +122,20 @@
 	materials = list(MAT_METAL = 35000)
 	var/heldname = "default name"
 
-/obj/item/borg/upgrade/rename/attack_self__legacy__attackchain(mob/user)
+/obj/item/borg/upgrade/rename/activate_self(mob/user)
+	if(..())
+		return ITEM_INTERACT_COMPLETE
 	var/new_heldname = tgui_input_text(user, "Enter new robot name", "Cyborg Reclassification", heldname, MAX_NAME_LEN)
 	if(!new_heldname)
-		return
+		return ITEM_INTERACT_COMPLETE
 	heldname = new_heldname
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/borg/upgrade/rename/do_install(mob/living/silicon/robot/R)
 	if(!R.allow_rename)
 		to_chat(R, SPAN_WARNING("Internal diagnostic error: incompatible upgrade module detected."))
 		return
-	R.notify_ai(3, R.name, heldname)
+	R.notify_ai(RENAME, R.name, heldname)
 	R.name = heldname
 	R.custom_name = heldname
 	R.real_name = heldname
@@ -160,7 +163,7 @@
 	R.set_stat(CONSCIOUS)
 	GLOB.dead_mob_list -= R //please never forget this ever kthx
 	GLOB.alive_mob_list += R
-	R.notify_ai(1)
+	R.notify_ai(NEW_BORG)
 
 	return TRUE
 
@@ -552,3 +555,18 @@
 		/obj/item/reagent_containers/spray/cleaner/safety/abductor,
 		/obj/item/lightreplacer/bluespace/abductor
 	)
+
+// MARK: B.O.R.I.S.
+/obj/item/borg/upgrade/ai
+	name = "B.O.R.I.S. module"
+	desc = "Bluespace Optimized Remote Intelligence Synchronization. An uplink device which takes the place of an MMI in cyborg endoskeletons, creating a robotic shell controlled by an AI."
+	icon_state = "bluespacearray"
+	materials = list(MAT_METAL = 1700, MAT_GLASS = 1350, MAT_GOLD = 500)
+	origin_tech = "engineering=3;magnets=4;programming=5"
+	var/alien = FALSE // This is an incredibely scuffed way to do this, but it works.
+	var/syndiemmi = FALSE
+	var/brainmob = null
+
+/obj/item/borg/upgrade/ai/action(mob/living/silicon/robot/R)
+	to_chat(usr, SPAN_NOTICE("The B.O.R.I.S. module can only be installed into an endoskeleton.")) // Since the BORIS module is an upgrade that acts as an MMI.
+	return

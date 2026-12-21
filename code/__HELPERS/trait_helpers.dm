@@ -162,6 +162,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_XENO_HOST			"xeno_host"	//Tracks whether we're gonna be a baby alien's mummy.
 #define TRAIT_SHOCKIMMUNE		"shock_immunity"
 #define TRAIT_TESLA_SHOCKIMMUNE	"tesla_shock_immunity"
+/// Are we being shocked by a flock sentinel?
+#define TRAIT_SHOCKED_BY_SENTINEL "shocked_by_flock_sentinel"
 #define TRAIT_TELEKINESIS 		"telekinesis"
 #define TRAIT_RESISTHEAT		"resist_heat"
 #define TRAIT_RESISTHEATHANDS	"resist_heat_handsonly" //For when you want to be able to touch hot things, but still want fire to be an issue.
@@ -192,6 +194,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_HYPOSPRAY_IMMUNE	"hypospray_immune" // For making crew-accessable hyposprays not pierce your clothing
 #define TRAIT_RSG_IMMUNE		"rsgimmune" //prevents RSG syringes from piercing your clothing
 #define TRAIT_DRASK_SUPERCOOL	"drask_supercool"
+#define TRAIT_SLIMEPERSON_INSUL	"slime_insulated"
 #define TRAIT_BRITTLE_BONES		"brittle_bones"
 
 /// trait determines if this mob can breed given by /datum/component/breeding
@@ -227,6 +230,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define SM_HALLUCINATION_IMMUNE "supermatter_hallucination_immune"
 #define TRAIT_NOSELFIGNITION_HEAD_ONLY "no_selfignition_head_only"
 #define TRAIT_CONTORTED_BODY	"contorted_body"
+/// Can this mob wear a pet collar?
+#define TRAIT_WEARS_COLLAR		"wears_collar"
 #define TRAIT_DEFLECTS_PROJECTILES "trait_deflects_projectiles"
 #define TRAIT_XENO_INTERACTABLE	"can_be_interacted_with_by_xenos"
 #define TRAIT_DODGE_ALL_OBJECTS "dodges_all_objects" /// Allows a mob to dodge all thrown objects
@@ -292,11 +297,22 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Used to prevent multiple floating blades from triggering over the same target
 #define TRAIT_BEING_BLADE_SHIELDED "being_blade_shielded"
 
-
 /// Trait that prevents AI controllers from planning detached from ai_status to prevent weird state stuff.
 #define TRAIT_AI_PAUSED "trait_ai_paused"
+/// trait that prevents AI controllers from making new plans, but not executing plans
+#define TRAIT_AI_DISABLE_PLANNING "TRAIT_AI_DISABLE_PLANNING"
 
+/// Trait allowing mobs to move to space tiles as part of pathfinding. Shouldn't be used as a generic "safe to cross space" trait
+#define TRAIT_SPACEWALK "spacewalk"
 
+#define TRAIT_TEMPERATE_PARTIER "temperate_partier" // Mob won't wake up drunk in a random department
+#define TRAIT_WORK_HARD_PARTY_HARDER "work_hard_party_harder" // Mob will wake up drunk somewhere random even if nobody else does
+/// This mob's speech is heard through walls by dead players/observers even if it has no client. Idk a better name
+#define TRAIT_IMPORTANT_SPEAKER "important_speaker"
+/// Ignores line of sight for the purposes of send_speech()
+#define TRAIT_HEAR_THROUGH_WALLS "hear_through_walls"
+/// Disables noise emotes like scream
+#define TRAIT_QUIET_ZONE "quiet_zone"
 //***** MIND TRAITS *****/
 #define TRAIT_HOLY "is_holy" // The mob is holy in regards to religion
 #define TRAIT_TABLE_LEAP "table_leap" // Lets bartender and chef mount tables faster
@@ -583,6 +599,10 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_HUNGRY "hungry"
 #define TRAIT_NO_WHISPERING "no_whisper"
 #define TRAIT_COOL "cool"
+#define TRAIT_UNCLONABLE "unclonable"
+#define TRAIT_TINY "tiny"
+#define TRAIT_EMP_WEAK "emp_weak"
+#define TRAIT_NO_SPECIES_LANGUAGE "no_species_language"
 
 //***** TURF TRAITS *****//
 /// Removes slowdown while walking on these tiles.
@@ -620,6 +640,34 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_HEARING_SENSITIVE "hearing_sensitive"
 ///every object that is currently the active storage of some client mob has this trait
 #define TRAIT_ACTIVE_STORAGE "active_storage"
+
+// MARK: HUD Traits
+// TODO: Not actually implemented yet, need HUD trait refactor from tg
+
+#define TRAIT_MEDICAL_HUD "med_hud"
+#define TRAIT_MEDICAL_HUD_SENSOR_ONLY "med_hud_lesser"
+#define TRAIT_SECURITY_HUD "sec_hud"
+#define TRAIT_SECURITY_HUD_ID_ONLY "sec_hud_lesser"
+#define TRAIT_DIAGNOSTIC_HUD "diag_hud"
+#define TRAIT_BOT_PATH_HUD "bot_path_hud"
+
+// Flock trait sources
+/// Under control
+#define FLOCK_CONTROLLED_BY_OVERMIND_SOURCE "FLOCK_CONTROLLED_BY_OVERMIND_SOURCE"
+
+#define TRAIT_FLOCKPHASE "TRAIT_FLOCKPHASE"
+/// Is a flock object. Because of type fuckery.
+#define TRAIT_FLOCK_THING "TRAIT_FLOCK_THING"
+/// Flockdrones cannot deconstruct this object.
+#define TRAIT_FLOCK_NODECON "TRAIT_FLOCK_NODECON"
+/// Implements flock_examine() proc.
+#define TRAIT_FLOCK_EXAMINE "TRAIT_FLOCK_EXAMINE"
+
+/// Trait from mob/living/update_transform()
+#define UPDATE_TRANSFORM_TRAIT "update_transform"
+
+/// Trait from hungry organ to allow for benefits from eaten food/drink.
+#define TRAIT_GLUTTONOUS_GLORY "gluttonous_glory"
 
 //***** PROC WRAPPERS *****//
 /// Proc wrapper of add_trait. You should only use this for callback. Otherwise, use the macro.

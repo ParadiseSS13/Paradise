@@ -399,7 +399,7 @@
 
 /datum/design/cyberimp_shell_launcher
 	name = "Shell Launch System Implant"
-	desc = "A mounted, single-shot housing for a shell launch cannon; capable of firing twelve-gauge shotgun shells."
+	desc = "A mounted, four-shot housing for a semi-automatic shell launch cannon; capable of firing twelve-gauge shotgun shells."
 	id = "ci-shell_launcher"
 	build_type = PROTOLATHE | MECHFAB
 	materials = list(MAT_METAL = 2500, MAT_GLASS = 1500, MAT_SILVER = 1500)

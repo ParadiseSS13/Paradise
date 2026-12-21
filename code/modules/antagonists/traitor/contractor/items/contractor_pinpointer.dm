@@ -13,12 +13,12 @@
 	/// The first person to have used the item. If this is set already, no one else can use it.
 	var/mob/owner = null
 
-/obj/item/pinpointer/crew/contractor/point_at(atom/target)
+/obj/item/pinpointer/crew/contractor/point_at_target(atom/target)
 	if(target && trackable(target))
 		// Calc dir
 		var/turf/T = get_turf(target)
 		var/turf/L = get_turf(src)
-		dir = get_dir(L, T)
+		dir = angle2dir(get_angle(L, T))
 		// Calc dist
 		var/dist = get_dist(L, T)
 		if(ISINRANGE(dist, -1, min_range))
@@ -37,12 +37,15 @@
 	var/turf/there = get_turf(H)
 	return here && there && there.z == here.z
 
-/obj/item/pinpointer/crew/contractor/attack_self__legacy__attackchain(mob/living/user)
-	if(owner)
-		if(owner != user.mind.current)
-			to_chat(user, SPAN_WARNING("[src] refuses to do anything."))
-			return
-	else
+/obj/item/pinpointer/crew/contractor/activate_self(mob/living/user)
+	if(!owner)
 		owner = user.mind.current
 		to_chat(user, SPAN_NOTICE("[src] now recognizes you as its sole user."))
+		add_fingerprint(user)
+		return ..()
+
+	if(owner != user.mind.current)
+		to_chat(user, SPAN_WARNING("[src] refuses to do anything!"))
+		return ITEM_INTERACT_COMPLETE
+
 	return ..()

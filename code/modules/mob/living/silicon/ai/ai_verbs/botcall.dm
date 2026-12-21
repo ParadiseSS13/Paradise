@@ -1,7 +1,6 @@
 /datum/ui_module/botcall
 	name = "Access Robot Control"
 
-	var/mob/living/simple_animal/bot/bot
 	var/mob/living/silicon/ai/AI
 
 /datum/ui_module/botcall/ui_state(mob/user)
@@ -16,21 +15,34 @@
 
 /datum/ui_module/botcall/ui_data(mob/user)
 	var/list/data = ..()
-	data["bots"] = list()
-	for(bot in GLOB.bots_list)
-		if(is_ai_allowed(bot.z) && !bot.remote_disabled)
-			if(!(bot.bot_type in data["bots"]))
-				data["bots"][bot.bot_type] = list()
-			data["bots"][bot.bot_type] += list(bot.get_bot_data())
+	var/list/bots = list()
+	for(var/mob/living/basic/bot/basic_bot in GLOB.bots_list)
+		if(is_ai_allowed(basic_bot.z) && takes_remote_orders(basic_bot))
+			LAZYADDASSOCLIST(bots, basic_bot.bot_type, basic_bot.get_bot_data())
+	// MULEbots are still the older kind of bot.
+	for(var/mob/living/simple_animal/bot/old_bot in GLOB.bots_list)
+		if(is_ai_allowed(old_bot.z) && takes_remote_orders(old_bot))
+			LAZYADDASSOCLIST(bots, old_bot.bot_type, old_bot.get_bot_data())
+	data["bots"] = bots
 	return data
+
+/// Returns TRUE if this bot listens to the robot control panel.
+/datum/ui_module/botcall/proc/takes_remote_orders(mob/living/target)
+	if(istype(target, /mob/living/basic/bot))
+		var/mob/living/basic/bot/basic_bot = target
+		return basic_bot.bot_mode_flags & BOT_MODE_REMOTE_ENABLED
+	if(istype(target, /mob/living/simple_animal/bot))
+		var/mob/living/simple_animal/bot/old_bot = target
+		return !old_bot.remote_disabled
+	return FALSE
 
 /datum/ui_module/botcall/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
 	var/selected_UID = params["botref"]
 	AI = usr
-	bot = locateUID(selected_UID)
-	if(!bot || bot.remote_disabled || AI.control_disabled)
+	var/mob/living/bot = locateUID(selected_UID)
+	if(!takes_remote_orders(bot) || AI.control_disabled)
 		return
 	switch(action)
 		if("interface")

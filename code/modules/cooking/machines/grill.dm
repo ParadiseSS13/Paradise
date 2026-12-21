@@ -118,12 +118,26 @@
 
 	return ..()
 
+/obj/machinery/cooking/grill/surface_item_interaction(mob/living/user, obj/item/used, datum/cooking_surface/burner)
+	if(istype(used, /obj/item/clothing/mask/cigarette))
+		if(!burner.on)
+			to_chat(user, SPAN_NOTICE("You need to turn [src] on to light [used]!"))
+			return ITEM_INTERACT_COMPLETE
+		var/obj/item/clothing/mask/cigarette/cig = used
+		user.visible_message(
+			SPAN_NOTICE("[user] lights [used] on [src]."),
+			SPAN_NOTICE("You light [used] on [src].")
+		)
+		cig.light(user, user)
+		return ITEM_INTERACT_COMPLETE
+	return ..()
+
 /obj/machinery/cooking/grill/attack_hand(mob/user, params)
-	var/input = clickpos_to_surface(params2list(params))
-	if(!input)
+	var/input_value = clickpos_to_surface(params2list(params))
+	if(!input_value)
 		return
 
-	var/datum/cooking_surface/surface = surfaces[input]
+	var/datum/cooking_surface/surface = surfaces[input_value]
 	if(surface && surface.container)
 		if(surface.on)
 			surface.handle_cooking(user)
@@ -145,6 +159,7 @@
 
 		user.put_in_hands(surface.container)
 		surface.UnregisterSignal(surface.container, COMSIG_PARENT_EXAMINE)
+		surface.container.surface = null
 		surface.container = null
 		update_appearance(UPDATE_ICON)
 
@@ -206,6 +221,7 @@
 	for(var/i in 1 to length(surfaces))
 		var/datum/cooking_surface/surface = surfaces[i]
 		surface.container = new /obj/item/reagent_containers/cooking/grill_grate(src)
+		surface.container.surface = surface
 	stored_wood = 30
 	update_appearance()
 

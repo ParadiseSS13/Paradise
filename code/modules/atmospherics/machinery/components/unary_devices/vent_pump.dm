@@ -1,5 +1,7 @@
 #define EXTERNAL_PRESSURE_BOUND ONE_ATMOSPHERE
 #define INTERNAL_PRESSURE_BOUND 0
+/// A vent only moves air when the pressure is more than this many kPa off from what it wants
+#define VENT_MIN_PRESSURE_DELTA 0.5
 
 /obj/machinery/atmospherics/unary/vent_pump
 	name = "air vent"
@@ -31,6 +33,13 @@
 	var/welded = FALSE
 	/// How much pressure does there have to be in the pipe to burst the vent open?
 	var/weld_burst_pressure = 50 * ONE_ATMOSPHERE
+
+	/// The room air we found already at our pressure. Until it wakes us, there's nothing to do
+	var/datum/gas_mixture/bound_to_turf/idle_air
+	/// idle_air's wakes when we found that
+	var/idle_wakes
+	/// Our external_pressure_bound when we found that
+	var/idle_bound
 
 	connect_types = list(CONNECT_TYPE_NORMAL, CONNECT_TYPE_SUPPLY) //connects to regular and supply pipes
 
@@ -85,8 +94,9 @@
 	else
 		vent_icon += "[on ? "[releasing ? "out" : "in"]" : "off"]"
 
-	. += GLOB.pipe_icon_manager.get_atmos_icon("device", state = vent_icon)
-	update_pipe_image(.)
+	var/image/vent_image = GLOB.pipe_icon_manager.get_atmos_icon("device", state = vent_icon)
+	. += vent_image
+	update_pipe_image(vent_image)
 
 /obj/machinery/atmospherics/unary/vent_pump/update_underlays()
 	if(..())
@@ -123,6 +133,7 @@
 		return FALSE
 
 	if(welded)
+		atmos_napping = FALSE
 		if(air_contents.return_pressure() >= weld_burst_pressure && prob(5))	//the weld is on but the cover is welded shut, can it withstand the internal pressure?
 			visible_message(SPAN_DANGER("The welded cover of [src] bursts open!"))
 			for(var/mob/living/M in range(1))
@@ -131,6 +142,13 @@
 			update_icon()
 		return FALSE
 
+	if(idle_air && releasing && pressure_checks == ONLY_CHECK_EXT_PRESSURE)
+		// Room's still full, and our setting's the same
+		var/datum/gas_mixture/bound_to_turf/room_air = T.bound_air
+		if(room_air == idle_air && room_air.wakes == idle_wakes && idle_bound == external_pressure_bound)
+			return TRUE
+
+	atmos_napping = FALSE
 	var/datum/gas_mixture/environment = T.get_readonly_air()
 	if(releasing) //internal -> external
 		var/pressure_delta = 10000
@@ -140,7 +158,7 @@
 		if(pressure_checks == ONLY_CHECK_INT_PRESSURE)
 			pressure_delta = min(pressure_delta, (air_contents.return_pressure() - internal_pressure_bound))
 
-		if(pressure_delta > 0.5 && air_contents.temperature() > 0)
+		if(pressure_delta > VENT_MIN_PRESSURE_DELTA && air_contents.temperature() > 0)
 			// 1kPa * 1L = 1J
 			var/wanted_joules = pressure_delta * environment.volume
 			var/transfer_moles = min(max_transfer_joules, wanted_joules) / (air_contents.temperature() * R_IDEAL_GAS_EQUATION)
@@ -148,6 +166,14 @@
 			// This isn't exactly "blind", but using the data from last tick is good enough for a vent.
 			T.blind_release_air(removed)
 			parent.update = TRUE
+
+		idle_air = null
+		// MILLA tells us when the room drops far enough to pump
+		if(pressure_delta <= VENT_MIN_PRESSURE_DELTA && pressure_checks == ONLY_CHECK_EXT_PRESSURE && set_tile_tripwire(T, external_pressure_bound - VENT_MIN_PRESSURE_DELTA))
+			idle_air = T.bound_air
+			idle_wakes = idle_air.wakes
+			idle_bound = external_pressure_bound
+			atmos_napping = TRUE
 
 	else //external -> internal
 		var/datum/milla_safe/vent_pump_siphon/milla = new()
@@ -166,7 +192,7 @@
 	if(vent_pump.pressure_checks == ONLY_CHECK_INT_PRESSURE)
 		pressure_delta = min(pressure_delta, (vent_pump.internal_pressure_bound - vent_pump.air_contents.return_pressure()))
 
-	if(pressure_delta > 0.5 && environment.temperature() > 0)
+	if(pressure_delta > VENT_MIN_PRESSURE_DELTA && environment.temperature() > 0)
 		// 1kPa * 1L = 1J
 		var/wanted_joules = pressure_delta * environment.volume
 		var/transfer_moles = min(vent_pump.max_transfer_joules, wanted_joules) / (environment.temperature() * R_IDEAL_GAS_EQUATION)
@@ -253,7 +279,9 @@
 	GLOB.all_vent_pumps -= src
 	if(initial_loc)
 		initial_loc.vents -= src
+	idle_air = null
 	return ..()
 
 #undef EXTERNAL_PRESSURE_BOUND
 #undef INTERNAL_PRESSURE_BOUND
+#undef VENT_MIN_PRESSURE_DELTA

@@ -50,6 +50,9 @@
 	if(istype(used, /obj/item/smithed_item/insert) && length(inserts) != insert_max)
 		return NONE
 
+	if(istype(used, /obj/item/fluff/k3_webbing_modkit))
+		return NONE
+
 	return pockets?.attackby__legacy__attackchain(used, user, modifiers)
 
 /obj/item/clothing/suit/storage/emp_act(severity)
@@ -74,10 +77,10 @@
 			L += I
 	for(var/obj/item/storage/S in src)
 		L += S.return_inv()
-	for(var/obj/item/gift/G in src)
-		L += G.gift
-		if(isstorage(G.gift))
-			L += G.gift:return_inv()
+	for(var/obj/item/small_delivery/gift/G in src)
+		L += G.wrapped
+		if(isstorage(G.wrapped))
+			L += G.wrapped:return_inv()
 	return L
 
 /obj/item/clothing/suit/storage/serialize()

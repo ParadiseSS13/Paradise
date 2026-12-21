@@ -13,6 +13,7 @@
 //Barricades/cover
 
 /obj/structure/barricade
+	debris_icon_state = DEBRIS_WOOD
 	name = "chest high wall"
 	desc = "Looks like this would make good cover."
 	anchored = TRUE
@@ -29,10 +30,6 @@
 	var/directional_blockage = FALSE
 	//The list of directions to block a projectile from
 	var/list/directional_list = list()
-
-/obj/structure/barricade/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/debris, DEBRIS_WOOD, -20, 10)
 
 /obj/structure/barricade/deconstruct(disassembled = TRUE)
 	. = ..()
@@ -134,9 +131,11 @@
 
 /obj/structure/barricade/wooden/Destroy()
 	de_barricade()
-	..()
+	. = ..()
 
 /obj/structure/barricade/wooden/crowbar_act(mob/living/user, obj/item/I)
+	if(user.a_intent == INTENT_HARM)
+		return
 	. = TRUE
 	if(!I.tool_use_check(user, 0))
 		return
@@ -204,8 +203,8 @@
 	icon_state = "woodenbarricade-snow-old"
 
 /obj/structure/barricade/sandbags
-	name = "sandbags"
-	desc = "Bags of sand. Self explanatory."
+	name = "sandbag wall"
+	desc = "Sand-filled bags built up into a wall. A robust barricade that provides good cover against small arms fire."
 	icon = 'icons/obj/smooth_structures/sandbags.dmi'
 	icon_state = "sandbags-0"
 	base_icon_state = "sandbags"
@@ -217,7 +216,31 @@
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = list(SMOOTH_GROUP_SANDBAGS)
 	canSmoothWith = list(SMOOTH_GROUP_SANDBAGS, SMOOTH_GROUP_WALLS, SMOOTH_GROUP_SECURITY_BARRICADE)
-	stacktype = null
+	stacktype = /obj/item/stack/sheet/mineral/sandbags
+	drop_amount = 1
+
+/obj/structure/barricade/sandbags/examine(mob/user)
+	. = ..()
+	. += SPAN_NOTICE("<b>Alt-click</b> to disassemble [src].")
+
+/obj/structure/barricade/sandbags/AltClick(mob/user, modifiers)
+	user.visible_message(
+		SPAN_WARNING("[user] begins to dismantle [src]!"),
+		SPAN_NOTICE("You begin to dismantle [src].")
+	)
+	if(!do_after_once(user, 10 SECONDS, target = src))
+		user.visible_message(
+			SPAN_WARNING("[user] stops dismantling [src]!"),
+			SPAN_NOTICE("You stop dismantling [src].")
+		)
+		return
+
+	user.visible_message(
+		SPAN_WARNING("[user] finishes dismantling [src]!"),
+		SPAN_NOTICE("You finish dismantling [src].")
+	)
+	make_debris()
+	deconstruct()
 
 /obj/structure/barricade/security
 	name = "security barrier"
@@ -560,6 +583,8 @@
 	emagged = TRUE
 
 /obj/item/grenade/turret/mining/prime()
+	// Blast damage calls prime() from inside the explosion, which shouldn't have to wait five seconds for the turret.
+	set waitfor = FALSE
 	var/turf/T = get_turf(src)
 	qdel(src)
 	var/obj/effect/temp_visual/rcd_effect/spawning_effect = new(T)

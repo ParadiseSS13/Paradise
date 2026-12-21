@@ -29,7 +29,7 @@
 /datum/buildmode_mode/link/show_help(mob/user)
 	to_chat(user, SPAN_NOTICE("***********************************************************"))
 	to_chat(user, SPAN_NOTICE("Left Mouse Button on obj  = Select button to link"))
-	to_chat(user, "<span class='notice'>Right Mouse Button on obj = Link/unlink to selected button")
+	to_chat(user, SPAN_NOTICE("Right Mouse Button on obj = Link/unlink to selected button"))
 	to_chat(user, SPAN_NOTICE("***********************************************************"))
 
 // FIXME: this probably would work better with something component-based
@@ -44,7 +44,7 @@
 			var/obj/machinery/door_control/M = link_obj
 			var/obj/machinery/door/airlock/P = object
 			if(!M.id || M.id == "")
-				M.id = input(user, "Please select an ID for the button", "Buildmode", "")
+				M.id = stripped_input(user, "Please select an ID for the button", "Buildmode")
 				if(!M.id || M.id == "")
 					speed_execute()
 					return
@@ -66,7 +66,7 @@
 			var/obj/machinery/door_control/M = link_obj
 			var/obj/machinery/door/poddoor/P = object
 			if(!M.id || M.id == "")
-				M.id = input(user, "Please select an ID for the button", "Buildmode", "")
+				M.id = stripped_input(user, "Please select an ID for the button", "Buildmode")
 				if(!M.id || M.id == "")
 					speed_execute()
 					return
@@ -81,7 +81,7 @@
 					return
 				M.normaldoorcontrol = FALSE
 			if(!M.id || M.id == "")
-				M.id = input(user, "Please select an ID for the button", "Buildmode", "")
+				M.id = stripped_input(user, "Please select an ID for the button", "Buildmode")
 				if(!M.id || M.id == "")
 					speed_execute()
 					return

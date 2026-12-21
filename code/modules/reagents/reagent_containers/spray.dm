@@ -32,7 +32,7 @@
 
 /obj/item/reagent_containers/spray/normal_act(atom/A, mob/living/user)
 	. = TRUE
-	if(isstorage(A) || ismodcontrol(A) || istype(A, /obj/structure/table) || istype(A, /obj/structure/rack) || istype(A, /obj/structure/closet) \
+	if(isstorage(A) || ismodcontrol(A) || is_surface(A) || istype(A, /obj/structure/closet) \
 	|| istype(A, /obj/item/reagent_containers) || istype(A, /obj/structure/sink) || istype(A, /obj/structure/janitorialcart) || istype(A, /obj/machinery/hydroponics))
 		return FALSE
 
@@ -83,6 +83,8 @@
 	add_attack_logs(user, A, "Used a spray bottle. Contents: [contents_log] - Temperature: [reagents.chem_temp]K", attack_log_type)
 	return
 
+/obj/item/reagent_containers/spray/mob_act(atom/A, mob/living/user)
+	return normal_act(A, user)
 
 /obj/item/reagent_containers/spray/proc/spray(atom/A)
 	var/spray_divisor = 1 / clamp(round(get_dist_euclidian(get_turf(A), get_turf(src))), 1, spray_currentrange)

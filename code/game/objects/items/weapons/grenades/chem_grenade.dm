@@ -46,8 +46,6 @@
 	. = ..()
 	display_timer = (stage == READY && !nadeassembly)	//show/hide the timer based on assembly state
 
-
-
 /obj/item/grenade/chem_grenade/proc/get_trigger()
 	if(!nadeassembly) return null
 	for(var/obj/O in list(nadeassembly.a_left, nadeassembly.a_right))
@@ -102,7 +100,7 @@
 		var/turf/bombturf = get_turf(src)
 		var/area/A = get_area(bombturf)
 		if(nadeassembly)
-			nadeassembly.attack_self__legacy__attackchain(user)
+			nadeassembly.activate_self(user)
 			update_icon(UPDATE_ICON_STATE)
 		else if(clown_check(user))
 			// This used to go before the assembly check, but that has absolutely zero to do with priming the damn thing.  You could spam the admins with it.
@@ -305,8 +303,8 @@
 		return
 
 	var/list/datum/reagents/reactants = list()
-	for(var/obj/item/reagent_containers/glass/G in beakers)
-		reactants += G.reagents
+	for(var/obj/item/reagent_containers/container in beakers)
+		reactants += container.reagents
 
 	if(!chem_splash(get_turf(src), affected_area, reactants, ignition_temp, threatscale) && !no_splash)
 		playsound(loc, 'sound/items/screwdriver2.ogg', 50, 1)
@@ -368,8 +366,8 @@
 
 	for(var/obj/item/slime_extract/S in beakers)
 		if(S.Uses)
-			for(var/obj/item/reagent_containers/glass/G in beakers)
-				G.reagents.trans_to(S, G.reagents.total_volume)
+			for(var/obj/item/reagent_containers/container in beakers)
+				container.reagents.trans_to(S, container.reagents.total_volume)
 
 			//If there is still a core (sometimes it's used up)
 			//and there are reagents left, behave normally,
@@ -377,8 +375,8 @@
 
 			if(S)
 				if(S.reagents && S.reagents.total_volume)
-					for(var/obj/item/reagent_containers/glass/G in beakers)
-						S.reagents.trans_to(G, S.reagents.total_volume)
+					for(var/obj/item/reagent_containers/container in beakers)
+						S.reagents.trans_to(container, S.reagents.total_volume)
 				else
 					S.forceMove(get_turf(src))
 					no_splash = TRUE
@@ -390,9 +388,9 @@
 	//make a special case you might as well do it explicitly. -Sayu
 /obj/item/grenade/chem_grenade/large/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(istype(used, /obj/item/slime_extract) && stage == WIRED)
+		if(!user.transfer_item_to(used, src))
+			return ITEM_INTERACT_COMPLETE
 		to_chat(user, SPAN_NOTICE("You add [used] to the assembly."))
-		user.drop_item()
-		used.loc = src
 		beakers += used
 		return ITEM_INTERACT_COMPLETE
 

@@ -84,7 +84,7 @@ fn submit_request(prep: RequestPrep) -> Result<String> {
     // TODO: this is a sinful hack, rewrite this as soon as the module is stable on live
     let response = match prep.req.send_bytes(&prep.body) {
         Ok(r) => r,
-        Err(ureq::Error::Status(code, r)) => r,
+        Err(ureq::Error::Status(_code, r)) => r,
         Err(ureq::Error::Transport(t)) => {
             let mut resp = Response {
                 status_code: 0,
@@ -190,7 +190,7 @@ fn http_check_job(mut request: ByondValue) -> Result<ByondValue> {
                 let web_response: Response = serde_json::from_str(&res).unwrap();
                 // We have a response - assemble our HTML datum
                 let target_type = ByondValue::new_str("/datum/http_response")?;
-                let mut response_datum = ByondValue::builtin_new(target_type, &[])?;
+                let mut response_datum = ByondValue::builtin_new(&target_type, &[])?;
 
                 // Write primitives
                 response_datum

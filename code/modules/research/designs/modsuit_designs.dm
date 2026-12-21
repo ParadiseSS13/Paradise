@@ -205,7 +205,7 @@
 /datum/design/module/mod_rad_protection
 	name = "Radiation Protection Module"
 	id = "mod_rad_protection"
-	materials = list(MAT_URANIUM = 2500, MAT_GLASS = 5000)
+	materials = list(MAT_IRIDIUM = 2500, MAT_GLASS = 5000)
 	build_path = /obj/item/mod/module/rad_protection
 
 /datum/design/module/mod_emp_shield
@@ -317,6 +317,12 @@
 	id = "mod_sonar"
 	materials = list(MAT_METAL = 12500, MAT_SILVER = 12000, MAT_GOLD = 2500, MAT_PLASMA = 5000)
 	build_path = /obj/item/mod/module/active_sonar
+
+/datum/design/module/mod_springlock
+	name = "Springlock Module"
+	id = "mod_springlock"
+	materials = list(MAT_METAL = 10000, MAT_SILVER = 4000, MAT_GOLD = 4000, MAT_PLASMA = 5000)
+	build_path = /obj/item/mod/module/springlock
 
 /datum/design/module/pathfinder
 	name = "Pathfinder Module"

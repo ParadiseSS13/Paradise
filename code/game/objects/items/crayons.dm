@@ -68,7 +68,6 @@
 		if(!((i + 1) % 3)) //3 buttons in a row
 			dat += "<br>"
 	dat += "<hr>"
-	graffiti.Find()
 	dat += "<h3>Graffiti:</h3><br>"
 	dat += "<a href='byond://?src=[UID()];type=random_graffiti'>Random graffiti</a>"
 	var/c = 1
@@ -90,21 +89,21 @@
 		if("random_letter")
 			temp = pick(letters)
 		if("letter")
-			temp = input("Choose the letter.", "Scribbles") in letters
+			temp = tgui_input_list(usr, "Choose the letter.", "Scribbles", letters)
 		if("random_rune")
 			temp = "rune[rand(1, 8)]"
 		if("random_graffiti")
 			temp = pick(graffiti)
 		if("message")
 			var/regex/graffiti_chars = regex("\[^a-zA-Z0-9+\\-!?=%&,.#\\/\]", "g")
-			var/new_preset = input(usr, "Set the message. Max length [CRAYON_MESSAGE_MAX_LENGTH] characters.")
+			var/new_preset = tgui_input_text(usr, "Set the message. Max length [CRAYON_MESSAGE_MAX_LENGTH] characters.", "Message")
 			new_preset = copytext(new_preset, 1, CRAYON_MESSAGE_MAX_LENGTH)
 			preset_message = lowertext(graffiti_chars.Replace(new_preset, ""))
 			if(preset_message != "")
 				log_admin("[key_name(usr)] has set the message of [src] to \"[preset_message]\".")
 				preset_message_index = 1
 		else
-			temp = href_list["type"]
+			temp = lesser_html_encode(href_list["type"])
 	if((usr.restrained() || usr.stat || !usr.is_in_active_hand(src)))
 		return
 	drawtype = temp
@@ -145,24 +144,27 @@
 					qdel(src)
 		busy = FALSE
 
-/obj/item/toy/crayon/attack(mob/living/target, mob/living/carbon/human/user)
-	if(..() || !consumable)
-		return FINISH_ATTACK
-	if(target == user)
-		if(ishuman(user))
-			var/mob/living/carbon/human/H = user
-			if(!H.check_has_mouth())
-				to_chat(user, SPAN_WARNING("You do not have a mouth!"))
-				return
-		times_eaten++
-		playsound(loc, 'sound/items/eatfood.ogg', 50, 0)
-		user.adjust_nutrition(5)
-		user.reagents.add_reagent_list(list_reagents)
-		if(times_eaten < max_bites)
-			to_chat(user, SPAN_NOTICE("You take a bite of the [name]. [flavor]"))
-		else
-			to_chat(user, SPAN_WARNING("There is no more of [name] left!"))
-			qdel(src)
+/obj/item/toy/crayon/interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	if(!consumable)
+		return ..()
+	if(target != user)
+		return ..()
+
+	if(ishuman(user))
+		var/mob/living/carbon/human/human_user = user
+		if(!human_user.check_has_mouth())
+			to_chat(user, SPAN_WARNING("You do not have a mouth!"))
+			return ITEM_INTERACT_COMPLETE
+	times_eaten++
+	playsound(loc, 'sound/items/eatfood.ogg', 50, 0)
+	user.adjust_nutrition(5)
+	user.reagents.add_reagent_list(list_reagents)
+	if(times_eaten < max_bites)
+		to_chat(user, SPAN_NOTICE("You take a bite of the [name]. [flavor]"))
+	else
+		to_chat(user, SPAN_WARNING("There is no more of [name] left!"))
+		qdel(src)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/toy/crayon/examine(mob/user)
 	. = ..()
@@ -364,18 +366,19 @@
 		if("Change Drawing")
 			update_window(user)
 		if("Change Color")
-			crayon_color = tgui_input_color(user,"Please select a paint color.","Spray Can Color")
-			if(isnull(crayon_color))
+			var/new_crayon_color = tgui_input_color(user, "Please select a paint color.", "Spray Can Color", crayon_color)
+			if(!new_crayon_color) // This happens if we press cancel in the color input, or if something breaks horribly somehow.
 				return
+			crayon_color = new_crayon_color
 			update_icon()
 
 /obj/item/toy/crayon/spraycan/after_attack(atom/target, mob/user, proximity_flag, click_parameters)
-	. = ..()
 	if(!proximity_flag)
 		return
 	if(capped)
 		to_chat(user, SPAN_WARNING("You cannot spray [target] while the cap is still on!"))
 		return
+	. = ..()
 	if(istype(target, /obj/item/clothing/head/cardborg) || istype(target, /obj/item/clothing/suit/cardborg))	// Spraypainting your cardborg suit for more fashion options.
 		cardborg_recolor(target, user)
 		return

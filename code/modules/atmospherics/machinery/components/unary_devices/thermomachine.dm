@@ -43,7 +43,8 @@
 	. = ..()
 	. += SPAN_NOTICE("Cools or heats the gas of the connected pipenet, uses a large amount of electricity while activated.")
 	. += SPAN_NOTICE("The thermostat is set to [target_temperature]K ([(T0C - target_temperature) * -1]C).")
-	. += SPAN_NOTICE("You can <b>Ctrl-Click</b> this to toggle it on, or <b>Alt-Click</b> it to [cooling ? "minimize" : "maximize"] the set temperature.")
+	. += SPAN_NOTICE("You can <b>Ctrl-Click</b> this to toggle it on.")
+	. += SPAN_NOTICE("You can <b>Alt-Click</b> this to set the thermostat to the [cooling ? "minimum" : "maximum"] temperature.")
 	. += SPAN_NOTICE("You can <b>Alt-Shift-Click</b> this to switch it to [cooling ? "heating" : "cooling"] mode.")
 	if(in_range(user, src) || isobserver(user))
 		. += SPAN_NOTICE("The status display reads: Efficiency <b>[(heat_capacity / 5000) * 100]%</b>.")
@@ -54,23 +55,24 @@
 
 /obj/machinery/atmospherics/unary/thermomachine/CtrlClick(mob/living/user)
 	if(can_use_shortcut(user))
-		if(on)
-			on = FALSE
-			update_icon()
-		else
-			on = TRUE
-			update_icon()
+		toggle(user)
 
 /obj/machinery/atmospherics/unary/thermomachine/AltClick(mob/living/user)
 	if(can_use_shortcut(user))
 		if(cooling)
 			target_temperature = min_temperature
+			if(user)
+				to_chat(user, SPAN_NOTICE("You set the [src] to the minimum temperature."))
 		else
 			target_temperature = max_temperature
+			if(user)
+				to_chat(user, SPAN_NOTICE("You set the [src] to the maximum temperature."))
 
 /obj/machinery/atmospherics/unary/thermomachine/AltShiftClick(mob/living/carbon/human/user)
 	if(can_use_shortcut(user))
 		swap_function()
+		if(user)
+			to_chat(user, SPAN_NOTICE("You switch the [src] to [cooling ? "cooling" : "heating"] mode."))
 
 /obj/machinery/atmospherics/unary/thermomachine/AICtrlClick(mob/living/silicon/user)
 	if(can_use_shortcut(user))
@@ -154,11 +156,12 @@
 	//todo: have current temperature affected. require power to bring down current temperature again
 
 	var/temperature_delta = abs(old_temperature - air_contents.temperature())
+	if(temperature_delta)
+		parent.update = TRUE
 	if(temperature_delta > 1)
 		var/new_active_consumption = (temperature_delta * 25) * min(log(10, air_contents.temperature()) - 1, 1)
 		update_active_power_consumption(power_channel, new_active_consumption + idle_power_consumption)
 		change_power_mode(ACTIVE_POWER_USE)
-		parent.update = TRUE
 	else
 		change_power_mode(IDLE_POWER_USE)
 	return
@@ -229,7 +232,7 @@
 	data["pressure"] = air_contents.return_pressure()
 	return data
 
-/obj/machinery/atmospherics/unary/thermomachine/ui_act(action, params)
+/obj/machinery/atmospherics/unary/thermomachine/ui_act(action, params, datum/tgui/ui)
 	if(..())
 		return
 	add_fingerprint(usr)
@@ -248,7 +251,7 @@
 			var/target = params["target"]
 			var/adjust = text2num(params["adjust"])
 			if(target == "input")
-				target = input("Set new target ([min_temperature] - [max_temperature] K):", name, target_temperature) as num|null
+				target = tgui_input_number(ui.user, "Set new target ([min_temperature] - [max_temperature] K):", name, target_temperature)
 				if(!isnull(target))
 					. = TRUE
 			else if(adjust)
@@ -298,8 +301,8 @@
 	icon_state = "heater_1"
 
 /obj/machinery/atmospherics/unary/thermomachine/upgraded/Initialize(mapload)
-	..()
-	component_parts = list()
+	. = ..()
+	QDEL_LIST_CONTENTS(component_parts)
 	component_parts += new /obj/item/circuitboard/thermomachine(null)
 	component_parts += new /obj/item/stock_parts/matter_bin/bluespace(src)
 	component_parts += new /obj/item/stock_parts/matter_bin/bluespace(src)

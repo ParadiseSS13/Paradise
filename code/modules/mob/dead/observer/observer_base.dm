@@ -300,6 +300,12 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 	mind.current.update_stat()
 	SEND_SIGNAL(mind.current, COMSIG_LIVING_REENTERED_BODY)
+	if(istype(mind.current.loc, /obj/item/mmi/robotic_brain))
+		var/obj/item/mmi/robotic_brain/robobrain = mind.current.loc
+		if(robobrain.searching)
+			visible_message(SPAN_NOTICE("[src] chimes quietly."))
+			robobrain.searching = FALSE
+			robobrain.become_occupied(robobrain.occupied_icon)
 
 	return TRUE
 
@@ -325,13 +331,13 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 /mob/dead/observer/proc/show_me_the_hud(hud_index)
 	var/datum/atom_hud/H = GLOB.huds[hud_index]
-	H.add_hud_to(src)
+	H.add_hud_to(src, "observer")
 	data_hud_seen |= hud_index
 
 // remove old huds
 /mob/dead/observer/proc/remove_the_hud(hud_index)
 	var/datum/atom_hud/H = GLOB.huds[hud_index]
-	H.remove_hud_from(src)
+	H.remove_hud_from(src, "observer")
 	data_hud_seen -= hud_index
 
 /mob/dead/observer/verb/open_hud_panel()
@@ -426,7 +432,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		var/datum/atom_hud/antag/chosen_hud = hud
 		if(!istype(chosen_hud))
 			continue
-		chosen_hud.add_hud_to(src)
+		chosen_hud.add_hud_to(src, "observer")
 
 /**
  * Toggles off all HUDs for the ghost player.
@@ -442,7 +448,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		var/datum/atom_hud/antag/chosen_hud = hud
 		if(!istype(chosen_hud))
 			continue
-		chosen_hud.remove_hud_from(src)
+		chosen_hud.remove_hud_from(src, "observer")
 
 /mob/dead/observer/proc/toggle_rad_view()
 	ghost_flags ^= GHOST_SEE_RADS
@@ -971,3 +977,30 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	if(HAS_MIND_TRAIT(src, TRAIT_MENTOR_OBSERVING))
 		log_debug("[key_name(src)] ended up in regular cleanup_observe rather than the mentor cleanup observe despite having TRAIT_MENTOR_OBSERVING. This is likely a bug and may result in them being stuck outside of their bodies.")
 	cleanup_observe()
+
+/mob/dead/observer/verb/pick_ghost_zoom()
+	set name = "Ghost Zoom"
+	set category = "Ghost"
+
+	if(SSticker.cinematic)
+		to_chat(src, SPAN_WARNING("You can't zoom while the cinematic is playing."))
+		return
+	var/height = tgui_input_list(src, "Choose how many tiles tall the view should be.", "Ghost Zoom", list(15, 17, 19, 21))
+	if(client && height)
+		set_ghost_zoom(height)
+
+/mob/dead/observer/proc/set_ghost_zoom(height)
+	// No zooming while the nuke cinematic plays
+	if(!client || SSticker.cinematic || !(height in list(15, 17, 19, 21)))
+		return
+	var/list/usual = getviewsize(client.prefs.viewrange)
+	var/width = 2 * round(height * usual[1] / usual[2] / 2) + 1
+	var/new_view = "[width]x[height]"
+	if(new_view == client.prefs.viewrange)
+		client.end_ghost_zoom()
+	else
+		// Stretch the map while zoomed out, a fixed icon size would cut off the edges
+		if(!client.ghost_zoom_view)
+			winset(client, null, "paramapwindow.map.icon-size=0;mainwindow.zoom_icon_size.text=[client.ViewPreferedIconSize]")
+		client.ghost_zoom_view = new_view
+	client.set_map_view(new_view)

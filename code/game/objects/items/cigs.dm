@@ -144,17 +144,21 @@ LIGHTERS ARE IN LIGHTERS.DM
 
 	// If the target has no cig, try to give them the cig.
 	var/mob/living/carbon_target = target
-	if(user.zone_selected == "mouth" && !carbon_target.wear_mask && user.a_intent == INTENT_HELP)
-		user.drop_item_to_ground(src, force = TRUE)
-		carbon_target.equip_to_slot_if_possible(src, ITEM_SLOT_MASK)
-		if(target != user)
-			user.visible_message(
-				SPAN_NOTICE("[user] slips \a [name] into the mouth of [carbon_target]."),
-				SPAN_NOTICE("You slip [src] into the mouth of [carbon_target].")
-			)
-		else
-			to_chat(user, SPAN_NOTICE("You put [src] into your mouth."))
-		return FINISH_ATTACK
+	if(user.zone_selected == "mouth" && user.a_intent == INTENT_HELP)
+		if(!carbon_target.wear_mask)
+			user.drop_item_to_ground(src, force = TRUE)
+			carbon_target.equip_to_slot_if_possible(src, ITEM_SLOT_MASK)
+			if(target != user)
+				user.visible_message(
+					SPAN_NOTICE("[user] slips \a [name] into the mouth of [carbon_target]."),
+					SPAN_NOTICE("You slip [src] into the mouth of [carbon_target].")
+				)
+			else
+				to_chat(user, SPAN_NOTICE("You put [src] into your mouth."))
+			return FINISH_ATTACK
+		if(!lit)
+			to_chat(user, SPAN_WARNING("You can't put [src] in [carbon_target]'s mouth with [carbon_target.wear_mask] in the way!"))
+			return FINISH_ATTACK
 
 	// If they DO have a cig, try to light it with your own cig.
 	if(cigarette_lighter_act(user, carbon_target))
@@ -588,6 +592,7 @@ LIGHTERS ARE IN LIGHTERS.DM
 	name = "\improper Premium Havanian Cigar"
 	desc = "A luxury cigar imported straight from Sol. Only fit for the best of the best. You feel badass merely glimpsing it..."
 	icon_state = "gold_cigar"
+	var/list/active_clothing_traits = list(TRAIT_BADASS)
 	smoketime = 450
 	chem_volume = 200
 	list_reagents = list("nicotine" = 180)
@@ -605,24 +610,19 @@ LIGHTERS ARE IN LIGHTERS.DM
 
 /obj/item/clothing/mask/cigarette/cigar/havana/equipped(mob/user, slot, initial)
 	. = ..()
-	if(lit && slot == ITEM_SLOT_MASK)
-		grant_badass(user)
+	if(HAS_TRAIT_FROM(user, TRAIT_BADASS, "TRAIT_BADASS_[UID()]"))
+		to_chat(user, SPAN_NOTICE("You feel more badass while smoking [src]."))
 
 /obj/item/clothing/mask/cigarette/cigar/havana/light(mob/living/user)
-	..()
-	if(!HAS_TRAIT_FROM(user, TRAIT_BADASS, HOLO_CIGAR))
-		grant_badass(user)
-
-/obj/item/clothing/mask/cigarette/cigar/havana/proc/grant_badass(mob/user)
-	if(!HAS_TRAIT_FROM(user, TRAIT_BADASS, HOLO_CIGAR))
-		ADD_TRAIT(user, TRAIT_BADASS, HOLO_CIGAR)
+	. = ..()
+	attach_clothing_traits(active_clothing_traits)
+	if(HAS_TRAIT_FROM(user, TRAIT_BADASS, "TRAIT_BADASS_[UID()]"))
 		to_chat(user, SPAN_NOTICE("You feel more badass while smoking [src]."))
 
 /obj/item/clothing/mask/cigarette/cigar/havana/dropped(mob/user, silent)
-	. = ..()
-	if(HAS_TRAIT_FROM(user, TRAIT_BADASS, HOLO_CIGAR))
-		REMOVE_TRAIT(user, TRAIT_BADASS, HOLO_CIGAR)
+	if(HAS_TRAIT_FROM(user, TRAIT_BADASS, "TRAIT_BADASS_[UID()]"))
 		to_chat(user, SPAN_NOTICE("You feel less badass."))
+	. = ..()
 
 /obj/item/cigbutt/cigarbutt
 	name = "cigar butt"
@@ -648,6 +648,7 @@ LIGHTERS ARE IN LIGHTERS.DM
 		"Tajaran" = 'icons/mob/clothing/species/tajaran/mask.dmi',
 		"Vulpkanin" = 'icons/mob/clothing/species/vulpkanin/mask.dmi',
 		"Grey" = 'icons/mob/clothing/species/grey/mask.dmi')
+	var/list/active_clothing_traits = list(TRAIT_BADASS)
 	/// Is the holo-cigar lit?
 	var/enabled = FALSE
 	/// Tracks if this is the first cycle smoking the cigar.
@@ -659,10 +660,12 @@ LIGHTERS ARE IN LIGHTERS.DM
 
 	if(enabled)
 		enabled = FALSE
+		attach_clothing_traits(active_clothing_traits)
 		to_chat(user, SPAN_NOTICE("You disable the holo-cigar."))
 		STOP_PROCESSING(SSobj, src)
 	else
 		enabled = TRUE
+		detach_clothing_traits(active_clothing_traits)
 		to_chat(user, SPAN_NOTICE("You enable the holo-cigar."))
 		START_PROCESSING(SSobj, src)
 
@@ -704,15 +707,13 @@ LIGHTERS ARE IN LIGHTERS.DM
 /obj/item/clothing/mask/holo_cigar/equipped(mob/user, slot, initial)
 	. = ..()
 	if(enabled && slot == ITEM_SLOT_MASK)
-		if(!HAS_TRAIT_FROM(user, TRAIT_BADASS, HOLO_CIGAR))
-			ADD_TRAIT(user, TRAIT_BADASS, HOLO_CIGAR)
+		if(!HAS_TRAIT(user, TRAIT_BADASS))
 			to_chat(user, SPAN_NOTICE("You feel more badass while smoking [src]."))
 
 /obj/item/clothing/mask/holo_cigar/dropped(mob/user, silent)
 	. = ..()
 	has_smoked = FALSE
-	if(HAS_TRAIT_FROM(user, TRAIT_BADASS, HOLO_CIGAR))
-		REMOVE_TRAIT(user, TRAIT_BADASS, HOLO_CIGAR)
+	if(HAS_TRAIT(user, TRAIT_BADASS))
 		to_chat(user, SPAN_NOTICE("You feel less badass."))
 
 //////////////////////////////
@@ -733,6 +734,17 @@ LIGHTERS ARE IN LIGHTERS.DM
 
 	if(lit)
 		extinguish_cigarette(user)
+
+/obj/item/clothing/mask/cigarette/pipe/catch_fire()
+	if(smoketime)
+		return ..()
+	else
+		visible_message(SPAN_WARNING("[src] goes up in flames!"))
+		if(istype(loc, /mob/living))
+			var/mob/holder = loc
+			holder.drop_item_to_ground(src, force = TRUE)
+		new /obj/effect/decal/cleanable/ash(get_turf(src))
+		qdel(src)
 
 /obj/item/clothing/mask/cigarette/pipe/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(!istype(used, /obj/item/food/grown))

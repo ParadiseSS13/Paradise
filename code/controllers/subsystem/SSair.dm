@@ -1,12 +1,11 @@
-#define SSAIR_DEFERREDPIPENETS 1
-#define SSAIR_PIPENETS 2
-#define SSAIR_ATMOSMACHINERY 3
-#define SSAIR_INTERESTING_TILES 4
-#define SSAIR_HOTSPOTS 5
-#define SSAIR_WINDY_TILES 6
-#define SSAIR_BOUND_MIXTURES 7
-#define SSAIR_PRESSURE_OVERLAY 8
-#define SSAIR_MILLA_TICK 9
+#define SSAIR_PIPENETS 1
+#define SSAIR_ATMOSMACHINERY 2
+#define SSAIR_INTERESTING_TILES 3
+#define SSAIR_HOTSPOTS 4
+#define SSAIR_WINDY_TILES 5
+#define SSAIR_BOUND_MIXTURES 6
+#define SSAIR_PRESSURE_OVERLAY 7
+#define SSAIR_MILLA_TICK 8
 
 SUBSYSTEM_DEF(air)
 	name = "Atmospherics"
@@ -21,6 +20,13 @@ SUBSYSTEM_DEF(air)
 	var/was_paused = FALSE
 	/// And that means we also nee a replacement for times_fired.
 	var/milla_tick = 0
+	/// Goes up every time a tick MILLA has worked out becomes the current one. Copies of tiles are marked with it, see /datum/gas_mixture/bound_to_turf/var/good_until.
+	var/milla_frame = 0
+	/// Turfs something's written straight to in MILLA since its last tick came in. What MILLA handed us at the end of that tick is out of date for these.
+	var/list/turf/written_tiles = list()
+	/// Copies we've written back to MILLA since its last tick started. MILLA keeps heat, not temperature, so what it hands back can be a hair off what we wrote.
+	/// Once its next tick starts, these get read from it again, like they always were.
+	var/list/datum/gas_mixture/bound_to_turf/written_back = list()
 	runlevels = RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	offline_implications = "Turfs will no longer process atmos, and all atmospheric machines (including cryotubes) will no longer function. Shuttle call recommended."
 	cpu_display = SS_CPUDISPLAY_HIGH
@@ -46,8 +52,6 @@ SUBSYSTEM_DEF(air)
 	var/datum/resumable_cost_counter/cost_windy_tiles = new()
 	/// The cost of a pass through pipenets, shown in SS Info's C block as PN.
 	var/datum/resumable_cost_counter/cost_pipenets = new()
-	/// The cost of a pass through building pipenets, shown in SS Info's C block as DPN.
-	var/datum/resumable_cost_counter/cost_pipenets_to_build = new()
 	/// The cost of a pass through atmos machinery, shown in SS Info's C block as AM.
 	var/datum/resumable_cost_counter/cost_atmos_machinery = new()
 	/// The cost of a pass through loading pressure tiles, shown in SS Info's C block as PT.
@@ -67,12 +71,12 @@ SUBSYSTEM_DEF(air)
 	var/hotspot_count = 0
 	/// The length of the most recent windy tiles list, shown in SS Info as WT.
 	var/windy_tile_count = 0
-	/// The set of pipenets that need to be built. Length shown in SS Info as PTB.
-	var/list/pipenets_to_build = list()
 	/// The set of active pipenets. Length shown in SS Info as PN.
 	var/list/pipenets = list()
 	/// The set of active atmos machinery. Length shown in SS Info as AM.
 	var/list/atmos_machinery = list()
+	/// The scrubbers MILLA is scrubbing turfs for, by the number MILLA knows each of those by.
+	var/list/obj/machinery/atmospherics/unary/vent_scrubber/milla_scrubbers = list()
 	/// The set of tiles that are currently on fire.
 	var/list/hotspots
 	/// The set of tiles that are still on fire after this tick.
@@ -89,7 +93,7 @@ SUBSYSTEM_DEF(air)
 	var/list/currentrun = list()
 
 	/// Which step we're currently on, used to let us resume if our time budget elapses.
-	var/currentpart = SSAIR_DEFERREDPIPENETS
+	var/currentpart = SSAIR_PIPENETS
 
 	/// Is MILLA currently idle? TRUE if the MILLA tick has finished, meaning data is fresh and changes can be made. FALSE if MILLA is currently running a tick, meaning data is from last tick and changes cannot be made.
 	var/milla_idle = TRUE
@@ -148,7 +152,6 @@ SUBSYSTEM_DEF(air)
 	msg += "HS:[cost_hotspots.to_string()]|"
 	msg += "WT:[cost_windy_tiles.to_string()]|"
 	msg += "PN:[cost_pipenets.to_string()]|"
-	msg += "PTB:[cost_pipenets_to_build.to_string()]|"
 	msg += "AM:[cost_atmos_machinery.to_string()]|"
 	msg += "PT:[cost_pressure_tiles.to_string()]"
 	msg += "} "
@@ -171,6 +174,8 @@ SUBSYSTEM_DEF(air)
 
 /datum/controller/subsystem/air/Initialize()
 	in_milla_safe_code = TRUE
+	// A tick only becomes the current one when mark_changed_tiles() asks what it changed
+	set_milla_tick_finishing(TRUE)
 
 	setup_overlays() // Assign icons and such for gas-turf-overlays
 	setup_turfs()
@@ -182,7 +187,6 @@ SUBSYSTEM_DEF(air)
 	in_milla_safe_code = FALSE
 
 /datum/controller/subsystem/air/Recover()
-	pipenets_to_build = SSair.pipenets_to_build
 	pipenets = SSair.pipenets
 	atmos_machinery = SSair.atmos_machinery
 	machinery_to_construct = SSair.machinery_to_construct
@@ -193,6 +197,20 @@ SUBSYSTEM_DEF(air)
 /datum/controller/subsystem/air/pause()
 	was_paused = TRUE
 	return ..()
+
+/datum/controller/subsystem/air/Shutdown()
+	stop_milla()
+
+/// Stops atmos and waits for the running MILLA tick to finish.
+/datum/controller/subsystem/air/proc/stop_milla()
+	// BYOND unloads rustlibs when the world stops or reboots. A MILLA thread still running then crashes the server.
+	can_fire = FALSE
+	var/give_up_at = REALTIMEOFDAY + 10 SECONDS
+	// SS_NO_FIRE means MILLA crashed, and its last tick is already over.
+	while(!milla_idle && !(flags & SS_NO_FIRE) && REALTIMEOFDAY < give_up_at)
+		stoplag()
+	// The tick thread still has to get back out of milla_tick_finished().
+	stoplag()
 
 /datum/controller/subsystem/air/fire(resumed = 0)
 	// All atmos stuff assumes MILLA is synchronous. Ensure it actually is.
@@ -218,20 +236,9 @@ SUBSYSTEM_DEF(air)
 
 	var/timer = TICK_USAGE_REAL
 
-	if(currentpart == SSAIR_DEFERREDPIPENETS || !resumed)
-		timer = TICK_USAGE_REAL
-
-		build_pipenets(resumed)
-
-		cost_pipenets_to_build.record_progress(TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer), state != SS_PAUSED && state != SS_PAUSING)
-		cost_full.record_progress(TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer), FALSE)
-		if(state == SS_PAUSED || state == SS_PAUSING)
-			in_milla_safe_code = FALSE
-			return
-		resumed = 0
-		currentpart = SSAIR_PIPENETS
-
 	if(currentpart == SSAIR_PIPENETS || !resumed)
+		// A fresh fire can start after a run that was cut off, like after an MC restart
+		currentpart = SSAIR_PIPENETS
 		timer = TICK_USAGE_REAL
 
 		process_pipenets(resumed)
@@ -247,6 +254,7 @@ SUBSYSTEM_DEF(air)
 	if(currentpart == SSAIR_ATMOSMACHINERY)
 		timer = TICK_USAGE_REAL
 
+		collect_scrubbed()
 		process_atmos_machinery(resumed)
 
 		cost_atmos_machinery.record_progress(TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer), state != SS_PAUSED && state != SS_PAUSING)
@@ -328,6 +336,9 @@ SUBSYSTEM_DEF(air)
 		spawn_milla_tick_thread()
 		milla_tick++
 		milla_idle = FALSE
+		for(var/datum/gas_mixture/bound_to_turf/air as anything in written_back)
+			air.good_until = -1
+		written_back.Cut()
 
 		cost_milla_tick = MC_AVERAGE(cost_milla_tick, get_milla_tick_time())
 		cost_full.record_progress(TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer), FALSE)
@@ -336,25 +347,10 @@ SUBSYSTEM_DEF(air)
 			return
 		resumed = 0
 
-	currentpart = SSAIR_DEFERREDPIPENETS
+	currentpart = SSAIR_PIPENETS
 	last_complete_tick = world.timeofday + (world.tick_lag * world.tick_usage) / 100
 	cost_full.record_progress(0, TRUE)
 	in_milla_safe_code = FALSE
-
-/datum/controller/subsystem/air/proc/build_pipenets(resumed = 0)
-	if(!resumed)
-		src.currentrun = pipenets_to_build.Copy()
-	//cache for sanic speed (lists are references anyways)
-	var/list/currentrun = src.currentrun
-	while(length(currentrun))
-		var/obj/machinery/atmospherics/A = currentrun[length(currentrun)]
-		currentrun.len--
-		if(A)
-			A.build_network(remove_deferral = TRUE)
-		else
-			pipenets_to_build.Remove(A)
-		if(MC_TICK_CHECK)
-			return
 
 /datum/controller/subsystem/air/proc/process_pipenets(resumed = 0)
 	if(!resumed)
@@ -378,9 +374,13 @@ SUBSYSTEM_DEF(air)
 	//cache for sanic speed (lists are references anyways)
 	var/list/currentrun = src.currentrun
 	var/list/supermatters = list()
+	var/cycle = milla_tick
 	while(length(currentrun))
 		var/obj/machinery/atmospherics/M = currentrun[length(currentrun)]
 		currentrun.len--
+		// Machines with nothing to do take turns, a quarter of them each cycle
+		if(((cycle + length(currentrun)) & 3) && M?.atmos_napping)
+			continue
 		if(istype(M, /obj/machinery/atmospherics/supermatter_crystal))
 			supermatters += M
 		else if(isnull(M) || (M.process_atmos(seconds) == PROCESS_KILL))
@@ -420,19 +420,26 @@ SUBSYSTEM_DEF(air)
 
 		// Bind the MILLA tile we got, if needed.
 		if(reasons & MILLA_INTERESTING_REASON_DISPLAY)
-			var/milla_tile = currentrun.Copy(offset + 1, offset + 1 + MILLA_TILE_SIZE + 1)
+			// What we got is the tile as the tick left it. If something's written to it since, we have to ask again.
+			// Only copied when it's used, our copy is usually current
 			if(isnull(T.bound_air))
-				bind_turf(T, milla_tile)
-			else if(T.bound_air.lastread < milla_tick)
-				T.bound_air.copy_from_milla(milla_tile)
-				T.bound_air.lastread = milla_tick
-				T.bound_air.readonly = null
-				T.bound_air.dirty = FALSE
+				bind_turf(T, written_tiles[T] ? null : currentrun.Copy(offset + 1, offset + 1 + MILLA_TILE_SIZE + 1))
+			else if(T.bound_air.good_until < milla_frame && !T.bound_air.dirty)
+				if(written_tiles[T])
+					T.bound_air.fetch()
+				else
+					T.bound_air.take_milla_tile(currentrun.Copy(offset + 1, offset + 1 + MILLA_TILE_SIZE + 1))
 				T.bound_air.synchronized = FALSE
 
 			var/turf/simulated/S = T
 			if(istype(S))
 				S.update_visuals()
+
+		// Water condensed on it this tick
+		if(reasons & (MILLA_INTERESTING_REASON_WET | MILLA_INTERESTING_REASON_ICY))
+			var/turf/simulated/floor/wet_floor = T
+			if(istype(wet_floor))
+				wet_floor.MakeSlippery((reasons & MILLA_INTERESTING_REASON_ICY) ? TURF_WET_ICE : TURF_WET_WATER)
 
 		if(reasons & MILLA_INTERESTING_REASON_HOT)
 			var/temperature = currentrun[offset + MILLA_INDEX_TEMPERATURE]
@@ -443,8 +450,10 @@ SUBSYSTEM_DEF(air)
 			var/turf/simulated/S = T
 			if(istype(S))
 				if(isnull(S.active_hotspot))
-					// Wasn't an active hotspot before, add it.
-					hotspots += S
+					// Wasn't an active hotspot before, add it if something is burning.
+					// MILLA also sends tiles that are only hot, and a hotspot there would just get deleted again in update_hotspot().
+					if(fuel_burnt >= 0.001)
+						hotspots += S
 				else
 					S.active_hotspot.temperature = temperature
 					S.active_hotspot.fuel_burnt = fuel_burnt
@@ -473,6 +482,8 @@ SUBSYSTEM_DEF(air)
 				S.wind_tick = milla_tick
 				S.wind_x = x_flow
 				S.wind_y = y_flow
+				// Same order as total_moles(), so update_wind() gets the number it would from reading the tile.
+				S.wind_moles = currentrun[offset + MILLA_INDEX_OXYGEN] + currentrun[offset + MILLA_INDEX_CARBON_DIOXIDE] + currentrun[offset + MILLA_INDEX_NITROGEN] + currentrun[offset + MILLA_INDEX_TOXINS] + currentrun[offset + MILLA_INDEX_SLEEPING_AGENT] + currentrun[offset + MILLA_INDEX_AGENT_B] + currentrun[offset + MILLA_INDEX_HYDROGEN] + currentrun[offset + MILLA_INDEX_WATER_VAPOR]
 			T.high_pressure_movements(x_flow, y_flow)
 
 		currentrun.len -= MILLA_INTERESTING_TILE_SIZE
@@ -648,6 +659,7 @@ SUBSYSTEM_DEF(air)
 			// This is one of two places expected to call this otherwise-unsafe method.
 			mixture.private_unsafe_write()
 			mixture.dirty = FALSE
+			written_back += mixture
 		if(MC_TICK_CHECK)
 			last_bound_mixtures = length(bound_mixtures)
 			return
@@ -719,12 +731,9 @@ SUBSYSTEM_DEF(air)
 	T.bound_air = B
 	B.bound_turf = T
 	if(isnull(milla_tile))
-		milla_tile = new/list(MILLA_TILE_SIZE)
-		get_tile_atmos(T, milla_tile)
-	B.copy_from_milla(milla_tile)
-	B.lastread = src.milla_tick
-	B.readonly = null
-	B.dirty = FALSE
+		B.fetch()
+	else
+		B.take_milla_tile(milla_tile)
 	B.synchronized = FALSE
 
 
@@ -761,9 +770,59 @@ SUBSYSTEM_DEF(air)
 	return in_milla_safe_code || length(sleepers) > 0
 
 /datum/controller/subsystem/air/proc/on_milla_tick_finished()
+	// Before anything gets a look at the air, the callbacks below included.
+	mark_changed_tiles()
 	milla_idle = TRUE
 	run_sleepless_callbacks()
 	run_sleeping_callbacks()
+
+/// Notes which scrubber MILLA is scrubbing a turf for.
+/datum/controller/subsystem/air/proc/add_scrubber(id, obj/machinery/atmospherics/unary/vent_scrubber/scrubber)
+	if(length(milla_scrubbers) < id)
+		milla_scrubbers.len = id
+	milla_scrubbers[id] = scrubber
+
+/// Has MILLA stop scrubbing a turf.
+/datum/controller/subsystem/air/proc/remove_scrubber(id)
+	milla_remove_scrubber(id)
+	if(id <= length(milla_scrubbers))
+		milla_scrubbers[id] = null
+
+/// Puts the gas MILLA's taken off the scrubbers' turfs since last time into their pipes.
+/datum/controller/subsystem/air/proc/collect_scrubbed()
+	var/list/scrubbed = milla_collect_scrubbed()
+	if(!length(scrubbed))
+		return
+	var/datum/gas_mixture/taken = new()
+	for(var/i in 1 to length(scrubbed) step 10)
+		var/id = scrubbed[i]
+		var/obj/machinery/atmospherics/unary/vent_scrubber/scrubber = id <= length(milla_scrubbers) ? milla_scrubbers[id] : null
+		if(QDELETED(scrubber))
+			continue
+		if(!taken.take_milla_gases(scrubbed, i))
+			continue
+		scrubber.air_contents.merge(taken)
+		if(!QDELETED(scrubber.parent))
+			scrubber.parent.update = 1
+
+/// MILLA's worked out a tick. This makes it the current one, and MILLA tells us which of the tiles it was watching for us changed in it.
+/// Nothing gets to read the air between the two.
+/datum/controller/subsystem/air/proc/mark_changed_tiles()
+	var/list/changed = get_changed_atmos_tiles()
+	// Every copy that was only good for the tick it was made in is out of date now
+	milla_frame++
+	// Whatever got written before now is in what MILLA hands us from here on
+	written_tiles.Cut()
+	// And so are these
+	for(var/turf/T as anything in changed)
+		var/datum/gas_mixture/bound_to_turf/air = T.bound_air
+		if(air)
+			air.good_until = -1
+	// Wake anything waiting on these
+	for(var/turf/T as anything in get_tripped_tiles())
+		var/datum/gas_mixture/bound_to_turf/air = T.bound_air
+		if(air)
+			air.wakes++
 
 /datum/controller/subsystem/air/proc/run_sleepless_callbacks()
 	// Just in case someone is naughty and decides to sleep, make sure that this method runs fully anyway.
@@ -810,11 +869,6 @@ SUBSYSTEM_DEF(air)
 	for(var/turf/simulated/S in SSair.hotspots)
 		QDEL_NULL(S.active_hotspot)
 
-/// condenses water on a tile at the specified coordinates
-/proc/condense_water(water_phase, x, y, z)
-	var/turf/simulated/floor/tile =  locate(x, y, z)
-	tile.MakeSlippery(water_phase)
-
 /// Create a subclass of this and implement `on_run` to manipulate tile air safely.
 /datum/milla_safe
 	var/run_args = list()
@@ -846,13 +900,8 @@ SUBSYSTEM_DEF(air)
 	soft_assert_safe()
 	// This is one of two intended places to call this otherwise-unsafe proc.
 	var/datum/gas_mixture/bound_to_turf/air = T.private_unsafe_get_air()
-	if(air.lastread < SSair.milla_tick)
-		var/list/milla_tile = new/list(MILLA_TILE_SIZE)
-		get_tile_atmos(T, milla_tile)
-		air.copy_from_milla(milla_tile)
-		air.lastread = SSair.milla_tick
-		air.readonly = null
-		air.dirty = FALSE
+	if(air.good_until < SSair.milla_frame && !air.dirty)
+		air.fetch()
 	if(!air.synchronized)
 		air.synchronized = TRUE
 		SSair.bound_mixtures += air
@@ -896,13 +945,8 @@ SUBSYSTEM_DEF(air)
 	soft_assert_safe()
 	// This is one of two intended places to call this otherwise-unsafe proc.
 	var/datum/gas_mixture/bound_to_turf/air = T.private_unsafe_get_air()
-	if(air.lastread < SSair.milla_tick)
-		var/list/milla_tile = new/list(MILLA_TILE_SIZE)
-		get_tile_atmos(T, milla_tile)
-		air.copy_from_milla(milla_tile)
-		air.lastread = SSair.milla_tick
-		air.readonly = null
-		air.dirty = FALSE
+	if(air.good_until < SSair.milla_frame && !air.dirty)
+		air.fetch()
 	if(!air.synchronized)
 		air.synchronized = TRUE
 		SSair.bound_mixtures += air
@@ -918,7 +962,6 @@ SUBSYSTEM_DEF(air)
 	var/datum/gas_mixture/turf_air = get_turf_air(T)
 	turf_air.copy_from(air)
 
-#undef SSAIR_DEFERREDPIPENETS
 #undef SSAIR_PIPENETS
 #undef SSAIR_ATMOSMACHINERY
 #undef SSAIR_INTERESTING_TILES

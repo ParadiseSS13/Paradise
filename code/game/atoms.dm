@@ -6,6 +6,9 @@
 	var/flags_2 = NONE
 	/// how the atom should handle ricochet behavior
 	var/flags_ricochet = NONE
+	/// Icon state of the debris a bullet knocks off us. Null means no debris or smoke.
+	var/debris_icon_state
+
 	var/list/fingerprints
 	var/list/fingerprintshidden
 	var/fingerprintslast = null
@@ -197,11 +200,9 @@
 		SEND_SIGNAL(loc, COMSIG_ATOM_INITIALIZED_ON, src) // Used for poolcontroller / pool to improve performance greatly. However it also open up path to other usage of observer pattern on turfs.
 
 	if(length(smoothing_groups))
-		sortTim(smoothing_groups) //In case it's not properly ordered, let's avoid duplicate entries with the same values.
-		SET_BITFLAG_LIST(smoothing_groups)
+		SET_BITFLAG_LIST(smoothing_groups) // No need to sort. The bitflags come out the same in any order
 	if(length(canSmoothWith))
-		sortTim(canSmoothWith)
-		if(canSmoothWith[length(canSmoothWith)] > MAX_S_TURF) //If the last element is higher than the maximum turf-only value, then it must scan turf contents for smoothing targets.
+		if(max(canSmoothWith) > MAX_S_TURF) //If the highest element is higher than the maximum turf-only value, then it must scan turf contents for smoothing targets.
 			smoothing_flags |= SMOOTH_OBJ
 		SET_BITFLAG_LIST(canSmoothWith)
 
@@ -383,7 +384,45 @@
 
 /atom/proc/bullet_act(obj/projectile/P, def_zone)
 	SEND_SIGNAL(src, COMSIG_ATOM_BULLET_ACT, P, def_zone)
+	if(debris_icon_state)
+		INVOKE_ASYNC(src, PROC_REF(kick_up_debris), P)
 	. = P.on_hit(src, 0, def_zone)
+
+// Bullet hit particles, originally from https://github.com/tgstation/TerraGov-Marine-Corps/pull/12752
+/// Puffs smoke where a projectile hit us, plus debris if it was a brute hit
+/atom/proc/kick_up_debris(obj/projectile/P)
+	var/angle = !isnull(P.Angle) ? P.Angle : round(get_angle(P.starting, src), 1)
+	var/x_component = sin(angle) * -20
+	var/y_component = cos(angle) * -20
+	var/x_component_smoke = sin(angle) * -15
+	var/y_component_smoke = cos(angle) * -15
+
+	var/obj/effect/abstract/particle_holder/debris_visuals
+	var/obj/effect/abstract/particle_holder/smoke_visuals
+	var/position_offset = rand(-6, 6)
+
+	smoke_visuals = new(src, /particles/impact_smoke)
+	smoke_visuals.particles.position = list(position_offset, position_offset)
+	smoke_visuals.particles.velocity = list(x_component_smoke, y_component_smoke)
+
+	if(P.damage_type == BRUTE)
+		debris_visuals = new(src, /particles/debris)
+		debris_visuals.particles.position = generator(GEN_CIRCLE, position_offset, position_offset)
+		debris_visuals.particles.velocity = list(x_component, y_component)
+		debris_visuals.layer = ABOVE_OBJ_LAYER + 0.02
+		debris_visuals.particles.icon_state = debris_icon_state
+		debris_visuals.particles.count = 10
+		debris_visuals.particles.spawning = 10
+		// Walls and rock throw bigger bits than objects do
+		debris_visuals.particles.scale = isturf(src) ? 1 : 0.7
+	smoke_visuals.layer = ABOVE_OBJ_LAYER + 0.01
+
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_debris_visuals), smoke_visuals, debris_visuals), 0.5 SECONDS)
+
+/proc/remove_debris_visuals(obj/effect/abstract/particle_holder/smoke_visuals, obj/effect/abstract/particle_holder/debris_visuals)
+	qdel(smoke_visuals)
+	if(debris_visuals)
+		qdel(debris_visuals)
 
 /atom/proc/in_contents_of(container)//can take class or object instance as argument
 	if(ispath(container))
@@ -1377,7 +1416,7 @@ GLOBAL_LIST_EMPTY(blood_splatter_icons)
 	if(!prompt)
 		prompt = "What would you like the label on [src] to be?"
 
-	var/t = input(user, prompt, "Renaming [src]", default_value)  as text | null
+	var/t = clean_input(prompt, "Renaming [src]", default_value, user)
 	if(isnull(t))
 		// user pressed Cancel
 		return null
@@ -1575,3 +1614,30 @@ GLOBAL_LIST_EMPTY(blood_splatter_icons)
 	if(is_station_level((get_turf(src)).z))
 		return list(ASSIGNMENT_CREW = 1)
 
+/atom/MouseEntered(location, control, params)
+	SSmouse_entered.hovers[usr.client] = src
+
+/// Fired whenever this atom is the most recent to be hovered over in the tick.
+/// Preferred over MouseEntered if you do not need information such as the position of the mouse.
+/// Especially because this is deferred over a tick, do not trust that `client` is not null.
+/atom/proc/on_mouse_enter(client/client)
+	SHOULD_NOT_SLEEP(TRUE)
+
+	var/mob/user = client?.mob
+	if(isnull(user))
+		return
+
+	client.check_pile_menu(src)
+	SEND_SIGNAL(user, COMSIG_ATOM_MOUSE_ENTERED, src)
+
+	// Update the screentip to reflect what we're hovering over.
+	if(invisibility > user.see_invisible)
+		return
+	var/datum/hud/active_hud = user.hud_used // Don't nullcheck this stuff, if it breaks we wanna know it breaks.
+	var/screentip_mode = user.client.prefs.screentip_mode
+	if(screentip_mode == 0 || (flags & NO_SCREENTIPS) || isfloorturf(src))
+		active_hud.screentip_text.maptext = ""
+		return
+	// We inline a MAPTEXT() here, because there's no good way to statically add to a string like this.
+	active_hud.screentip_text.maptext = "<span class='maptext' style='font-family: sans-serif; text-align: center; font-size: [screentip_mode]px; color: [client.prefs.screentip_color]'>[name]</span>"
+	user.client.moused_over = UID()

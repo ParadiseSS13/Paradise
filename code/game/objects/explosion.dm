@@ -198,9 +198,15 @@
 			else if(S.is_shielded() || S.intact)
 				affecting_level = 2
 
-			for(var/atom/AM as anything in S)
-				if(!QDELETED(AM) && AM.simulated && (AM.level >= affecting_level))
-					AM.ex_act(explosion_strength)
+			for(var/atom/A as anything in S)
+				if(QDELETED(A))
+					continue
+				if(A.simulated && (A.level >= affecting_level))
+					A.ex_act(explosion_strength)
+				// This QDELETED(A) is still here because the ex_act() above may delete A.
+				if(istype(A, /atom/movable) && !QDELETED(A))
+					var/atom/movable/AM = A
+					AM.ex_throw(explosion_strength, epicenter, light_impact_range)
 				CHECK_TICK
 
 		var/took = stop_watch(watch)
@@ -220,7 +226,7 @@ USER_VERB(check_bomb_impact, R_DEBUG, "Check Bomb Impact", "Test bomb impact ran
 	var/heavy = 0
 	var/light = 0
 	var/list/choices = list("Small Bomb","Medium Bomb","Big Bomb","Custom Bomb")
-	var/choice = input(client, "Bomb Size?") in choices
+	var/choice = direct_input_list(client, "Bomb Size?", "Booming", choices)
 	switch(choice)
 		if(null)
 			return 0
@@ -237,9 +243,9 @@ USER_VERB(check_bomb_impact, R_DEBUG, "Check Bomb Impact", "Test bomb impact ran
 			heavy = 5
 			light = 7
 		if("Custom Bomb")
-			dev = input(client, "Devastation range (Tiles):") as num
-			heavy = input(client, "Heavy impact range (Tiles):") as num
-			light = input(client, "Light impact range (Tiles):") as num
+			dev = direct_input_number(client, "Devastation range (Tiles):")
+			heavy = direct_input_number(client, "Heavy impact range (Tiles):")
+			light = direct_input_number(client, "Light impact range (Tiles):")
 
 	var/max_range = max(dev, heavy, light)
 	var/x0 = epicenter.x

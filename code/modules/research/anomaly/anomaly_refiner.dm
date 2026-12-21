@@ -40,7 +40,7 @@
 /obj/machinery/anomaly_refinery/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(!istype(used, /obj/item/raw_anomaly_core))
 		return ..()
-	if(refined_core)
+	if(refined_core || inserted_core)
 		to_chat(user, SPAN_WARNING("There is already a core in [src]!"))
 		return ITEM_INTERACT_COMPLETE
 	if(used.flags & NODROP || !user.drop_item() || !used.forceMove(src))
@@ -63,6 +63,15 @@
 		user.put_in_active_hand(inserted_core)
 		inserted_core = null
 		return
+
+/obj/machinery/anomaly_refinery/on_deconstruction()
+	..()
+	if(inserted_core)
+		inserted_core.forceMove(get_turf(src))
+		inserted_core = null
+	if(refined_core)
+		refined_core.forceMove(get_turf(src))
+		refined_core = null
 
 /obj/machinery/anomaly_refinery/screwdriver_act(mob/user, obj/item/I)
 	if(!I.use_tool(src, user, 0, volume = 0))

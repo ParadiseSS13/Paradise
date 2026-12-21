@@ -1089,7 +1089,48 @@
 	name = "Exosuit \"Ultra AC 2\" LMG (Weapon)"
 	id = "mech_lmg"
 	build_type = MECHFAB
-	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/lmg
+	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/bola
+	materials = list(MAT_METAL = 22000, MAT_GOLD = 6000, MAT_SILVER = 8000)
+	construction_time = 10 SECONDS
+	category = list("Exosuit Equipment")
+
+/datum/design/mech_teleporter
+	name = "Exosuit Module (Teleporter Module)"
+	desc = "An exosuit module that allows exosuits to teleport to any position in view."
+	id = "mech_teleporter"
+	build_type = MECHFAB
+	build_path = /obj/item/mecha_parts/mecha_equipment/teleporter
+	materials = list(MAT_METAL = 10000, MAT_DIAMOND = 10000)
+	construction_time = 10 SECONDS
+	category = list("Exosuit Equipment")
+
+/datum/design/mech_energy_relay
+	name = "Exosuit Module (Tesla Energy Relay)"
+	desc = "Tesla Energy Relay."
+	id = "mech_energy_relay"
+	build_type = MECHFAB
+	build_path = /obj/item/mecha_parts/mecha_equipment/tesla_energy_relay
+	materials = list(MAT_METAL = 10000, MAT_GLASS = 2000, MAT_GOLD = 2000, MAT_SILVER = 3000)
+	construction_time = 10 SECONDS
+	category = list("Exosuit Equipment")
+
+// MARK: Weapons
+/datum/design/mech_laser_heavy
+	name = "Exosuit Weapon (CH-LC \"Solaris\" Laser Cannon)"
+	desc = "Allows for the construction of CH-LC Laser Cannon."
+	id = "mech_laser_heavy"
+	build_type = MECHFAB
+	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/laser/heavy
+	materials = list(MAT_METAL = 10000)
+	construction_time = 10 SECONDS
+	category = list("Exosuit Equipment")
+
+/datum/design/mech_laser
+	name = "Exosuit Weapon (CH-PL \"Firedart\" Laser)"
+	desc = "Allows for the construction of CH-PS Laser."
+	id = "mech_laser"
+	build_type = MECHFAB
+	build_path = /obj/item/mecha_parts/mecha_equipment/weapon/energy/laser
 	materials = list(MAT_METAL = 10000)
 	construction_time = 10 SECONDS
 	category = list("Exosuit Equipment")

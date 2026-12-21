@@ -11,7 +11,7 @@
 /obj/item/disk/data
 	name = "Cloning Data Disk"
 	var/datum/dna2_record/buf = null
-	var/read_only = FALSE //Well,it's still a floppy disk
+	var/read_only = FALSE // Well, it's still a floppy disk.
 
 /obj/item/disk/data/proc/initialize_data()
 	buf = new
@@ -62,7 +62,9 @@
 	if(..())
 		return ITEM_INTERACT_COMPLETE
 	read_only = !read_only
-	to_chat(user, "You flip the write-protect tab to [read_only ? "protected" : "unprotected"].")
+	add_fingerprint(user)
+	to_chat(user, SPAN_NOTICE("You flip the write-protect tab to [read_only ? "protected" : "unprotected"]."))
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/disk/data/examine(mob/user)
 	. = ..()

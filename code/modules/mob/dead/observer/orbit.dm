@@ -63,7 +63,7 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 
 		var/list/serialized = list()
 		serialized["name"] = "[name]" // stringify it; If it's null or something - we'd like to know it and fix getpois()
-		if(serialized["name"] != name)
+		if(serialized["name"] != strip_byond_macros(name))
 			stack_trace("getpois returned something under a non-string name [name] - [pois[name]] - [M.type]")
 			continue
 
@@ -166,7 +166,10 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 					var/list/antag_serialized = serialized.Copy()
 					antag_serialized["antag"] = "Irradiated Mouse"
 					antagonists += list(antag_serialized)
-
+				else if(isflockmob(M))
+					var/list/antag_serialized = serialized.Copy()
+					antag_serialized["antag"] = "Divine Flock"
+					antagonists += list(antag_serialized)
 		else
 			if(length(orbiters) >= 0.2 * length_of_ghosts) // If a bunch of people are orbiting an object, like the nuke disk.
 				highlights += list(serialized)

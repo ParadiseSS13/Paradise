@@ -31,6 +31,15 @@
 */
 /atom/Click(location,control,params)
 	usr.ClickOn(src, params)
+
+/atom/MouseWheel(delta_x, delta_y, location, control, params)
+	if(isobserver(usr) && delta_y && params2list(params)["shift"])
+		var/mob/dead/observer/ghost = usr
+		var/list/size = getviewsize(ghost.client.view)
+		ghost.set_ghost_zoom(clamp(size[2] + (delta_y > 0 ? -2 : 2), 15, 21))
+		return
+	return ..()
+
 /atom/DblClick(location,control,params)
 	usr.DblClickOn(src,params)
 
@@ -111,7 +120,7 @@
 		var/obj/tgvehicle/sealed/car/clowncar/cc = loc
 		return cc.fire_cannon_at(A, src, params)
 
-	if(restrained())
+	if(restrained() | istype(loc, /obj/structure/flock/cage))
 		RestrainedClickOn(A)
 		return
 
@@ -135,13 +144,6 @@
 		else
 			update_inv_r_hand()
 		return
-
-	if(isturf(A) && !W)
-		var/turf/clicked_turf = A
-		for(var/obj/machinery/door/AL in clicked_turf.contents)
-			if(!Adjacent(AL) || restrained())
-				continue
-			AL.try_to_activate_door(src)
 
 	// operate three levels deep here (item in backpack in src; item in box in backpack in src, not any deeper)
 	if(A in direct_access())

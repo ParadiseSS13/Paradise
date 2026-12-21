@@ -63,8 +63,10 @@
 	if(istype(used, /obj/item/lighter/zippo))
 		class = "rose"
 
-	user.visible_message("<span class='[class]'>[user] holds [used] up to [src], it looks like [user.p_theyre()] trying to burn it!</span>", \
-	"<span class='[class]'>You hold [used] up to [src], burning it slowly.</span>")
+	user.visible_message(
+		"<span class='[class]'>[user] holds [used] up to [src], it looks like [user.p_theyre()] trying to burn it!</span>",
+		"<span class='[class]'>You hold [used] up to [src], burning it slowly.</span>"
+	)
 
 	if(!do_after(user, 5 SECONDS, target = src))
 		return
@@ -73,8 +75,10 @@
 		to_chat(user, SPAN_WARNING("You must hold [used] steady to burn [src]."))
 		return
 
-	user.visible_message("<span class='[class]'>[user] burns right through [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>", \
-	"<span class='[class]'>You burn right through [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>")
+	user.visible_message(
+		"<span class='[class]'>[user] burns right through [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>",
+		"<span class='[class]'>You burn right through [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>"
+	)
 
 	if(user.is_in_inactive_hand(src))
 		user.unequip(src)
@@ -370,9 +374,11 @@ GLOBAL_LIST_INIT(SpookyGhosts, list("ghost","shade","shade2","ghost-narsie","hor
 
 	// Render lighting objects to make picture look nice.
 	for(var/datum/lighting_object/light as anything in lighting_objects)
+		if(!light.applied_underlay)
+			continue
 		var/xoff = (light.affected_turf.x - center.x) * 32 + center_offset
 		var/yoff = (light.affected_turf.y - center.y) * 32 + center_offset
-		res.Blend(getFlatIcon(light.current_underlay), blendMode2iconMode(BLEND_MULTIPLY),  xoff, yoff)
+		res.Blend(getFlatIcon(light.applied_underlay), blendMode2iconMode(BLEND_MULTIPLY),  xoff, yoff)
 
 	return res
 
@@ -411,6 +417,8 @@ GLOBAL_LIST_INIT(SpookyGhosts, list("ghost","shade","shade2","ghost-narsie","hor
 	return mob_detail
 
 /obj/item/camera/interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	if(is_surface(target) || isstorage(target))
+		return NONE
 	if(take_photo(target, user))
 		return ITEM_INTERACT_COMPLETE
 
@@ -485,7 +493,7 @@ GLOBAL_LIST_INIT(SpookyGhosts, list("ghost","shade","shade2","ghost-narsie","hor
 
 	var/datum/picture/P = new()
 	if(digital)
-		P.fields["name"] = tgui_input_text(user, "Name photo:", "Photo", encode = FALSE)
+		P.fields["name"] = tgui_input_text(user, "Name photo:", "Photo")
 		if(!P.fields["name"])
 			P.fields["name"] = "Photo [current_photo_num]"
 			current_photo_num++

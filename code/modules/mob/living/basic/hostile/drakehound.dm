@@ -1,6 +1,6 @@
 /mob/living/basic/drakehound_breacher
 	name = "Drakehound Breacher"
-	desc = "A unathi raider with a viscious streak."
+	desc = "A unathi raider with a vicious streak."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "drakehound"
 	icon_living = "drakehound"
@@ -32,6 +32,7 @@
 			/obj/effect/gibspawner/generic)
 	basic_mob_flags = DEL_ON_DEATH
 	faction = list("pirate")
+	initial_traits = list(TRAIT_NOFIRE, TRAIT_SPACEWALK)
 	sentience_type = SENTIENCE_OTHER
 	step_type = FOOTSTEP_MOB_SHOE
 
@@ -206,3 +207,7 @@
 	min_range = 0
 	max_range = 5
 	attack_behavior = /datum/ai_behavior/ranged_skirmish/avoid_friendly
+
+/mob/living/basic/lizard/raids_the_station
+	name = "Raids-the-Station"
+	faction = list("pirate")

@@ -1,6 +1,6 @@
-#define NINJA_OBJECTIVE_EASY 10
-#define NINJA_OBJECTIVE_NORMAL 20
-#define NINJA_OBJECTIVE_HARD 40
+#define NINJA_OBJECTIVE_EASY 15
+#define NINJA_OBJECTIVE_NORMAL 30
+#define NINJA_OBJECTIVE_HARD 50
 
 /datum/objective/ninja
 	/// Can you only roll this objective once?
@@ -38,6 +38,11 @@
 
 /datum/objective/ninja/proc/check_objective_conditions()
 	return TRUE
+
+/datum/objective/ninja/on_target_cryo()
+	if(completed)
+		return
+	. = ..()
 
 /datum/objective/ninja/kill
 	name = "Kill a Target"
@@ -206,9 +211,9 @@
 		to_chat(sucker, SPAN_WARNING("Your head pounds..."))
 
 		sleep(10 SECONDS)
-		to_chat(sucker, "<span class='specialnotice'>A million voices echo in your head... <i>\"Your mind held many valuable secrets - \
+		to_chat(sucker, SPAN_SPECIALNOTICE("A million voices echo in your head... <i>\"Your mind held many valuable secrets - \
 					we thank you for providing them. Your value is expended, and you will be ransomed back to your station. We always get paid, \
-					so it's only a matter of time before we send you back...\"</i></span>")
+					so it's only a matter of time before we send you back...\"</i>"))
 
 		to_chat(sucker, SPAN_DANGER("<font size=3>You have been kidnapped and interrogated for valuable information! You will be sent back to the station in a few minutes...</font>"))
 
@@ -303,6 +308,33 @@
 	if(!length(GLOB.ai_list))
 		return FALSE
 	return TRUE
+
+/datum/objective/ninja/sabotage_gravity
+	name = "Sabotage the Gravity Generator"
+	explanation_text = "A benefactor of ours desires data readouts from a failing gravity generator. Use your scanner on it to overload it for us. You will receive your pay if and when it detonates."
+	needs_target = FALSE
+	onlyone = TRUE
+	reward_tc = NINJA_OBJECTIVE_NORMAL
+
+/datum/objective/ninja/steal_champ_belt
+	name = "Steal the Champion Belt"
+	explanation_text = "One of our clients wants to be a champion. Steal the champion belt. It is typically found in the Vault or otherwise may usually be found in the possession of the Captain or Quartermaster."
+	needs_target = FALSE
+	onlyone = TRUE
+	reward_tc = NINJA_OBJECTIVE_NORMAL
+
+/datum/objective/ninja/steal_captains_helmet
+	name = "Steal the Captain's Spacesuit Helmet"
+	explanation_text = "We want to reverse engineer the technology in the Captain's Spacesuit Helmet. It is typically found in the Captain's Office, or may otherwise be found in the possession of the Captain."
+	needs_target = FALSE
+	onlyone = TRUE
+
+/datum/objective/ninja/sabotage_cloning
+	name = "Sabotage the Cloning Pod"
+	explanation_text = "A client wants Nanotrasen's cloning facilities inoperable. Remove its functionality with your scanner."
+	needs_target = FALSE
+	onlyone = TRUE
+	reward_tc = NINJA_OBJECTIVE_NORMAL
 
 /datum/objective/ninja/steal_supermatter
 	name = "Steal Supermatter"

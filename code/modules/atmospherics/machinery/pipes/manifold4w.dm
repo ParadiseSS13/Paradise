@@ -32,40 +32,28 @@
 
 	if(node1)
 		node1.disconnect(src)
-		node1.defer_build_network()
 		node1 = null
 	if(node2)
 		node2.disconnect(src)
-		node2.defer_build_network()
 		node2 = null
 	if(node3)
 		node3.disconnect(src)
-		node3.defer_build_network()
 		node3 = null
 	if(node4)
 		node4.disconnect(src)
-		node4.defer_build_network()
 		node4 = null
 
 /obj/machinery/atmospherics/pipe/manifold4w/disconnect(obj/machinery/atmospherics/reference)
 	if(reference == node1)
-		if(istype(node1, /obj/machinery/atmospherics/pipe))
-			qdel(parent)
 		node1 = null
 
 	if(reference == node2)
-		if(istype(node2, /obj/machinery/atmospherics/pipe))
-			qdel(parent)
 		node2 = null
 
 	if(reference == node3)
-		if(istype(node3, /obj/machinery/atmospherics/pipe))
-			qdel(parent)
 		node3 = null
 
 	if(reference == node4)
-		if(istype(node4, /obj/machinery/atmospherics/pipe))
-			qdel(parent)
 		node4 = null
 
 	check_nodes_exist()
@@ -173,8 +161,8 @@
 
 /obj/machinery/atmospherics/pipe/manifold4w/visible/scrubbers/examine(mob/user)
 	. = ..()
-	. += "<span class='notice'>This is a special 'scrubber' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
-	a Universal Adapter pipe.</span>"
+	. += SPAN_NOTICE("This is a special 'scrubber' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
+	a Universal Pipe Adapter.")
 
 /obj/machinery/atmospherics/pipe/manifold4w/visible/supply
 	name="4-way air supply pipe manifold"
@@ -188,8 +176,8 @@
 
 /obj/machinery/atmospherics/pipe/manifold4w/visible/supply/examine(mob/user)
 	. = ..()
-	. += "<span class='notice'>This is a special 'supply' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
-	a Universal Adapter pipe.</span>"
+	. += SPAN_NOTICE("This is a special 'supply' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
+	a Universal Pipe Adapter.")
 
 /obj/machinery/atmospherics/pipe/manifold4w/visible/yellow
 	color = PIPE_COLOR_YELLOW
@@ -220,8 +208,8 @@
 
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers/examine(mob/user)
 	. = ..()
-	. += "<span class='notice'>This is a special 'scrubber' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
-	a Universal Adapter pipe.</span>"
+	. += SPAN_NOTICE("This is a special 'scrubber' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
+	a Universal Pipe Adapter.")
 
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/supply
 	name = "4-way air supply pipe manifold"
@@ -235,8 +223,8 @@
 
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/supply/examine(mob/user)
 	. = ..()
-	. += "<span class='notice'>This is a special 'supply' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
-	a Universal Adapter pipe.</span>"
+	. += SPAN_NOTICE("This is a special 'supply' pipe, which does not connect to 'normal' pipes.  If you want to connect it, use \
+	a Universal Pipe Adapter.")
 
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/yellow
 	color = PIPE_COLOR_YELLOW

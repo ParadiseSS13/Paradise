@@ -61,7 +61,18 @@
 	harvested = FALSE
 
 /obj/structure/flora/ash/item_interaction(mob/living/user, obj/item/W, list/modifiers)
-	if(!harvested && needs_sharp_harvest && W.sharp)
+	if(!harvested && needs_sharp_harvest)
+		if(!W.sharp)
+			if(!istype(W, /obj/item/gun))
+				return ..()
+			var/obj/item/gun/sharp_gun = W
+			if(!sharp_gun.can_bayonet)
+				return ..()
+			if(!sharp_gun.bayonet)
+				return ..()
+			var/obj/item/kitchen/knife/bayonet = sharp_gun.bayonet
+			if(!bayonet.sharp)
+				return ..()
 		user.visible_message(SPAN_NOTICE("[user] starts to harvest from [src] with [W]."),SPAN_NOTICE("You begin to harvest from [src] with [W]."))
 		if(do_after(user, harvest_time, target = src))
 			harvest(user)
@@ -159,6 +170,7 @@
 // (I know these aren't plants)
 
 /obj/structure/flora/ash/rock
+	debris_icon_state = DEBRIS_ROCK
 	name = "large rock"
 	desc = "A volcanic rock. Pioneers used to ride these babies for miles."
 	icon_state = "basalt1"
@@ -172,10 +184,6 @@
 	harvest_message_med = "You finish mining the rock."
 	harvest_message_high = "You finish mining the rock."
 	delete_on_harvest = TRUE
-
-/obj/structure/flora/ash/rock/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/debris, DEBRIS_ROCK, -20, 10)
 
 /obj/structure/flora/ash/rock/style_2
 	icon_state = "basalt2"
