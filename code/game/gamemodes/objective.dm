@@ -455,10 +455,6 @@ GLOBAL_LIST_INIT(potential_theft_objectives, (subtypesof(/datum/theft_objective)
 				addtimer(CALLBACK(protect_obj, TYPE_PROC_REF(/datum/objective/protect, notify_protect_objectives)), 1 MINUTES)
 				return
 
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
 /datum/objective/mutiny
 	name = "Mutiny"
 	martyr_compatible = TRUE

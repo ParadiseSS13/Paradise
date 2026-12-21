@@ -513,21 +513,11 @@ GLOBAL_LIST_EMPTY(antagonists)
 					if(ASS_OBJECTIVE)
 						objective_to_add = /datum/objective/assassinate
 
-<<<<<<< Updated upstream
-
-
-=======
->>>>>>> Stashed changes
 			if(THEFT_OBJECTIVE)
 				objective_to_add = /datum/objective/steal
 			if(INCRIMINATE_OBJECTIVE)
 				objective_to_add = /datum/objective/incriminate
 
-<<<<<<< Updated upstream
-
-
-=======
->>>>>>> Stashed changes
 	if(delayed_objectives && !objective_to_add.is_delayed)
 		objective_to_add = new /datum/objective/delayed(objective_to_add)
 
