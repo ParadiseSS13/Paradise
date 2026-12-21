@@ -1,4 +1,4 @@
-import { Box, Button, Collapsible, Dropdown, LabeledList, NoticeBox, NumberInput, Section } from 'tgui-core/components';
+import { Box, Button, Collapsible, Dropdown, LabeledList, NoticeBox, NumberInput, ProgressBar, Section } from 'tgui-core/components';
 import { toFixed } from 'tgui-core/math';
 
 import { useBackend } from '../backend';
@@ -42,7 +42,6 @@ const MechInfo = (props, context) => {
     chassis_name,
     integrity,
     cell,
-    cell_charge,
     dna,
   } = data;
   return (
@@ -52,22 +51,45 @@ const MechInfo = (props, context) => {
           {primary_occupant}, {occupant_job}
         </LabeledList.Item>
         <LabeledList.Item label="DNA Lock">
-          {dna ? dna : "N/A"}
+          <Button
+            icon="dna"
+            content={dna ? dna : "Sample"}
+            onClick={() => act('b_dna')}
+            tooltip={dna ? "Reset the DNA lock" : "Lock the exosuit to the pilot's DNA"}
+          />
         </LabeledList.Item>
         <LabeledList.Divider />
-        <LabeledList.Item
-          label="Chassis Name"
-          buttons={
-            <Button icon="pen" content="Rename" onClick={() => act('rename')} />
-          }
-        >
-          {chassis_name}
+        <LabeledList.Item label="Chassis Name">
+          <Button
+            icon="pen"
+            content={chassis_name}
+            onClick={() => act('rename')}
+            tooltip="Rename the chassis"
+          />
         </LabeledList.Item>
         <LabeledList.Item label="Integrity">
-          {integrity}
+          <ProgressBar
+            value={integrity / 100}
+            ranges={{
+              good: [0.6, Infinity],
+              average: [0.3, 0.6],
+              bad: [-Infinity, 0.3],
+            }}
+          >
+            {integrity + '%'}
+          </ProgressBar>
         </LabeledList.Item>
         <LabeledList.Item label="Charge">
-          {cell}
+          <ProgressBar
+            value={cell / 100}
+            ranges={{
+              good: [0.6, Infinity],
+              average: [0.3, 0.6],
+              bad: [-Infinity, 0.3],
+            }}
+          >
+            {cell + '%'}
+          </ProgressBar>
         </LabeledList.Item>
       </LabeledList>
     </Section>
@@ -269,12 +291,6 @@ const PermInfo = (props, context) => {
             selected={maint}
             content={maint ? "Unlocked" : "Locked"}
             onClick={() => act('b_maint')} />
-        </LabeledList.Item>
-        <LabeledList.Item label="Sample DNA">
-          <Button
-            icon="dna"
-            content={dna ? "Reset" : "Sample"}
-            onClick={() => act('b_dna')} />
         </LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item label="Theme">

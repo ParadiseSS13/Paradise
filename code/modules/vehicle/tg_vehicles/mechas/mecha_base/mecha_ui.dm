@@ -18,11 +18,11 @@
 		data["occupant_job"] = H.get_assignment("Unknown", "No Job", FALSE)
 
 	data["chassis_name"] = name
-	data["integrity"] = "[obj_integrity * 100 / max_integrity]%"
+	data["integrity"] = obj_integrity * 100 / max_integrity
 
 	data["dna"] = dna ? dna : FALSE
 
-	data["cell"] = cell ? "[get_charge() * 100 / get_max_charge()]%" : "No Cell Installed"
+	data["cell"] = cell ? get_charge() * 100 / get_max_charge() : FALSE
 
 	data["tank_mode"] = use_internal_tank
 	data["tank_pressure"] = "[internal_tank.return_pressure()] kPa"
