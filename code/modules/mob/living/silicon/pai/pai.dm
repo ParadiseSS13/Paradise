@@ -466,6 +466,12 @@
 	if(istype(port))
 		return port.host
 
+/// pAIs don't get silicon access to the machine they're running
+/mob/living/silicon/pai/get_access()
+	if(get_host_machine())
+		return list()
+	return ..()
+
 /mob/living/silicon/pai/reset_perspective(atom/A)
 	// Running a machine, we look out from it
 	if(!A || A == loc)
