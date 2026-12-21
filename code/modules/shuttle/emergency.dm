@@ -391,9 +391,7 @@
 			var/mob/living/carbon/human/H = player
 			if(!H.check_death_method() && H.health <= HEALTH_THRESHOLD_DEAD) //new crit users who are in hard crit are considered dead
 				continue
-			if(H.handcuffed) //cuffs
-				continue
-			if(H.wear_suit && H.wear_suit.breakouttime) //straight jacket
+			if(HAS_TRAIT(H, TRAIT_RESTRAINED)) //cuffs, straightjacket, etc
 				continue
 			if(istype(H.loc, /obj/structure/closet)) //locked/welded locker, all aboard the clown train honk honk
 				var/obj/structure/closet/C = H.loc
