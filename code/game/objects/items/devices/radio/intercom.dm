@@ -9,7 +9,6 @@
 	canhear_range = 2
 	blocks_emissive = FALSE
 	stationary = TRUE
-	var/circuitry_installed = 1
 	var/buildstage = 0
 	var/custom_name
 	dog_fashion = null
@@ -20,12 +19,13 @@
 		name = "station intercom (General)"
 
 	buildstage = building
+
+	if(direction)
+		setDir(direction)
+		set_pixel_offsets_from_dir(32, -32, 32, -32)
 	if(buildstage)
 		update_operating_status()
 	else
-		if(direction)
-			setDir(direction)
-			set_pixel_offsets_from_dir(28, -28, 28, -28)
 		b_stat = TRUE
 		on = FALSE
 	GLOB.global_intercoms.Add(src)
@@ -93,6 +93,7 @@
 			to_chat(user, SPAN_NOTICE("You wire [src]!"))
 			buildstage = 2
 			add_fingerprint(user)
+			update_icon(UPDATE_ICON_STATE)
 		return ITEM_INTERACT_COMPLETE
 
 	if(istype(used, /obj/item/intercom_electronics) && buildstage == 0)
@@ -102,6 +103,7 @@
 			to_chat(user, SPAN_NOTICE("You insert [used] into [src]!"))
 			buildstage = 1
 			add_fingerprint(user)
+			update_icon(UPDATE_ICON_STATE)
 		return ITEM_INTERACT_COMPLETE
 
 	return ..()
@@ -169,10 +171,15 @@
 		qdel(src)
 
 /obj/item/radio/intercom/update_icon_state()
-	if(!circuitry_installed)
-		icon_state="intercom-frame"
-	else
-		icon_state = "intercom[!on?"-p":""][b_stat ? "-open":""]"
+	switch(buildstage)
+		if(0)
+			icon_state = "intercom-frame"
+		if(1)
+			icon_state = "intercom-circuits-installed"
+		if(2)
+			icon_state = "intercom-p-open"
+		if(3)
+			icon_state = "intercom[!on?"-p":""][b_stat ? "-open":""]"
 
 /obj/item/radio/intercom/update_overlays()
 	. = ..()
