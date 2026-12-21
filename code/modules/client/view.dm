@@ -38,7 +38,7 @@
 	else
 		winset(src, "paramapwindow.map", "icon-size=0")
 
-	view = view_range
+	set_map_view(view_range)
 
 	var/view_range_calc = maxview()
 
@@ -52,6 +52,27 @@
 				mob.hud_used.show_hud(HUD_STYLE_REDUCED)
 		else
 			mob.hud_used.show_hud(HUD_STYLE_STANDARD)
+
+/client/proc/set_map_view(new_view, fit_now = FALSE)
+	if(view != new_view)
+		view = new_view
+		var/list/size = getviewsize(view)
+		void?.UpdateGreed(size[1], size[2])
+		debug_text_overlay?.update_view(src)
+		mob?.hud_used?.screentip_text?.update_view()
+		mob?.reload_fullscreen()
+		for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers)
+			layer.update_o(view)
+	queue_viewport_fit(fit_now)
+
+/// Ends ghost zoom and puts the map's icon size back.
+/client/proc/end_ghost_zoom()
+	if(!ghost_zoom_view)
+		return
+	winset(src, null, "paramapwindow.map.icon-size=[ViewPreferedIconSize];mainwindow.zoom_icon_size.text=")
+	if(view == ghost_zoom_view)
+		set_map_view(prefs.viewrange)
+	ghost_zoom_view = null
 
 /* Viewmod datums */
 /datum/viewmod
