@@ -72,6 +72,8 @@
 		ui_styles += i
 	data["ui_styles"] = ui_styles
 
+	data["logs"] = log
+
 	return data
 
 /obj/tgvehicle/sealed/mecha/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)

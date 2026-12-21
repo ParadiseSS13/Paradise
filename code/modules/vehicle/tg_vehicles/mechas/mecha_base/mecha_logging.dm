@@ -1,12 +1,12 @@
 /obj/tgvehicle/sealed/mecha/proc/log_message(message, critical = FALSE)
 	var/list/new_log = list()
-	var/curr_time = station_time()
+	var/curr_time = station_time_timestamp()
 	if(!curr_time) // we need a time regardless
 		curr_time = "00:00:00"
 	new_log["time"] = curr_time
 	new_log["msg"] = message
 	new_log["crit"] = critical
-	log += new_log
+	log[++log.len] = new_log
 
 /obj/tgvehicle/sealed/mecha/proc/log_append_last(message)
 	if(!length(log))

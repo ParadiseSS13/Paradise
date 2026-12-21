@@ -11,7 +11,7 @@ export const MechaStat = (props, context) => {
     ui_theme,
   } = data;
   return (
-    <Window theme={ui_theme} width={400} height={620}>
+    <Window theme={ui_theme} width={400} height={560}>
       <Window.Content scrollable>
         <MechInfo />
         <Collapsible title="Equipment">
@@ -25,6 +25,9 @@ export const MechaStat = (props, context) => {
         </Collapsible>
         <Collapsible title="Permissions">
           <PermInfo />
+        </Collapsible>
+        <Collapsible title="Logs">
+          <LogView />
         </Collapsible>
       </Window.Content>
     </Window>
@@ -274,9 +277,6 @@ const PermInfo = (props, context) => {
             onClick={() => act('b_dna')} />
         </LabeledList.Item>
         <LabeledList.Divider />
-        <LabeledList.Item label="Internal Log">
-          <Button icon="rectangle-list" content="View" onClick={() => act('b_log')} />
-        </LabeledList.Item>
         <LabeledList.Item label="Theme">
           <Dropdown
             options={ui_styles}
@@ -290,6 +290,37 @@ const PermInfo = (props, context) => {
           />
         </LabeledList.Item>
       </LabeledList>
+    </Section>
+  );
+};
+
+const LogView = (props, context) => {
+  const { act, data } = useBackend();
+  const {
+    logs,
+  } = data;
+  return (
+    <Section height={20} fill scrollable>
+      <Button icon="circle-xmark" content="Clear Log" color="bad" />
+      <Box>
+        {(logs.length &&
+          logs.map((log, i) => (
+            <Box
+              key={i}
+              p={1}
+              mb={0.5}
+              style={{
+                backgroundColor: 'rgba(255,255,255,0.03)',
+                border: '1px solid rgba(255,255,255,0.08)',
+              }}
+            >
+              <Box fontSize="0.9em" color='label'>{log.time}</Box>
+              <Box color={log.crit ? 'bad' : ''} bold={log.crit ? 'true' : ''}>
+                {log.msg}
+              </Box>
+            </Box>
+        ))) || <NoticeBox>Log Empty</NoticeBox>}
+      </Box>
     </Section>
   );
 };
