@@ -29,3 +29,4 @@
 #warn ghost UI for the server
 #warn make the RPED not hit the server
 #warn give a warning the server has to be off to unscrew it
+#warn the mechanic console should not be able to research items

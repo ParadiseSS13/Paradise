@@ -7663,8 +7663,8 @@
 	dir = 5
 	},
 /obj/machinery/light/small,
-/obj/machinery/ai_node/network_node,
 /obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/bluegrid{
 	icon_state = "gcircuit";
 	name = "Mainframe Floor";
@@ -38723,7 +38723,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/rnd)
 "cWQ" = (
-/obj/machinery/r_n_d/scientific_analyzer,
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "cWR" = (
@@ -38738,7 +38738,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 4
 	},
-/obj/machinery/r_n_d/protolathe/loaded,
+/obj/machinery/rnd/protolathe/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "cWT" = (
@@ -39023,7 +39023,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 6
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
+/obj/machinery/rnd/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "cYw" = (
@@ -39179,10 +39179,6 @@
 "cZt" = (
 /turf/simulated/wall,
 /area/station/science/research)
-"cZw" = (
-/obj/machinery/r_n_d/scientific_analyzer,
-/turf/simulated/floor/plasteel/white,
-/area/station/maintenance/port2)
 "cZx" = (
 /obj/structure/sign/securearea,
 /turf/simulated/wall,
@@ -40740,10 +40736,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/science/research)
-"dfS" = (
-/obj/machinery/r_n_d/protolathe,
-/turf/simulated/floor/plasteel/white,
-/area/station/maintenance/port2)
 "dfU" = (
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
@@ -47620,7 +47612,6 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 6
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/robotics)
 "dXs" = (
@@ -67826,8 +67817,8 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "lJb" = (
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
 /obj/machinery/alarm/directional/west,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/shipwright)
 "lJc" = (
@@ -68532,7 +68523,7 @@
 /turf/simulated/floor/carpet/purple,
 /area/station/medical/psych)
 "lZb" = (
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "lZr" = (
@@ -82081,8 +82072,8 @@
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 9
 	},
-/obj/machinery/ai_node/processing_node,
 /obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/bluegrid{
 	icon_state = "gcircuit";
 	name = "Mainframe Floor";
@@ -127297,7 +127288,7 @@ kad
 bDp
 dbZ
 deJ
-dfS
+cAZ
 dov
 cBG
 dky
@@ -127811,7 +127802,7 @@ dap
 bDp
 dcZ
 cyc
-cZw
+cAZ
 dhB
 cDF
 hrK

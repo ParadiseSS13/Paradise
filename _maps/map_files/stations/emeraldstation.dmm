@@ -2461,7 +2461,8 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
 "aAn" = (
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "aAq" = (
@@ -12861,7 +12862,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 5
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
+/obj/machinery/rnd/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "cBP" = (
@@ -28340,8 +28341,8 @@
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 5
 	},
-/obj/machinery/ai_node/processing_node,
 /obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "fEB" = (
@@ -38882,7 +38883,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 9
 	},
-/obj/machinery/r_n_d/protolathe/loaded,
+/obj/machinery/rnd/protolathe/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "hHu" = (
@@ -49493,8 +49494,8 @@
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 6
 	},
-/obj/machinery/ai_node/network_node,
 /obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "jPu" = (
@@ -59069,7 +59070,6 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 1
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/white,
 /area/station/science/robotics)
 "lNy" = (
@@ -106779,7 +106779,7 @@
 	},
 /area/station/medical/cryo)
 "vhb" = (
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "vhh" = (
@@ -111677,10 +111677,10 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry)
 "wdX" = (
-/obj/machinery/r_n_d/scientific_analyzer,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 10
 	},
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "wdY" = (

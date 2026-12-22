@@ -23797,7 +23797,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 10
 	},
-/obj/machinery/r_n_d/protolathe/loaded,
+/obj/machinery/rnd/protolathe/loaded/upgraded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "bNu" = (
@@ -48007,16 +48007,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/supply/qm)
-"fob" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/effect/turf_decal/delivery/white/hollow,
-/obj/effect/turf_decal/tiles/department/command,
-/obj/machinery/ai_node/processing_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark,
-/area/station/science/server/coldroom)
 "fof" = (
 /obj/structure/rack,
 /obj/structure/rack,
@@ -51642,7 +51632,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
 	},
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "gOk" = (
@@ -59841,8 +59831,8 @@
 	},
 /obj/effect/turf_decal/delivery/white/hollow,
 /obj/effect/turf_decal/tiles/department/command,
-/obj/machinery/ai_node/network_node,
 /obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "knT" = (
@@ -63550,10 +63540,10 @@
 /turf/simulated/floor/carpet,
 /area/station/supply/qm)
 "lTr" = (
-/obj/machinery/r_n_d/scientific_analyzer,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 5
 	},
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "lTs" = (
@@ -64814,7 +64804,6 @@
 /obj/effect/turf_decal/tiles/department/science/corner{
 	dir = 4
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/robotics)
 "muD" = (
@@ -71899,10 +71888,10 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 9
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
 /obj/machinery/button/windowtint/offset/west{
 	id = "rnd"
 	},
+/obj/machinery/rnd/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "pyw" = (
@@ -72463,7 +72452,7 @@
 /area/station/hallway/secondary/entry/north)
 "pJF" = (
 /obj/effect/turf_decal/tiles/department/engineering/side,
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/shipwright)
 "pJU" = (
@@ -137984,7 +137973,7 @@ ten
 jIA
 vwC
 cbd
-fob
+knN
 ukV
 crR
 knN
