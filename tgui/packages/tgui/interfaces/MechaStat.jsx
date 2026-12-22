@@ -1,4 +1,14 @@
-import { Box, Button, Collapsible, Dropdown, LabeledList, NoticeBox, NumberInput, ProgressBar, Section } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Collapsible,
+  Dropdown,
+  LabeledList,
+  NoticeBox,
+  NumberInput,
+  ProgressBar,
+  Section,
+} from 'tgui-core/components';
 import { toFixed } from 'tgui-core/math';
 
 import { useBackend } from '../backend';
@@ -6,10 +16,7 @@ import { Window } from '../layouts';
 
 export const MechaStat = (props, context) => {
   const { act, data } = useBackend();
-  const {
-    equip_info,
-    ui_theme,
-  } = data;
+  const { equip_info, ui_theme } = data;
   return (
     <Window theme={ui_theme} width={400} height={560}>
       <Window.Content scrollable>
@@ -36,14 +43,7 @@ export const MechaStat = (props, context) => {
 
 const MechInfo = (props, context) => {
   const { act, data } = useBackend();
-  const {
-    primary_occupant,
-    occupant_job,
-    chassis_name,
-    integrity,
-    cell,
-    dna,
-  } = data;
+  const { primary_occupant, occupant_job, chassis_name, integrity, cell, dna } = data;
   return (
     <Section>
       <LabeledList>
@@ -53,19 +53,14 @@ const MechInfo = (props, context) => {
         <LabeledList.Item label="DNA Lock">
           <Button
             icon="dna"
-            content={dna ? dna : "Sample"}
+            content={dna ? dna : 'Sample'}
             onClick={() => act('b_dna')}
-            tooltip={dna ? "Reset the DNA lock" : "Lock the exosuit to the pilot's DNA"}
+            tooltip={dna ? 'Reset the DNA lock' : "Lock the exosuit to the pilot's DNA"}
           />
         </LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item label="Chassis Name">
-          <Button
-            icon="pen"
-            content={chassis_name}
-            onClick={() => act('rename')}
-            tooltip="Rename the chassis"
-          />
+          <Button icon="pen" content={chassis_name} onClick={() => act('rename')} tooltip="Rename the chassis" />
         </LabeledList.Item>
         <LabeledList.Item label="Integrity">
           <ProgressBar
@@ -98,34 +93,26 @@ const MechInfo = (props, context) => {
 
 const EquipInfo = (props, context) => {
   const { act, data } = useBackend();
-  const {
-    equip_info,
-  } = data;
+  const { equip_info } = data;
   return (
     <Section>
       {(equip_info.length &&
         equip_info.map((equipment) => (
           <Collapsible title={equipment.name} key={equipment.pos}>
             <LabeledList>
-              <LabeledList.Item label="State">
-                {equipment.ready}
-              </LabeledList.Item>
+              <LabeledList.Item label="State">{equipment.ready}</LabeledList.Item>
               <LabeledList.Item label="Energy Usage">
                 {equipment.energy_drain ? equipment.energy_drain : equipment.projectile_energy_cost} kJ
               </LabeledList.Item>
-              <LabeledList.Item label="Type">
-                {equipment.type}
-              </LabeledList.Item>
+              <LabeledList.Item label="Type">{equipment.type}</LabeledList.Item>
               <LabeledList.Item
                 label="Additional Info"
-                buttons={equipment.can_rearm ?
-                  <Button
-                    icon="rotate"
-                    content="Rearm"
-                    onClick={() => act('e_rearm', { position: equipment.pos })}
-                  />
-                  :
-                  ""
+                buttons={
+                  equipment.can_rearm ? (
+                    <Button icon="rotate" content="Rearm" onClick={() => act('e_rearm', { position: equipment.pos })} />
+                  ) : (
+                    ''
+                  )
                 }
               >
                 {equipment.extra_info}
@@ -141,21 +128,14 @@ const EquipInfo = (props, context) => {
               </LabeledList.Item>
             </LabeledList>
           </Collapsible>
-      ))) || <NoticeBox>No Equipment Detected</NoticeBox>}
+        ))) || <NoticeBox>No Equipment Detected</NoticeBox>}
     </Section>
   );
 };
 
 const TankInfo = (props, context) => {
   const { act, data } = useBackend();
-  const {
-    tank_mode,
-    tank_pressure,
-    tank_temperature,
-    cabin_pressure,
-    cabin_temperature,
-    air_connector,
-  } = data;
+  const { tank_mode, tank_pressure, tank_temperature, cabin_pressure, cabin_temperature, air_connector } = data;
   return (
     <Section>
       <LabeledList>
@@ -163,35 +143,28 @@ const TankInfo = (props, context) => {
           <Button
             icon="fan"
             selected={tank_mode}
-            content={tank_mode ? "Internal Airtank" : "Environment"}
+            content={tank_mode ? 'Internal Airtank' : 'Environment'}
             onClick={() => act('b_tank')}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Tank Pressure">
-          {tank_pressure}
-        </LabeledList.Item>
-        <LabeledList.Item label="Tank Temperature">
-          {tank_temperature}
-        </LabeledList.Item>
+        <LabeledList.Item label="Tank Pressure">{tank_pressure}</LabeledList.Item>
+        <LabeledList.Item label="Tank Temperature">{tank_temperature}</LabeledList.Item>
         <LabeledList.Divider />
-        <LabeledList.Item label="Cabin Pressure">
-          {cabin_pressure}
-        </LabeledList.Item>
-        <LabeledList.Item label="Cabin Temperature">
-          {cabin_temperature}
-        </LabeledList.Item>
+        <LabeledList.Item label="Cabin Pressure">{cabin_pressure}</LabeledList.Item>
+        <LabeledList.Item label="Cabin Temperature">{cabin_temperature}</LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item label="Connector">
           <Button
-            icon={air_connector ? "circle-up" : "circle-down"}
+            icon={air_connector ? 'circle-up' : 'circle-down'}
             selected={air_connector}
             content={air_connector ? 'Disconnect' : 'Connect'}
             onClick={() => act('b_connector')}
-            tooltip={air_connector ?
-              "Connect to an atmospherics connector below the exosuit" :
-              "Disconnect from an atmospherics connector below the exosuit"
+            tooltip={
+              air_connector
+                ? 'Connect to an atmospherics connector below the exosuit'
+                : 'Disconnect from an atmospherics connector below the exosuit'
             }
-            />
+          />
         </LabeledList.Item>
       </LabeledList>
     </Section>
@@ -214,27 +187,22 @@ const ElecInfo = (props, context) => {
     <Section>
       <LabeledList>
         <LabeledList.Item label="Lights">
-          <Button
-            icon="lightbulb"
-            selected={lights}
-            content={lights ? "On" : "Off"}
-            onClick={() => act('b_lights')}
-          />
+          <Button icon="lightbulb" selected={lights} content={lights ? 'On' : 'Off'} onClick={() => act('b_lights')} />
         </LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item label="Microphone">
           <Button
             icon={radio_mic ? 'microphone' : 'microphone-slash'}
             selected={radio_mic}
-            content={radio_mic ? "Enabled" : "Disabled"}
+            content={radio_mic ? 'Enabled' : 'Disabled'}
             onClick={() => act('b_mic')}
           />
         </LabeledList.Item>
         <LabeledList.Item label="Speaker">
-           <Button
+          <Button
             icon={radio_speak ? 'volume-high' : 'volume-xmark'}
             selected={radio_speak}
-            content={radio_speak ? "Enabled" : "Disabled"}
+            content={radio_speak ? 'Enabled' : 'Disabled'}
             onClick={() => act('b_speak')}
           />
         </LabeledList.Item>
@@ -270,7 +238,7 @@ const ElecInfo = (props, context) => {
                     tune: 'reset',
                   })
                 }
-                />
+              />
             </>
           )}
         </LabeledList.Item>
@@ -281,30 +249,20 @@ const ElecInfo = (props, context) => {
 
 const PermInfo = (props, context) => {
   const { act, data } = useBackend();
-  const {
-    dna,
-    id,
-    maint,
-    ui_theme,
-    ui_theme_ic,
-    ui_styles,
-  } = data;
+  const { dna, id, maint, ui_theme, ui_theme_ic, ui_styles } = data;
   return (
     <Section>
       <LabeledList>
         <LabeledList.Item label="ID Upload Panel">
-          <Button
-            icon="id-card"
-            selected={id}
-            content={id ? "Unlocked" : "Locked"}
-            onClick={() => act('b_id')} />
+          <Button icon="id-card" selected={id} content={id ? 'Unlocked' : 'Locked'} onClick={() => act('b_id')} />
         </LabeledList.Item>
         <LabeledList.Item label="Maintenance Panel">
           <Button
             icon="wrench"
             selected={maint}
-            content={maint ? "Unlocked" : "Locked"}
-            onClick={() => act('b_maint')} />
+            content={maint ? 'Unlocked' : 'Locked'}
+            onClick={() => act('b_maint')}
+          />
         </LabeledList.Item>
         <LabeledList.Divider />
         <LabeledList.Item label="Theme">
@@ -326,9 +284,7 @@ const PermInfo = (props, context) => {
 
 const LogView = (props, context) => {
   const { act, data } = useBackend();
-  const {
-    logs,
-  } = data;
+  const { logs } = data;
   return (
     <Section height={20} fill scrollable>
       <Button icon="circle-xmark" content="Clear Log" color="bad" />
@@ -344,12 +300,14 @@ const LogView = (props, context) => {
                 border: '1px solid rgba(255,255,255,0.08)',
               }}
             >
-              <Box fontSize="0.9em" color='label'>{log.time}</Box>
+              <Box fontSize="0.9em" color="label">
+                {log.time}
+              </Box>
               <Box color={log.crit ? 'bad' : ''} bold={log.crit ? 'true' : ''}>
                 {log.msg}
               </Box>
             </Box>
-        ))) || <NoticeBox>Log Empty</NoticeBox>}
+          ))) || <NoticeBox>Log Empty</NoticeBox>}
       </Box>
     </Section>
   );
