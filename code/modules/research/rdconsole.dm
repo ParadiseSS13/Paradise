@@ -326,7 +326,6 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	if(!linked_analyzer.loaded_item)
 		to_chat(user, SPAN_DANGER("[linked_analyzer] appears to be empty."))
 	else
-		for(var/T in temp_tech)
 		send_mats()
 		linked_analyzer.loaded_item = null
 

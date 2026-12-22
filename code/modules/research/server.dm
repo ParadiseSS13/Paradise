@@ -43,7 +43,7 @@
 	component_parts += new /obj/item/stack/cable_coil(null,1)
 	component_parts += new /obj/item/stack/cable_coil(null,1)
 	RefreshParts()
-	update_icon_state()
+	update_icon(UPDATE_ICON_STATE)
 	return INITIALIZE_HINT_LATELOAD
 
 
@@ -99,7 +99,7 @@
 		active = TRUE
 		change_power_mode(ACTIVE_POWER_USE)
 
-	update_icon_state()
+	update_icon(UPDATE_ICON_STATE)
 	SStgui.update_uis(src)
 
 /obj/machinery/rnd_server/update_icon_state()
