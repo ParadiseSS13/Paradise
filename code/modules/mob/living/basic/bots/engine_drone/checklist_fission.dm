@@ -12,7 +12,7 @@
 /// Fission reactor setup. Loads the rods, fills the loop with nitrogen and raises the power slowly
 /datum/engine_checklist/fission
 	name = "fission reactor"
-	order = 40
+	order = 25
 	reach = 12
 	job_types = list(
 		/datum/engine_job/fission_rods,
@@ -47,6 +47,8 @@
 	if(QDELETED(main_reactor) || main_reactor.z != drone.z)
 		return FALSE
 	reactor = main_reactor
+	// Damage from before we got here isn't trouble
+	last_damage = reactor.damage
 	track_center(reactor)
 	return TRUE
 

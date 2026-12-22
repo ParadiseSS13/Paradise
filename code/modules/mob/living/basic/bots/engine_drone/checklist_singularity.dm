@@ -428,7 +428,7 @@
 		return FALSE
 	if(!target.active)
 		target.strength = 0
-		target.toggle_power(drone, "Build pressed by [drone.builder_key]")
+		target.toggle_power(drone, "Start Setup pressed by [drone.builder_key]")
 	return TRUE
 
 /// Only once the PA is on or the engine runs. Shutting them earlier would lock the drone out

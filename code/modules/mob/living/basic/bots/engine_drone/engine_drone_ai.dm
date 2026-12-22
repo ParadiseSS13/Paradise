@@ -8,7 +8,9 @@
 		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
 		BB_UNREACHABLE_LIST_COOLDOWN = 60 SECONDS,
 	)
-	ai_movement = /datum/ai_movement/jps/bot/travel_to_beacon
+	ai_movement = /datum/ai_movement/jps/bot/engine_drone
+	// Other bots give up at 120 tiles. Solar arrays can be a whole station apart
+	max_target_distance = 255
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/generic_resist,
 		/datum/ai_planning_subtree/respond_to_summon,
@@ -22,6 +24,11 @@
 		BB_BOT_SUMMON_TARGET,
 	)
 
+/// Getting from one solar array to the next can take around 400 steps
+/datum/ai_movement/jps/bot/engine_drone
+	maximum_length = 500
+	max_pathing_attempts = 10
+
 /// Picks our next engine job, or parks us near the engine when everything is done
 /datum/ai_planning_subtree/engine_drone_work
 
@@ -34,7 +41,7 @@
 	if(!length(drone.checklists))
 		if(drone.mode != BOT_ENGINE_NO_ENGINE)
 			drone.update_bot_mode(BOT_ENGINE_NO_ENGINE)
-		drone.report("No engine found to build.", once = TRUE)
+		drone.report("There's nothing here for me to set up.", once = TRUE)
 		return
 	if(controller.blackboard[BB_ENGINE_NEXT_CHECK] > world.time)
 		return
@@ -55,6 +62,10 @@
 			drone.report("The [checklist.name] is running.")
 		var/trouble = checklist.in_trouble()
 		if(!trouble)
+			if(checklist.trouble_reported && drone.build_finished)
+				// Note down what we switched off while the trouble still keeps it off the radio
+				checklist.report_undone(drone)
+				drone.report("The [checklist.name] is out of trouble. I'll leave it to you to start it back up.")
 			checklist.trouble_reported = FALSE
 			continue
 		if(!checklist.trouble_reported)
@@ -67,7 +78,13 @@
 /// Returns the next setup job, going through the engines in order
 /datum/ai_planning_subtree/engine_drone_work/proc/find_build_job(mob/living/basic/bot/engine_drone/drone)
 	for(var/datum/engine_checklist/checklist as anything in drone.checklists)
-		var/datum/engine_job/job = checklist.next_job(drone, checklist.job_types)
+		var/datum/engine_job/job
+		// Once the build is done we only report problems. Fixing them is up to engineering
+		if(drone.build_finished)
+			checklist.report_undone(drone)
+			job = checklist.next_upkeep_job(drone)
+		else
+			job = checklist.next_job(drone, checklist.job_types)
 		if(job)
 			return job
 		checklist.report_stall(drone)
@@ -89,19 +106,22 @@
 
 /// Parks near the engine to watch it once there's nothing left to do
 /datum/ai_planning_subtree/engine_drone_work/proc/watch_engines(datum/ai_controller/basic_controller/bot/controller, mob/living/basic/bot/engine_drone/drone)
-	// Jobs stuck waiting, like collectors with no plasma tanks left, still count as work
-	for(var/datum/engine_checklist/checklist as anything in drone.checklists)
-		if(checklist.has_work(drone, checklist.job_types))
-			return
-	drone.update_bot_mode(BOT_ENGINE_WATCHING)
+	var/has_engine = FALSE
 	// Don't call the build finished while an engine is still warming up
 	var/all_running = TRUE
 	for(var/datum/engine_checklist/checklist as anything in drone.checklists)
-		if(checklist.is_engine && !checklist.running())
-			all_running = FALSE
-	if(all_running)
+		// Jobs stuck waiting, like collectors with no plasma tanks left, still count as work
+		if(!drone.build_finished && checklist.has_work(drone, checklist.job_types))
+			return
+		if(checklist.is_engine)
+			has_engine = TRUE
+			if(!checklist.running())
+				all_running = FALSE
+	drone.update_bot_mode(has_engine ? BOT_ENGINE_WATCHING : BOT_ENGINE_DONE)
+	if(all_running && !drone.build_finished)
 		drone.build_finished = TRUE
-	var/atom/spot
+		drone.report("Setup finished.[has_engine ? " I'll keep watch and call out any problems." : ""]")
+	var/atom/spot = has_engine ? null : drone.build_spot
 	for(var/datum/engine_checklist/checklist as anything in drone.checklists)
 		if(checklist.is_engine)
 			spot = checklist.watch_spot()
@@ -195,9 +215,6 @@
 	if(!success)
 		controller.set_blackboard_key(BB_ENGINE_JOB_PROBLEM, job.why_not(target))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
-	// Someone messed with a machine after we finished, tell engineering
-	if(!fetching && drone.build_finished && job.is_done(target) && !job.own_redo(target))
-		drone.report("[job.name]: put [target] in [get_area_name(target, TRUE)] back.")
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 /datum/ai_behavior/engine_drone_work/finish_action(datum/ai_controller/basic_controller/bot/controller, succeeded, job_key, target_key, spot_key)

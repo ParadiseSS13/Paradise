@@ -4,8 +4,8 @@
 #define ENGINE_DRONE_CYCLE_ASK_AGAIN (40 SECONDS)
 
 /mob/living/basic/bot/engine_drone
-	name = "\improper Engine Building Drone"
-	desc = "A hovering engineering drone. Press Build on its panel and it sets up the station's engine."
+	name = "\improper Power Setup Drone"
+	desc = "A hovering engineering drone. Press Start Setup on its panel and it wires up the station's solars. With an engine building chip it sets up the engine too."
 	icon_state = "engine_drone0"
 	base_icon_state = "engine_drone"
 	health = 35
@@ -19,15 +19,19 @@
 	ai_controller = /datum/ai_controller/basic_controller/bot/engine_drone
 	mode = BOT_ENGINE_WAITING
 	initial_traits = list(TRAIT_NOFIRE, TRAIT_FLYING, TRAIT_RADIMMUNE, TRAIT_SHOCKIMMUNE, TRAIT_CYCLES_AIRLOCKS)
-	/// Is Build switched on?
+	/// Is Start Setup switched on?
 	var/building = FALSE
+	/// Do we have an engine building chip? Without one we only do the SMES and solars
+	var/has_chip = FALSE
+	/// Where we were when Start Setup was pressed. We come back here if there's no engine to watch
+	var/turf/build_spot
 	/// Which engine to start in a singularity/tesla room, ENGINE_DRONE_PICK_SINGULARITY or ENGINE_DRONE_PICK_TESLA
 	var/engine_pick
-	/// Checklists for the engines found when Build was pressed
+	/// Checklists for the engines found when Start Setup was pressed
 	var/list/checklists = list()
 	/// Assoc list of radio message to the world.time we last said it
 	var/list/reported = list()
-	/// Have we finished the build? Fixes after that get reported on the radio
+	/// Have we finished the build? After that we only report problems and stop engines in trouble
 	var/build_finished = FALSE
 	/// The items we're carrying
 	var/list/carried = list()
@@ -35,7 +39,7 @@
 	var/obj/towed
 	/// Are we cancelling our job? Cancelled jobs don't get reported as failures
 	var/cancelling = FALSE
-	/// Key of whoever last pressed Build, for the logs
+	/// Key of whoever last pressed Start Setup, for the logs
 	var/builder_key
 	/// UID of the cycling airlock we last asked to open
 	var/cycling_door_uid
@@ -47,6 +51,13 @@
 	drop_all_carried(drop_location())
 	stop_towing()
 	return ..()
+
+/mob/living/basic/bot/engine_drone/examine(mob/user)
+	. = ..()
+	if(has_chip)
+		. += SPAN_NOTICE("It has an engine building chip installed.")
+	else
+		. += SPAN_NOTICE("It has an empty slot for an <b>engine building chip</b>. Without one it only does the solars.")
 
 /// Starts towing a machine along with us, through airlock chambers too
 /mob/living/basic/bot/engine_drone/proc/start_towing(obj/thing)
@@ -144,12 +155,12 @@
 	if(world.time < cycling_since + ENGINE_DRONE_CYCLE_WAIT || (cycler && cycler.target_state != TARGET_NONE))
 		ai_controller?.consecutive_pathing_attempts = 0
 
-/// Handles our panel buttons. Pressing Build lends us the presser's access, same as a PDA summon
+/// Handles our panel buttons. Pressing Start Setup lends us the presser's access, same as a PDA summon
 /mob/living/basic/bot/engine_drone/proc/press(control, mob/user)
 	if(bot_access_flags & BOT_COVER_EMAGGED)
 		return
 	switch(control)
-		if("build_engine")
+		if("start_setup")
 			building = !building
 			if(!building)
 				stand_down()
@@ -159,7 +170,7 @@
 				if(islist(lent_access))
 					access_card.access |= lent_access
 				builder_key = key_name(user)
-				log_game("[key_name(user)] pressed Build on [src] at ([x],[y],[z]).")
+				log_game("[key_name(user)] pressed Start Setup on [src] at ([x],[y],[z]).")
 			start_build()
 		if(ENGINE_DRONE_PICK_SINGULARITY, ENGINE_DRONE_PICK_TESLA)
 			engine_pick = engine_pick == control ? null : control
@@ -170,6 +181,7 @@
 	checklists = find_checklists()
 	reported.Cut()
 	build_finished = FALSE
+	build_spot = get_turf(src)
 	ai_controller?.clear_blackboard_key(BB_ENGINE_NEXT_CHECK)
 	var/list/names = list()
 	for(var/datum/engine_checklist/checklist as anything in checklists)
@@ -180,8 +192,10 @@
 			report("[capitalize(checklist.name)]: I can't find any [machine_name] in the engine room.", once = TRUE)
 	if(length(names))
 		report("Starting the [english_list(names)].")
+	else if(length(checklists))
+		report("Setting up the SMES and solars. [has_chip ? "I can't find an engine to build." : "I need an engine building chip to do the engine."]")
 
-/// Stops working until Build is pressed again
+/// Stops working until Start Setup is pressed again
 /mob/living/basic/bot/engine_drone/proc/stand_down()
 	cancelling = TRUE
 	ai_controller?.cancel_actions()
@@ -191,6 +205,23 @@
 	QDEL_LIST_CONTENTS(checklists)
 	update_bot_mode(BOT_ENGINE_STOOD_DOWN)
 	report("Standing down.")
+
+/mob/living/basic/bot/engine_drone/Life(seconds, times_fired)
+	. = ..()
+	if(building && needed_elsewhere())
+		cancelling = TRUE
+		ai_controller.cancel_actions()
+		cancelling = FALSE
+
+/// Returns TRUE if an engine got into trouble while we're busy with some other job, like wiring the solars
+/mob/living/basic/bot/engine_drone/proc/needed_elsewhere()
+	var/datum/engine_job/current = ai_controller?.blackboard[BB_ENGINE_JOB]
+	if(!current || (current.type in current.checklist.trouble_job_types))
+		return FALSE
+	for(var/datum/engine_checklist/checklist as anything in checklists)
+		if(checklist.in_trouble() && checklist.next_job(src, checklist.trouble_job_types))
+			return TRUE
+	return FALSE
 
 /// Power off, PDA summons and emags cancel our job without it counting as a failure
 /mob/living/basic/bot/engine_drone/bot_reset(bypass_ai_reset = FALSE)
@@ -213,22 +244,15 @@
 		if(!is_wanted(item))
 			item.forceMove(drop_location())
 
-/// Returns checklists for the engines on our z-level, in work order. Empty if there's no engine
-/mob/living/basic/bot/engine_drone/proc/find_checklists()
+/// Returns checklists for the SMES and solars on our z-level, and the engines if with_engines is set, in work order
+/mob/living/basic/bot/engine_drone/proc/find_checklists(with_engines = has_chip)
 	var/list/found = list()
-	var/engine_found = FALSE
 	for(var/checklist_type in subtypesof(/datum/engine_checklist))
 		var/datum/engine_checklist/checklist = new checklist_type
-		if(checklist.present(src))
+		if((with_engines || !checklist.is_engine) && checklist.present(src))
 			found += checklist
-			if(checklist.is_engine)
-				engine_found = TRUE
 		else
 			qdel(checklist)
-	// The SMES and solars only get done when there's an engine too
-	if(!engine_found)
-		QDEL_LIST_CONTENTS(found)
-		return list()
 	return sortTim(found, GLOBAL_PROC_REF(cmp_engine_checklist_order))
 
 /// Returns TRUE if our z-level has a singularity/tesla room, for showing the picks on the panel
@@ -249,8 +273,8 @@
 /mob/living/basic/bot/engine_drone/ui_data(mob/user)
 	var/list/data = ..()
 	if(!(bot_access_flags & BOT_COVER_LOCKED) || issilicon(user))
-		data["custom_controls"]["build_engine"] = building
-		if(has_singularity_room())
+		data["custom_controls"]["start_setup"] = building
+		if(has_chip && has_singularity_room())
 			data["custom_controls"][ENGINE_DRONE_PICK_SINGULARITY] = engine_pick == ENGINE_DRONE_PICK_SINGULARITY
 			data["custom_controls"][ENGINE_DRONE_PICK_TESLA] = engine_pick == ENGINE_DRONE_PICK_TESLA
 	return data
@@ -261,19 +285,19 @@
 		return
 	press(action, ui.user)
 
-/// Drops the build and waits for an engine to start running, then wrecks it
+/// Drops the build and waits for an engine to start running, then wrecks it. Doesn't need a chip
 /mob/living/basic/bot/engine_drone/emag_effects(mob/user)
 	building = FALSE
 	build_finished = FALSE
 	stop_towing()
 	QDEL_LIST_CONTENTS(checklists)
-	checklists = find_checklists()
+	checklists = find_checklists(with_engines = TRUE)
 	ai_controller?.clear_blackboard_key(BB_ENGINE_NEXT_CHECK)
 	update_bot_mode(BOT_ENGINE_LURKING)
 	message_admins("[user ? key_name_admin(user) : "Something"] emagged [src] at [ADMIN_VERBOSEJMP(src)]; it will sabotage the engine.")
 
 /mob/living/basic/bot/engine_drone/get_emagged_message()
-	return "You are a sabotaged engine drone! Wreck the station's engine!"
+	return "You are a sabotaged power setup drone! Wreck the station's engine!"
 
 /mob/living/basic/bot/engine_drone/explode()
 	new /obj/item/assembly/prox_sensor(drop_location())

@@ -37676,6 +37676,7 @@
 	dir = 4
 	},
 /obj/machinery/light,
+/obj/item/engine_drone_folded,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/equipmentstorage)
 "cTP" = (

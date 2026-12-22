@@ -208,7 +208,7 @@
 	our_turf.AddElement(/datum/element/bombable_turf)
 	return INITIALIZE_HINT_QDEL
 
-/// Marks the pump or valve on its tile as part of an engine's cooling loop. Used by the Engine Building Drone
+/// Marks the pump or valve on its tile as part of an engine's cooling loop. Used by the Power Setup Drone
 /obj/effect/mapping_helpers/engine_loop
 	name = "engine loop helper"
 	/// Type of machine to mark on this tile

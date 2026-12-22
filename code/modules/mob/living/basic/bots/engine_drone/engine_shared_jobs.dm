@@ -199,7 +199,7 @@
 	target.state = EMITTER_WELDED
 	target.connect_to_network()
 	if(!target.active)
-		target.toggle_power(drone, "Build pressed by [drone.builder_key]")
+		target.toggle_power(drone, "Start Setup pressed by [drone.builder_key]")
 	return TRUE
 
 /datum/engine_job/emitters/why_not(obj/machinery/power/emitter/target)
@@ -272,18 +272,15 @@
 /datum/engine_job/room_shutters
 	name = "Shutting the radiation shutters"
 	work_time = 5 SECONDS
-	/// Buttons whose shutters we opened ourselves to get to a job. Shutting those again isn't putting them back
+	/// Buttons whose shutters we opened ourselves to get to a job. We shut those again even after the build
 	var/list/opened_by_us = list()
 
 /datum/engine_job/room_shutters/Destroy()
 	opened_by_us.Cut()
 	return ..()
 
-/datum/engine_job/room_shutters/own_redo(obj/machinery/door_control/target)
-	if(target in opened_by_us)
-		opened_by_us -= target
-		return TRUE
-	return ..()
+/datum/engine_job/room_shutters/is_upkeep()
+	return length(opened_by_us)
 
 /// Returns the radiation shutters that this button works
 /datum/engine_job/room_shutters/proc/shutters_for(obj/machinery/door_control/button)
@@ -343,6 +340,7 @@
 	for(var/obj/machinery/door/poddoor/shutter as anything in shutters_for(target))
 		if(!shutter.density && !blocked(shutter))
 			INVOKE_ASYNC(src, PROC_REF(shut), shutter)
+	opened_by_us -= target
 	return TRUE
 
 /// Closes a shutter, reopening it if someone steps in while it closes
@@ -572,30 +570,10 @@
 		if(locate(/obj/structure/cable) in route[i])
 			return FALSE
 	drone.report("[capitalize(checklist.name)]: running a new cable for the spare PACMAN to [get_area_name(route[length(route)], TRUE)], out of the engine's reach.", once = TRUE)
-	var/first_direction = get_dir(start, route[2])
-	if(old_cable.d1 != first_direction && old_cable.d2 != first_direction)
-		lay_piece(start, old_cable.d1 ? old_cable.d1 : old_cable.d2, first_direction, old_cable)
-	for(var/i in 2 to length(route) - 1)
-		lay_piece(route[i], get_dir(route[i], route[i - 1]), get_dir(route[i], route[i + 1]), old_cable)
+	lay_cable(route, old_cable)
 	var/turf/end = route[length(route)]
 	lay_piece(end, NO_DIRECTION, get_dir(end, route[length(route) - 1]), old_cable)
 	return TRUE
-
-/// Lays one piece of cable and joins it to the cables it touches, the same way a cable coil does
-/datum/engine_job/spare_generator/proc/lay_piece(turf/spot, direction_a, direction_b, obj/structure/cable/look_like)
-	var/obj/structure/cable/piece = new look_like.type(spot)
-	piece.color = look_like.color
-	piece.d1 = min(direction_a, direction_b)
-	piece.d2 = max(direction_a, direction_b)
-	piece.update_icon()
-	var/datum/regional_powernet/new_powernet = new()
-	new_powernet.add_cable(piece)
-	if(piece.d1)
-		piece.merge_connected_networks(piece.d1)
-	piece.merge_connected_networks(piece.d2)
-	piece.merge_connected_networks_on_turf()
-	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_CABLE_UPDATED, spot)
-	return piece
 
 /// Fuels the spare PACMAN with plasma sheets and switches it on
 /datum/engine_job/spare_generator_fuel

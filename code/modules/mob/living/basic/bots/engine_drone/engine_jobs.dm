@@ -17,8 +17,10 @@
 	var/work_time = 2 SECONDS
 	/// If the engine can't run without this job's machines, what to call them when none are found
 	var/required_machines
-	/// Is doing this job again our own upkeep, like refuelling? Then the radio doesn't say something was put back
+	/// Do we keep doing this job after the build, like refuelling? Other jobs only get reported
 	var/upkeep = FALSE
+	/// UIDs of the things we already reported as undone after the build
+	var/list/reported_undone = list()
 	/// The checklist this job belongs to
 	var/datum/engine_checklist/checklist
 
@@ -49,9 +51,13 @@
 /datum/engine_job/proc/work_done(mob/living/basic/bot/engine_drone/drone, atom/target)
 	return is_done(target)
 
-/// Returns TRUE if redoing this job is our own upkeep. The radio only reports other redos as putting something back
-/datum/engine_job/proc/own_redo(atom/target)
+/// Returns TRUE if we do this job after the build too
+/datum/engine_job/proc/is_upkeep()
 	return upkeep
+
+/// Returns what the radio says when this job gets undone after the build
+/datum/engine_job/proc/undone_report(atom/target)
+	return "[target] in [get_area_name(target, TRUE)] isn't set up anymore"
 
 /// Returns TRUE if the drone has to bring something to this machine first
 /datum/engine_job/proc/needs_fetch(mob/living/basic/bot/engine_drone/drone, atom/target)
@@ -116,13 +122,42 @@
 			return TRUE
 	return FALSE
 
+/// Runs a new cable along the route from old_cable on its first tile. The last tile is left to the caller
+/datum/engine_job/proc/lay_cable(list/route, obj/structure/cable/old_cable)
+	join_cable(route[1], get_dir(route[1], route[2]), old_cable)
+	for(var/i in 2 to length(route) - 1)
+		lay_piece(route[i], get_dir(route[i], route[i - 1]), get_dir(route[i], route[i + 1]), old_cable)
+
+/// Adds a piece to old_cable's tile that goes in this direction, unless there's one already
+/datum/engine_job/proc/join_cable(turf/spot, direction, obj/structure/cable/old_cable)
+	for(var/obj/structure/cable/cable in spot)
+		if(cable.powernet == old_cable.powernet && (cable.d1 == direction || cable.d2 == direction))
+			return
+	lay_piece(spot, old_cable.d1 || old_cable.d2, direction, old_cable)
+
+/// Lays one piece of cable and joins it to the cables it touches, the same way a cable coil does
+/datum/engine_job/proc/lay_piece(turf/spot, direction_a, direction_b, obj/structure/cable/look_like)
+	var/obj/structure/cable/piece = new look_like.type(spot)
+	piece.color = look_like.color
+	piece.d1 = min(direction_a, direction_b)
+	piece.d2 = max(direction_a, direction_b)
+	piece.update_icon()
+	var/datum/regional_powernet/new_powernet = new()
+	new_powernet.add_cable(piece)
+	if(piece.d1)
+		piece.merge_connected_networks(piece.d1)
+	piece.merge_connected_networks(piece.d2)
+	piece.merge_connected_networks_on_turf()
+	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_CABLE_UPDATED, spot)
+	return piece
+
 /// One kind of engine and the jobs that set it up, in order
 /datum/engine_checklist
 	/// What the radio calls this engine
 	var/name = "engine"
 	/// Checklists with a lower number are worked on first
 	var/order = 100
-	/// FALSE for side work like the SMES and solars, which only gets done alongside a real engine
+	/// FALSE for the SMES and solars, which don't need an engine building chip
 	var/is_engine = TRUE
 	/// Jobs that set the engine up, in the order the drone does them
 	var/list/job_types = list()
@@ -241,6 +276,38 @@
 		if(job.has_work(drone))
 			return TRUE
 	return FALSE
+
+/// Returns the next job we keep doing after the build
+/datum/engine_checklist/proc/next_upkeep_job(mob/living/basic/bot/engine_drone/drone)
+	var/list/upkeep_types = list()
+	for(var/job_type in job_types)
+		var/datum/engine_job/job = jobs[job_type]
+		if(job.is_upkeep())
+			upkeep_types += job_type
+	if(length(upkeep_types))
+		return next_job(drone, upkeep_types)
+
+/// Tells engineering what got undone after the build. Things get reported again if they're fixed and undone again
+/datum/engine_checklist/proc/report_undone(mob/living/basic/bot/engine_drone/drone)
+	for(var/job_type in job_types)
+		var/datum/engine_job/job = jobs[job_type]
+		if(job.is_upkeep())
+			continue
+		var/list/undone = list()
+		for(var/atom/candidate as anything in job.get_candidates(drone))
+			if(QDELETED(candidate))
+				continue
+			var/uid = candidate.UID()
+			if(job.is_done(candidate))
+				job.reported_undone -= uid
+			else if(!(uid in job.reported_undone))
+				job.reported_undone += uid
+				undone += candidate
+		// Risky jobs are the ones we undo ourselves when an engine gets into trouble
+		if(!length(undone) || (job.risky && trouble_reported))
+			continue
+		var/more = length(undone) - 1
+		drone.report("[capitalize(name)]: [job.undone_report(undone[1])][more ? ", and [more] more like it" : ""].")
 
 /// Called when no setup job can go ahead. Reports what the engine is waiting on, if anything
 /datum/engine_checklist/proc/report_stall(mob/living/basic/bot/engine_drone/drone)
