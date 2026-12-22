@@ -5,25 +5,25 @@ import { Window } from '../layouts';
 
 export const RndServer = (props) => {
   const { act, data } = useBackend();
-  const { active, network_name, point_gen_val, point_gen_type, total_points, mode, stored_points, loaded_disk } = data;
+  const { active, network_name, mode, loaded_disk } = data;
 
   return (
-    <Window width={600} height={500} resizable>
+    <Window width={600} height={550} resizable theme="changeling">
       <Window.Content scrollable>
         <Section title="Server Configuration">
           <LabeledList>
             <LabeledList.Item label="Server state">
               <Button
-                content={data.active ? 'On' : 'Off'}
-                selected={data.active}
+                content={active ? 'On' : 'Off'}
+                selected={active}
                 icon="power-off"
-                onClick={() => act('swtch_on')}
+                onClick={() => act('switch_on')}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Mode">
               <Button
-                content={data.mode ? 'Auto' : 'Store'}
-                selected={data.mode}
+                content={mode ? 'Auto' : 'Store'}
+                selected={mode}
                 onClick={() => act('mode')}
               />
             </LabeledList.Item>
@@ -33,54 +33,91 @@ export const RndServer = (props) => {
           </LabeledList>
         </Section>
         {network_name === null ? <UnlinkedView /> : <LinkedView />}
-        <Section title="Server Information">
-          <LabeledList>
-            <LabeledList.Item label="Point Generation">{point_gen_val} {point_gen_type} points per second</LabeledList.Item>
-            <LabeledList.Item label="Total Generated">{total_points} {point_gen_type} points </LabeledList.Item>
-          </LabeledList>
-        </Section>
-        {loaded_disk === null ? <DisklessView /> : <DiskView />}
+        <ServerInfo />
+        <DiskInfo />
       </Window.Content>
     </Window>
   );
 };
 
-const DisklessView = (_properties) => {
+const ServerInfo = (_properties) => {
   const { act, data } = useBackend();
-  const { stored_points, point_gen_type } = data;
-  return (
-    <Section title="Disk Info">
+  const { point_gen, total_points, stored_points } = data;
+  return(
+    <Section title="Server Information">
       <LabeledList>
-          <LabeledList.Item label="Stored Points (Server)">{stored_points} {point_gen_type} </LabeledList.Item>
-          <LabeledList.Item label="Stored Points (Disk)">No Disk Detected </LabeledList.Item>
+        {(point_gen.length &&
+          point_gen.map((point, i) => (
+            <LabeledList.Item label={point.type + " Point Generation"} key={i}>
+              {point.amount + " Points per second"}
+            </LabeledList.Item>
+        ))) || "ERROR"}
+        <LabeledList.Divider />
+        {(total_points.length &&
+          total_points.map((point, i) => (
+            <LabeledList.Item label={"Total " + point.type + " Points"} key={i}>
+              {point.amount + " Points"}
+            </LabeledList.Item>
+        ))) || "ERROR"}
+        <LabeledList.Divider />
+        {(stored_points.length &&
+          stored_points.map((point, i) => (
+            <LabeledList.Item label={"Stored " + point.type + " Points"} key={i}>
+              {point.amount + " Points"}
+            </LabeledList.Item>
+        ))) || "ERROR"}
       </LabeledList>
     </Section>
   );
 };
 
-
-const DiskView = (_properties) => {
+const DiskInfo = (_properties) => {
   const { act, data } = useBackend();
-  const { disk_stored_t, disk_stored_p, stored_points, point_gen_type } = data;
+  const { disk, disk_stored, stored_points } = data;
   return (
-    <Section title="Disk Info">
+    <Section title="Disk Information">
       <LabeledList>
-          <LabeledList.Item label="Stored Points (Server)">{stored_points} {point_gen_type} </LabeledList.Item>
-          <LabeledList.Item label="Stored Points (Disk)">{disk_stored_p} {disk_stored_t} </LabeledList.Item>
-            <LabeledList.Item label="Transfer Points">
-              <Button
-                content={'Transfer'}
-                onClick={() => act('load')}
-              />
+        {(stored_points.length &&
+          stored_points.map((point, i) => (
+            <LabeledList.Item
+              label={"Stored " + point.type + " Points (Server)"}
+              key={i}
+              buttons={
+                disk ?
+                <Button
+                  icon="file-arrow-down"
+                  content="Transfer"
+                  onClick={() => act('load', { type: point.type })}
+                  tooltip="Send points to inserted disk"
+                />
+                : ''
+              }
+            >
+              {point.amount + " Points"}
             </LabeledList.Item>
-            <LabeledList.Item label="Eject Disk">
-              <Button
-                content={'Eject'}
-                color="red"
-                onClick={() => act('eject_disk')}
-                icon="arrow-up-from-bracket"
-              />
+        ))) || "ERROR"}
+        <LabeledList.Divider />
+        {(disk_stored.length &&
+          disk_stored.map((point, i) => (
+            <LabeledList.Item label={"Stored " + point.type + " Points (Disk)"} key={i}>
+              {point.amount + " Points"}
             </LabeledList.Item>
+        ))) ||
+            <LabeledList.Item label="Stored Points (Disk)">
+              {disk ? "Disk empty" : "No disk inserted"}
+            </LabeledList.Item>
+        }
+        {disk ?
+          <LabeledList.Item label="Disk">
+            <Button
+              content={'Eject'}
+              color="red"
+              onClick={() => act('eject_disk')}
+              icon="arrow-up-from-bracket"
+            />
+          </LabeledList.Item>
+          : ''
+        }
       </LabeledList>
     </Section>
   );
@@ -90,7 +127,7 @@ const LinkedView = (_properties) => {
   const { act, data } = useBackend();
   const { network_name } = data;
   return (
-    <Section title="Network Info">
+    <Section title="Network Information">
       <LabeledList>
         <LabeledList.Item label="Connected network ID">{network_name}</LabeledList.Item>
         <LabeledList.Item label="Unlink">
