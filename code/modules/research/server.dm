@@ -78,8 +78,8 @@
 			return // No point doing all that if we have no points to give.
 		if(stored_points[i] < points_list[i])
 			points_list[i] = stored_points[i]
-		var/t = t_disk.load_research(points_list)
-		stored_points[i] -= t
+		var/list/t = t_disk.load_research(points_list)
+		stored_points[i] -= t[i]
 	SStgui.update_uis(src)
 
 /// Switches `send_points`
@@ -188,43 +188,50 @@
 /obj/machinery/rnd_server/ui_data(mob/user)
 	var/list/data = list()
 
-	var/pgt = point_generation[1] // MIXTODO - Make servers TGUI work with multiple point types now that im not fucking stupid.
-	var/pgv = point_generation[pgt] * (efficiency_coeff / point_generation.len) // TGUI wont display a second type of point, but it should display the first accurately.
+	var/list/point_gen = list()
+	for(var/i in point_generation)
+		var/list/point_info = list()
+		point_info["type"] = i
+		point_info["amount"] = point_generation[i] / 2
+		point_gen[++point_gen.len] = point_info
+	data["point_gen"] = point_gen
 
-	// Point data
-	var/sp = null
-	if(!stored_points[pgt])
-		sp = 0
+	var/list/point_stored = list()
+	if(length(stored_points))
+		for(var/i in stored_points)
+			var/list/point_info = list()
+			point_info["type"] = i
+			point_info["amount"] = stored_points[i]
+			point_stored[++point_stored.len] = point_info
 	else
-		sp = stored_points[pgt]
+		for(var/i in point_generation) // Unlike the other two points arent guarenteed to be stored, so we use the point gen types to fill it.
+			var/list/point_info = list()
+			point_info["type"] = i
+			point_info["amount"] = 0
+			point_stored[++point_stored.len] = point_info
 
-	var/tp = null
-	if(!total_points[pgt])
-		tp = 0
-	else
-		tp = total_points [pgt]
+	data["stored_points"] = point_stored
 
-	data["point_gen_type"] = pgt
-	data["point_gen_val"] = pgv
-	data["stored_points"] = sp
-	data["total_points"] = tp
+	var/list/point_total = list()
+	for(var/i in total_points)
+		var/list/point_info = list()
+		point_info["type"] = i
+		point_info["amount"] = total_points[i]
+		point_total[++point_total.len] = point_info
+	data["total_points"] = point_total
 
 	data["mode"] = send_points
 
+	var/list/disk_points = list()
 	if(t_disk)
-		data["loaded_disk"] = t_disk
-		if(t_disk.stored_research.len > 0)
-			var/tdt = t_disk.stored_research[1] // As with tech_disks.dm, rather fragile but disks shouldnt have more then one kind of point.
-			var/tdp = t_disk.stored_research[tdt]
-			data["disk_stored_t"] = tdt
-			data["disk_stored_p"] = tdp
-		else
-			data["disk_stored_t"] = null
-			data["disk_stored_p"] = null
-	else
-		data["loaded_disk"] = null
-		data["disk_stored_t"] = null
-		data["disk_stored_p"] = null
+		for(var/i in t_disk.stored_research)
+			var/list/point_info = list()
+			point_info["type"] = i
+			point_info["amount"] = t_disk.stored_research[i]
+			disk_points[++disk_points.len] = point_info
+	data["disk_stored"] = disk_points
+
+	data["disk"] = t_disk
 
 	data["active"] = active
 
@@ -263,17 +270,17 @@
 		if("mode")
 			switch_mode()
 
-		if("swtch_on")
+		if("switch_on")
 			switch_on()
 
 		if("load")
 			if(!t_disk || !stored_points)
 				return
+			var/p_type = params["type"]
 			var/amnt = tgui_input_number(usr, "Please enter amount to transfer", "Disk Transfer")
-			var/p_type = stored_points[1]
 			if(amnt < 0 || !amnt)
 				return // No.
-			var/list/to_send = list(p_type)
+			var/list/to_send = list()
 			to_send[p_type] = amnt
 			points_to_disk(to_send)
 
