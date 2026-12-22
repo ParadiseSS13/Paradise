@@ -229,7 +229,6 @@
 	materials = list(MAT_METAL = 30000)
 	origin_tech = "engineering=4;materials=2"
 	flags_2 = NO_MAT_REDEMPTION_2
-	req_access = list(ACCESS_ENGINE)
 	armor = list(MELEE = 0, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, RAD = 0, FIRE = 100, ACID = 50)
 	resistance_flags = FIRE_PROOF
 	new_attack_chain = TRUE
