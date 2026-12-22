@@ -896,9 +896,9 @@
 	var/list/hide_tail_by_species = null
 	/// Maximum weight class of an item in the suit storage slot.
 	var/max_suit_w = WEIGHT_CLASS_BULKY
-	/// How long it takes to break out of a suit
+	/// How long it takes to break out of a suit.
 	var/breakouttime
-	/// Alert associated with straight jacket types of suits
+	/// Alert associated with straight jacket types of suits.
 	var/resist_alert
 	/// How many inserts can you put into the suit
 	var/insert_max = 1

@@ -535,7 +535,7 @@
 		C.legcuffed = initial(C.legcuffed)
 		C.update_inv_legcuffed()
 
-		if(C.wear_suit && C.wear_suit.breakouttime)  // Drop any suit with breakouttime
+		if(C.wear_suit && C.wear_suit.breakouttime)  // Drop any suit with breakouttime.
 			C.drop_item_to_ground(C.wear_suit)
 
 		if(C.reagents)
