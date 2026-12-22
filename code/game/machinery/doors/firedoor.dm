@@ -288,7 +288,7 @@
 		if(light && !operating)
 			. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]_lightmask")
 			. += image('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]")
-			if(!density && (!locate(/obj/machinery/door/airlock) in loc))
+			if(!density && !(locate(/obj/machinery/door/airlock) in loc))
 				. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlight_underlay_lightmask")
 				. += image('icons/obj/doors/doorfire.dmi', "alarmlight_underlay")
 
