@@ -217,6 +217,22 @@
 		return FALSE
 	return A == rcd.loc
 
+/datum/rcd_act/remove_machine_frame
+	mode = MODE_DECON
+	cost = 2
+	start_message = "Deconstructing machine frame..."
+	delay = 2 SECONDS
+	start_effect_type = /obj/effect/temp_visual/rcd_effect/reverse_short
+
+/datum/rcd_act/remove_machine_frame/can_act(atom/A, obj/item/rcd/rcd)
+	if(!..())
+		return FALSE
+	return istype(A, /obj/structure/machine_frame)
+
+/datum/rcd_act/remove_machine_frame/act(atom/A, obj/item/rcd/rcd, mob/user)
+	qdel(A)
+
+
 /obj/item/rcd
 	name = "rapid-construction-device (RCD)"
 	desc = "A device used to rapidly build and deconstruct walls, floors and airlocks."
@@ -262,7 +278,7 @@
 	/// A list of access numbers which have been checked off by the user in the UI.
 	var/list/selected_accesses = list()
 	/// A list of valid atoms that RCDs can target. Clicking on an atom with an RCD which is not in this list, will do nothing.
-	var/static/list/allowed_targets = list(/turf, /obj/structure/grille, /obj/structure/window, /obj/structure/lattice, /obj/machinery/door/airlock)
+	var/static/list/allowed_targets = list(/turf, /obj/structure/grille, /obj/structure/window, /obj/structure/lattice, /obj/machinery/door/airlock, /obj/structure/machine_frame)
 	/// An associative list of airlock type paths as keys, and their names as values.
 	var/static/list/rcd_door_types = list()
 	/// An associative list containing an airlock's name, type path, and image. For use with the UI.
