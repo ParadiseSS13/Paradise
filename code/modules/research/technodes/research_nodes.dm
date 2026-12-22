@@ -222,7 +222,7 @@
 	desc = "Equipment used to create space pods."
 	#warn very creative, i know
 	id = "space_pod"
-	unlocks = list("podfab", "space_pod_wing", "spacepods_parts_frame", "space_pod_nacelle", "space_pod_cockpit", "space_pod_engine", "spacepod_main", "spacepod_peri", "plate_basic", "plate_explorer", "plate_sec", "pod_board_etcher")
+	unlocks = list("spacefab", "spacepods_parts_wing", "spacepods_parts_frame", "spacepods_parts_nacelle", "spacepods_parts_cockpit", "spacepods_parts_engine", "raptor_main", "raptor_peri", "spacepod_plate_basic", "spacepod_plate_sci", "spacepod_plate_sec", "pod_board_etcher")
 	starting_node = TRUE
 
 // MARK: Mining

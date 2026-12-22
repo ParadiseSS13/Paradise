@@ -25,5 +25,5 @@
 #warn mech teleporter
 #warn aac_device - maybe have a misc equipment for stuff like AAC and paper shredder (communication things)
 #warn AI program that generates points instead of a strict level increase
-#warn space pod parts shouldnt be researchable
 #warn ghost UI for the server
+#warn make the neural computer deal brain damage to non sapients
