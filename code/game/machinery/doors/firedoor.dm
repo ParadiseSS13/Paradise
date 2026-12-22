@@ -336,8 +336,8 @@
 	latetoggle()
 	if(active_alarm)
 		layer = closingLayer // Active firedoors take precedence and remain visible over closed airlocks.
-	update_icon(UPDATE_OVERLAYS)
 	adjust_light()
+	update_icon(UPDATE_OVERLAYS)
 
 /obj/machinery/door/firedoor/close()
 	var/direction = get_current_direction()
@@ -347,6 +347,7 @@
 	. = ..()
 	latetoggle()
 	adjust_light()
+	update_icon(UPDATE_OVERLAYS)
 
 /obj/machinery/door/firedoor/autoclose()
 	if(active_alarm)
