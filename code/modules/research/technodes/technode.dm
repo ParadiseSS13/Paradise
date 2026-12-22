@@ -30,3 +30,5 @@
 #warn make the RPED not hit the server
 #warn give a warning the server has to be off to unscrew it
 #warn the mechanic console should not be able to research items
+#warn make the doppler board obtainable maybe through that rnd crate
+#warn make it so when you research it says over sci comms
