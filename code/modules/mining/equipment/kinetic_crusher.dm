@@ -81,6 +81,9 @@
 	if(..())
 		return FINISH_ATTACK
 
+	if(!ismob(target))
+		return CONTINUE_ATTACK
+
 	if(!HAS_TRAIT(src, TRAIT_WIELDED))
 		to_chat(user, SPAN_WARNING("[src] is too heavy to use with one hand. You fumble and drop everything."))
 		user.drop_r_hand()
@@ -109,7 +112,7 @@
 		if(!QDELETED(target))
 			trophy.on_melee_hit(target, user)
 	if(!QDELETED(damage_effect) && !QDELETED(target))
-		damage_effect.total_damage += target_health - target.health //we did some damage, but let's not assume how much we did
+		damage_effect.total_damage += target_health - target.health // We did some damage, but let's not assume how much we did.
 
 /obj/item/kinetic_crusher/proc/get_turf_for_projectile(atom/user)
 	if(ismob(user) && isturf(user.loc))
