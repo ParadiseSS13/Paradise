@@ -27,5 +27,3 @@
 #warn AI program that generates points instead of a strict level increase
 #warn space pod parts shouldnt be researchable
 #warn ghost UI for the server
-#warn make the RPED not hit the server
-#warn the mechanic console should not be able to research items

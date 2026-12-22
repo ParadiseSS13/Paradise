@@ -70,6 +70,8 @@
 			return
 		playsound(src, used.drop_sound, DROP_SOUND_VOLUME, ignore_walls = FALSE)
 		to_chat(user, SPAN_NOTICE("You add the disk to the [src]."))
+	else
+		return ..()
 	SStgui.update_uis(src)
 
 /obj/machinery/rnd_server/proc/points_to_disk(list/points_list)

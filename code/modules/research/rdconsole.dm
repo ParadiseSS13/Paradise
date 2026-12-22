@@ -1154,6 +1154,12 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 /obj/machinery/computer/rdconsole/core/shipwright
 	req_one_access = list(ACCESS_SHIPWRIGHT)
 
+/obj/machinery/computer/rdconsole/core/shipwright/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(action == "unlock_node")
+		to_chat(ui.user, SPAN_WARNING("[src] cannot research nodes."))
+		return TRUE
+	return ..()
+
 /obj/machinery/computer/rdconsole/public
 	name = "public R&D console"
 	req_one_access = list()
