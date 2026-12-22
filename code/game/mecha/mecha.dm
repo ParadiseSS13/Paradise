@@ -380,12 +380,6 @@
 	use_power(step_energy_drain)
 	if(move_type & (MECHAMOVE_RAND | MECHAMOVE_STEP) && occupant)
 		var/obj/machinery/atmospherics/unary/portables_connector/possible_port = locate(/obj/machinery/atmospherics/unary/portables_connector) in loc
-		if(possible_port)
-			var/atom/movable/screen/alert/mech_port_available/A = occupant.throw_alert("mechaport", /atom/movable/screen/alert/mech_port_available)
-			if(A)
-				A.target = possible_port
-		else
-			occupant.clear_alert("mechaport")
 	if(leg_overload_mode)
 		log_message("Leg Overload damage.")
 		take_damage(1, BRUTE, FALSE, FALSE)
@@ -1179,10 +1173,6 @@
 	connected_port.connected_device = src
 	connected_port.parent.reconcile_air()
 
-	if(occupant)
-		occupant.clear_alert("mechaport")
-		occupant.throw_alert("mechaport_d", /atom/movable/screen/alert/mech_port_disconnect)
-
 	log_message("Connected to gas port.")
 	return TRUE
 
@@ -1290,8 +1280,6 @@
 			SEND_SOUND(occupant, sound(nominalsound, volume = 50))
 		if(state)
 			H.throw_alert("locked", /atom/movable/screen/alert/mech_maintenance)
-		if(connected_port)
-			H.throw_alert("mechaport_d", /atom/movable/screen/alert/mech_port_disconnect)
 		update_icon(UPDATE_OVERLAYS)
 		return TRUE
 	else

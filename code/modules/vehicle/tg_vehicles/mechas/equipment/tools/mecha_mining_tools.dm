@@ -16,7 +16,7 @@
 	var/drill_delay = 7
 	var/drill_level = DRILL_BASIC
 
-/obj/item/mecha_parts/mecha_equipment/drill/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/drill/action(mob/living/user, atom/target)
 	if(!action_checks(target))
 		return
 	if(isspaceturf(target))
@@ -33,17 +33,17 @@
 					SPAN_USERDANGER("[chassis] starts to drill [target]..."),
 					SPAN_ITALICS("You hear drilling."))
 
-	if(do_after_cooldown(target))
+	if(do_after_cooldown(target, user))
 		set_ready_state(FALSE)
 		log_message("Started drilling [target]")
 		if(isturf(target))
 			var/turf/T = target
-			T.drill_act(src)
+			T.drill_act(src, user)
 			set_ready_state(TRUE)
 			return
-		while(do_after_mecha(target, drill_delay))
+		while(do_after_mecha(target, drill_delay, user))
 			if(isliving(target))
-				drill_mob(target, chassis.occupant)
+				drill_mob(target, user)
 				playsound(src, 'sound/weapons/drill.ogg', 40, TRUE)
 			else if(isobj(target))
 				var/obj/O = target
@@ -54,30 +54,30 @@
 				return
 		set_ready_state(TRUE)
 
-/turf/proc/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/proc/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	return
 
-/turf/simulated/wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
-	if(drill.do_after_mecha(src, 60 / drill.drill_level))
+/turf/simulated/wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
+	if(drill.do_after_mecha(src, 60 / drill.drill_level, user))
 		drill.log_message("Drilled through [src]")
 		dismantle_wall(TRUE, FALSE)
 
-/turf/simulated/wall/r_wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/simulated/wall/r_wall/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	if(drill.drill_level >= DRILL_HARDENED)
-		if(drill.do_after_mecha(src, 120 / drill.drill_level))
+		if(drill.do_after_mecha(src, 120 / drill.drill_level, user))
 			drill.log_message("Drilled through [src]")
 			dismantle_wall(TRUE, FALSE)
 	else
 		drill.occupant_message(SPAN_DANGER("[src] is too durable to drill through."))
 
-/turf/simulated/mineral/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/simulated/mineral/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	for(var/turf/simulated/mineral/M in range(drill.chassis, 1))
 		if(get_dir(drill.chassis, M) & drill.chassis.dir)
 			M.gets_drilled()
 	drill.log_message("Drilled through [src]")
 	drill.move_ores()
 
-/turf/simulated/floor/plating/asteroid/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill)
+/turf/simulated/floor/plating/asteroid/drill_act(obj/item/mecha_parts/mecha_equipment/drill/drill, mob/living/user)
 	for(var/turf/simulated/floor/plating/asteroid/M in range(1, drill.chassis))
 		if((get_dir(drill.chassis, M) & drill.chassis.dir) && !M.dug)
 			M.getDug()
@@ -85,13 +85,13 @@
 	drill.move_ores()
 
 /obj/item/mecha_parts/mecha_equipment/drill/proc/move_ores()
-	if((locate(/obj/item/mecha_parts/mecha_equipment/hydraulic_clamp) in chassis.equipment) && istype(chassis, /obj/mecha/working/ripley))
-		var/obj/mecha/working/ripley/R = chassis //we could assume that it's a ripley because it has a clamp, but that's ~unsafe~ and ~bad practice~
+	if(istype(chassis, /obj/tgvehicle/sealed/mecha/working/ripley))
+		var/obj/tgvehicle/sealed/mecha/working/ripley/R = chassis
 		R.collect_ore()
 
-/obj/item/mecha_parts/mecha_equipment/drill/can_attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/drill/can_attach(obj/tgvehicle/sealed/mecha/M)
 	if(..())
-		if(istype(M, /obj/mecha/working) || istype(M, /obj/mecha/combat))
+		if(istype(M, /obj/tgvehicle/sealed/mecha/working) || istype(M, /obj/tgvehicle/sealed/mecha/combat))
 			return TRUE
 	return FALSE
 
@@ -154,9 +154,9 @@
 	if(!loc)
 		STOP_PROCESSING(SSfastprocess, src)
 		qdel(src)
-	if(istype(loc, /obj/mecha/working) && scanning_time <= world.time)
-		var/obj/mecha/working/mecha = loc
-		if(!mecha.occupant)
+	if(istype(loc, /obj/tgvehicle/sealed/mecha/working) && scanning_time <= world.time)
+		var/obj/tgvehicle/sealed/mecha/working/mecha = loc
+		if(!mecha.return_drivers())
 			return
 		scanning_time = world.time + equip_cooldown
 		mineral_scan_pulse(get_turf(src))

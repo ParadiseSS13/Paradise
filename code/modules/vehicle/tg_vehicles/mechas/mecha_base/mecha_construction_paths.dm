@@ -4,6 +4,8 @@
 ///// Construction datums //////
 ////////////////////////////////
 
+// Holy fuck this is so unbelievably cursed
+
 /datum/construction/mecha/custom_action(step, atom/used_atom, mob/user)
 	if(istype(used_atom, /obj/item/stack/cable_coil))
 		var/obj/item/stack/cable_coil/C = used_atom
@@ -79,7 +81,7 @@
 
 
 /datum/construction/reversible/mecha/ripley
-	result = "/obj/mecha/working/ripley"
+	result = /obj/tgvehicle/sealed/mecha/working/ripley
 	taskpath = /datum/job_objective/make_ripley
 	steps = list(
 		//1
@@ -298,7 +300,7 @@
 
 
 /datum/construction/reversible/mecha/gygax
-	result = "/obj/mecha/combat/gygax"
+	result = /obj/tgvehicle/sealed/mecha/combat/gygax
 	steps = list(
 		//1
 		list(
@@ -594,7 +596,7 @@
 
 
 /datum/construction/reversible/mecha/firefighter
-	result = "/obj/mecha/working/ripley/firefighter"
+	result = /obj/tgvehicle/sealed/mecha/working/ripley/firefighter
 	taskpath = /datum/job_objective/make_ripley
 	steps = list(
 		//1
@@ -827,7 +829,7 @@
 
 
 /datum/construction/reversible/mecha/honker
-	result = "/obj/mecha/combat/honker"
+	result = /obj/tgvehicle/sealed/mecha/combat/honker
 	steps = list(
 		list("key" = /obj/item/bikehorn),//1
 		list("key" = /obj/item/clothing/shoes/clown_shoes),//2
@@ -900,7 +902,7 @@
 	return
 
 /datum/construction/reversible/mecha/reticence
-	result = "/obj/mecha/combat/reticence"
+	result = /obj/tgvehicle/sealed/mecha/combat/reticence
 	steps = list(
 		list("key" = /obj/effect/dummy/mecha_emote_step),//1
 		list("key" = /obj/item/clothing/suit/suspenders),//2
@@ -978,7 +980,7 @@
 	return
 
 /datum/construction/reversible/mecha/durand
-	result = "/obj/mecha/combat/durand"
+	result = /obj/tgvehicle/sealed/mecha/combat/durand
 	steps = list(
 		//1
 		list(
@@ -1247,7 +1249,7 @@
 //PHAZON
 
 /datum/construction/mecha/phazon_chassis
-	result = "/obj/mecha/combat/phazon"
+	result = /obj/tgvehicle/sealed/mecha/combat/phazon
 	steps = list(
 		list("key" = /obj/item/mecha_parts/part/phazon_torso), //1
 		list("key" = /obj/item/mecha_parts/part/phazon_left_arm), //2
@@ -1277,7 +1279,7 @@
 	return
 
 /datum/construction/reversible/mecha/phazon
-	result = "/obj/mecha/combat/phazon"
+	result = /obj/tgvehicle/sealed/mecha/combat/phazon
 	steps = list(
 		//1
 		list(
@@ -1621,7 +1623,7 @@
 
 
 /datum/construction/reversible/mecha/odysseus
-	result = "/obj/mecha/medical/odysseus"
+	result = /obj/tgvehicle/sealed/mecha/medical/odysseus
 	steps = list(
 		//1
 		list(
@@ -1840,7 +1842,7 @@
 	qdel(src)
 
 /datum/construction/reversible/mecha/nkarrdem
-	result = "/obj/mecha/nkarrdem"
+	result = /obj/tgvehicle/sealed/mecha/janitorial/nkarrdem
 	steps = list(
 		//1
 		list(

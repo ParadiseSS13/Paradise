@@ -12,6 +12,8 @@
 	var/headlight_power = 2
 	/// Determines which occupants provide access when bumping into doors
 	var/access_provider_flags = VEHICLE_CONTROL_DRIVE
+	/// Do we dump AI occupants through dump_mobs()?
+	var/dump_ais = TRUE // They can still be removed through mob_exit() or specific code if FALSE
 
 /obj/tgvehicle/sealed/Initialize(mapload)
 	. = ..()
@@ -140,6 +142,8 @@
 
 /obj/tgvehicle/sealed/proc/dump_mobs(randomstep = TRUE)
 	for(var/i in occupants)
+		if(!dump_ais && is_ai(i))
+			continue
 		mob_exit(i, randomstep = randomstep)
 		if(iscarbon(i))
 			var/mob/living/carbon/Carbon = i
@@ -148,6 +152,8 @@
 /obj/tgvehicle/sealed/proc/dump_specific_mobs(flag, randomstep = TRUE)
 	for(var/i in occupants)
 		if(!(occupants[i] & flag))
+			continue
+		if(!dump_ais && is_ai(i))
 			continue
 		mob_exit(i, randomstep = randomstep)
 		if(iscarbon(i))

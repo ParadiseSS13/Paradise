@@ -4,7 +4,7 @@
 #define MECH_GRAVCAT_MODE_GRAVSLING 1
 #define MECH_GRAVCAT_MODE_GRAVPUSH 2
 
-////////////////////////////////////////////// TELEPORTER ///////////////////////////////////////////////
+// MARK: Teleporter
 
 /obj/item/mecha_parts/mecha_equipment/teleporter
 	name = "mounted teleporter"
@@ -17,7 +17,7 @@
 	range = MECHA_RANGED
 	var/tele_precision = 4
 
-/obj/item/mecha_parts/mecha_equipment/teleporter/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/teleporter/action(mob/living/user, atom/target)
 	if(!action_checks(target) || !is_teleport_allowed(loc.z))
 		return
 	var/turf/T = get_turf(target)
@@ -32,7 +32,7 @@
 	energy_drain = 1000
 	tele_precision = 1
 
-/////////////////////////////////////// GRAVITATIONAL CATAPULT ///////////////////////////////////////////
+// MARK: Grav Catapult
 
 /obj/item/mecha_parts/mecha_equipment/gravcatapult
 	name = "mounted gravitational catapult"
@@ -46,7 +46,7 @@
 	var/cooldown_timer = 0
 	var/mode = MECH_GRAVCAT_MODE_GRAVSLING
 
-/obj/item/mecha_parts/mecha_equipment/gravcatapult/action(atom/movable/target)
+/obj/item/mecha_parts/mecha_equipment/gravcatapult/action(mob/living/user, atom/movable/target)
 	if(!action_checks(target))
 		return
 	if(cooldown_timer > world.time)
@@ -60,18 +60,15 @@
 					return
 				locked = target
 				occupant_message("Locked on [target]")
-				send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
 			else if(target!=locked)
 				if(locked in view(chassis))
 					locked.throw_at(target, 14, 1.5)
 					locked = null
-					send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
 					cooldown_timer = world.time + 3 SECONDS
 					return 1
 				else
 					locked = null
 					occupant_message("Lock on [locked] disengaged.")
-					send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
 		if(MECH_GRAVCAT_MODE_GRAVPUSH)
 			var/list/atoms = list()
 			if(isturf(target))
@@ -87,7 +84,7 @@
 						sleep(2)
 			var/turf/T = get_turf(target)
 			cooldown_timer = world.time + 3 SECONDS
-			log_game("[key_name(chassis.occupant)] used a Gravitational Catapult in ([T.x],[T.y],[T.z])")
+			log_game("[key_name(user)] used a Gravitational Catapult in ([T.x],[T.y],[T.z])")
 			return
 
 
@@ -99,9 +96,8 @@
 		return
 	if(href_list["mode"])
 		mode = text2num(href_list["mode"])
-		send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
 
-//////////////////////////// ARMOR BOOSTER MODULES //////////////////////////////////////////////////////////
+// MARK: Shields / Boosters
 
 /// what is that noise? A BAWWW from TK mutants.
 /obj/item/mecha_parts/mecha_equipment/anticcw_armor_booster
@@ -115,7 +111,7 @@
 	range = 0
 	var/deflect_coeff = 1.15
 	var/damage_coeff = 0.8
-	selectable = 0
+	selectable = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/anticcw_armor_booster/proc/attack_react(mob/user as mob)
 	if(action_checks(user))
@@ -134,7 +130,7 @@
 	range = 0
 	var/deflect_coeff = 1.15
 	var/damage_coeff = 0.8
-	selectable = 0
+	selectable = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/antiproj_armor_booster/proc/projectile_react()
 	if(action_checks(src))
@@ -163,7 +159,7 @@
 		start_cooldown()
 		return TRUE
 
-////////////////////////////////// REPAIR DROID //////////////////////////////////////////////////
+// MARK: Repair Droid
 
 /obj/item/mecha_parts/mecha_equipment/repair_droid
 	name = "repair droid"
@@ -177,7 +173,7 @@
 	var/health_boost = 1
 	var/icon/droid_overlay
 	var/list/repairable_damage = list(MECHA_INT_TEMP_CONTROL,MECHA_INT_TANK_BREACH)
-	selectable = 0
+	selectable = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/repair_droid/Destroy()
 	STOP_PROCESSING(SSobj, src)
@@ -185,7 +181,7 @@
 		chassis.overlays -= droid_overlay
 	return ..()
 
-/obj/item/mecha_parts/mecha_equipment/repair_droid/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/repair_droid/attach(obj/tgvehicle/sealed/mecha/M)
 	..()
 	droid_overlay = new(icon, icon_state = "repair_droid_off")
 	M.overlays += droid_overlay
@@ -199,7 +195,7 @@
 	if(!chassis) return
 	return "<span style=\"color:[equip_ready?"#0f0":"#f00"];\">*</span>&nbsp; [name] - <a href='byond://?src=[UID()];toggle_repairs=1'>[equip_ready?"A":"Dea"]ctivate</a>"
 
-
+/*
 /obj/item/mecha_parts/mecha_equipment/repair_droid/Topic(href, href_list)
 	if(..())
 		return
@@ -209,20 +205,19 @@
 			START_PROCESSING(SSobj, src)
 			droid_overlay = new(icon, icon_state = "repair_droid_on")
 			log_message("Activated.")
-			set_ready_state(0)
+			set_ready_state(FALSE)
 		else
 			STOP_PROCESSING(SSobj, src)
 			droid_overlay = new(icon, icon_state = "repair_droid_off")
 			log_message("Deactivated.")
-			set_ready_state(1)
+			set_ready_state(TRUE)
 		chassis.overlays += droid_overlay
-		send_byjax(chassis.occupant,"exosuit.browser","\ref[src]",get_equip_info())
-
+*/
 
 /obj/item/mecha_parts/mecha_equipment/repair_droid/process()
 	if(!chassis)
 		STOP_PROCESSING(SSobj, src)
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		return
 	var/h_boost = health_boost
 	var/repaired = FALSE
@@ -233,7 +228,7 @@
 	else if(chassis.internal_damage && prob(15))
 		for(var/int_dam_flag in repairable_damage)
 			if(chassis.internal_damage & int_dam_flag)
-				chassis.clearInternalDamage(int_dam_flag)
+				chassis.remove_internal_damage(int_dam_flag)
 				repaired = TRUE
 				break
 	if(chassis.obj_integrity < chassis.max_integrity && h_boost > 0)
@@ -242,15 +237,15 @@
 	if(repaired)
 		if(!chassis.use_power(energy_drain))
 			STOP_PROCESSING(SSobj, src)
-			set_ready_state(1)
+			set_ready_state(TRUE)
 	else //no repair needed, we turn off
 		STOP_PROCESSING(SSobj, src)
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		chassis.overlays -= droid_overlay
 		droid_overlay = new(icon, icon_state = "repair_droid_off")
 		chassis.overlays += droid_overlay
 
-/////////////////////////////////// TESLA ENERGY RELAY ////////////////////////////////////////////////
+// MARK: Tesla Energy Relay
 
 /obj/item/mecha_parts/mecha_equipment/tesla_energy_relay
 	name = "exosuit energy relay"
@@ -261,7 +256,7 @@
 	range = 0
 	var/coeff = 100
 	var/list/use_channels = list(PW_CHANNEL_EQUIPMENT, PW_CHANNEL_ENVIRONMENT, PW_CHANNEL_LIGHTING)
-	selectable = 0
+	selectable = FALSE
 
 /obj/item/mecha_parts/mecha_equipment/tesla_energy_relay/Destroy()
 	STOP_PROCESSING(SSobj, src)
@@ -295,11 +290,11 @@
 	if(href_list["toggle_relay"])
 		if(equip_ready) //inactive
 			START_PROCESSING(SSobj, src)
-			set_ready_state(0)
+			set_ready_state(FALSE)
 			log_message("Activated.")
 		else
 			STOP_PROCESSING(SSobj, src)
-			set_ready_state(1)
+			set_ready_state(TRUE)
 			log_message("Deactivated.")
 
 /obj/item/mecha_parts/mecha_equipment/tesla_energy_relay/get_equip_info()
@@ -310,7 +305,7 @@
 /obj/item/mecha_parts/mecha_equipment/tesla_energy_relay/process()
 	if(!chassis || chassis.internal_damage & MECHA_INT_SHORT_CIRCUIT)
 		STOP_PROCESSING(SSobj, src)
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		return
 	if(istype(chassis.selected, /obj/item/mecha_parts/mecha_equipment/pulse_shield))
 		chassis.selected.on_unequip() // No shields while recharging
@@ -318,7 +313,7 @@
 	var/cur_charge = chassis.get_charge()
 	if(isnull(cur_charge) || !chassis.cell)
 		STOP_PROCESSING(SSobj, src)
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		occupant_message("No powercell detected.")
 		return
 	if(cur_charge < chassis.cell.maxcharge)
@@ -334,7 +329,7 @@
 				chassis.give_power(delta)
 				A.powernet.use_active_power(pow_chan, delta * coeff)
 
-/////////////////////////////////////////// GENERATOR /////////////////////////////////////////////
+// MARK: Generators
 
 /obj/item/mecha_parts/mecha_equipment/generator
 	name = "exosuit plasma generator"
@@ -365,11 +360,11 @@
 		return
 	if(href_list["toggle"])
 		if(equip_ready) //inactive
-			set_ready_state(0)
+			set_ready_state(FALSE)
 			START_PROCESSING(SSobj, src)
 			log_message("Activated.")
 		else
-			set_ready_state(1)
+			set_ready_state(TRUE)
 			STOP_PROCESSING(SSobj, src)
 			log_message("Deactivated.")
 
@@ -378,11 +373,9 @@
 	if(output)
 		return "[output] \[[fuel_name]: [round(fuel_amount,0.1)] cm<sup>3</sup>\] - <a href='byond://?src=[UID()];toggle=1'>[equip_ready?"A":"Dea"]ctivate</a>"
 
-/obj/item/mecha_parts/mecha_equipment/generator/action(target)
+/obj/item/mecha_parts/mecha_equipment/generator/action(mob/living/user, target)
 	if(chassis)
-		var/result = load_fuel(target)
-		if(result)
-			send_byjax(chassis.occupant,"exosuit.browser", "\ref[src]", get_equip_info())
+		load_fuel(target)
 
 /obj/item/mecha_parts/mecha_equipment/generator/proc/load_fuel(obj/item/I)
 	if(istype(I) && (fuel_type in I.materials))
@@ -428,16 +421,16 @@
 /obj/item/mecha_parts/mecha_equipment/generator/process()
 	if(!chassis)
 		STOP_PROCESSING(SSobj, src)
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		return
 	if(fuel_amount<=0)
 		STOP_PROCESSING(SSobj, src)
 		log_message("Deactivated - no fuel.")
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		return
 	var/cur_charge = chassis.get_charge()
 	if(isnull(cur_charge))
-		set_ready_state(1)
+		set_ready_state(TRUE)
 		occupant_message("No powercell detected.")
 		log_message("Deactivated.")
 		STOP_PROCESSING(SSobj, src)
@@ -447,7 +440,6 @@
 		use_fuel = fuel_per_cycle_active
 		chassis.give_power(power_per_cycle)
 	fuel_amount -= min(use_fuel, fuel_amount)
-	update_equip_info()
 
 
 /obj/item/mecha_parts/mecha_equipment/generator/nuclear
@@ -466,6 +458,8 @@
 	if(..())
 		radiation_pulse(get_turf(src), rad_per_cycle, BETA_RAD)
 
+// MARK: Thruster
+
 /obj/item/mecha_parts/mecha_equipment/thrusters
 	name = "exosuit ion thrusters"
 	desc = "Ion thrusters to be attached to an exosuit. Drains power even while not in flight."
@@ -476,32 +470,30 @@
 	energy_drain = 20
 	selectable = FALSE
 
-/obj/item/mecha_parts/mecha_equipment/thrusters/attach(obj/mecha/M)
+/obj/item/mecha_parts/mecha_equipment/thrusters/attach(obj/tgvehicle/sealed/mecha/M)
 	. = ..()
 	START_PROCESSING(SSobj, src)
-	M.add_thrusters()
-	M.thruster_count++
 
 /obj/item/mecha_parts/mecha_equipment/thrusters/detach(atom/moveto)
-	chassis.thruster_count--
-	chassis.remove_thrusters()
 	. = ..()
 	STOP_PROCESSING(SSobj, src)
+
+/obj/item/mecha_parts/mecha_equipment/thrusters/give_targeted_action()
+	var/list/operators = chassis.return_controllers_with_flag(VEHICLE_CONTROL_DRIVE)
+	for(var/mob/living/L in operators)
+		chassis.thrust_action.Grant(L)
+
+/obj/item/mecha_parts/mecha_equipment/thrusters/remove_targeted_action()
+	var/list/operators = chassis.return_controllers_with_flag(VEHICLE_CONTROL_DRIVE)
+	for(var/mob/living/L in operators)
+		chassis.thrust_action.Remove(L)
 
 /obj/item/mecha_parts/mecha_equipment/thrusters/process()
 	if(!chassis)
 		STOP_PROCESSING(SSobj, src)
-	if(!energy_drain || !chassis.thrusters_active)
+	if(!energy_drain || !chassis.thrusting)
 		return
 	chassis.use_power(energy_drain)
-
-/obj/mecha/proc/add_thrusters()
-	if(occupant)
-		thrusters_action.Grant(occupant, src)
-
-/obj/mecha/proc/remove_thrusters()
-	if(occupant && !thruster_count)
-		thrusters_action.Remove(occupant)
 
 #undef MECH_GRAVCAT_MODE_GRAVSLING
 #undef MECH_GRAVCAT_MODE_GRAVPUSH

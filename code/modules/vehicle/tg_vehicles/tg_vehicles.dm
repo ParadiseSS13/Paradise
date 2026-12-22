@@ -125,6 +125,7 @@
 
 /obj/tgvehicle/proc/after_add_occupant(mob/M)
 	auto_assign_occupant_flags(M)
+	give_alerts()
 
 /obj/tgvehicle/proc/auto_assign_occupant_flags(mob/M) //override for each type that needs it. Default is assign driver if drivers is not at max.
 	if(driver_amount() < max_drivers)
@@ -142,6 +143,7 @@
 	return TRUE
 
 /obj/tgvehicle/proc/after_remove_occupant(mob/M)
+	remove_alerts()
 	return
 
 /obj/tgvehicle/relaymove(mob/living/user, direction)
@@ -236,3 +238,28 @@
 /obj/tgvehicle/zap_act(power, zap_flags)
 	zap_buckle_check(power)
 	return ..()
+
+/// Throws specific alert for all occupants, with optional severity.
+/obj/tgvehicle/proc/throw_alert(name, atom/movable/screen/alert/A, severity)
+	log_debug("To throw: [A]")
+	log_debug("Name: [name]")
+	log_debug("Severity: [severity]")
+	if(!A || !name)
+		return
+	for(var/mob/M in occupants)
+		M.throw_alert(name, A, severity)
+
+/// Clears specific alert for all occupants
+/obj/tgvehicle/proc/clear_alert(name)
+	if(!name)
+		return
+	for(var/mob/M in occupants)
+		M.clear_alert(name)
+
+/// Gives all active relevent alerts to a mob, override this with `throw_alert()` in specific cases and alerts to throw, usually to mobs entering the vehicle.
+/obj/tgvehicle/proc/give_alerts(mob/M)
+	return
+
+/// Removes all relevent alerts from a mob, override this with `clear_alert()` in specific cases and alerts to clear, usually to mobs exiting the vehicle.
+/obj/tgvehicle/proc/remove_alerts(mob/M)
+	return

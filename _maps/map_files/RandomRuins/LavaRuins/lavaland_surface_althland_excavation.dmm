@@ -2767,7 +2767,7 @@
 /area/ruin/unpowered/althland_excavation/storage)
 "XW" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/mecha/working/ripley/mining/old,
+/obj/tgvehicle/sealed/mecha/working/ripley/mining/old,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;

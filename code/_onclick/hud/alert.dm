@@ -527,42 +527,10 @@ so as to remain in compliance with the most up-to-date laws."
 	desc = "Mech integrity is low."
 	icon_state = "low_mech_integrity"
 
-/atom/movable/screen/alert/mech_port_available
-	name = "Connect to Port"
-	desc = "Click here to connect to an air port and refill your oxygen!"
+/atom/movable/screen/alert/mech_port
+	name = "Connected to Port"
+	desc = "Refilling internal Airtank from air connector port."
 	icon_state = "mech_port"
-	var/obj/machinery/atmospherics/unary/portables_connector/target = null
-
-/atom/movable/screen/alert/mech_port_available/Destroy()
-	target = null
-	return ..()
-
-/atom/movable/screen/alert/mech_port_available/Click()
-	if(!..())
-		return
-	if(!ismecha(usr.loc) || !target)
-		return
-	var/obj/mecha/M = usr.loc
-	if(M.connect(target))
-		to_chat(usr, SPAN_NOTICE("[M] connects to the port."))
-	else
-		to_chat(usr, SPAN_NOTICE("[M] failed to connect to the port."))
-
-/atom/movable/screen/alert/mech_port_disconnect
-	name = "Disconnect from Port"
-	desc = "Click here to disconnect from your air port."
-	icon_state = "mech_port_x"
-
-/atom/movable/screen/alert/mech_port_disconnect/Click()
-	if(!..())
-		return
-	if(!ismecha(usr.loc))
-		return
-	var/obj/mecha/M = usr.loc
-	if(M.disconnect())
-		to_chat(usr, SPAN_NOTICE("[M] disconnects from the port."))
-	else
-		to_chat(usr, SPAN_NOTICE("[M] is not connected to a port at the moment."))
 
 /atom/movable/screen/alert/mech_nocell
 	name = "Missing Power Cell"

@@ -2,11 +2,11 @@
 
 /obj/item/mecha_parts/mecha_equipment/janitor
 
-/obj/item/mecha_parts/mecha_equipment/janitor/can_attach(obj/mecha/nkarrdem/M)
+/obj/item/mecha_parts/mecha_equipment/janitor/can_attach(obj/tgvehicle/sealed/mecha/janitorial/M)
 	if(..() && istype(M))
 		return TRUE
 
-// Mop
+// MARK: Mop
 //! How many seconds before the mopping sound triggers again
 #define MOP_SOUND_CD 2 SECONDS
 
@@ -49,7 +49,7 @@
 	refill_reagent = "lube"
 	refill_cost = 50
 
-/obj/item/mecha_parts/mecha_equipment/janitor/mega_mop/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/janitor/mega_mop/action(mob/living/user, atom/target)
 	if(get_dist(chassis, target) > 2)
 		return
 	if(istype(target, /obj/structure/reagent_dispensers/watertank) && get_dist(chassis,target) <= 1)
@@ -66,13 +66,13 @@
 		var/turf/target_turf = get_turf(target)
 		if(!istype(target_turf) || iswallturf(target_turf))
 			return
-		chassis.occupant.visible_message(SPAN_WARNING("[chassis] begins to mop \the [target_turf] with \the [src]."), SPAN_WARNING("You begin to mop \the [target_turf] with \the [src]."))
-		if(do_after(chassis.occupant, mop_speed, target = target, allow_moving = 0))
+		user.visible_message(SPAN_WARNING("[chassis] begins to mop \the [target_turf] with \the [src]."), SPAN_WARNING("You begin to mop \the [target_turf] with \the [src]."))
+		if(do_after(user, mop_speed, target = target, allow_moving = 0))
 			for(var/turf/current_target_turf in view(1, target))
-				current_target_turf.cleaning_act(chassis.occupant, src, mop_speed, "mop", ".", skip_do_after = TRUE)
-			chassis.occupant_message("You mop \the [target].")
+				current_target_turf.cleaning_act(user, src, mop_speed, "mop", ".", skip_do_after = TRUE)
+			occupant_message("You mop \the [target].")
 			if(holosign_enabled)
-				holosign_controller.interact_with_atom(target_turf, chassis.occupant)
+				holosign_controller.interact_with_atom(target_turf, user)
 
 /obj/item/mecha_parts/mecha_equipment/janitor/mega_mop/post_clean(atom/target, mob/user)
 	var/turf/T = get_turf(target)
@@ -88,13 +88,13 @@
 	if(reagents.total_volume < 1000)
 		reagents.add_reagent(refill_reagent, refill_rate)
 		chassis.use_power(refill_cost)
-		update_equip_info()
 
 /obj/item/mecha_parts/mecha_equipment/janitor/mega_mop/get_equip_info()
 	var/output = ..()
 	if(output)
 		return "[output] \[<a href='byond://?src=[UID()];toggle_mode=1'>Refill [refill_enabled? "Enabled" : "Disabled"]</a>\] \[[reagents.total_volume]\] \[<a href='byond://?src=[UID()];toggle_holosign=1'>Holosigns [holosign_enabled? "Enabled" : "Disabled"]</a>\]"
 
+/*
 /obj/item/mecha_parts/mecha_equipment/janitor/mega_mop/Topic(href, href_list)
 	if(..())
 		return
@@ -113,10 +113,11 @@
 			holosign_controller.activate_self(chassis.occupant)
 		update_equip_info()
 		return
+*/
 
 #undef MOP_SOUND_CD
 
-// Light Replacer
+// MARK: Light Replacer
 /obj/item/mecha_parts/mecha_equipment/janitor/light_replacer
 	name = "\improper NT-12 illuminator"
 	desc = "A modified light replacer fit for an exosuit that zaps lights into place."
@@ -131,14 +132,14 @@
 	emagged = TRUE
 	to_chat(user, SPAN_NOTICE("You short out the safeties on [src]."))
 
-/obj/item/mecha_parts/mecha_equipment/janitor/light_replacer/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/janitor/light_replacer/action(mob/living/user, atom/target)
 	var/turf/T = get_turf(target)
 	for(var/obj/machinery/light/bulb in T)
 		chassis.Beam(bulb, icon_state = "rped_upgrade", icon = 'icons/effects/effects.dmi', time = 5)
 		playsound(src, 'sound/items/pshoom.ogg', 40, 1)
-		bulb.fix(chassis.occupant, src, emagged)
+		bulb.fix(user, src, emagged)
 
-// Mecha spray
+// MARK: Mega Spray
 /obj/item/mecha_parts/mecha_equipment/janitor/mega_spray
 	name = "\improper JS-33 super spray"
 	desc = "A spray bottle, upscaled for an exosuit. Capable of mass sanitation."
@@ -179,9 +180,9 @@
 	refill_cost = 50
 	refill_rate = 5
 
-/obj/item/mecha_parts/mecha_equipment/janitor/mega_spray/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/janitor/mega_spray/action(mob/living/user, atom/target)
 	if(spray_controller.reagents.total_volume < 15) // Needs at least enough reagents to apply the full spray
-		to_chat(chassis.occupant, SPAN_DANGER("*click*"))
+		chassis.pilot_message(SPAN_DANGER("*click*"))
 		playsound(src, 'sound/weapons/empty.ogg', 100, 1)
 		return
 	var/direction = get_dir(chassis, target)
@@ -201,7 +202,6 @@
 	if(spray_controller.reagents.total_volume < 100)
 		spray_controller.reagents.add_reagent(refill_reagent, refill_rate)
 		chassis.use_power(refill_cost)
-		update_equip_info()
 
 /obj/item/mecha_parts/mecha_equipment/janitor/mega_spray/get_equip_info()
 	var/output = ..()
@@ -218,9 +218,8 @@
 			START_PROCESSING(SSobj, src)
 		else
 			STOP_PROCESSING(SSobj, src)
-		update_equip_info()
 
-// Garbage Magnet
+// MARK: Garbage Magnet
 /obj/item/mecha_parts/mecha_equipment/janitor/garbage_magnet
 	name = "\improper WA1E Garbage Magnet"
 	desc = "An industrial vaccuum cleaner integrated with an oversized garbage bag and heavy duty magnets allows this device to pick up all manner of litter. \
@@ -262,6 +261,7 @@
 	if(output)
 		return "[output] \[<a href='byond://?src=[UID()];toggle_bagging=1'>[bagging? "Filling" : "Dumping"]</a>\] \[<a href='byond://?src=[UID()];toggle_extended=1'>Area [extended? "Extended" : "Focused"]</a>\] \[Cargo: [length(storage_controller.contents)]/[storage_controller.max_combined_w_class]</a>\]\]"
 
+/*
 /obj/item/mecha_parts/mecha_equipment/janitor/garbage_magnet/Topic(href,href_list)
 	if(..())
 		return
@@ -274,20 +274,21 @@
 		extended = !extended
 		update_equip_info()
 		return
+*/
 
-/obj/item/mecha_parts/mecha_equipment/janitor/garbage_magnet/action(atom/target)
+/obj/item/mecha_parts/mecha_equipment/janitor/garbage_magnet/action(mob/living/user, atom/target)
 	var/target_distance = get_dist(chassis, target)
 	if(target_distance > max_range)
 		return
 
 	for(var/turf/tested_turf in get_line(chassis, target)) // Check if the path is blocked
 		if(iswallturf(tested_turf) || locate(/obj/structure/window) in tested_turf || locate(/obj/machinery/door) in tested_turf) // walls, windows, and doors
-			chassis.occupant_message(SPAN_WARNING("The target is out of reach of the magnet!"))
+			chassis.pilot_message(SPAN_WARNING("The target is out of reach of the magnet!"))
 			return
 
 	if(istype(target, /obj/machinery/disposal)) // Emptying stuff into disposals
-		chassis.occupant.visible_message(
-			SPAN_NOTICE("[chassis.occupant] empties [src] into the disposal unit."),
+		user.visible_message(
+			SPAN_NOTICE("[user] empties [src] into the disposal unit."),
 			SPAN_NOTICE("You empty [src] into disposal unit."),
 			SPAN_NOTICE("You hear someone emptying something into a disposal unit.")
 		)
@@ -313,10 +314,9 @@
 			for(var/obj/item/I in target_turf.contents)
 				if(storage_controller.can_be_inserted(I))
 					storage_controller.handle_item_insertion(I, null, TRUE)
-		chassis.occupant_message("You pick up all the items with [src]. Remaining cargo compartment capacity: [storage_controller.max_combined_w_class - length(storage_controller.contents)]")
+		occupant_message("You pick up all the items with [src]. Remaining cargo compartment capacity: [storage_controller.max_combined_w_class - length(storage_controller.contents)]")
 
 	else // Dumping
 		for(var/obj/item/I in storage_controller.contents)
 			storage_controller.remove_from_storage(I, target_turf)
-		chassis.occupant_message(SPAN_NOTICE("You dump everything out of [src]."))
-	update_equip_info()
+		occupant_message(SPAN_NOTICE("You dump everything out of [src]."))

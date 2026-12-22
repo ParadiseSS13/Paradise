@@ -4,11 +4,24 @@
 	icon = 'icons/obj/module.dmi'
 	icon_state = "harddisk_mini"
 	materials = list(MAT_METAL = 500)
+	var/obj/tgvehicle/sealed/mecha/chassis = null
 	var/install_time = 15
 
-/obj/item/mecha_modkit/proc/install(obj/mecha/mech, mob/user)
-	if(user)
-		to_chat(user, SPAN_NOTICE("You install [src] into [mech]."))
+/obj/item/mecha_modkit/proc/install(obj/tgvehicle/sealed/mecha/mech, mob/user)
+	if(!istype(mech))
+		return FALSE
+	chassis = mech
+	forceMove(chassis)
+	return TRUE
+
+/obj/item/mecha_modkit/proc/uninstall(mob/user)
+	if(!chassis)
+		return FALSE
+	if(!user || !istype(user))
+		forceMove(chassis.loc)
+	else
+		user.put_in_hands(src)
+	chassis = null
 	return TRUE
 
 /obj/item/mecha_modkit/voice
@@ -21,20 +34,20 @@
 	var/lowpowersound = 'sound/mecha/lowpower.ogg'
 	var/longactivationsound = 'sound/mecha/nominal.ogg'
 
-/obj/item/mecha_modkit/voice/install(obj/mecha/mech, mob/living/carbon/user)
-	if(istype(mech, /obj/mecha/combat/reticence) && user)
-		to_chat(user, SPAN_WARNING("You attempt to install [src] into [mech], but an invisible barrier prevents you from doing so!"))
-		return FALSE
-	if(istype(mech, /obj/mecha/combat/honker) && user)
-		to_chat(user, SPAN_WARNING("You attempt to install [src] into [mech], but you somehow trip before you get it in!"))
-		user.slip("your own foot", 16 SECONDS, 0, 0, 1, "trip")
-		return FALSE
-	mech.nominalsound = nominalsound
-	mech.zoomsound = zoomsound
-	mech.critdestrsound = critdestrsound
-	mech.weapdestrsound = weapdestrsound
-	mech.lowpowersound = lowpowersound
-	mech.longactivationsound = longactivationsound
+/obj/item/mecha_modkit/voice/install(obj/tgvehicle/sealed/mecha/mech, mob/living/carbon/user)
+	if(..())
+		if(istype(mech, /obj/tgvehicle/sealed/mecha/combat/reticence) && user)
+			to_chat(user, SPAN_WARNING("You attempt to install [src] into [mech], but an invisible barrier prevents you from doing so!"))
+			return FALSE
+		if(istype(mech, /obj/tgvehicle/sealed/mecha/combat/honker) && user)
+			to_chat(user, SPAN_WARNING("You attempt to install [src] into [mech], but you somehow trip before you get it in!"))
+			user.slip("your own foot", 16 SECONDS, 0, 0, 1, "trip")
+			return FALSE
+		chassis.voice_kit = src
+	return TRUE
+
+/obj/item/mecha_modkit/voice/uninstall(mob/user)
+	chassis.voice_kit = null
 	..()
 
 /obj/item/mecha_modkit/voice/nanotrasen
