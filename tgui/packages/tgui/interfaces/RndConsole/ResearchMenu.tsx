@@ -95,7 +95,7 @@ export const NewResearchMenu = () => {
         </Section>
       </Stack.Item>
       <Stack.Item>
-        <Stack height="200px" fill>
+        <Stack height={25} fill>
           <Stack.Item width="50%">
             <Section title={`Discoverable Technology`} scrollable fill>
               <Box>
@@ -170,7 +170,7 @@ export const NewResearchMenu = () => {
           </Stack.Item>
         </Stack>
         <Divider />
-        <Stack height="200px" scrollable fill>
+        <Stack height={15} scrollable fill>
           <Stack.Item width="100%">
             <Section
               title="Node Information"

@@ -62,7 +62,7 @@ export const RndConsole = (properties) => {
   const { menu, linked_analyzer, linked_lathe, linked_imprinter, wait_message } = data;
 
   return (
-    <Window width={800} height={600}>
+    <Window width={800} height={650} theme="changeling">
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item>
