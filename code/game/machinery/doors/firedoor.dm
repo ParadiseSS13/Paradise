@@ -272,7 +272,7 @@
 /obj/machinery/door/firedoor/update_icon_state()
 	if(density)
 		icon_state = "door_closed"
-	else if(active_alarm &&(locate(/obj/machinery/door/airlock) in loc))
+	else if(active_alarm && (locate(/obj/machinery/door/airlock) in loc))
 		icon_state = "door_open_obscured"
 	else
 		icon_state = "door_open"
@@ -288,9 +288,9 @@
 		if(light && !operating)
 			. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]_lightmask")
 			. += image('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]")
-			if(!density && !(locate(/obj/machinery/door/airlock) in loc))
-				. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlight_underlay_lightmask")
-				. += image('icons/obj/doors/doorfire.dmi', "alarmlight_underlay")
+			if(!(locate(/obj/machinery/door/airlock) in loc))
+				. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlight_hidden_lightmask")
+				. += image('icons/obj/doors/doorfire.dmi', "alarmlight_hidden")
 
 /obj/machinery/door/firedoor/proc/handle_underlay()
 	var/turf/north_turf = get_step(src, NORTH)
@@ -305,7 +305,7 @@
 				smooth_with_north = TRUE
 				break
 	if(smooth_with_north)
-		if(!locate(/obj/machinery/door/airlock) in loc)
+		if(!(locate(/obj/machinery/door/airlock) in loc))
 			underlays += image('icons/obj/doors/doorfire.dmi', "north_wall_underlay")
 	else
 		if(!operating && !density)
