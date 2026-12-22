@@ -24,7 +24,7 @@ interface RCDData {
 
 export const RCD: React.FC = () => {
   return (
-    <Window width={480} height={670}>
+    <Window width={490} height={670}>
       <ComplexModal />
       <Window.Content>
         <Stack fill vertical>
@@ -71,6 +71,7 @@ const ConstructionType: React.FC = () => {
           <ConstructionTypeCheckbox mode_type="Floors and Walls" />
           <ConstructionTypeCheckbox mode_type="Airlocks" />
           <ConstructionTypeCheckbox mode_type="Windows" />
+          <ConstructionTypeCheckbox mode_type="Machine frames" />
           <ConstructionTypeCheckbox mode_type="Deconstruction" />
         </Stack>
       </Section>
