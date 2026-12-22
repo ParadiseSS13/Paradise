@@ -12,7 +12,7 @@
 	for(var/i in points_list)
 		if(!(i in SSresearch.point_types))
 			continue
-		if(stored_research.len <= type_limit && !(i in stored_research) || i <= 0)
+		if(length(stored_research) >= type_limit && !(i in stored_research) || points_list[i] <= 0)
 			continue
 		stored_research[i] += points_list[i]
 	change_name()
@@ -85,9 +85,9 @@
 
 /obj/item/disk/tech_disk/examine(mob/user)
 	. = ..()
-	. += "It can store [type_limit] unique types of research."
+	. += "It can store [type_limit] unique form[type_limit > 1 ? "s" : ""] of research."
 	for(var/i in stored_research)
-		. += "It contains [stored_research[i]] [i] points."
+		. += SPAN_NOTICE("It contains [stored_research[i]] [i] points.")
 
 /obj/item/disk/tech_disk/multitool_act(mob/living/user, obj/item/I) // MIXTODO - Remove
 	var/obj/item/multitool/disk_loader/M = I
