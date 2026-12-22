@@ -27040,6 +27040,24 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
+"igj" = (
+/obj/machinery/door/airlock/security/glass{
+	name = "Solitary Confinement 2";
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/all/security/brig,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/effect/turf_decal/tiles/department/security,
+/obj/effect/turf_decal/tiles/department/security,
+/turf/simulated/floor/plasteel,
+/area/station/security/permabrig)
 "igA" = (
 /obj/effect/turf_decal/stripes/line,
 /turf/simulated/floor/plating,
@@ -84762,7 +84780,7 @@ kYH
 nnU
 kWS
 gnv
-iaP
+igj
 ans
 who
 aui

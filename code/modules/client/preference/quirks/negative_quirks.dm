@@ -133,6 +133,19 @@
 	..()
 	owner.dna.species.hunger_drain += 0.03
 
+/datum/quirk/hungrier
+	name = "Hungrier"
+	desc = "You get hungry WAY faster."
+	cost = -1
+
+/datum/quirk/hungrier/apply_quirk_effects(mob/living/carbon/human/quirky)
+	. = ..()
+	owner.dna.species.hunger_drain += 0.06
+
+/datum/quirk/hungrier/remove_quirk_effects()
+	. = ..()
+	owner.dna.species.hunger_drain -= 0.06
+
 /datum/quirk/colorblind
 	name = "Monochromacy"
 	desc = "You can't see any color."
@@ -166,6 +179,12 @@
 	cost = -1
 	trait_to_apply = TRAIT_WORK_HARD_PARTY_HARDER
 	conflicting_quirks = list(/datum/quirk/temperate_partier)
+
+/datum/quirk/noscreaming
+	name = "Quiet Zone"
+	desc = "You're incapable of screaming, for whatever miraculous reason."
+	cost = -1
+	trait_to_apply = TRAIT_QUIET_ZONE
 
 /datum/quirk/emp_weakness
 	name = "EMP Weakness"
