@@ -46,7 +46,7 @@
 		S.glass_type = new default_glass(src)
 		S.anchored = TRUE
 	S.loc = src
-	max_integrity *= S.glass_type.solar_mult
+	max_integrity = initial(max_integrity) * S.glass_type.solar_mult
 	obj_integrity = max_integrity
 	solar_type = S.glass_type.solar_type
 	update_icon(UPDATE_OVERLAYS)
@@ -57,6 +57,42 @@
 	if(S.glass_type)
 		var/obj/item/stack/sheet/G = S.glass_type
 		. += SPAN_NOTICE("It's constructed out of [G.name].")
+		. += SPAN_NOTICE("The glass can be swapped by using <b>two sheets</b> of another type on it.")
+
+/obj/machinery/power/solar/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	var/obj/item/stack/sheet/sheets = used
+	if(!istype(sheets) || !sheets.solar_mult || (flags & NODECONSTRUCT))
+		return ..()
+
+	var/obj/item/solar_assembly/assembly = locate() in src
+	if(sheets.merge_type == assembly.glass_type.merge_type && !(stat & BROKEN))
+		to_chat(user, SPAN_WARNING("[src] is already made out of [sheets.name]!"))
+		return ITEM_INTERACT_COMPLETE
+	if(sheets.get_amount() < 2)
+		to_chat(user, SPAN_WARNING("You need two sheets of glass to replace the glass on [src]."))
+		return ITEM_INTERACT_COMPLETE
+
+	playsound(loc, 'sound/machines/click.ogg', 50, TRUE)
+	user.visible_message(
+		SPAN_NOTICE("[user] begins to swap the glass on [src]."),
+		SPAN_NOTICE("You begin to swap the glass on [src]...")
+	)
+	if(!do_after_once(user, 1 SECONDS, target = src) || !sheets.use(2))
+		return ITEM_INTERACT_COMPLETE
+
+	var/obj/item/stack/sheet/old_glass = assembly.glass_type
+	assembly.glass_type = new sheets.merge_type(assembly)
+	old_glass.amount = 2
+	old_glass.forceMove(loc)
+	stat &= ~BROKEN
+	Make(assembly)
+	playsound(loc, assembly.glass_type.usesound, 50, TRUE)
+	user.visible_message(
+		SPAN_NOTICE("[user] swaps the glass on [src]."),
+		SPAN_NOTICE("You swap the glass on [src]."),
+		SPAN_HEAR("You hear glass panels click into place.")
+	)
+	return ITEM_INTERACT_COMPLETE
 
 /obj/machinery/power/solar/crowbar_act(mob/user, obj/item/I)
 	. = TRUE
