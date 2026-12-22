@@ -43,7 +43,7 @@
 	component_parts += new /obj/item/stack/cable_coil(null,1)
 	component_parts += new /obj/item/stack/cable_coil(null,1)
 	RefreshParts()
-	update_icon_state()
+	update_icon(UPDATE_ICON_STATE)
 	return INITIALIZE_HINT_LATELOAD
 
 
@@ -70,6 +70,8 @@
 			return
 		playsound(src, used.drop_sound, DROP_SOUND_VOLUME, ignore_walls = FALSE)
 		to_chat(user, SPAN_NOTICE("You add the disk to the [src]."))
+	else
+		return ..()
 	SStgui.update_uis(src)
 
 /obj/machinery/rnd_server/proc/points_to_disk(list/points_list)
@@ -99,23 +101,33 @@
 		active = TRUE
 		change_power_mode(ACTIVE_POWER_USE)
 
-	update_icon_state()
+	update_icon(UPDATE_ICON_STATE)
 	SStgui.update_uis(src)
 
 /obj/machinery/rnd_server/update_icon_state()
 	if(panel_open)
 		icon_state = "[initial(icon_state)]-wires"
-		return
-	if(overheating)
+	else if(overheating)
 		icon_state = "[initial(icon_state)]-bad"
-		return
-	if(has_power() && active)
+	else if(has_power() && active)
 		icon_state = "[initial(icon_state)]-active"
-		return
-	if(has_power())
+	else if(has_power())
 		icon_state = "[initial(icon_state)]-on"
-		return
-	icon_state = "[initial(icon_state)]"
+	else
+		icon_state = "[initial(icon_state)]"
+
+	// Keep the emissive underlay in sync with the current server state.
+	update_icon(UPDATE_OVERLAYS)
+
+
+/obj/machinery/rnd_server/update_overlays()
+	. = ..()
+	underlays.Cut()
+
+	if(!panel_open && (overheating || has_power()))
+		underlays += emissive_appearance(icon, "[icon_state]_lightmask")
+
+	return .
 
 
 /obj/machinery/rnd_server/RefreshParts()
@@ -161,8 +173,8 @@
 		update_icon()
 		return TRUE
 	else
-		to_chat(user, "The [src] must be turned off to open its panel!")
-		return FALSE
+		to_chat(user, SPAN_WARNING("The [src] must be turned off first!"))
+		return TRUE
 
 /obj/machinery/rnd_server/proc/unlink()
 	network_manager_uid = null

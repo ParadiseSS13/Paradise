@@ -641,7 +641,7 @@
 			return
 	else
 		to_chat(user, SPAN_WARNING("Wiping device connection!"))
-		if(do_after(user, 5 SECONDS, target = src ))
+		if(do_after(user, 5 SECONDS, target = src))
 			network_manager_uid = null
 			to_chat(user, SPAN_WARNING("Device connection wiped!"))
 
@@ -702,7 +702,7 @@
 			return
 	else
 		to_chat(user, SPAN_WARNING("Wiping device connection!"))
-		if(do_after(user, 5 SECONDS, target = src ))
+		if(do_after(user, 5 SECONDS, target = src))
 			network_manager_uid = null
 			to_chat(user, SPAN_WARNING("Device connection wiped!"))
 
