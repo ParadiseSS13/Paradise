@@ -230,6 +230,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define SM_HALLUCINATION_IMMUNE "supermatter_hallucination_immune"
 #define TRAIT_NOSELFIGNITION_HEAD_ONLY "no_selfignition_head_only"
 #define TRAIT_CONTORTED_BODY	"contorted_body"
+/// Can this mob wear a pet collar?
+#define TRAIT_WEARS_COLLAR		"wears_collar"
 #define TRAIT_DEFLECTS_PROJECTILES "trait_deflects_projectiles"
 #define TRAIT_XENO_INTERACTABLE	"can_be_interacted_with_by_xenos"
 #define TRAIT_DODGE_ALL_OBJECTS "dodges_all_objects" /// Allows a mob to dodge all thrown objects
@@ -311,7 +313,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_IMPORTANT_SPEAKER "important_speaker"
 /// Ignores line of sight for the purposes of send_speech()
 #define TRAIT_HEAR_THROUGH_WALLS "hear_through_walls"
-
+/// Disables noise emotes like scream
+#define TRAIT_QUIET_ZONE "quiet_zone"
 //***** MIND TRAITS *****/
 #define TRAIT_HOLY "is_holy" // The mob is holy in regards to religion
 #define TRAIT_TABLE_LEAP "table_leap" // Lets bartender and chef mount tables faster
@@ -607,6 +610,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_COOL "cool"
 #define TRAIT_UNCLONABLE "unclonable"
 #define TRAIT_TINY "tiny"
+#define TRAIT_EMP_WEAK "emp_weak"
 #define TRAIT_NO_SPECIES_LANGUAGE "no_species_language"
 
 //***** TURF TRAITS *****//

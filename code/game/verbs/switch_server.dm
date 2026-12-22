@@ -32,7 +32,7 @@
 		to_chat(usr, SPAN_WARNING("You are already connected to the one online instance!"))
 		return
 
-	var/selected_server = input(usr, "Select a server", "Server hop") as anything in formatted_servers
+	var/selected_server = direct_input_list(usr, "Select a server", "Server hop", formatted_servers)
 	if(!selected_server)
 		return // Should never happen
 

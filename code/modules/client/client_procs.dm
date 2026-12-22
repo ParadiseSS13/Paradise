@@ -112,8 +112,12 @@
 	//Admin PM
 	if(href_list["priv_msg"])
 		var/ckey_txt = href_list["priv_msg"]
+		var/pm_type = href_list["type"]
+		var/list/valid_pm_types = list("PM", "Mentorhelp", "", null, "Adminhelp") // sanity check this
+		if(!(pm_type in valid_pm_types))
+			return
 
-		cmd_admin_pm(ckey_txt, null, href_list["type"], ticket_id = text2num(href_list["ticket_id"]))
+		cmd_admin_pm(ckey_txt, null, pm_type, ticket_id = text2num(href_list["ticket_id"]))
 		return
 
 	if(href_list["discord_msg"])
@@ -355,6 +359,7 @@
 
 	// Setup widescreen
 	view = prefs.viewrange
+	INVOKE_ASYNC(src, PROC_REF(load_viewport_layout))
 
 	prefs.init_keybindings(prefs.keybindings_overrides) //The earliest sane place to do it where prefs are not null, if they are null you can't do crap at lobby
 	fps = prefs.clientfps
@@ -1232,7 +1237,7 @@
 		winset(usr, "mainwindow", "menu=menu")
 	var/fullscreen_state = fullscreen ? "on" : "off"
 	to_chat(usr, "Toggled fullscreen [fullscreen_state]. To Toggle fullscreen; Go to the tab OOC -> Toggle fullscreen or press F11")
-	fit_viewport()
+	queue_viewport_fit(TRUE)
 
 /client/proc/try_open_reagent_editor(atom/target)
 	var/target_UID = target.UID()
