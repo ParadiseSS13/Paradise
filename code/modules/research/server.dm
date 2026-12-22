@@ -171,8 +171,8 @@
 		update_icon()
 		return TRUE
 	else
-		to_chat(user, "The [src] must be turned off to open its panel!")
-		return FALSE
+		to_chat(user, SPAN_WARNING("The [src] must be turned off first!"))
+		return TRUE
 
 /obj/machinery/rnd_server/proc/unlink()
 	network_manager_uid = null

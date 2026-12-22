@@ -25,10 +25,7 @@
 #warn mech teleporter
 #warn aac_device - maybe have a misc equipment for stuff like AAC and paper shredder (communication things)
 #warn AI program that generates points instead of a strict level increase
-#warn make sure basic parts are printable
+#warn space pod parts shouldnt be researchable
 #warn ghost UI for the server
 #warn make the RPED not hit the server
-#warn give a warning the server has to be off to unscrew it
 #warn the mechanic console should not be able to research items
-#warn make the doppler board obtainable maybe through that rnd crate
-#warn make it so when you research it says over sci comms

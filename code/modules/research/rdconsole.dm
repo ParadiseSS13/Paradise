@@ -93,6 +93,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 	req_one_access = list(ACCESS_RESEARCH)
 
+	var/obj/item/radio/radio
+
 	var/selected_category
 	var/list/datum/design/matching_designs = list() //for the search function
 
@@ -147,6 +149,10 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	. = ..()
 	matching_designs = list()
 	SyncRDevices()
+	radio = new(src)
+	radio.listening = FALSE
+	radio.follow_target = src
+	radio.config(list("Science" = 0))
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/machinery/computer/rdconsole/LateInitialize()
@@ -173,6 +179,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	if(RNC)
 		// Unlink us
 		RNC.consoles -= UID()
+
+	QDEL_NULL(radio)
 
 	if(wait_message_timer)
 		deltimer(wait_message_timer)
@@ -640,7 +648,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			for(var/datum/technode/node in files.possible_technodes)
 				if(node.type == type_path) // exact check
 					if(files.can_buy_technode(node) && files.buy_technode(node))
-						to_chat(ui.user, SPAN_NOTICE("Successfully researched tech node [node.name]."))
+						radio.autosay("<b>[node.name] has been researched.</b>", name, "Science")
 					else
 						to_chat(ui.user, SPAN_WARNING("Cannot research tech node [node.name] with current research points."))
 
