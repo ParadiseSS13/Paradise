@@ -52,7 +52,3 @@ SUBSYSTEM_DEF(research)
 	var/obj/item/disk/rnd_backup_disk/D = new(T)
 	D.stored_tech_assoc = technodes
 	D.last_backup_time = last_timestamp
-
-#undef RESEARCH_POINT_STANDARD
-#undef RESEARCH_POINT_ILLEGAL
-#undef RESEARCH_POINT_ALIEN
