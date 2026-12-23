@@ -440,6 +440,10 @@
 		bot_access_flags |= BOT_COVER_MAINTS_OPEN
 		emag_act(usr)
 
+// An emagged one wrecks the engine
+/mob/living/basic/bot/engine_drone/rev_malfunction(cause_emp = TRUE)
+	return
+
 /obj/rev_malfunction(cause_emp = TRUE)
 	if(prob(20))
 		if(prob(50))
