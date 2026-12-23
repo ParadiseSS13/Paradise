@@ -159,6 +159,12 @@
 	containername = "power transmission laser circuitboard crate"
 	containertype = /obj/structure/closet/crate/engineering/electrical
 
+/datum/supply_packs/engineering/power_setup_drone
+	name = "Power Setup Drone Crate"
+	contains = list(/obj/item/engine_drone_folded)
+	cost = 1200
+	containername = "power setup drone crate"
+
 // MARK: Engine crates
 /datum/supply_packs/engineering/engine
 	name = "Emitter Crate"

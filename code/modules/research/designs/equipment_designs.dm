@@ -296,7 +296,7 @@
 	name = "Engine Building Chip"
 	desc = "Lets a Power Setup Drone set up the station's main engine."
 	id = "engine_drone_chip"
-	req_tech = list("engineering" = 5)
+	req_tech = list("engineering" = 6)
 	build_type = PROTOLATHE
 	materials = list(MAT_METAL = 1000, MAT_GLASS = 1000, MAT_GOLD = 500)
 	build_path = /obj/item/engine_drone_chip
