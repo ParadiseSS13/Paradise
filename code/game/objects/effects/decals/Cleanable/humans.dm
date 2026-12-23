@@ -261,8 +261,9 @@
 	var/fleshcolor = "#FFFFFF"
 	gravity_check = ALWAYS_IN_GRAVITY
 
-/obj/effect/decal/cleanable/blood/gibs/Initialize(mapload, decal_color, flesh_color = "#FFFFFF")
-	fleshcolor = flesh_color
+/obj/effect/decal/cleanable/blood/gibs/Initialize(mapload, decal_color, flesh_color = null)
+	if(flesh_color)
+		fleshcolor = flesh_color
 	. = ..()
 
 /obj/effect/decal/cleanable/blood/gibs/Destroy()
