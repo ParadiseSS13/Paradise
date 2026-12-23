@@ -146,7 +146,7 @@ GLOBAL_LIST_EMPTY(flame_effects)
 
 /obj/effect/fire/electrical
 	name = "electrical fire"
-	desc = "You don't think you should touch this. You don't think water will be effective at extinguishing this..."
+	desc = "You don't think you should touch this. Firefoam should be effective at putting this fire out."
 
 /obj/effect/fire/electrical/Initialize(mapload)
 	. = ..(mapload, T0C + 400, rand(4 MINUTES, 8 MINUTES), 2)
