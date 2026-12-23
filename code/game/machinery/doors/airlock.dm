@@ -693,14 +693,6 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	overlays += check_unres()
 
 	//EMISSIVE ICONS
-	if(lit_stripes_lightmask_underlay != old_lit_stripes_lightmask_underlay)
-		underlays -= old_lit_stripes_lightmask_underlay
-		underlays += lit_stripes_lightmask_underlay
-		old_lit_stripes_lightmask_underlay = lit_stripes_lightmask_underlay
-	if(lit_stripes_blocking_underlay != old_lit_stripes_blocking_underlay)
-		underlays -= old_lit_stripes_blocking_underlay
-		underlays += lit_stripes_blocking_underlay
-		old_lit_stripes_blocking_underlay = lit_stripes_blocking_underlay
 	if(buttons_underlay != old_buttons_underlay)
 		underlays -= old_buttons_underlay
 		underlays += buttons_underlay
@@ -717,6 +709,14 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 		underlays -= old_sparks_underlay
 		underlays += sparks_underlay
 		old_sparks_underlay = sparks_underlay
+	if(lit_stripes_blocking_underlay != old_lit_stripes_blocking_underlay)
+		underlays -= old_lit_stripes_blocking_underlay
+		underlays += lit_stripes_blocking_underlay
+		old_lit_stripes_blocking_underlay = lit_stripes_blocking_underlay
+	if(lit_stripes_lightmask_underlay != old_lit_stripes_lightmask_underlay)
+		underlays -= old_lit_stripes_lightmask_underlay
+		underlays += lit_stripes_lightmask_underlay
+		old_lit_stripes_lightmask_underlay = lit_stripes_lightmask_underlay
 
 /proc/get_airlock_overlay(icon_state, icon_file)
 	var/iconkey = "[icon_state][icon_file]"
