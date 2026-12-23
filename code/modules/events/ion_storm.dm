@@ -39,6 +39,9 @@
 					to_chat(ghost, SPAN_DEADSAY("<b>[ai_player] ([ghost_follow_link(ai_player, ghost)])</b> has received an ion law:\n<b>'[message]'</b>"))
 
 	for(var/mob/living/basic/bot/bot as anything in GLOB.bots_list)
+		// An emagged one wrecks the engine
+		if(istype(bot, /mob/living/basic/bot/engine_drone))
+			continue
 		if(prob(botEmagChance))
 			bot.emag_act()
 
