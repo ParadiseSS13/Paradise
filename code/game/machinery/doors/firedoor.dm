@@ -309,10 +309,11 @@
 			underlays += image('icons/obj/doors/doorfire.dmi', "north_wall_underlay")
 	else
 		if(!operating && !density)
-			underlays += image('icons/obj/doors/doorfire.dmi', "door_open_underlay")
-			if(light && !(locate(/obj/machinery/door/airlock) in loc))
+			// The lit stripes go first or the plain ones cover them
+			if(active_alarm && hasPower() && light)
 				underlays += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlight_underlay_lightmask")
 				underlays += image('icons/obj/doors/doorfire.dmi', "alarmlight_underlay")
+			underlays += image('icons/obj/doors/doorfire.dmi', "door_open_underlay")
 
 /obj/machinery/door/firedoor/proc/activate_alarm()
 	active_alarm = TRUE
@@ -338,6 +339,9 @@
 		layer = closingLayer // Active firedoors take precedence and remain visible over closed airlocks.
 	adjust_light()
 	update_icon(UPDATE_OVERLAYS)
+	// Update the airlock too since it draws our back stripes
+	var/obj/machinery/door/airlock/same_turf_airlock = locate() in loc
+	same_turf_airlock?.update_icon()
 
 /obj/machinery/door/firedoor/close()
 	var/direction = get_current_direction()

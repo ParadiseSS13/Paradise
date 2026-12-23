@@ -98,12 +98,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	/// Synced with icon state for checking on callbacks
 	var/airlock_state
 
-	var/mutable_appearance/old_buttons_underlay
-	var/mutable_appearance/old_lights_underlay
-	var/mutable_appearance/old_damag_underlay
-	var/mutable_appearance/old_sparks_underlay
-	var/mutable_appearance/old_lit_stripes_lightmask_underlay
-	var/mutable_appearance/old_lit_stripes_blocking_underlay
+	/// List of emissive underlays we added last update
+	var/list/old_emissive_underlays
 
 	var/doorOpen = 'sound/machines/airlock_open.ogg'
 	var/doorClose = 'sound/machines/airlock_close.ogg'
@@ -676,7 +672,7 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	else
 		filling_overlay.color = "#FFFFFF"
 
-	cut_overlays()
+	overlays.Cut() // cut_overlays() is queued and can leave the firelock stripes on top of the door
 
 	overlays += north_wall_overlay
 	overlays += stripes_overlay
@@ -693,30 +689,15 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	overlays += check_unres()
 
 	//EMISSIVE ICONS
-	if(buttons_underlay != old_buttons_underlay)
-		underlays -= old_buttons_underlay
-		underlays += buttons_underlay
-		old_buttons_underlay = buttons_underlay
-	if(lights_underlay != old_lights_underlay)
-		underlays -= old_lights_underlay
-		underlays += lights_underlay
-		old_lights_underlay = lights_underlay
-	if(damag_underlay != old_damag_underlay)
-		underlays -= old_damag_underlay
-		underlays += damag_underlay
-		old_damag_underlay = damag_underlay
-	if(sparks_underlay != old_sparks_underlay)
-		underlays -= old_sparks_underlay
-		underlays += sparks_underlay
-		old_sparks_underlay = sparks_underlay
-	if(lit_stripes_blocking_underlay != old_lit_stripes_blocking_underlay)
-		underlays -= old_lit_stripes_blocking_underlay
-		underlays += lit_stripes_blocking_underlay
-		old_lit_stripes_blocking_underlay = lit_stripes_blocking_underlay
-	if(lit_stripes_lightmask_underlay != old_lit_stripes_lightmask_underlay)
-		underlays -= old_lit_stripes_lightmask_underlay
-		underlays += lit_stripes_lightmask_underlay
-		old_lit_stripes_lightmask_underlay = lit_stripes_lightmask_underlay
+	// First one in the list shows on top
+	var/list/emissive_underlays = list()
+	for(var/mutable_appearance/emissive in list(buttons_underlay, lights_underlay, damag_underlay, sparks_underlay, lit_stripes_blocking_underlay, lit_stripes_lightmask_underlay))
+		emissive_underlays += emissive
+	// Always re-add these together or they get out of order
+	if(emissive_underlays ~! old_emissive_underlays)
+		underlays -= old_emissive_underlays
+		underlays += emissive_underlays
+		old_emissive_underlays = emissive_underlays
 
 /proc/get_airlock_overlay(icon_state, icon_file)
 	var/iconkey = "[icon_state][icon_file]"
