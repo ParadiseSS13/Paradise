@@ -939,12 +939,12 @@
 			qdel(job_outfit)
 
 	if(disabilities & DISABILITY_FLAG_NEARSIGHTED)
-		var/datum/outfit/glasses_outfit = /datum/outfit/admin/prescription_glasses
+		var/datum/outfit/glasses_outfit = new /datum/outfit/admin/prescription_glasses
 		clothes_layers[GLASSES_LAYER] = glasses_outfit.preview_glasses_icon(current_species.sprite_sheet_name, preview_body_parts, null, monitor_head)
 
 	// Observers get tourist outfit.
 	if(for_observer)
-		var/datum/outfit/job_outfit = /datum/outfit/admin/observer
+		var/datum/outfit/job_outfit = new /datum/outfit/admin/observer
 		clothes_layers = job_outfit.preview_layered_icon(current_species.sprite_sheet_name, preview_body_parts, backbag, monitor_head)
 		qdel(job_outfit)
 
