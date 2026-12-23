@@ -445,7 +445,6 @@
 	icon_state = "prisoner"
 	assignment = "Prisoner"
 	registered_name = "Scum"
-	access = list(ACCESS_LIBRARY)
 	/// How many mining points you need to be released from the labour camp.
 	var/goal = 0
 
