@@ -166,6 +166,7 @@
 
 /obj/docking_port/proc/register()
 	return 0
+
 // MARK: Stationary port
 /obj/docking_port/stationary
 	name = "dock"
@@ -234,6 +235,132 @@
 
 	if(owner)
 		.["owner"] = owner.ui_data(user)
+
+// MARK: Syndicate Ports
+/obj/docking_port/stationary/syndicate/evac
+	name = "404 Not Found"
+	id = "emergency_syndicate"
+	dwidth = 16
+	width = 41
+	height = 21
+	area_type = /area/syndicate_mothership
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// SST dock on CC z-level
+// also don't ask me why the "away" is actually at the base and "home" is at the hostile station
+/obj/docking_port/stationary/syndicate/sst_away
+	name = "Syndicate Base"
+	id = "sst_away"
+	dir = EAST
+	dwidth = 7
+	width = 11
+	height = 5
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// SIT dock on CC z-level
+/obj/docking_port/stationary/syndicate/sit_away
+	name = "Syndicate Base"
+	id = "sit_away"
+	dir = WEST
+	dwidth = 3
+	width = 11
+	height = 5
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// Nukie dock on CC z-level
+/obj/docking_port/stationary/syndicate/nukie_away
+	name = "syndicate base"
+	id = "syndicate_away"
+	dir = SOUTH
+	dheight = 9
+	dwidth = 5
+	height = 22
+	width = 18
+	area_type = /area/syndicate_mothership
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// MARK: Central Command Ports
+// Admin ship dock
+/obj/docking_port/stationary/centcom/port_one
+	name = "centcom bay 1"
+	id = "admin_away"
+	dir = SOUTH
+	dwidth = 9
+	width = 19
+	height = 18
+	timid = TRUE
+
+// Ferry shuttle dock
+/obj/docking_port/stationary/centcom/port_two
+	name = "centcom bay 2"
+	id = "ferry_away"
+	dir = WEST
+	dwidth = 2
+	height = 12
+	width = 5
+
+// Specops shuttle dock
+/obj/docking_port/stationary/centcom/port_three
+	name = "centcom bay 3"
+	id = "specops_away"
+	dir = WEST
+	dwidth = 2
+	height = 11
+	width = 5
+
+// Emergency shuttle dock
+/obj/docking_port/stationary/centcom/evac
+	name = "emergency centcom"
+	id = "emergency_away"
+	dir = EAST
+	dwidth = 16
+	height = 21
+	width = 41
+
+// Escape Pod 1
+/obj/docking_port/stationary/centcom/pod_one
+	name = "recovery ship bay 1"
+	id = "pod1_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Escape Pod 2
+/obj/docking_port/stationary/centcom/pod_two
+	name = "recovery ship bay 2"
+	id = "pod2_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Escape Pod 3
+/obj/docking_port/stationary/centcom/pod_three
+	name = "recovery ship bay 3"
+	id = "pod3_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Escape Pod 4
+/obj/docking_port/stationary/centcom/pod_four
+	name = "recovery ship bay 4"
+	id = "pod4_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Supply Shuttle Dock
+/obj/docking_port/stationary/centcom/supply
+	name = "supply centcom"
+	id = "supply_away"
+	dir = WEST
+	dwidth = 5
+	height = 7
+	width = 12
 
 // MARK: Mobile port
 /obj/docking_port/mobile
@@ -1055,7 +1182,7 @@
 			data["shuttle"] = TRUE	//this should just be boolean, right?
 			var/list/docking_ports = list()
 			data["docking_ports"] = docking_ports
-			var/list/destinations = possibleDestinations2[shuttle_id]
+			var/list/destinations = possibleDestinations2[shuttle_id] || list()
 
 			for(var/obj/docking_port/stationary/S in SSshuttle.stationary_docking_ports)
 				if(!destinations.Find(S.id))
@@ -1084,7 +1211,7 @@
 			return
 
 		var/target_shuttle = params["shuttle"]
-		var/list/valid_options = possibleDestinations2[target_shuttle]
+		var/list/valid_options = possibleDestinations2[target_shuttle] || list()
 		var/destination = params["move"]
 		if(!valid_options.Find(destination))//figure out if this translation works
 			message_admins("[SPAN_BOLDANNOUNCEOOC("EXPLOIT:")] [ADMIN_LOOKUPFLW(usr)] attempted to move [src] to an invalid location! [ADMIN_COORDJMP(src)]")
