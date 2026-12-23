@@ -182,11 +182,11 @@
 
 	. = ..()
 
+	mob.last_movement = world.time
 	// Only adjust for diagonal movement if the move was *actually* diagonal
 	if(mob.loc == new_loc)
 		// Similar to the glide size calculation above, LONG_GLIDE mobs need to slow down and other mobs speed up.
 		// Unline before, we also want to calculate the new movement delay, which is increased for LONG_GLIDE mobs, and unchanged for other mobs.
-		mob.last_movement = world.time
 		if(IS_DIR_DIAGONAL(direct))
 			add_delay *= sqrt(2)
 
