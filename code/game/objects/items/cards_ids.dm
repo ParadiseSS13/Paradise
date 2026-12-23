@@ -441,11 +441,10 @@
 // MARK: Security
 /obj/item/card/id/prisoner
 	name = "prisoner ID card"
-	desc = "You are a number, you are not a free man."
+	desc = "You are not free. You are not a person. You are just a number."
 	icon_state = "prisoner"
 	assignment = "Prisoner"
 	registered_name = "Scum"
-	access = list(ACCESS_LIBRARY)
 	/// How many mining points you need to be released from the labour camp.
 	var/goal = 0
 
@@ -991,7 +990,7 @@
 	name = "prisoner ID card decal"
 	icon_state = "id_decal_prisoner"
 	desc = "All the cool kids have an ID that's this color. Applies to any ID."
-	decal_desc = "You are a number, you are not a free man."
+	decal_desc = "You are not free. You are not a person. You are just a number."
 	decal_icon_state = "prisoner"
 
 /obj/item/id_decal/centcom

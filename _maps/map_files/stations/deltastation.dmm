@@ -11644,6 +11644,19 @@
 /obj/machinery/alarm/directional/south,
 /turf/simulated/floor/wood,
 /area/station/legal/courtroom)
+"aVq" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/disposalpipe/segment,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/effect/turf_decal/tiles/neutral/corner,
+/obj/structure/railing/cap{
+	dir = 6
+	},
+/turf/simulated/floor/plasteel,
+/area/station/hallway/primary/central/east)
 "aVs" = (
 /obj/machinery/computer/area_atmos/area{
 	dir = 4
@@ -25865,9 +25878,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/railing/cap{
-	dir = 6
-	},
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/east)
@@ -29025,7 +29035,9 @@
 /area/station/service/library)
 "cnn" = (
 /obj/structure/table/wood,
-/obj/machinery/computer/library,
+/obj/machinery/computer/library{
+	dir = 8
+	},
 /obj/machinery/newscaster/directional/east,
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/library)
@@ -29082,9 +29094,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/cable{
 	icon_state = "1-2"
-	},
-/obj/structure/railing/cap{
-	dir = 4
 	},
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
@@ -31699,12 +31708,6 @@
 /obj/machinery/status_display{
 	pixel_y = -32
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/service/library)
-"cwO" = (
-/obj/structure/table/wood,
-/obj/item/radio/intercom/directional/south,
-/obj/item/folder,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/library)
 "cwP" = (
@@ -65377,6 +65380,13 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fore)
+"kRJ" = (
+/obj/structure/table/wood,
+/obj/item/radio/intercom/directional/south,
+/obj/item/folder,
+/obj/item/toner,
+/turf/simulated/floor/plasteel/dark,
+/area/station/service/library)
 "kRT" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -66523,6 +66533,10 @@
 "lqk" = (
 /obj/structure/table,
 /obj/item/instrument/harmonica,
+/obj/item/toner{
+	pixel_y = 5;
+	pixel_x = -3
+	},
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "lql" = (
@@ -81499,6 +81513,11 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig_pilot)
+"rgJ" = (
+/obj/structure/table/wood,
+/obj/item/toner,
+/turf/simulated/floor/wood,
+/area/station/maintenance/library)
 "rgS" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -95874,6 +95893,19 @@
 /obj/effect/turf_decal/tiles/neutral,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/east)
+"wvS" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/disposalpipe/segment,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/effect/turf_decal/tiles/neutral/corner,
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel,
+/area/station/hallway/primary/central/east)
 "wwe" = (
 /obj/machinery/economy/slot_machine,
 /obj/effect/decal/cleanable/dirt,
@@ -100234,13 +100266,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/computer/library{
-	pixel_y = 7
-	},
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1
 	},
+/obj/machinery/computer/library/perma,
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "yeG" = (
@@ -131090,7 +131120,7 @@ fHD
 bkV
 iem
 wgx
-iwr
+rgJ
 eZe
 fHD
 iVX
@@ -134374,7 +134404,7 @@ bso
 csI
 bwT
 cvq
-cwO
+kRJ
 bYj
 sxE
 cBb
@@ -145154,9 +145184,9 @@ bVe
 bXa
 sKr
 cau
-iJi
+aVq
 eEG
-iJi
+wvS
 cnw
 cnC
 iJi

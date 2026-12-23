@@ -16563,6 +16563,10 @@
 	},
 /obj/item/stack/tape_roll,
 /obj/item/pen/multi,
+/obj/item/toner{
+	pixel_x = 6;
+	pixel_y = -4
+	},
 /turf/simulated/floor/plasteel{
 	icon_state = "cult"
 	},
@@ -18572,7 +18576,9 @@
 /area/station/service/library)
 "brx" = (
 /obj/structure/table/wood,
-/obj/machinery/computer/library,
+/obj/machinery/computer/library{
+	dir = 4
+	},
 /turf/simulated/floor/wood,
 /area/station/service/library)
 "bry" = (
@@ -55898,7 +55904,7 @@
 /area/station/security/lobby)
 "iPz" = (
 /obj/structure/table,
-/obj/machinery/computer/library,
+/obj/machinery/computer/library/perma,
 /turf/simulated/floor/wood,
 /area/station/security/permabrig)
 "iPU" = (
@@ -61097,14 +61103,6 @@
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/morgue)
-"laL" = (
-/obj/structure/table,
-/obj/item/camera,
-/obj/item/radio/intercom/locked/prison/directional/north{
-	name = "Prison Intercom (General)"
-	},
-/turf/simulated/floor/wood,
-/area/station/security/permabrig)
 "laU" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/cable/yellow{
@@ -65776,6 +65774,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fpmaint2)
+"neI" = (
+/obj/structure/table,
+/obj/item/camera,
+/obj/item/radio/intercom/locked/prison/directional/north{
+	name = "Prison Intercom (General)"
+	},
+/obj/item/toner,
+/turf/simulated/floor/wood,
+/area/station/security/permabrig)
 "neO" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable{
@@ -67390,7 +67397,7 @@
 /area/station/science/xenobiology)
 "nNQ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/purple,
-/obj/item/pipe_meter,
+/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "nOo" = (
@@ -77222,8 +77229,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
 "rWB" = (
-/obj/item/pipe_meter,
 /obj/machinery/atmospherics/pipe/manifold/visible/red,
+/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "rWJ" = (
@@ -111796,7 +111803,7 @@ aaa
 aaa
 aab
 abN
-laL
+neI
 mBf
 ybQ
 tvr
