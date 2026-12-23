@@ -25,13 +25,18 @@
 //NIGHTMARES
 /mob/living/carbon/proc/nightmare()
 	var/list/nightmares = custom_dreams(GLOB.nightmare_strings, src)
+	var/list/big_nightmares = custom_dreams(GLOB.extended_nightmare_strings, src)
 
-	for(var/obj/item/bedsheet/sheet in loc)
-		nightmares += sheet.nightmare_messages
 	var/list/dream_images = list()
-	for(var/i in 1 to rand(3, rand(5, 10)))
-		dream_images += pick_n_take(nightmares)
+	if(prob(20)) // Small chance to have a very big and detailed pre-written nightmare instead of the usual combos of random smaller segments.
+		dream_images += pick_n_take(big_nightmares)
 		nightmare++
+	else
+		for(var/obj/item/bedsheet/sheet in loc)
+			nightmares += sheet.nightmare_messages
+		for(var/i in 1 to rand(3, rand(5, 10)))
+			dream_images += pick_n_take(nightmares)
+			nightmare++
 	for(var/i in 1 to length(dream_images))
 		addtimer(CALLBACK(src, PROC_REF(experience_dream), dream_images[i], TRUE), ((i - 1) * rand(30,60)))
 	return TRUE

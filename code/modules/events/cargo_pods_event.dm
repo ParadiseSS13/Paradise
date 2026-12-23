@@ -11,11 +11,11 @@
 	var/number_of_pods = 3
 
 /datum/event/cargo_pods/announce()
-	var/announcement = "Multiple jettisoned cargo pods have been detected on a collision course with the station. Estimated impact zones: "
+	var/announcement = "Multiple jettisoned cargo pods have been detected on a collision course with the station. Estimated impact zones are as follows: "
 	for(var/area/A in drop_areas)
 		announcement += "\n- [A.name]"
 	announcement += "\n\n - A.L.I.C.E."
-	GLOB.minor_announcement.Announce(announcement, "Proximity Alert")
+	GLOB.minor_announcement.Announce(announcement, "Proximity Alert", 'sound/AI/cargo_pod_impact.ogg')
 
 /datum/event/cargo_pods/setup()
 	number_of_pods = rand(1, 4)
@@ -50,7 +50,10 @@
 	var/obj/structure/closet/crate/cargo_pod/pod = new /obj/structure/closet/crate/cargo_pod(T)
 	for(var/I in pack_to_drop.contains)
 		new I(pod)
-	if(pack_to_drop.containertype && istype(pack_to_drop.containertype, /obj/structure/closet/critter))
-		var/obj/structure/closet/critter/crittercrate = pack_to_drop.containertype
-		for(var/I in 1 to crittercrate.amount)
-			new crittercrate.content_mob(pod)
+	if(ispath(pack_to_drop.containertype, /obj/structure/closet/critter))
+		// Some critter crates pick their animal on spawn. Make a spare crate to see which one it picked
+		var/obj/structure/closet/critter/crittercrate = new pack_to_drop.containertype(null)
+		if(crittercrate.content_mob)
+			for(var/I in 1 to crittercrate.amount)
+				new crittercrate.content_mob(pod)
+		qdel(crittercrate)

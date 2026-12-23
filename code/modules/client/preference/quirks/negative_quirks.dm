@@ -18,11 +18,12 @@
 /datum/quirk/foreigner
 	name = "Foreigner"
 	desc = "You just recently joined the greater galactic community, and don't understand the common tongue yet. You cannot sign up for a command or security position."
-	cost = -2
+	cost = -3
 	item_to_give = /obj/item/taperecorder
 	blacklisted = TRUE
 	trait_to_apply = TRAIT_FOREIGNER
 	species_flags = QUIRK_PLASMAMAN_INCOMPATIBLE
+	conflicting_quirks = list(/datum/quirk/culturaldisconnect) // Characters should speak languages.
 
 /datum/quirk/foreigner/apply_quirk_effects(mob/living/quirky)
 	..()
@@ -165,3 +166,36 @@
 	cost = -1
 	trait_to_apply = TRAIT_WORK_HARD_PARTY_HARDER
 	conflicting_quirks = list(/datum/quirk/temperate_partier)
+
+/datum/quirk/noscreaming
+	name = "Quiet Zone"
+	desc = "You're incapable of screaming, for whatever miraculous reason."
+	cost = -1
+	trait_to_apply = TRAIT_QUIET_ZONE
+
+/datum/quirk/emp_weakness
+	name = "EMP Weakness"
+	desc = "Your assembly is especially vulnerable to electromagnetic pulses."
+	cost = -2
+	trait_to_apply = TRAIT_EMP_WEAK
+	species_flags = QUIRK_ORGANIC_INCOMPATIBLE
+
+/datum/quirk/culturaldisconnect
+	name = "Culturally Disconnected"
+	desc = "For whatever reason, you do not know your species language. Grey, Plasmamen, and Slime People cannot take this."
+	cost = -1
+	trait_to_apply = TRAIT_NO_SPECIES_LANGUAGE
+	species_flags = QUIRK_SLIME_INCOMPATIBLE | QUIRK_PLASMAMAN_INCOMPATIBLE | QUIRK_GREY_INCOMPATIBLE
+	conflicting_quirks = list(/datum/quirk/foreigner) // Characters should speak languages.
+
+/datum/quirk/culturaldisconnect/apply_quirk_effects(mob/living/quirky)
+	..()
+	owner.remove_language(owner.dna.species.language)
+	if(!length(owner.languages))
+		log_admin("[owner] set up a character with no known languages.")
+		return
+	owner.set_default_language(quirky.languages[1]) // Set_default_language needs to be passed a direct reference to the user's language list.
+
+/datum/quirk/culturaldisconnect/remove_quirk_effects()
+	owner.add_language(owner.dna.species.language)
+	..()

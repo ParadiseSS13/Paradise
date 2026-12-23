@@ -207,3 +207,7 @@
 	min_range = 0
 	max_range = 5
 	attack_behavior = /datum/ai_behavior/ranged_skirmish/avoid_friendly
+
+/mob/living/basic/lizard/raids_the_station
+	name = "Raids-the-Station"
+	faction = list("pirate")

@@ -162,7 +162,7 @@
 	log_admin("[key_name(usr)] has offered control of ([key_name(M)]) to ghosts.")
 	var/question = "Do you want to play as [M.real_name ? M.real_name : M.name][M.job ? " ([M.job])" : ""]"
 	if(!hours)
-		minhours = input(usr, "Minimum hours required to play [M]?", "Set Min Hrs", 10) as num
+		minhours = direct_input_number(usr, "Minimum hours required to play [M]?", "Set Min Hrs", 10)
 	else
 		minhours = hours
 	if(isnull(hide_role))
@@ -913,3 +913,10 @@
 /mob/proc/tamed(mob/living/tamer, obj/item/food)
 	return
 
+/mob/proc/update_pass_emotes()
+	for(var/atom/A in contents)
+		if(ismob(A) || istype(A, /obj/item/holder))
+			status_flags |= PASSEMOTES
+			return TRUE
+	status_flags &= ~PASSEMOTES
+	return FALSE
