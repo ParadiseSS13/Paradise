@@ -407,6 +407,7 @@
 /obj/machinery/disposal/ui_act(action, params)
 	if(..())
 		return
+
 	if(usr.loc == src)
 		to_chat(usr, SPAN_WARNING("You cannot reach the controls from inside!"))
 		return
@@ -431,10 +432,13 @@
 			mode = DISPOSALS_OFF
 			update()
 
-		if(!issilicon(usr))
+		if(!usr.Adjacent(src))
+			return
+
 			if(action == "engageHandle")
 				flush = TRUE
 				update()
+
 			if(action == "disengageHandle")
 				flush = FALSE
 				update()
@@ -452,7 +456,7 @@
 	update()
 
 /obj/machinery/disposal/AltClick(mob/user)
-	if(!Adjacent(user) || !ishuman(user) || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
+	if(!Adjacent(user) || !(ishuman(user) || isrobot(user)) || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
 		return
 	user.visible_message(
 		SPAN_NOTICE("[user] tries to eject the contents of the disposal unit manually."),
