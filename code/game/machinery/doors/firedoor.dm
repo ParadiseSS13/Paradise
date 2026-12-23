@@ -338,6 +338,9 @@
 		layer = closingLayer // Active firedoors take precedence and remain visible over closed airlocks.
 	adjust_light()
 	update_icon(UPDATE_OVERLAYS)
+	// Update the airlock too since it draws our back stripes
+	var/obj/machinery/door/airlock/same_turf_airlock = locate() in loc
+	same_turf_airlock?.update_icon()
 
 /obj/machinery/door/firedoor/close()
 	var/direction = get_current_direction()
