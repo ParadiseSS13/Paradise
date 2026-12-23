@@ -38,12 +38,12 @@
 				if(prob(5))
 					to_chat(src, SPAN_WARNING("You feel [word]."))
 				if(ismachineperson(src))
-					src.bodytemperature += 29.95
+					src.bodytemperature += 29.83
 				if(!ismachineperson(src))
 					apply_damage_type(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.01, 1), dna.species.blood_damage_type)
 			if(BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
 				if(ismachineperson(src))
-					src.bodytemperature += 59.87
+					src.bodytemperature += 29.83
 				if(!ismachineperson(src))
 					apply_damage_type(round((BLOOD_VOLUME_NORMAL - blood_volume) * 0.02, 1), dna.species.blood_damage_type)
 				if(prob(5))
@@ -51,7 +51,7 @@
 					to_chat(src, SPAN_WARNING("You feel very [word]."))
 			if(BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
 				if(ismachineperson(src))
-					src.bodytemperature += 89.82 // maxes out at heat level 2
+					src.bodytemperature += 29.83 // maxes out at heat level 2
 				if(!ismachineperson(src))
 					apply_damage_type(5, dna.species.blood_damage_type)
 				if(prob(15))
