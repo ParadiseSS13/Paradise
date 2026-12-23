@@ -105,7 +105,7 @@ In my current plan for it, 'solid' will be defined as anything with density == 1
 	return TRUE
 
 /obj/effect/immovablerod/proc/clong(turf/victim)
-	if(prob(10))
+	if(prob(10) && !isspaceturf(victim))
 		playsound(src, 'sound/effects/bang.ogg', 50, TRUE)
 		audible_message("CLANG")
 
