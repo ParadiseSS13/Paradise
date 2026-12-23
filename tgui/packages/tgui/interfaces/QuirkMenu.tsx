@@ -13,7 +13,7 @@ const QUIRK_CATEGORIES = [
   },
   {
     cost: 0,
-    label: 'Neutral Quirks',
+    label: 'Neutral Quirks (No Points)',
     color: 'light-gray',
     icon: 'circle',
   },
