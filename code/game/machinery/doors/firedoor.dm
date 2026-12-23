@@ -256,7 +256,6 @@
 	var/obj/machinery/door/airlock/same_turf_airlock = locate() in loc
 	if(same_turf_airlock)
 		obscured_animation = TRUE
-		same_turf_airlock.update_icon()
 	switch(animation)
 		if("opening")
 			if(obscured_animation)
@@ -284,11 +283,18 @@
 	handle_underlay()
 	if(welded)
 		. += "welded[density ? "" : "_open"]"
+	var/under_airlock = locate(/obj/machinery/door/airlock) in loc
+	// Draw the hidden stripes under the airlock
+	if(active_alarm && under_airlock && !density && !operating)
+		. += image('icons/obj/doors/doorfire.dmi', icon_state = "door_open_hidden", layer = BLASTDOOR_LAYER)
+		if(hasPower() && light)
+			. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlight_hidden_lightmask", BLASTDOOR_LAYER)
+			. += image('icons/obj/doors/doorfire.dmi', icon_state = "alarmlight_hidden", layer = BLASTDOOR_LAYER)
 	if(active_alarm && hasPower())
 		if(light && !operating)
 			. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]_lightmask")
 			. += image('icons/obj/doors/doorfire.dmi', "alarmlights[density ? "_closed" : "_open"]")
-			if(!(locate(/obj/machinery/door/airlock) in loc))
+			if(!under_airlock)
 				. += emissive_appearance('icons/obj/doors/doorfire.dmi', "alarmlight_hidden_lightmask")
 				. += image('icons/obj/doors/doorfire.dmi', "alarmlight_hidden")
 
@@ -339,9 +345,6 @@
 		layer = closingLayer // Active firedoors take precedence and remain visible over closed airlocks.
 	adjust_light()
 	update_icon(UPDATE_OVERLAYS)
-	// Update the airlock too since it draws our back stripes
-	var/obj/machinery/door/airlock/same_turf_airlock = locate() in loc
-	same_turf_airlock?.update_icon()
 
 /obj/machinery/door/firedoor/close()
 	var/direction = get_current_direction()
