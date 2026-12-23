@@ -46,6 +46,7 @@
 	speed = -0.5
 	health = 30
 	maxHealth = 30
+	pixel_x = -16
 	melee_damage_lower = 15
 	melee_damage_upper = 20
 	melee_attack_cooldown_min = 1.5 SECONDS
