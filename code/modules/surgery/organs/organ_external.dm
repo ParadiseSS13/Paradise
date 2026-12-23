@@ -70,6 +70,8 @@
 	var/synthetic_skin_identity = null
 	/// Stored skin color for synthetic skin
 	var/synthetic_skin_colour = null
+	/// Stored tone for IPC synthetic skin (because they're so special)
+	var/synthetic_skin_robot_tone = 'icons/mob/human_races/r_human.dmi'
 
 // When the limb is not on a person, make sure it faces south so it's always visible.
 /obj/item/organ/external/setDir()

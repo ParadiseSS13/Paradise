@@ -5588,6 +5588,9 @@
 /area/station/engineering/engine/reactor)
 "aRf" = (
 /obj/structure/cable/yellow,
+/obj/machinery/power/reactor_power{
+	dir = 2
+	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "aRi" = (
