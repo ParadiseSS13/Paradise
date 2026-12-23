@@ -11,13 +11,49 @@
 	materials = list(MAT_GLASS = 500, MAT_METAL = 500)
 	var/request_cooldown = 5 // five seconds
 	var/last_request
-	var/obj/item/radio/radio
+	var/obj/item/radio/borg/radio
 	var/looking_for_personality = 0
 	var/mob/living/silicon/pai/pai
 	var/list/faction = list("neutral") // The factions the pAI will inherit from the card
 	var/current_emotion = 1
 	resistance_flags = FIRE_PROOF | ACID_PROOF | INDESTRUCTIBLE
 	new_attack_chain = TRUE
+
+/obj/item/paicard/examine(mob/user)
+	. = ..()
+	if(radio.keyslot)
+		. += SPAN_NOTICE("It contains a radio encryption key. Use a screwdriver to remove it.")
+	else
+		. += SPAN_NOTICE("It has a slot for a radio encryption key.")
+
+/obj/item/paicard/screwdriver_act(mob/living/user, obj/item/I)
+	if(!radio.keyslot)
+		to_chat(user, SPAN_WARNING("There's no encryption key inside [src]!"))
+		return TRUE
+
+	radio.screwdriver_act(user, I)
+	return TRUE
+
+/obj/item/paicard/multitool_act(mob/living/user, obj/item/I)
+	var/list/options = list("Reset programs", "Wipe ID accesses")
+	var/selected_option = tgui_input_list(user, "Would you like to reset [src]'s downloaded programs or wipe their ID accesses?", "pAI maintenance interface", options)
+	if(!Adjacent(user) && !user.Adjacent(src))
+		to_chat(user, SPAN_WARNING("You have moved too far away!"))
+		return TRUE
+
+	switch(selected_option)
+		if("Reset programs")
+			to_chat(user, SPAN_NOTICE("You reset [src]'s downloaded programs."))
+			to_chat(src, SPAN_NOTICE("[user] resets your downloaded programs."))
+			pai.reset_software()
+		if("Wipe ID accesses")
+			to_chat(user, SPAN_NOTICE("You wipe [src]'s ID accesses."))
+			to_chat(src, SPAN_USERDANGER("[user] wipes your ID accesses!"))
+			pai.accesses = list()
+		else
+			return TRUE // No option.
+
+	return TRUE
 
 /obj/item/paicard/syndicate
 	name = "syndicate personal AI device"

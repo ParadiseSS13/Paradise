@@ -1,4 +1,4 @@
-// Security Hud //
+// MARK: Security HUD
 /datum/pai_software/sec_hud
 	name = "Security HUD"
 	ram_cost = 20
@@ -17,7 +17,7 @@
 /datum/pai_software/sec_hud/is_active(mob/living/silicon/pai/user)
 	return user.secHUD
 
-// Medical Hud //
+// MARK: Medical HUD
 /datum/pai_software/med_hud
 	name = "Medical HUD"
 	ram_cost = 20
@@ -36,6 +36,7 @@
 /datum/pai_software/med_hud/is_active(mob/living/silicon/pai/user)
 	return user.medHUD
 
+// MARK: Diagnostic HUD
 /datum/pai_software/d_hud
 	name = "Diagnostic HUD"
 	ram_cost = 20
@@ -54,7 +55,7 @@
 /datum/pai_software/d_hud/is_active(mob/living/silicon/pai/user)
 	return user.dHUD
 
-// Universal Translator //
+// MARK: Translator
 /datum/pai_software/translator
 	name = "Universal Translator"
 	ram_cost = 35
@@ -99,7 +100,12 @@
 /datum/pai_software/translator/is_active(mob/living/silicon/pai/user)
 	return user.translator_on
 
-// FLashlight //
+/datum/pai_software/translator/Destroy(force, ...)
+	if(is_active(pai_holder))
+		toggle(pai_holder)
+	..()
+
+// MARK: FLashlight
 /datum/pai_software/flashlight
 	name = "Flashlight"
 	ram_cost = 5
@@ -121,3 +127,7 @@
 /datum/pai_software/flashlight/is_active(mob/living/silicon/pai/user)
 	return user.flashlight_on
 
+/datum/pai_software/flashlight/Destroy(force, ...)
+	if(is_active(pai_holder))
+		toggle(pai_holder)
+	..()
