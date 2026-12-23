@@ -435,16 +435,16 @@
 		if(!usr.Adjacent(src))
 			return
 
-			if(action == "engageHandle")
-				flush = TRUE
-				update()
+		if(action == "engageHandle")
+			flush = TRUE
+			update()
 
-			if(action == "disengageHandle")
-				flush = FALSE
-				update()
+		if(action == "disengageHandle")
+			flush = FALSE
+			update()
 
-			if(action == "eject")
-				eject()
+		if(action == "eject")
+			eject()
 
 	return TRUE
 
