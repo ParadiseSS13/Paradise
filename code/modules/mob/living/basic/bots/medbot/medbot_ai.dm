@@ -56,7 +56,7 @@
 	search_range = (mode_flags & MEDBOT_STATIONARY_MODE) ? 1 : initial(search_range)
 	var/list/ignore_keys = controller.blackboard[BB_TEMPORARY_IGNORE_LIST]
 	for(var/mob/living/carbon/human/treatable_target in oview(search_range, controller.pawn))
-		if(LAZYACCESS(ignore_keys, treatable_target) || treatable_target.stat == DEAD)
+		if(LAZYACCESS(ignore_keys, treatable_target) || treatable_target.stat == DEAD || ismachineperson(treatable_target))
 			continue
 		if((access_flags & BOT_COVER_EMAGGED) && treatable_target.stat == CONSCIOUS)
 			controller.set_if_can_reach(key = BB_PATIENT_TARGET, target = treatable_target, distance = BOT_PATIENT_PATH_LIMIT, bypass_add_to_blacklist = (search_range == 1))
@@ -190,7 +190,7 @@
 /datum/ai_behavior/find_hunt_target/patient_in_crit
 
 /datum/ai_behavior/find_hunt_target/patient_in_crit/valid_dinner(mob/living/source, mob/living/carbon/human/patient, radius)
-	if(patient.stat < UNCONSCIOUS || isnull(patient.mind))
+	if(patient.health <= 0 || isnull(patient.mind))
 		return FALSE
 	return can_see(source, patient, radius)
 

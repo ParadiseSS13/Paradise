@@ -201,6 +201,7 @@
 			cooldown_handler.revert_cast()
 			return FALSE
 		name = "[initial(name)] ([cast_amount]E)"
+		action.name = name
 		to_chat(user, SPAN_REVENNOTICE("You have unlocked [initial(name)]!"))
 		locked = FALSE
 		cooldown_handler.revert_cast()
