@@ -4,7 +4,7 @@
 	click_to_activate = TRUE
 
 /datum/action/cooldown/flock/cage_mob/is_valid_target(atom/cast_on)
-	return isliving(cast_on) && !isflockmob(cast_on) && isturf(cast_on.loc)
+	return isliving(cast_on) && !isflockmob(cast_on) && isturf(cast_on.loc) && cast_on.Adjacent(owner)
 
 /datum/action/cooldown/flock/cage_mob/Activate(atom/target)
 	if(DOING_INTERACTION(owner, "flock_cage"))

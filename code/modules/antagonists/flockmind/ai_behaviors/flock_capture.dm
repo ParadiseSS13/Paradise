@@ -43,10 +43,6 @@
 		controller.clear_blackboard_key(BB_PATH_MAX_LENGTH)
 		controller.clear_blackboard_key(BB_FLOCK_OVERMIND_CONTROL)
 
-/datum/ai_behavior/flock/find_capture_target/next_behavior(datum/ai_controller/controller, success)
-	if(success)
-		controller.queue_behavior(/datum/ai_behavior/flock/perform_capture)
-
 /datum/ai_behavior/flock/perform_capture
 	name = "capturing"
 	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT | AI_BEHAVIOR_REQUIRE_REACH
