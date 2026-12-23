@@ -261,6 +261,10 @@
 	var/fleshcolor = "#FFFFFF"
 	gravity_check = ALWAYS_IN_GRAVITY
 
+/obj/effect/decal/cleanable/blood/gibs/Initialize(mapload, decal_color, flesh_color = "#FFFFFF")
+	fleshcolor = flesh_color
+	. = ..()
+
 /obj/effect/decal/cleanable/blood/gibs/Destroy()
 	giblets = null
 	return ..()
@@ -269,6 +273,7 @@
 	if(!updates)
 		return
 	giblets = new(base_icon, "[icon_state]_flesh", dir)
+	giblets.appearance_flags |= RESET_COLOR
 	if(!fleshcolor || fleshcolor == "rainbow")
 		fleshcolor = "#[pick("FF0000","FF7F00","FFFF00","00FF00","0000FF","4B0082","8F00FF")]"
 	giblets.color = fleshcolor
