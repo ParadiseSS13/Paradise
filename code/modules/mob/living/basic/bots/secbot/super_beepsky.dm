@@ -26,6 +26,11 @@
 		/datum/action/cooldown/mob_cooldown/bot/sword = null,
 	)
 	grant_actions_by_list(abilities)
+	var/obj/item/melee/energy/sword/esword = baton_type
+	dmg = esword.force_on
+	if(!dmg)
+		stun_chance = 0
+		block_chance = 0
 
 /mob/living/basic/bot/secbot/griefsky/proc/on_weapon_transform(obj/item/source, mob/user, active)
 	if(active)
