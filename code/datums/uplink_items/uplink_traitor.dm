@@ -108,7 +108,7 @@
 	reference = "MCH"
 	item = /obj/item/t_scanner/adv_mining_scanner/syndicate
 	cost = 25
-	job = list("Shaft Miner")
+	job = list("Shaft Miner", "Explorer", "Smith")
 
 //Chef
 /datum/uplink_item/jobspecific/specialsauce
