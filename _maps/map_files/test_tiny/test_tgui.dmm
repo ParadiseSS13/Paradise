@@ -616,7 +616,7 @@
 /turf/simulated/floor/carpet,
 /area/shuttle/arrival/station)
 "FR" = (
-/obj/machinery/rnd/server/station,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/carpet,
 /area/shuttle/arrival/station)
 "Gk" = (
