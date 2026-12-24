@@ -3389,14 +3389,6 @@
 /obj/machinery/photocopier,
 /turf/simulated/floor/wood,
 /area/station/command/office/hos)
-"azZ" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 6
-	},
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
-/area/station/science/server/coldroom)
 "aAe" = (
 /obj/machinery/computer/security{
 	dir = 1
@@ -8285,6 +8277,10 @@
 "bqg" = (
 /obj/structure/table,
 /obj/item/instrument/harmonica,
+/obj/item/toner{
+	pixel_x = -2;
+	pixel_y = 5
+	},
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "bqr" = (
@@ -18372,9 +18368,9 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/storage/secondary)
 "cQc" = (
-/obj/machinery/computer/library,
 /obj/machinery/atmospherics/unary/outlet_injector/on,
 /obj/structure/table/reinforced,
+/obj/machinery/computer/library/perma,
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "cQg" = (
@@ -25933,6 +25929,14 @@
 	icon_state = "asteroidplating"
 	},
 /area/station/maintenance/storage)
+"eqj" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 6
+	},
+/turf/simulated/floor/plasteel/dark/telecomms{
+	icon_state = "bcircuit"
+	},
+/area/station/science/server/coldroom)
 "equ" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
@@ -76376,6 +76380,10 @@
 	pixel_y = 7
 	},
 /obj/item/pen/invisible,
+/obj/item/toner{
+	pixel_x = 7;
+	pixel_y = -5
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/library)
 "pdO" = (
@@ -133871,7 +133879,7 @@ pqv
 xAU
 jOi
 wXW
-azZ
+eqj
 got
 agA
 wXW
