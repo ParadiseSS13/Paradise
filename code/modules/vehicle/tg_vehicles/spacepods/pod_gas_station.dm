@@ -222,7 +222,7 @@
 		user.drop_r_hand(force = TRUE)
 
 	forceMove(tank)
-	qdel(tank.current_beam)
+	QDEL_NULL(tank.current_beam)
 
 /obj/item/nozzle/proc/check_range()
 	SIGNAL_HANDLER // COMSIG_MOVABLE_MOVED

@@ -136,6 +136,10 @@
 		qdel(AM)
 
 	LAZYCLEARLIST(client_mobs_in_contents)
+	// Setting loc directly doesn't call Exited()
+	if(ismovable(loc))
+		var/atom/movable/container = loc
+		container.remove_recursive_contents(src)
 	loc = null
 	if(pulledby)
 		pulledby.stop_pulling()
@@ -1220,7 +1224,10 @@
 
 /atom/movable/Exited(atom/movable/gone, direction)
 	. = ..()
+	remove_recursive_contents(gone)
 
+/// Removes gone's important_recursive_contents from src and everything src is inside
+/atom/movable/proc/remove_recursive_contents(atom/movable/gone)
 	if(!LAZYLEN(gone.important_recursive_contents))
 		return
 	var/list/nested_locs = get_nested_locs(src) + src

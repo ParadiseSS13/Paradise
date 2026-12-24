@@ -1868,7 +1868,8 @@
 	if(be_random_name)
 		real_name = random_name(gender, species)
 	var/balance_check = rebuild_quirks()
-	for(var/datum/quirk/to_add in quirks)
+	for(var/datum/quirk/saved_quirk in quirks)
+		var/datum/quirk/to_add = new saved_quirk.type
 		to_add.apply_quirk_effects(character)
 	apply_appearance(character)
 	if(balance_check > 0)
