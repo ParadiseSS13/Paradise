@@ -244,10 +244,14 @@
 	dHUD = FALSE
 
 	// Begin the removal process.
-	for(var/datum/pai_software/software_program in installed_software)
+	for(var/software_key in installed_software)
+		var/datum/pai_software/software_program = installed_software[software_key]
+
 		// Don't remove default software.
 		if(software_program.default)
 			continue
+
+		installed_software -= software_key
 		QDEL_NULL(software_program)
 
 	ram = initial(ram)
