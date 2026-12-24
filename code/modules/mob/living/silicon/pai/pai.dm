@@ -196,6 +196,43 @@
 
 	return TRUE
 
+/mob/living/silicon/pai/welder_act()
+	return
+
+/mob/living/silicon/pai/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(istype(used, /obj/item/encryptionkey))
+		radio.item_interaction(user, used, modifiers)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/card/id))
+		copy_id_access(user, used)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/stack/nanopaste))
+		var/obj/item/stack/nanopaste/N = used
+		if(stat == DEAD)
+			to_chat(user, SPAN_DANGER("[src] is beyond help, at this point."))
+			return ITEM_INTERACT_COMPLETE
+
+		if(getBruteLoss() || getFireLoss())
+			heal_overall_damage(15, 15)
+			N.use(1)
+			user.visible_message(
+				SPAN_NOTICE("[user.name] applies some [used] to [src]'s damaged areas."),
+				SPAN_NOTICE("You apply some [used] to [src]'s damaged areas.")
+			)
+			return ITEM_INTERACT_COMPLETE
+
+		to_chat(user, SPAN_NOTICE("All of [src]'s systems are nominal."))
+		return ITEM_INTERACT_COMPLETE
+
+	return ..()
+
+/mob/living/silicon/pai/proc/copy_id_access(mob/living/user, obj/item/card/id/used)
+	accesses = used.access.Copy()
+	to_chat(user, SPAN_NOTICE("You swipe [used] over [src], granting it the accesses on [used]."))
+	to_chat(src, SPAN_NOTICE("[user] swipes over you, your microsensors copy the accesses."))
+
 /mob/living/silicon/pai/proc/reset_software()
 	// Reset to main menu so we can't stay in a software menu that's being deleted.
 	active_software = installed_software["mainmenu"]
@@ -388,31 +425,6 @@
 
 	update_icons()
 
-// Overriding this will stop a number of headaches down the track.
-/mob/living/silicon/pai/item_interaction(mob/living/user, obj/item/used, list/modifiers)
-	if(istype(used, /obj/item/encryptionkey))
-		radio.item_interaction(user, used, modifiers)
-		return ITEM_INTERACT_COMPLETE
-
-	if(istype(used, /obj/item/stack/nanopaste))
-		var/obj/item/stack/nanopaste/N = used
-		if(stat == DEAD)
-			to_chat(user, SPAN_DANGER("[src] is beyond help, at this point."))
-			return ITEM_INTERACT_COMPLETE
-
-		if(getBruteLoss() || getFireLoss())
-			heal_overall_damage(15, 15)
-			N.use(1)
-			user.visible_message(
-				SPAN_NOTICE("[user.name] applies some [used] to [src]'s damaged areas."),
-				SPAN_NOTICE("You apply some [used] to [src]'s damaged areas.")
-			)
-			return ITEM_INTERACT_COMPLETE
-
-		to_chat(user, SPAN_NOTICE("All of [src]'s systems are nominal."))
-
-	return ITEM_INTERACT_COMPLETE
-
 /mob/living/silicon/pai/attack_by(obj/item/used, mob/living/user, params)
 	if(..())
 		return FINISH_ATTACK
@@ -425,9 +437,6 @@
 	spawn(1)
 		if(stat != DEAD)
 			close_up()
-
-/mob/living/silicon/pai/welder_act()
-	return
 
 /mob/living/silicon/pai/attack_hand(mob/user as mob)
 	if(stat == DEAD)
@@ -467,12 +476,6 @@
 	forceMove(card)
 	card.forceMove(card.loc)
 	icon_state = "[chassis]"
-
-/mob/living/silicon/pai/Bump()
-	return
-
-/mob/living/silicon/pai/Bumped()
-	return
 
 /mob/living/silicon/pai/bullet_act(obj/projectile/Proj)
 	..(Proj)

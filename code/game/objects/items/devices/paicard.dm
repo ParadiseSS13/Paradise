@@ -55,6 +55,21 @@
 
 	return TRUE
 
+/obj/item/paicard/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(istype(used, /obj/item/encryptionkey))
+		radio.item_interaction(user, used, modifiers)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/card/id))
+		pai.item_interaction(user, used, modifiers)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/stack/nanopaste))
+		pai.item_interaction(user, used, modifiers)
+		return ITEM_INTERACT_COMPLETE
+
+	return ..()
+
 /obj/item/paicard/syndicate
 	name = "syndicate personal AI device"
 	faction = list("syndicate")

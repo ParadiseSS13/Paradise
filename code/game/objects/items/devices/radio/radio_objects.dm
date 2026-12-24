@@ -738,13 +738,15 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 	channels = list()
 	syndiekey = null
 
-	var/mob/living/silicon/robot/D = loc
-	if(D.module)
-		for(var/ch_name in D.module.channels)
-			if(ch_name in channels)
-				continue
-			channels += ch_name
-			channels[ch_name] += D.module.channels[ch_name]
+	// pAIs don't have modules.
+	if(isrobot(loc))
+		var/mob/living/silicon/robot/D = loc
+		if(D.module)
+			for(var/ch_name in D.module.channels)
+				if(ch_name in channels)
+					continue
+				channels += ch_name
+				channels[ch_name] += D.module.channels[ch_name]
 	if(keyslot)
 		for(var/ch_name in keyslot.channels)
 			if(ch_name in channels)
