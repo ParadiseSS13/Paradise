@@ -193,11 +193,15 @@
 	base_icon_state = "kineticrailgun"
 	inhand_icon_state = "kineticgun"
 	w_class = WEIGHT_CLASS_HUGE
-	overheat_time = 3 SECONDS
+	overheat_time = 3.5 SECONDS
 	ammo_type = list(/obj/item/ammo_casing/energy/kinetic/railgun)
 	weapon_weight = WEAPON_HEAVY
 	max_mod_capacity = 15 // A crumb of mod capacity as a treat
 	recoil = 3 // railgun go brrrrr
+
+/obj/item/gun/energy/kinetic_accelerator/railgun/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/scope, range_modifier = 1.4, flags = SCOPE_MOVEMENT_CANCELS | SCOPE_NEED_ACTIVE_HAND)
 
 /obj/item/gun/energy/kinetic_accelerator/railgun/examine_more(mob/user)
 	. = ..()
@@ -337,9 +341,15 @@
 /obj/projectile/kinetic/railgun
 	name = "hyper kinetic force"
 	damage = 75
-	range = 6
+	range = 10
+	mobpen = -1
 	pressure_decrease = 0.10 // Pressured environments are a no go for the railgun
-	pass_flags = PASSMOB
+	speed = -1
+
+/obj/projectile/kinetic/railgun/on_hit(atom/target, blocked = 0)
+	if(..(target, blocked) && isanimal_or_basicmob(target))
+		var/mob/living/L = target
+		L.apply_damage(damage, BRUTE)
 
 /obj/projectile/kinetic/repeater
 	name = "rapid kinetic force"

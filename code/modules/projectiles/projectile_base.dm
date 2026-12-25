@@ -67,6 +67,8 @@
 	var/jitter = 0
 	/// Number of times an object can pass through an object. -1 is infinite
 	var/forcedodge = 0
+	/// Number of mobs the projectile can pass through. -1 is infinite
+	var/mobpen = 0
 	/// Does the projectile increase fire stacks / immolate mobs on hit? Applies fire stacks equal to the number on hit.
 	var/immolate = 0
 	var/dismemberment = 0 //The higher the number, the greater the bonus to dismembering. 0 will not dismember at all.
@@ -345,6 +347,13 @@
 		if(A)
 			permutated.Add(A)
 		return 0
+	else if(permutation == -1 || (mobpen && ismob(A))) // the bullet passes through a mob!
+		if(mobpen)
+			mobpen -= 1
+		loc = target_turf
+		if(A)
+			permutated.Add(A)
+		return FALSE
 	else
 		if(A && A.density && !ismob(A) && !(A.flags & ON_BORDER)) //if we hit a dense non-border obj or dense turf then we also hit one of the mobs on that tile.
 			var/list/mobs_list = list()
