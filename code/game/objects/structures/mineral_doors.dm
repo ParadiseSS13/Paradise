@@ -13,6 +13,7 @@
 	flags_2 = RAD_PROTECT_CONTENTS_2 | RAD_NO_CONTAMINATE_2
 	rad_insulation_beta = RAD_BETA_BLOCKER
 	rad_insulation_gamma = RAD_LIGHT_INSULATION
+	smoothing_groups = list(SMOOTH_GROUP_AIRLOCK)
 	var/initial_state
 	var/state_open = FALSE
 	var/is_operating = FALSE
@@ -26,6 +27,8 @@
 	var/damageSound = null
 	/// How much foam is on the door. Max 5 levels.
 	var/foam_level = 0
+	/// Is this door prevented from autorotating?
+	var/manual_dir = FALSE
 	/// Is this door barricaded?
 	var/barricaded = FALSE
 
@@ -38,6 +41,39 @@
 	. = ..()
 	initial_state = icon_state
 	recalculate_atmos_connectivity()
+	var/direction = get_current_direction()
+	dir = direction ? direction : NORTH
+	update_icon()
+
+/obj/structure/mineral_door/proc/get_current_direction()
+	// Prioritize walls to avoid adjacent airlock shenanigans.
+	if(manual_dir == TRUE)
+		return
+	for(var/direction in GLOB.cardinal)
+		if(iswallturf(get_step(src, direction)))
+			return direction
+	for(var/direction in GLOB.cardinal)
+		var/obj/effect/spawner/window/W = locate(/obj/effect/spawner/window) in get_step(src, direction)
+		if(W?.useFull)
+			return direction
+	for(var/direction in GLOB.cardinal)
+		if((locate(/obj/structure/window/full) in get_step(src, direction)))
+			return direction
+	for(var/direction in GLOB.cardinal)
+		var/turf/T = get_step(src, direction)
+		for(var/obj/machinery/door/airlock/A in T.contents)
+			if(A != src)
+				return direction
+	for(var/direction in GLOB.cardinal)
+		var/turf/T = get_step(src, direction)
+		for(var/obj/structure/mineral_door/D in T.contents)
+			if(D != src)
+				return direction
+	var/turf/T = get_turf(src)
+	for(var/obj/machinery/door/D in T.contents)
+		if(D != src)
+			return D.dir
+	return dir // Fallback from mapping.
 
 /obj/structure/mineral_door/Destroy()
 	density = FALSE
@@ -177,7 +213,6 @@
 	if(barricaded)
 		to_chat(user, SPAN_WARNING("[src] is already barricaded!"))
 		return
-	
 	if(used.get_amount() < 2)
 		to_chat(user, SPAN_WARNING("You need at least two planks of wood to barricade [src]!"))
 		return
@@ -189,7 +224,6 @@
 	to_chat(user, SPAN_NOTICE("You begin boarding up [src]..."))
 	if(!do_after_once(user, 4 SECONDS, target = src))
 		return
-	
 	/// Quick checks to make sure nothing has changed during the timer.
 	if(!density || barricaded)
 		return
