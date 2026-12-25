@@ -81,7 +81,7 @@
 	product = /obj/item/food/grown/banana/mime
 	growthstages = 4
 	mutatelist = list()
-	reagents_add = list("nothing" = 0.1, "capulettium_plus" = 0.1, "nutriment" = 0.02)
+	reagents_add = list("nothing" = 0.1, "capulettium_plus" = 0.1, "plantmatter" = 0.02)
 	rarity = 15
 
 /obj/item/food/grown/banana/mime

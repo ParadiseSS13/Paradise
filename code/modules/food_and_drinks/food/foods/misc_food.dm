@@ -9,13 +9,13 @@
 	icon_state = "eggplantparm"
 	trash = /obj/item/trash/plate
 	filling_color = "#4D2F5E"
-	list_reagents = list("nutriment" = 6, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 4, "cheese" = 4, "vitamin" = 2)
 	tastes = list("eggplant" = 2, "cheese" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/soylentgreen
 	name = "soylent green"
-	desc = "Not made of people. Honest." //Totally people.
+	desc = "Not made of people. Honest." // Totally people.
 	icon_state = "soylent_green"
 	trash = /obj/item/trash/waffles
 	filling_color = "#B8E6B5"
@@ -24,7 +24,7 @@
 
 /obj/item/food/soylentviridians
 	name = "soylent virdians"
-	desc = "Not made of people. Honest." //Actually honest for once.
+	desc = "Not made of people. Honest." // Actually honest for once.
 	icon_state = "soylent_yellow"
 	trash = /obj/item/trash/waffles
 	filling_color = "#E6FA61"
@@ -39,7 +39,7 @@
 	trash = /obj/item/trash/tray
 	filling_color = "#5C3C11"
 	bitesize = 6
-	list_reagents = list("nutriment" = 10, "banana" = 5, "vitamin" = 5)
+	list_reagents = list("protein" = 10, "banana" = 5, "vitamin" = 5)
 	tastes = list("banana" = 1, "the jungle" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -59,7 +59,7 @@
 	icon_state = "tofurkey"
 	filling_color = "#FFFEE0"
 	bitesize = 3
-	list_reagents = list("nutriment" = 12)
+	list_reagents = list("plantmatter" = 12)
 	tastes = list("tofu" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -76,7 +76,7 @@
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#468C00"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6,"vitamin" = 4)
+	list_reagents = list("plantmatter" = 6, "vitamin" = 4)
 	tastes = list("lettuce" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -84,14 +84,14 @@
 	name = "aesir salad"
 	desc = "Probably too incredible for mortal men to fully enjoy."
 	icon_state = "aesirsalad"
-	list_reagents = list("nutriment" = 8, "omnizine" = 8, "vitamin" = 6)
+	list_reagents = list("plantmatter" = 8, "omnizine" = 8, "vitamin" = 6)
 	tastes = list("divinity" = 1, "lettuce" = 1)
 
 /obj/item/food/salad/antipasto
 	name = "antipasto salad"
 	desc = "A traditional Italian salad made of salami, mozzarella cheese, olives, and tomatoes. Often served as a first course meal."
 	icon_state = "antipasto_salad"
-	list_reagents = list("nutriment" = 12, "protein" = 6, "vitamin" = 6)
+	list_reagents = list("plantmatter" = 12, "cheese" = 3, "protein" = 3, "vitamin" = 6)
 	tastes = list("lettuce" = 2, "salami" = 2, "mozzarella cheese" = 2, "tomatoes" = 2, "dressing" = 1)
 
 /obj/item/food/salad/ash_salad
@@ -111,49 +111,49 @@
 	name = "Caesar salad"
 	desc = "A simple yet flavorful salad of onions, lettuce, croutons, and shreds of cheese dressed in oil. Comes with a slice of pita bread!"
 	icon_state = "caesar_salad"
-	list_reagents = list("nutriment" = 12, "vitamin" = 6)
+	list_reagents = list("plantmatter" = 6, "cheese" = 3, "bread" = 3, "vitamin" = 6)
 	tastes = list("healthy greens" = 2, "olive dressing" = 2, "feta cheese" = 2, "pita bread" = 1)
 
 /obj/item/food/salad/fruit
 	name = "fruit salad"
 	desc = "Your standard fruit salad."
 	icon_state = "fruitsalad"
-	list_reagents = list("nutriment" = 9, "vitamin" = 4)
+	list_reagents = list("plantmatter" = 9, "vitamin" = 4)
 	tastes = list("fruit" = 1)
 
 /obj/item/food/salad/greek
 	name = "Greek salad"
 	desc = "A popular salad made of tomatoes, onions, feta cheese, and olives all drizzled in olive oil. Though it feels like it's missing something..."
 	icon_state = "greek_salad"
-	list_reagents = list("nutriment" = 13, "vitamin" = 14)
+	list_reagents = list("plantmatter" = 13, "vitamin" = 14)
 	tastes = list("healthy greens" = 2, "olive dressing" = 1, "feta cheese" = 1)
 
 /obj/item/food/salad/citrusdelight
 	name = "citrus delight"
 	desc = "Citrus overload!"
 	icon_state = "citrusdelight"
-	list_reagents = list("nutriment" = 11, "vitamin" = 7)
+	list_reagents = list("plantmatter" = 11, "vitamin" = 7)
 	tastes = list("sourness" = 1, "leaves" = 1)
 
 /obj/item/food/salad/jungle
 	name = "jungle salad"
 	desc = "Exotic fruits in a bowl."
 	icon_state = "junglesalad"
-	list_reagents = list("banana" = 5, "nutriment" = 11, "vitamin" = 7)
+	list_reagents = list("banana" = 5, "plantmatter" = 11, "vitamin" = 7)
 	tastes = list("fruit" = 1, "the jungle" = 1)
 
 /obj/item/food/salad/kale
 	name = "kale salad"
 	desc = "A healthy kale salad drizzled in oil, perfect for warm summer months."
 	icon_state = "kale_salad"
-	list_reagents = list("nutriment" = 12, "vitamin" = 12)
+	list_reagents = list("plantmatter" = 12, "vitamin" = 12)
 	tastes = list("healthy greens" = 2, "olive dressing" = 1)
 
 /obj/item/food/salad/potato
 	name = "potato salad"
 	desc = "A dish of boiled potatoes mixed with boiled eggs, onions, and mayonnaise. A staple of every self-respecting barbeque."
 	icon_state = "potato_salad"
-	list_reagents = list("nutriment" = 10, "protein" = 4)
+	list_reagents = list("plantmatter" = 10, "protein" = 2, "egg" = 2)
 	tastes = list("potato" = 2, "egg" = 2, "mayonnaise" = 2)
 
 /obj/item/food/salad/melonfruitbowl
@@ -161,7 +161,7 @@
 	desc = "For people who wants edible fruit bowls."
 	icon_state = "melonfruitbowl"
 	trash = null
-	list_reagents = list("nutriment" = 6, "vitamin" = 4)
+	list_reagents = list("plantmatter" = 6, "vitamin" = 4)
 	tastes = list("melon" = 1)
 
 /obj/item/food/salad/herb
@@ -169,7 +169,7 @@
 	desc = "A tasty salad with apples on top."
 	icon_state = "herbsalad"
 	filling_color = "#76B87F"
-	list_reagents = list("nutriment" = 8, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 8, "vitamin" = 2)
 	tastes = list("lettuce" = 1, "apple" = 1)
 
 /obj/item/food/salad/valid
@@ -177,7 +177,7 @@
 	desc = "It's just an herb salad with meatballs and fried potato slices. Nothing suspicious about it."
 	icon_state = "validsalad"
 	filling_color = "#76B87F"
-	list_reagents = list("nutriment" = 8, "salglu_solution" = 5, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 8, "salglu_solution" = 5, "protein" = 3, "vitamin" = 2)
 	tastes = list("fried potato" = 1, "lettuce" = 1, "meat" = 1, "valids" = 1)
 
 
@@ -190,7 +190,7 @@
 	desc = "The food of choice for the seasoned traitor."
 	icon_state = "donkpocket"
 	filling_color = "#DEDEAB"
-	list_reagents = list("nutriment" = 4)
+	list_reagents = list("bread" = 2, "protein" = 2)
 	tastes = list("meat" = 2, "dough" = 2, "laziness" = 1)
 	ingredient_name = "turnover"
 
@@ -199,7 +199,7 @@
 	desc = "The food of choice for the seasoned traitor."
 	icon_state = "donkpocket"
 	filling_color = "#DEDEAB"
-	list_reagents = list("nutriment" = 4)
+	list_reagents = list("bread" = 2, "protein" = 2)
 	tastes = list("meat" = 2, "dough" = 2, "laziness" = 1)
 	/// Is the donk pocket warm or has it cooled - this affects what chemicals it yields when consumed
 	var/warm = TRUE
@@ -248,7 +248,7 @@
 	desc = "The food of choice for the seasoned traitor. This one is lukewarm."
 	icon_state = "donkpocket"
 	filling_color = "#DEDEAB"
-	list_reagents = list("nutriment" = 4, "weak_omnizine" = 3)
+	list_reagents = list("bread" = 2, "protein" = 2, "weak_omnizine" = 3)
 
 /obj/item/food/syndidonkpocket
 	name = "Donk-pocket"
@@ -256,7 +256,7 @@
 	icon_state = "donkpocket"
 	filling_color = "#DEDEAB"
 	bitesize = 100 //nom the whole thing at once.
-	list_reagents = list("nutriment" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2)
 
 /obj/item/food/syndidonkpocket/Post_Consume(mob/living/M)
 	M.reagents.add_reagent("omnizine", 15)
@@ -290,7 +290,7 @@
 	var/unpopped = 0
 	filling_color = "#FFFAD4"
 	bitesize = 0.1 //this snack is supposed to be eating during looooong time. And this it not dinner food! --rastaf0
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("plantmatter" = 2, "butter" = 1, "sodiumchloride" = 1, "sugar" = 1) // Delicious sweet & salty buttered popcorn!
 	tastes = list("popcorn" = 3, "butter" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -299,7 +299,7 @@
 	unpopped = rand(1,10)
 
 /obj/item/food/popcorn/On_Consume(mob/M, mob/user)
-	if(prob(unpopped))	//lol ...what's the point?
+	if(prob(unpopped))	// Lol... What's the point?
 		to_chat(user, SPAN_USERDANGER("You bite down on an un-popped kernel!"))
 		unpopped = max(0, unpopped-1)
 	..()

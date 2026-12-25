@@ -15,7 +15,7 @@
 	growing_icon = 'icons/obj/hydroponics/growing_fruits.dmi'
 	genes = list(/datum/plant_gene/trait/repeated_harvest)
 	mutatelist = list(/obj/item/seeds/prickly_pear/san_pedro)
-	reagents_add = list("nutriment" = 0.08)
+	reagents_add = list("plantmatter" = 0.08)
 
 /obj/item/seeds/prickly_pear/san_pedro
 	name = "pack of san pedro cactus"
@@ -25,7 +25,7 @@
 	plantname = "San Pedro Cactus"
 	product = /obj/item/food/grown/prickly_pear/san_pedro
 	mutatelist = list(/obj/item/seeds/prickly_pear/san_pedro/peyote)
-	reagents_add = list("nutriment" = 0.06, "sugar" = 0.02, "lsd" = 0.02)
+	reagents_add = list("plantmatter" = 0.06, "sugar" = 0.02, "lsd" = 0.02)
 
 /obj/item/seeds/prickly_pear/san_pedro/peyote
 	name = "pack of peyote"

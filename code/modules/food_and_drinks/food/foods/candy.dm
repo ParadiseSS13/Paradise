@@ -212,7 +212,7 @@
 	desc = "An unbelievably hard candy. The name is fitting."
 	icon_state = "jawbreaker"
 	filling_color = "#ED0758"
-	bitesize = 0.1	//this is gonna take a while, you'll be working at this all shift.
+	bitesize = 0.1	// This is gonna take a while, you'll be working at this all shift.
 	list_reagents = list("sugar" = 10)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -315,7 +315,7 @@
 
 /obj/item/food/candy/gummybear/wtf
 	name = "rainbow gummy bear"
-	desc = "A small bear. Wait... what?"
+	desc = "A small bear. Wait... What?"
 	icon_state = "gbear_rainbow"
 	filling_color = "#60A584"
 	list_reagents = list("sugar" = 10, "space_drugs" = 2)

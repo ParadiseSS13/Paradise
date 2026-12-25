@@ -16,7 +16,7 @@
 	icon_state = "hburger"
 	filling_color = "#D63C3C"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "protein" = 2, "vitamin" = 1)
 	tastes = list("bun" = 4, "meat" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -26,7 +26,7 @@
 	icon_state = "brainburger"
 	filling_color = "#F2B6EA"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "prions" = 10, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "protein" = 2, "prions" = 10, "vitamin" = 1)
 	tastes = list("bun" = 4, "brains" = 2)
 
 /obj/item/food/burger/ghost
@@ -35,7 +35,7 @@
 	icon_state = "ghostburger"
 	filling_color = "#FFF2FF"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "ectoplasm" = 10) // IT'S THE GHOST OF A DEAD BURGER!
 	tastes = list("bun" = 4, "ectoplasm" = 2)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -50,7 +50,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "hburger"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "protein" = 2, "vitamin" = 1)
 	tastes = list("bun" = 4, "tender meat" = 2)
 
 /obj/item/food/burger/cheese
@@ -58,7 +58,7 @@
 	desc = "The cheese adds a good flavor."
 	icon_state = "cheeseburger"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "protein" = 2, "cheese" = 2, "vitamin" = 1)
 	tastes = list("bun" = 4, "meat" = 1, "cheese" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -68,7 +68,7 @@
 	icon_state = "tofuburger"
 	filling_color = "#FFFEE0"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 2)
 	tastes = list("bun" = 4, "tofu" = 4)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -78,7 +78,7 @@
 	icon_state = "roburger"
 	filling_color = "#CCCCCC"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "nanomachines" = 10, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "iron" = 2, "oil" = 2, "nanomachines" = 10)
 	tastes = list("bun" = 4, "metal" = 2, "sludge" = 1)
 
 /obj/item/food/burger/hamborger/Initialize(mapload)
@@ -91,7 +91,7 @@
 	icon_state = "xburger"
 	filling_color = "#43DE18"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "vitamin" = 1)
 	tastes = list("bun" = 4, "acid" = 4)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -101,7 +101,7 @@
 	icon_state = "clownburger"
 	filling_color = "#FF00FF"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "banana" = 10, "vitamin" = 1)
 	tastes = list("bun" = 4, "banana" = 1, "magic" = 2)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -110,7 +110,7 @@
 	desc = "Its taste defies language."
 	icon_state = "mimeburger"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "nothing" = 10, "vitamin" = 1)
 	tastes = list("bun" = 4, "silence" = 2)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -120,7 +120,7 @@
 	icon_state = "baseball"
 	filling_color = "#CD853F"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "vitamin" = 1) // Baseball bats are made of wood, a plant matter...
 	tastes = list("bun" = 4, "a homerun" = 3)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -130,7 +130,7 @@
 	icon_state = "spellburger"
 	filling_color = "#D505FF"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "adminordrazine" = 2, "vitamin" = 10) // This needs a real wizard hat to make. It's MAGICAL!
 	tastes = list("bun" = 4, "magic" = 2)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -140,7 +140,7 @@
 	icon_state = "bigbiteburger"
 	filling_color = "#E3D681"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 2)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "protein" = 8, "cheese" = 2, "vitamin" = 2)
 	tastes = list("bun" = 4, "meat" = 2, "cheese" = 2, "type two diabetes" = 10)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -150,7 +150,7 @@
 	icon_state = "superbiteburger"
 	filling_color = "#CCA26A"
 	bitesize = 7
-	list_reagents = list("nutriment" = 40, "vitamin" = 5)
+	list_reagents = list("bread" = 5, "plantmatter" = 5, "protein" = 15, "cheese" = 5, "vitamin" = 5)
 	tastes = list("bun" = 4, "meat" = 2, "cheese" = 2, "type two diabetes" = 10)
 	goal_difficulty = FOOD_GOAL_HARD
 
@@ -160,7 +160,7 @@
 	icon_state = "crazyburger"
 	filling_color = "#E3D681"
 	bitesize = 3
-	list_reagents = list("nutriment" = 10, "vitamin" = 2, "capsaicin" = 3, "condensedcapsaicin" = 2)
+	list_reagents = list("bread" = 2, "plantmatter" = 6, "protein" = 4, "cheese" = 4, "vitamin" = 2, "capsaicin" = 3, "condensedcapsaicin" = 2)
 	tastes = list("bun" = 2, "meat" = 4, "cheese" = 2, "beef soaked in chili" = 3, "a smoking flare" = 2)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -168,7 +168,7 @@
 	name = "white pretty patty"
 	desc = "Delicious titanium!"
 	icon_state = "ppatty-mime"
-	list_reagents = list("nutriment" = 7, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "sugar" = 5)
 	tastes = list("bun" = 2, "meat" = 2, "white" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -177,7 +177,7 @@
 	desc = "Perfect for hiding the fact that it's burnt to a crisp."
 	icon_state = "ppatty-red"
 	filling_color = "#D63C3C"
-	list_reagents = list("nutriment" = 7, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "cherryjelly" = 5)
 	tastes = list("bun" = 2, "meat" = 2, "red" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -186,7 +186,7 @@
 	desc = "Contains 0% juice."
 	icon_state = "ppatty-orange"
 	filling_color = "#FFA500"
-	list_reagents = list("nutriment" = 7, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "orangejuice" = 5)
 	tastes = list("bun" = 2, "meat" = 2, "orange" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -195,7 +195,7 @@
 	desc = "Bright to the last bite."
 	icon_state = "ppatty-yellow"
 	filling_color = "#FFFF00"
-	list_reagents = list("nutriment" = 7, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "lemonjuice" = 5)
 	tastes = list("bun" = 2, "meat" = 2, "yellow" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -204,7 +204,7 @@
 	desc = "It's not tainted meat, it's painted meat!"
 	icon_state = "ppatty-green"
 	filling_color = "#00FF00"
-	list_reagents = list("nutriment" = 7, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "limejuice" = 5)
 	tastes = list("bun" = 2, "meat" = 2, "green" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -213,7 +213,7 @@
 	desc = "Is this blue rare?"
 	icon_state = "ppatty-blue"
 	filling_color = "#0000FF"
-	list_reagents = list("nutriment" = 7, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "berryjuice" = 5)
 	tastes = list("bun" = 2, "meat" = 2, "blue" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -222,7 +222,7 @@
 	desc = "Regal and low class at the same time."
 	icon_state = "ppatty-purple"
 	filling_color = "#800080"
-	list_reagents = list("nutriment" = 7, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "grapejuice" = 5)
 	tastes = list("bun" = 2, "meat" = 2, "purple" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -232,7 +232,7 @@
 	icon_state = "ppatty-rainbow"
 	filling_color = "#0000FF"
 	bitesize = 4
-	list_reagents = list("nutriment" = 14, "protein" = 5, "omnizine" = 10)
+	list_reagents = list("bread" = 10, "protein" = 10, "omnizine" = 10)
 	tastes = list("bun" = 2, "meat" = 2, "rainbow" = 5)
 	goal_difficulty = FOOD_GOAL_HARD
 
@@ -241,7 +241,7 @@
 	desc = "It's shockingly good, if you live off of electricity that is."
 	icon_state = "empoweredburger"
 	filling_color = "#FFFF00"
-	list_reagents = list("nutriment" = 5, "protein" = 1, "plasma" = 2)
+	list_reagents = list("bread" = 2, "plasma" = 10)
 	tastes = list("bun" = 2, "pure electricity" = 5)
 	goal_difficulty = FOOD_GOAL_HARD
 
@@ -250,7 +250,7 @@
 	desc = "Pretty much what you'd expect..."
 	icon_state = "ratburger"
 	filling_color = "#808080"
-	list_reagents = list("nutriment" = 5, "protein" = 1)
+	list_reagents = list("bread" = 2, "protein" = 5)
 	tastes = list("bun" = 2, "dead rat" = 5)
 
 /obj/item/food/burger/appendix
@@ -259,7 +259,7 @@
 	icon_state = "appendixburger"
 	filling_color = "#F2B6EA"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2, "protein" = 6, "vitamin" = 6)
+	list_reagents = list("bread" = 2, "nutriment" = 2, "protein" = 6, "vitamin" = 6)
 	tastes = list("bun" = 1, "grass" = 1)
 
 /obj/item/food/burger/bacon
@@ -268,10 +268,9 @@
 	icon_state = "baconburger"
 	filling_color = "#F2B6EA"
 	bitesize = 3
-	list_reagents = list("nutriment" = 3, "vitamin" = 2, "protein" = 6)
+	list_reagents = list("bread" = 2, "protein" = 6, "plantmatter" = 2, "cheese" = 2, "vitamin" = 2)
 	tastes = list("bun" = 1, "bacon" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
-
 
 /obj/item/food/burger/bearger
 	name = "bearger"
@@ -279,7 +278,7 @@
 	icon_state = "bearger"
 	filling_color = "#F2B6EA"
 	bitesize = 3
-	list_reagents = list("nutriment" = 3, "protein" = 6, "vitamin" = 2)
+	list_reagents = list("bread" = 2, "protein" = 10, "vitamin" = 5)
 	tastes = list("bun" = 1, "meat" = 1, "salmon" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -289,7 +288,7 @@
 	icon_state = "fivealarmburger"
 	bitesize = 3
 	filling_color = "#F2B6EA"
-	list_reagents = list("nutriment" = 4, "protein" = 6, "condensedcapsaicin" = 5, "capsaicin" = 5)
+	list_reagents = list("bread" = 2, "plantmatter" = 6, "vitamin" = 2, "condensedcapsaicin" = 5, "capsaicin" = 5)
 	tastes = list("bun" = 1, "extreme heat" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -299,7 +298,7 @@
 	icon_state = "mcguffin"
 	bitesize = 3
 	filling_color = "#F2B6EA"
-	list_reagents = list("nutriment" = 2, "protein" = 7, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "protein" = 4, "egg" = 2, "vitamin" = 1)
 	tastes = list("muffin" = 1, "bacon" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -309,7 +308,7 @@
 	icon_state = "mcrib"
 	bitesize = 3
 	filling_color = "#F2B6EA"
-	list_reagents = list("nutriment" = 2, "protein" = 7, "vitamin" = 4, "bbqsauce" = 1)
+	list_reagents = list("bread" = 2, "protein" = 7, "vitamin" = 4, "bbqsauce" = 1)
 	tastes = list("bun" = 1, "pork" = 1, "patty" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -318,11 +317,11 @@
 	desc = "May I mayo?"
 	icon_state = "chickenburger"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "vitamin" = 1)
 	tastes = list("bun" = 4, "chicken" = 2)
 
 /obj/item/food/burger/jelly
-	name = "jelly burger"
+	name = "abstract jelly burger"
 	desc = "Culinary delight...?"
 	icon_state = "jellyburger"
 	filling_color = "#B572AB"
@@ -331,11 +330,11 @@
 
 /obj/item/food/burger/jelly/slime
 	name = "slime burger"
-	list_reagents = list("nutriment" = 6, "slimejelly" = 5, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "slimejelly" = 5, "vitamin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/burger/jelly/cherry
-	list_reagents = list("nutriment" = 6, "cherryjelly" = 5, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "cherryjelly" = 5, "vitamin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/burger/nothing
@@ -356,7 +355,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "sandwich"
 	filling_color = "#D9BE29"
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "protein" = 2, "cheese" = 2, "vitamin" = 1)
 	tastes = list("meat" = 2, "cheese" = 1, "bread" = 2, "lettuce" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -366,7 +365,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "toastedsandwich"
 	filling_color = "#D9BE29"
-	list_reagents = list("nutriment" = 6, "carbon" = 2)
+	list_reagents = list("bread" = 2, "protein" = 2, "cheese" = 2, "vitamin" = 1, "carbon" = 2)
 	tastes = list("toast" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -376,12 +375,12 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "grilledcheese"
 	filling_color = "#D9BE29"
-	list_reagents = list("nutriment" = 7, "vitamin" = 1) //why make a regualr sandwhich when you can make grilled cheese, with this nutriment value?
+	list_reagents = list("bread" = 2, "cheese" = 2, "carbon" = 2)
 	tastes = list("toast" = 1, "grilled cheese" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/jellysandwich
-	name = "jelly sandwich"
+	name = "abstract jelly sandwich"
 	desc = "You wish you had some peanut butter to go with this..."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "jellysandwich"
@@ -391,12 +390,12 @@
 
 /obj/item/food/jellysandwich/slime
 	name = "slime sandwich"
-	list_reagents = list("nutriment" = 2, "slimejelly" = 5, "vitamin" = 2)
+	list_reagents = list("bread" = 2, "slimejelly" = 5, "vitamin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/jellysandwich/cherry
 	name = "cherry sandwich"
-	list_reagents = list("nutriment" = 2, "cherryjelly" = 5, "vitamin" = 2)
+	list_reagents = list("bread" = 2, "cherryjelly" = 5, "vitamin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/notasandwich
@@ -404,7 +403,7 @@
 	desc = "Something seems to be wrong with this, but you can't quite figure out what. Maybe it's his moustache."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "notasandwich"
-	list_reagents = list("nutriment" = 6, "vitamin" = 6)
+	list_reagents = list("bread" = 2, "plastic_dust" = 6) // Mmm, delicious microplastics...
 	tastes = list("nothing suspicious" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -412,7 +411,7 @@
 	name = "egg wrap"
 	desc = "The precursor to Pigs in a Blanket."
 	icon_state = "wrap"
-	list_reagents = list("nutriment" = 5)
+	list_reagents = list("plantmatter" = 2, "egg" = 2, "soysauce" = 5)
 	tastes = list("egg" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -423,7 +422,7 @@
 	icon_state = "blt"
 	filling_color = "#D63C3C"
 	bitesize = 4
-	list_reagents = list("nutriment" = 5, "protein" = 2)
+	list_reagents = list("bread" = 2, "plantmatter" = 4, "protein" = 2)
 	tastes = list("bacon" = 3, "lettuce" = 2, "tomato" = 2, "bread" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -433,16 +432,16 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "peanut_butter_jelly_sandwich"
 	filling_color = "#9E3A78"
-	tastes = list("peanut butter" = 3, "jelly" = 3, "bread" = 2)
+	tastes = list("bread" = 2, "peanut butter" = 3, "jelly" = 3)
 
 /obj/item/food/peanut_butter_jelly/slime
 	name = "peanut butter and slime sandwich"
 	desc = "A classic PB&J sandwich, just like your mom used to make?"
-	list_reagents = list("peanutbutter" = 2, "slimejelly" = 5, "nutriment" = 5, "protein" = 2)
+	list_reagents = list("bread" = 2, "peanutbutter" = 5, "slimejelly" = 5)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/peanut_butter_jelly/cherry
-	list_reagents = list("peanutbutter" = 2, "cherryjelly" = 5, "nutriment" = 5, "protein" = 2)
+	list_reagents = list("bread" = 2, "peanutbutter" = 5, "cherryjelly" = 5)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/philly_cheesesteak
@@ -452,7 +451,7 @@
 	icon_state = "philly_cheesesteak"
 	filling_color = "#D9BE29"
 	bitesize = 4
-	list_reagents = list("nutriment" = 10, "protein" = 4)
+	list_reagents = list("bread" = 2, "plantmatter" = 2, "protein" = 2, "cheese" = 2)
 	tastes = list("steak" = 3, "melted cheese" = 3, "onions" = 2, "bread" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -462,7 +461,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "peanut_butter_banana_sandwich"
 	filling_color = "#D9BE29"
-	list_reagents = list("nutriment" = 5, "protein" = 2)
+	list_reagents = list("bread" = 2, "peanutbutter" = 5, "banana" = 5)
 	tastes = list("peanutbutter" = 3, "banana" = 3, "bread" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -472,7 +471,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "glass_sandwich"
 	tastes = list("dozens of glass shards skewering your mouth" = 3, "pain" = 3, "bread" = 2)
-	list_reagents = list("nutriment" = 2, "glass_shards" = 5)
+	list_reagents = list("bread" = 2, "glass_shards" = 5)
 	var/bite_damage = 2
 
 /obj/item/food/glass_sandwich/On_Consume(mob/living/M)
@@ -483,7 +482,7 @@
 	name = "plasma glass sandwich"
 	desc = "Razor-sharp plasma glass shards, crushed up and sandwiched between two slices of plain bread. Extra crunchy!"
 	icon_state = "plasma_glass_sandwich"
-	list_reagents = list("nutriment" = 2, "glass_shards" = 5, "plasma" = 5)
+	list_reagents = list("bread" = 2, "glass_shards" = 5, "plasma" = 5)
 	bite_damage = 4
 
 /obj/item/food/glass_sandwich/plasma/plastitanium
@@ -496,8 +495,8 @@
 	desc = "A supermatter sliver, somehow safely contained between two slices of bread. You have been told many times to not lick the forbidden nacho... But surely one taste can't be that bad?"
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "supermatter_sandwich"
-	tastes = list("indescribable power" = 3, "bread" = 2)
-	list_reagents = list("vitamin" = 50) // Supermatter is full of energy!
+	tastes = list("indescribable power" = 3)
+	list_reagents = list("bread" = 2, "vitamin" = 48) // Supermatter is full of energy!
 
 /obj/item/food/supermatter_sandwich/On_Consume(mob/living/M)
 	..()

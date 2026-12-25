@@ -50,7 +50,7 @@
 /obj/item/food/meat/slab/gorilla
 	name = "gorilla meat"
 	desc = "Much meatier than monkey meat."
-	list_reagents = list("nutriment" = 5, "vitamin" = 1)
+	list_reagents = list("protein" = 5, "vitamin" = 1)
 
 /obj/item/food/meat/kangaroo
 	name = "kangaroo meat"
@@ -82,7 +82,7 @@
 /obj/item/food/meat/meatwheat
 	name = "meatwheat clump"
 	desc = "This doesn't look like meat, but your standards aren't <i>that</i> high to begin with."
-	list_reagents = list("nutriment" = 3, "vitamin" = 2, "blood" = 5)
+	list_reagents = list("protein" = 3, "plantmatter" = 3, "blood" = 5)
 	filling_color = rgb(150, 0, 0)
 	icon_state = "meatwheat_clump"
 	bitesize = 4
@@ -133,7 +133,7 @@
 	// in the GLOB.cloner_biomass_items list.
 	// DOES NOT SPAWN NATURALLY!
 	name = "abstract monster meat"
-	desc = "A slab of abstract monster meat. This shouldn't exist, contact a coder about this if you are seeing it in-game."
+	desc = ABSTRACT_TYPE_DESC
 	icon = 'icons/obj/food/meat.dmi'
 	icon_state = "bearmeat"
 
@@ -183,7 +183,7 @@
 	desc = "God's gift to man in uncooked form."
 	icon = 'icons/obj/food/meat.dmi'
 	icon_state = "raw_bacon"
-	list_reagents = list("nutriment" = 1, "porktonium" = 10)
+	list_reagents = list("protein" = 1, "porktonium" = 10)
 	tastes = list("bacon" = 1)
 
 /obj/item/food/monstermeat/spidereggs
@@ -217,7 +217,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#7A3D11"
 	bitesize = 3
-	list_reagents = list("nutriment" = 5)
+	list_reagents = list("protein" = 5)
 	tastes = list("meat" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -232,7 +232,7 @@
 	desc = "It looks crispy and tastes amazing! Mmm... Bacon."
 	icon = 'icons/obj/food/meat.dmi'
 	icon_state = "bacon"
-	list_reagents = list("nutriment" = 4, "porktonium" = 10, "msg" = 4)
+	list_reagents = list("protein" = 4, "porktonium" = 10, "msg" = 4)
 	tastes = list("bacon" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -242,7 +242,7 @@
 	icon = 'icons/obj/food/meat.dmi'
 	icon_state = "bacon"
 	var/obj/item/beacon/bacon/baconbeacon
-	list_reagents = list("nutriment" = 4, "porktonium" = 10)
+	list_reagents = list("protein" = 4, "porktonium" = 10)
 	tastes = list("bacon" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -384,7 +384,7 @@
 	icon_state = "spidereggsham"
 	trash = /obj/item/trash/plate
 	bitesize = 4
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("protein" = 6)
 	tastes = list("cobwebs" = 1, "the colour green" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -395,7 +395,7 @@
 	icon_state = "spiderlegcooked"
 	trash = /obj/item/trash/plate
 	bitesize = 3
-	list_reagents = list("nutriment" = 3, "capsaicin" = 2)
+	list_reagents = list("protein" = 3, "capsaicin" = 2)
 	tastes = list("cobwebs" = 1, "hot peppers" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -406,7 +406,7 @@
 	icon_state = "wingfangchu"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#43DE18"
-	list_reagents = list("nutriment" = 6, "soysauce" = 5, "vitamin" = 2)
+	list_reagents = list("protein" = 6, "soysauce" = 5, "vitamin" = 2)
 	tastes = list("soy" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -433,7 +433,7 @@
 	filling_color = "#ADAC7F"
 	var/faction
 	var/datum/species/monkey_type = /datum/species/monkey
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 2)
 	tastes = list("the jungle" = 1, "bananas" = 1)
 
 /obj/item/food/monkeycube/water_act(volume, temperature, source, method = REAGENT_TOUCH)
@@ -568,7 +568,7 @@
 	icon_state = "friedegg"
 	filling_color = "#FFDF78"
 	bitesize = 1
-	list_reagents = list("nutriment" = 3, "egg" = 5)
+	list_reagents = list("protein" = 3, "egg" = 5)
 	tastes = list("egg" = 1, "salt" = 1, "pepper" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -577,7 +577,7 @@
 	desc = "A hard boiled egg."
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "egg"
-	list_reagents = list("nutriment" = 2, "egg" = 5, "vitamin" = 1)
+	list_reagents = list("protein" = 2, "egg" = 5, "vitamin" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/chocolateegg
@@ -586,7 +586,7 @@
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "chocolateegg"
 	filling_color = "#7D5F46"
-	list_reagents = list("nutriment" = 4, "sugar" = 2, "cocoa" = 2)
+	list_reagents = list("chocolate" = 6, "sugar" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/omelette
@@ -596,7 +596,7 @@
 	icon_state = "omelette"
 	trash = /obj/item/trash/plate
 	filling_color = "#FFF9A8"
-	list_reagents = list("nutriment" = 8, "vitamin" = 1)
+	list_reagents = list("protein" = 6, "egg" = 3, "vitamin" = 3)
 	bitesize = 1
 	tastes = list("egg" = 1, "cheese" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
@@ -607,7 +607,7 @@
 	icon = 'icons/obj/food/breakfast.dmi'
 	icon_state = "benedict"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "egg" = 3, "vitamin" = 4)
+	list_reagents = list("protein" = 6, "egg" = 3, "vitamin" = 4)
 	tastes = list("egg" = 1, "bacon" = 1, "bun" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -622,17 +622,17 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "hotdog"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "ketchup" = 3, "vitamin" = 3)
+	list_reagents = list("bread" = 4, "protein" = 4, "ketchup" = 3)
 	tastes = list("bun" = 3, "meat" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
 /obj/item/food/meatbun
 	name = "meat bun"
-	desc = "Has the potential to not be dog."
+	desc = "A bun filled with meat and some veg. Tasty!"
 	icon = 'icons/obj/food/meat.dmi'
 	icon_state = "meatbun"
 	bitesize = 6
-	list_reagents = list("nutriment" = 6, "vitamin" = 2)
+	list_reagents = list("protein" = 3, "plantmatter" = 3, "bread" = 2)
 	tastes = list("bun" = 3, "meat" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -665,11 +665,11 @@
 	icon_state = "appendix"
 	filling_color = "#E00D34"
 	bitesize = 3
-	list_reagents = list("protein" = 4, "vitamin" = 4)
+	list_reagents = list("protein" = 8)
 
 /obj/item/food/organ/Initialize(mapload)
 	. = ..()
-	reagents.add_reagent("nutriment", 5)
+	reagents.add_reagent("vitamin", 5)
 
 /obj/item/food/appendix
 //yes, this is the same as meat. I might do something different in future
@@ -715,14 +715,14 @@
 	icon_state = "peach_meat"
 	trash = /obj/item/trash/plate
 	bitesize = 3
-	list_reagents = list("nutriment" = 5, "protein" = 1, "vitamin" = 1)
+	list_reagents = list("protein" = 4, "vitamin" = 4)
 	tastes = list("sweet" = 1, "beefy" = 1)
 
 /obj/item/food/baconrolled
 	name = "Avocado Bacon Rolls"
 	desc = "Rolls of bacon filled up with avocado!"
 	icon_state = "bacon_roll"
-	list_reagents = list("protein" = 1, "nutriment" = 2)
+	list_reagents = list("protein" = 2, "plantmatter" = 2)
 	tastes = list("meat with vegetables" = 1)
 
 /obj/item/food/meatsteak_cactus
@@ -732,7 +732,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#7A3D11"
 	bitesize = 3
-	list_reagents = list("nutriment" = 5, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 2, "protein" = 2, "vitamin" = 1)
 	tastes = list("meat" = 1, "cactus" = 1)
 
 /obj/item/food/syntisteak_cactus
@@ -742,7 +742,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#7A3D11"
 	bitesize = 3
-	list_reagents = list("nutriment" = 5, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 2, "protein" = 2, "vitamin" = 1)
 	tastes = list("meat" = 1, "cactus" = 1)
 
 /obj/item/food/filetmignon
@@ -750,7 +750,7 @@
 	desc = "Sirloin wrapped in bacon served with mushroom sauce"
 	icon_state = "filetmignon"
 	bitesize = 3
-	list_reagents = list("nutriment" = 5, "vitamin" = 1, "protein" = 1)
+	list_reagents = list("protein" = 5, "vitamin" = 1, "plantmatter" = 2)
 	tastes = list("winey" = 1, "beefy" = 1)
 
 /obj/item/food/hotdog/butter
@@ -758,7 +758,7 @@
 	desc = "Made of butter instead of real dogs."
 	icon_state = "butter_dog"
 	filling_color = "#fff98f"
-	list_reagents = list("nutriment" = 6, "vitamin" = 6, "butter" = 5)
+	list_reagents = list("bread" = 6, "butter" = 10)
 	tastes = list("bread" = 1)
 
 // ---------- END of imports from Hispania!
