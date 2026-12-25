@@ -455,16 +455,6 @@ GLOBAL_LIST_INIT(potential_theft_objectives, (subtypesof(/datum/theft_objective)
 				addtimer(CALLBACK(protect_obj, TYPE_PROC_REF(/datum/objective/protect, notify_protect_objectives)), 1 MINUTES)
 				return
 
-/datum/objective/infiltrate_sec
-	name = "Infiltrate Security"
-	explanation_text = "Infiltrate the ranks of the Security department undetected, either by being lawfully hired into it or by replacing one of its members."
-	delayed_objective_text = "Your objective is unknown. You will receive further information in a few minutes"
-	needs_target = FALSE
-	completed = TRUE
-
-/datum/objective/infiltrate_sec/is_valid_exfiltration()
-	return FALSE
-
 /datum/objective/mutiny
 	name = "Mutiny"
 	martyr_compatible = TRUE
@@ -869,13 +859,7 @@ GLOBAL_LIST_INIT(potential_theft_objectives, (subtypesof(/datum/theft_objective)
 	for(var/datum/mind/M in owners)
 		var/turf/location = get_turf(M.current)
 		if(istype(location, /turf/simulated/floor/mineral/plastitanium/red/brig))
-			if(locate(/datum/objective/infiltrate_sec) in owner.get_all_objectives())
-				var/mob/living/A = owner.current
-				var/mob/living/carbon/carbon_A = A
-				if(!(carbon_A.handcuffed))
-					return TRUE
-			else
-				return FALSE
+			return FALSE
 		if(!location.onCentcom() && !location.onSyndieBase())
 			return FALSE
 
