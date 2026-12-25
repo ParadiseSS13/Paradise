@@ -292,6 +292,16 @@
 	build_path = /obj/item/clothing/shoes/magboots/gravity
 	category = list("Equipment")
 
+/datum/design/engine_drone_chip
+	name = "Engine Building Chip"
+	desc = "Lets a Power Setup Drone set up the station's main engine."
+	id = "engine_drone_chip"
+	req_tech = list("engineering" = 6)
+	build_type = PROTOLATHE
+	materials = list(MAT_METAL = 1000, MAT_GLASS = 1000, MAT_GOLD = 500)
+	build_path = /obj/item/engine_drone_chip
+	category = list("Equipment")
+
 /datum/design/bolterwrench
 	name = "Door Bolt Wrench"
 	desc = "A large wrench designed to interlock with an airlock's bolting mechanisms, allowing it to lift the bolts regardless of power."

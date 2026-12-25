@@ -224,13 +224,18 @@
 
 	return 0
 
-/obj/machinery/particle_accelerator/control_box/proc/toggle_power()
+/// Toggles the accelerator. `reason` gets added to the logs
+/obj/machinery/particle_accelerator/control_box/proc/toggle_power(mob/user = usr, reason)
 	active = !active
-	investigate_log("turned [active?"<font color='red'>ON</font>":"<font color='green'>OFF</font>"] by [usr ? usr.key : "outside forces"]",INVESTIGATE_SINGULO)
+	// Players show up as their key, bots and other keyless mobs as their name
+	var/who = user?.key || "[user || "outside forces"]"
+	if(reason)
+		who += " ([reason])"
+	investigate_log("turned [active?"<font color='red'>ON</font>":"<font color='green'>OFF</font>"] by [who]",INVESTIGATE_SINGULO)
 	if(active)
-		msg_admin_attack("PA Control Computer turned ON by [key_name_admin(usr)]", ATKLOG_FEW)
-		usr.create_log(MISC_LOG, "PA Control Computer turned ON", src)
-		log_game("PA Control Computer turned ON by [key_name(usr)] in ([x],[y],[z])")
+		msg_admin_attack("PA Control Computer turned ON by [key_name_admin(user)][reason ? " ([reason])" : ""]", ATKLOG_FEW)
+		user?.create_log(MISC_LOG, "PA Control Computer turned ON", src)
+		log_game("PA Control Computer turned ON by [key_name(user)][reason ? " ([reason])" : ""] in ([x],[y],[z])")
 	if(active)
 		change_power_mode(ACTIVE_POWER_USE)
 		for(var/obj/structure/particle_accelerator/part in connected_parts)

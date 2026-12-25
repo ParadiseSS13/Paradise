@@ -127,6 +127,29 @@ DEFINE_BITFIELD(bot_mode_flags, list(
 #define BOT_WAIT_FOR_NAV "Calculating"
 /// MULEbot - No destination beacon found (or no route)
 #define BOT_NO_ROUTE "Returning Home"
+/// Power Setup Drone - Waiting for someone to press Start Setup
+#define BOT_ENGINE_WAITING "Waiting for Setup"
+/// Power Setup Drone - No engine on its level
+#define BOT_ENGINE_NO_ENGINE "No engine found"
+/// Power Setup Drone - Singularity/tesla room needs a pick
+#define BOT_ENGINE_PICK "Pick singularity or tesla"
+/// Power Setup Drone - Everything is done, keeping watch
+#define BOT_ENGINE_WATCHING "Watching the engine"
+/// Power Setup Drone - Everything is done and there's no engine to watch
+#define BOT_ENGINE_DONE "Finished"
+/// Power Setup Drone - Told to stand down
+#define BOT_ENGINE_STOOD_DOWN "Stood down"
+/// Power Setup Drone - Emagged, waiting for an engine to run
+#define BOT_ENGINE_LURKING "Waiting for the engine to run"
+
+/// Power Setup Drone - Singularity picked on its panel
+#define ENGINE_DRONE_PICK_SINGULARITY "singularity"
+/// Power Setup Drone - Tesla picked on its panel
+#define ENGINE_DRONE_PICK_TESLA "tesla"
+/// Power Setup Drone - How many items it can carry at once
+#define ENGINE_DRONE_MAX_CARRIED 6
+/// Power Setup Drone - Most tiles of new cable it runs to get a spare PACMAN onto the emitters' grid
+#define ENGINE_DRONE_MAX_CABLE_RUN 15
 
 // Secbot and ED209 judgement criteria bitflag values
 #define JUDGE_EMAGGED (1<<0)

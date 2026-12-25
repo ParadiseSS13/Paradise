@@ -303,6 +303,8 @@
 	var/incorporeal_move = FALSE
 	/// Are we flying?
 	var/is_flying = FALSE
+	/// Can we cycle access-controlled airlocks open?
+	var/cycles_airlocks = FALSE
 	/// Are we megafauna?
 	var/is_megafauna = FALSE
 	/// If our mob has a rider, what does it look like
@@ -362,6 +364,7 @@
 		src.mob_size = living_construct.mob_size
 		src.incorporeal_move = living_construct.incorporeal_move
 		is_flying = HAS_TRAIT(living_construct, TRAIT_FLYING)
+		cycles_airlocks = HAS_TRAIT(living_construct, TRAIT_CYCLES_AIRLOCKS)
 	if(iscameramob(construct_from))
 		src.camera_type = construct_from.type
 	src.is_bot = isbot(construct_from)

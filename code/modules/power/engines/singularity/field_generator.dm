@@ -10,14 +10,6 @@ field_generator energy level display
 
 #define FIELD_GENERATOR_MAX_ENERGY 125
 
-#define FG_UNSECURED 0
-#define FG_SECURED 1
-#define FG_WELDED 2
-
-#define FG_OFFLINE 0
-#define FG_CHARGING 1
-#define FG_ONLINE 2
-
 /obj/machinery/field/generator
 	name = "Field Generator"
 	desc = "A large thermal battery that projects a high amount of energy when powered."
@@ -385,13 +377,5 @@ field_generator energy level display
 /obj/machinery/field/generator/bump_field(atom/movable/AM as mob|obj)
 	if(length(fields))
 		..()
-
-#undef FG_UNSECURED
-#undef FG_SECURED
-#undef FG_WELDED
-
-#undef FG_OFFLINE
-#undef FG_CHARGING
-#undef FG_ONLINE
 
 #undef FIELD_GENERATOR_MAX_ENERGY
