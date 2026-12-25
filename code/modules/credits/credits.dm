@@ -18,7 +18,7 @@ GLOBAL_LIST(end_titles)
 			INVOKE_ASYNC(C, TYPE_PROC_REF(/client/, roll_credits))
 
 /client/proc/roll_credits()
-	if(!mob.get_preference(PREFTOGGLE_3_POSTCREDS))
+	if(!mob.get_preference(TOGGLES_3, PREFTOGGLE_3_POSTCREDS))
 		return
 
 	add_verb(src, /client/proc/clear_credits)

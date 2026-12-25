@@ -830,7 +830,7 @@ GLOBAL_LIST_EMPTY(deadsay_radio_systems)
 	if(!istype(hearer) || hearer.stat || !hearer.can_hear())
 		return
 
-	if(!hearer.get_preference(PREFTOGGLE_CHAT_DEAD))
+	if(!hearer.get_preference(TOGGLES_1, PREFTOGGLE_CHAT_DEAD))
 		return
 
 	var/speaker_name
