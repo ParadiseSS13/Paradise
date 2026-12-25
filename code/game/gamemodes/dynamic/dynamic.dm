@@ -17,6 +17,9 @@ GLOBAL_LIST_EMPTY(dynamic_forced_rulesets)
 	/// Minimum amount of budget required to start considering latespawn antags. 0 disables latespawn antags.
 	var/min_latespawn_budget = 0
 
+	/// Temporary var, used to track antag budgets during ruleset selection.
+	var/ruleset_antag_budget = 0
+
 /datum/game_mode/dynamic/announce()
 	to_chat(world, "<b>The current game mode is - Dynamic</b>")
 	var/list/possible_rulesets = list()
@@ -82,7 +85,8 @@ GLOBAL_LIST_EMPTY(dynamic_forced_rulesets)
 				possible_rulesets -= old_ruleset
 				qdel(old_ruleset)
 
-	while(ruleset_budget >= 0)
+	ruleset_antag_budget = antag_budget
+	while(ruleset_budget > 0)
 		var/datum/ruleset/ruleset = pickweight(possible_rulesets)
 		if(!ruleset)
 			log_dynamic("No more available rulesets")
@@ -95,12 +99,13 @@ GLOBAL_LIST_EMPTY(dynamic_forced_rulesets)
 	if(!ruleset)
 		return
 	if(!force)
-		var/failure_reason = ruleset.ruleset_possible(ruleset_budget, rulesets, antag_budget)
+		var/failure_reason = ruleset.ruleset_possible(ruleset_budget, rulesets, ruleset_antag_budget)
 		if(failure_reason)
 			log_dynamic("Failed [ruleset.name] ruleset: [failure_reason].")
 			return
 		log_dynamic("Rolled ruleset: [ruleset.name]")
 	rulesets[ruleset] = ruleset.antag_weight
+	ruleset_antag_budget -= ruleset.antag_cost
 	. = ruleset.ruleset_cost // return the ruleset cost to be subtracted from the gamemode budget
 	if(!ruleset.implied_ruleset_type)
 		return
