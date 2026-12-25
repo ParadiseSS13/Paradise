@@ -9439,11 +9439,10 @@
 	name = "east bump";
 	pixel_x = 30
 	},
-/obj/machinery/computer/monitor{
-	dir = 8;
-	name = "Engineering Power Monitoring Console"
-	},
 /obj/structure/cable,
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 8
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/controlroom)
 "aMz" = (
@@ -9602,9 +9601,8 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 8
 	},
-/obj/machinery/computer/monitor{
-	dir = 4;
-	name = "Supermatter Power Monitoring Computer"
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/controlroom)
@@ -25775,9 +25773,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "bZE" = (
@@ -28068,15 +28064,14 @@
 /obj/machinery/status_display{
 	pixel_y = -32
 	},
-/obj/machinery/computer/monitor{
-	dir = 1;
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
 /obj/structure/cable{
 	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
@@ -61569,12 +61564,11 @@
 /turf/simulated/floor/plating,
 /area/station/medical/sleeper)
 "jhD" = (
-/obj/machinery/computer/monitor{
-	dir = 4;
-	name = "Backup Power Monitoring Console"
-	},
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/aft_port)
@@ -62212,7 +62206,6 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/aft_port)
 "jvj" = (
-/obj/machinery/computer/monitor,
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-2"
 	},
@@ -62222,6 +62215,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
 	},
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/aft_port)
 "jvk" = (
@@ -73400,7 +73394,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 4
 	},
-/obj/machinery/computer/monitor{
+/obj/machinery/computer/monitor/named/supergrid{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
@@ -84775,14 +84769,13 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor{
-	dir = 8;
-	name = "Backup Power Monitoring Console"
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
 /obj/effect/turf_decal/tiles/neutral/side{
+	dir = 8
+	},
+/obj/machinery/computer/monitor/named/supergrid{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
@@ -86239,7 +86232,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 4
 	},
-/obj/machinery/computer/monitor{
+/obj/machinery/computer/monitor/named/localgrid{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
@@ -90769,14 +90762,13 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/machinery/computer/monitor{
-	dir = 8;
-	name = "Backup Power Monitoring Console"
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
 /obj/effect/turf_decal/tiles/neutral/side{
+	dir = 8
+	},
+/obj/machinery/computer/monitor/named/localgrid{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
