@@ -125,10 +125,6 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/escape)
 "aL" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
 /obj/machinery/light/spot{
 	dir = 8
 	},
@@ -208,10 +204,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/escape)
 "be" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/bed/roller,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/escape)
@@ -325,6 +318,10 @@
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
+"xk" = (
+/obj/item/radio/intercom/directional/north,
+/turf/simulated/floor/mineral/titanium/blue,
+/area/shuttle/escape)
 "xo" = (
 /obj/machinery/recharge_station,
 /turf/simulated/floor/mineral/titanium/yellow,
@@ -401,7 +398,7 @@ mk
 ba
 ba
 ab
-an
+xk
 an
 an
 an

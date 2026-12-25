@@ -8,10 +8,7 @@
 /turf/simulated/floor/carpet/royalblack,
 /area/shuttle/escape)
 "cv" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "dZ" = (
@@ -207,10 +204,7 @@
 "xR" = (
 /obj/item/storage/firstaid/o2,
 /obj/structure/table/reinforced/brass,
-/obj/item/radio/intercom{
-	dir = 4;
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "yt" = (
@@ -230,10 +224,7 @@
 "yw" = (
 /obj/structure/table/reinforced/brass,
 /obj/item/storage/fancy/donut_box,
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "yB" = (
@@ -386,10 +377,7 @@
 "JQ" = (
 /obj/structure/bed,
 /obj/item/bedsheet/clockwork,
-/obj/item/radio/intercom{
-	dir = 4;
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "JR" = (
@@ -401,10 +389,7 @@
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "Lc" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "LZ" = (

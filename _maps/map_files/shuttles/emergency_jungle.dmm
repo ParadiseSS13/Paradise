@@ -54,6 +54,9 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
+/obj/item/radio/intercom/directional/east{
+	name = "Station Intercom (General)"
+	},
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "ap" = (
@@ -66,16 +69,6 @@
 	dir = 4
 	},
 /obj/structure/sign/poster/official/nanotrasen_logo/directional/west,
-/turf/simulated/floor/grass,
-/area/shuttle/escape)
-"at" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 29;
-	pixel_y = -60
-	},
-/obj/structure/flora/rock/pile/largejungle,
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "ax" = (
@@ -208,10 +201,7 @@
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "aW" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/chair/sofa/bamboo/left{
 	dir = 4
 	},
@@ -450,10 +440,7 @@
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "cd" = (
-/obj/item/radio/intercom{
-	dir = 8;
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/recharge_station,
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
@@ -604,19 +591,12 @@
 /obj/structure/table/wood,
 /obj/item/storage/backpack/medic,
 /obj/item/storage/belt/medical,
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom (General)"
+	},
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
 "cE" = (
-/obj/structure/bed/roller,
-/turf/simulated/floor/grass,
-/area/shuttle/escape)
-"cF" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 29;
-	pixel_y = -30
-	},
 /obj/structure/bed/roller,
 /turf/simulated/floor/grass,
 /area/shuttle/escape)
@@ -1175,7 +1155,7 @@ bw
 ac
 aj
 Ly
-at
+bN
 aT
 aD
 aR
@@ -1352,7 +1332,7 @@ cu
 YY
 bM
 aL
-cF
+cE
 ac
 bu
 bw

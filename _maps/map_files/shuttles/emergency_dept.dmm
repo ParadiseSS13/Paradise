@@ -78,6 +78,9 @@
 "ap" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/toolbox/mechanical,
+/obj/item/radio/intercom/directional/east{
+	name = "Station Intercom (General)"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
 "ar" = (
@@ -97,12 +100,6 @@
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
 "at" = (
-/obj/item/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 29;
-	pixel_y = -60
-	},
 /obj/effect/turf_decal/siding{
 	dir = 1
 	},
