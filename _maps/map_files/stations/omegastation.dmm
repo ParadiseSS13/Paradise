@@ -6218,7 +6218,7 @@
 	icon_state = "1-2"
 	},
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining{
+/obj/machinery/computer/shuttle/bridge{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
@@ -18179,6 +18179,10 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/gamma_dock)
+"dxs" = (
+/obj/item/kirbyplants/large/dead,
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "dxz" = (
 /obj/machinery/ai_status_display,
 /turf/simulated/wall,
@@ -20999,6 +21003,10 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
+"eZO" = (
+/obj/machinery/computer/shuttle/engineering,
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "eZX" = (
 /obj/effect/map_effect/dynamic_airlock,
 /obj/machinery/airlock_controller/air_cycler/directional/north,
@@ -23799,6 +23807,12 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/hallway)
+"gyJ" = (
+/obj/docking_port/stationary/engineering_outpost{
+	dir = 8
+	},
+/turf/space,
+/area/space)
 "gze" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -27240,13 +27254,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/hallway)
-"imV" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/manifold/visible/cyan,
-/turf/simulated/floor/plasteel,
-/area/station/engineering/atmos)
 "inu" = (
 /turf/simulated/floor/engine/n20,
 /area/station/engineering/atmos)
@@ -28753,13 +28760,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/rnd)
-"jev" = (
-/obj/machinery/door/poddoor/preopen{
-	name = "Atmospherics Lockdown Blast door";
-	id_tag = "atmoslock"
-	},
-/turf/simulated/floor/plating,
-/area/station/engineering/atmos)
 "jeI" = (
 /obj/machinery/firealarm/directional/west,
 /obj/structure/cable{
@@ -29323,6 +29323,19 @@
 /obj/effect/spawner/random/fungus/probably,
 /turf/simulated/wall,
 /area/station/maintenance/electrical/aft_port)
+"juP" = (
+/obj/structure/table,
+/obj/item/radio{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/obj/item/gps/engineering{
+	pixel_x = 5;
+	pixel_y = 0
+	},
+/obj/effect/spawner/random/cobweb/right,
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "jvz" = (
 /obj/structure/cable{
 	icon_state = "1-4"
@@ -34061,6 +34074,22 @@
 /obj/effect/turf_decal/tiles/department/security/checker,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore)
+"mgS" = (
+/obj/structure/shelf/engineering,
+/obj/item/stack/sheet/metal/fifty{
+	pixel_x = -9;
+	pixel_y = 8
+	},
+/obj/item/stack/sheet/glass/fifty{
+	pixel_x = 0;
+	pixel_y = 8
+	},
+/obj/item/stack/sheet/plasteel/fifteen{
+	pixel_x = 11;
+	pixel_y = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "mhi" = (
 /obj/item/storage/bag/trash,
 /obj/machinery/atmospherics/pipe/simple/visible{
@@ -38758,16 +38787,11 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/smes)
 "oLH" = (
-/obj/machinery/door/poddoor/preopen{
-	name = "Atmospherics Lockdown Blast door";
-	id_tag = "atmoslock"
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/obj/machinery/door/airlock/engineering{
+	name = "Engineering Shuttle Access";
+	dir = 4
 	},
-/obj/machinery/door/poddoor/preopen{
-	name = "Atmospherics Lockdown Blast door";
-	id_tag = "atmoslock"
-	},
-/obj/effect/spawner/window/reinforced/grilled,
-/obj/effect/spawner/airlock/s_to_n,
 /turf/simulated/floor/plating,
 /area/station/engineering/atmos)
 "oLY" = (
@@ -46840,14 +46864,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
-"sNM" = (
-/obj/machinery/door/poddoor/preopen{
-	name = "Atmospherics Lockdown Blast door";
-	id_tag = "atmoslock"
-	},
-/obj/effect/spawner/window/reinforced/grilled,
-/turf/simulated/floor/plating,
-/area/station/engineering/atmos)
 "sNP" = (
 /obj/structure/table/reinforced,
 /obj/item/folder/yellow,
@@ -48602,6 +48618,14 @@
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/greengrid,
 /area/station/science/robotics/chargebay)
+"tJJ" = (
+/obj/structure/table,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/item/fan,
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "tKj" = (
 /obj/structure/sign/directions/cargo{
 	dir = 1
@@ -50284,6 +50308,18 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/service/starboard)
+"uIq" = (
+/obj/structure/table,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/storage/toolbox/electrical{
+	pixel_x = 4;
+	pixel_y = -4
+	},
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "uIy" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -52062,6 +52098,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
+"vEt" = (
+/obj/machinery/light/small,
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "vEE" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -52276,13 +52316,6 @@
 /obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/storage)
-"vKq" = (
-/obj/machinery/atmospherics/pipe/simple/visible/green{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/cyan,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/atmos)
 "vKC" = (
 /obj/effect/spawner/random/maintenance,
 /turf/simulated/floor/grass,
@@ -53264,6 +53297,12 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry)
+"wjV" = (
+/obj/structure/chair/office/dark{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "wkb" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
@@ -53594,6 +53633,17 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
+"wtz" = (
+/obj/structure/fans/tiny,
+/obj/machinery/door/airlock/external/glass{
+	id_tag = "engineering_home";
+	name = "Construction Site Dock";
+	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/locked,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "wuz" = (
 /obj/effect/turf_decal/tiles/department/security/side,
 /obj/machinery/firealarm/directional/south,
@@ -56344,6 +56394,10 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/command/office/cmo)
+"xMr" = (
+/obj/structure/closet/secure_closet/engineering_personal,
+/turf/simulated/floor/plating,
+/area/station/engineering/atmos)
 "xMA" = (
 /obj/effect/spawner/random/fungus/probably,
 /turf/simulated/wall,
@@ -76083,15 +76137,15 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aZD
-aZD
-aZD
-aZD
+lXH
 aae
-aZD
-aZD
+aae
+aae
+aae
+aae
+aae
+aae
+lXH
 aZD
 aZD
 aZD
@@ -76340,14 +76394,14 @@ aZD
 aZD
 aZD
 aZD
+aae
 aZD
 aZD
 aZD
 aZD
-aae
-aae
-aae
-aae
+aZD
+aZD
+aZD
 aae
 aae
 aae
@@ -76597,14 +76651,14 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aZD
-aZD
 aae
 aZD
 aZD
-aae
+aZD
+aZD
+aZD
+aZD
+aZD
 sWt
 sWt
 sWt
@@ -76854,14 +76908,14 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aZD
-aZD
 aae
 aZD
 aZD
-aae
+aZD
+aZD
+aZD
+aZD
+aZD
 sWt
 lYJ
 mTh
@@ -77111,14 +77165,14 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aZD
-aZD
 aae
 aZD
 aZD
-aae
+aZD
+aZD
+aZD
+aZD
+aZD
 sWt
 cCz
 mTS
@@ -77368,14 +77422,14 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aZD
-aZD
 aae
 aZD
 aZD
-aae
+aZD
+gyJ
+aZD
+aZD
+aZD
 sWt
 hwT
 lYJ
@@ -77625,13 +77679,13 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aZD
-aZD
+lXH
 aae
-aae
-aae
+sWt
+vQm
+wtz
+vQm
+vQm
 sWt
 sWt
 lZo
@@ -77884,12 +77938,12 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aae
-aZD
-aZD
-sNM
+vQm
+gfT
+gfT
+eZO
+wjV
+sWt
 lmj
 lZQ
 xqY
@@ -78141,12 +78195,12 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aae
-aZD
-aZD
-sNM
+vQm
+xMr
+gfT
+gfT
+vEt
+sWt
 lmS
 mbm
 mWF
@@ -78398,11 +78452,11 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aae
 vQm
-vQm
+uIq
+gfT
+gfT
+gfT
 oLH
 lmS
 mcJ
@@ -78655,14 +78709,14 @@ aZD
 aZD
 aZD
 aZD
-aZD
-aZD
-aae
-gfT
-gfT
-jev
-vKq
-imV
+vQm
+juP
+tJJ
+mgS
+dxs
+sWt
+lmS
+mcJ
 mZL
 uhz
 owu
@@ -78912,7 +78966,7 @@ aZD
 aZD
 aZD
 aZD
-aZD
+sWt
 sWt
 sWt
 sWt
