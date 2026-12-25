@@ -431,8 +431,8 @@ GLOBAL_LIST_EMPTY(holopads)
 				hologram.icon = getHologramIcon(icon(robot.icon))
 				hologram.icon_state = robot.icon_state
 			else
-				hologram.icon = getHologramIcon(get_id_photo(user))
-				hologram.icon_state = user.icon_state
+				hologram.appearance = user.appearance
+				hologram.color = list(0.3,0.3,0.3, 0.59,0.59,0.59, 0.11,0.11,0.11, -0.07,0.03,0.11)
 			hologram.alpha = 100
 			hologram.Impersonation = user
 
