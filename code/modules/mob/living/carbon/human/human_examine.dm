@@ -171,7 +171,9 @@
 	if(bleedsuppress)
 		msg += "[p_they(TRUE)] [p_are()] bandaged with something.\n"
 	else if(bleed_rate)
-		msg += "<b>[p_they(TRUE)] [p_are()] bleeding!</b>\n"
+		var/bleed_message = !ismachineperson(src) ? "bleeding" : "leaking"
+		msg += "<B>[p_they(TRUE)] [p_are()] [bleed_message]!</B>\n"
+
 
 	return msg
 
