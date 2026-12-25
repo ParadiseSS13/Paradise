@@ -35,10 +35,6 @@
 	. = ..()
 	controller.clear_blackboard_key(BB_PATH_TO_USE)
 
-/datum/ai_behavior/flock/next_behavior(datum/ai_controller/controller, success)
-	if(success)
-		controller.queue_behavior(/datum/ai_behavior/flock/perform_replicate)
-
 /datum/ai_behavior/flock/perform_replicate
 	name = "replicating"
 	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT

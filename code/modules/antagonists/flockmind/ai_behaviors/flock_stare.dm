@@ -27,10 +27,6 @@
 
 	return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
 
-/datum/ai_behavior/flock/stare/next_behavior(datum/ai_controller/controller, success)
-	if(success)
-		return controller.queue_behavior(/datum/ai_behavior/flock/stare_at_bird)
-
 /datum/ai_behavior/flock/stare_at_bird
 	name = "analyzing"
 	action_cooldown = 20 SECONDS

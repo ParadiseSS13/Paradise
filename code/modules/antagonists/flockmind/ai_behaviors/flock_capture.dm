@@ -24,7 +24,7 @@
 
 /datum/ai_behavior/flock/find_capture_target/goap_is_valid_target(datum/ai_controller/controller, atom/target)
 	var/mob/living/target_mob = target
-	return ismob(target_mob) && isturf(target_mob.loc) && (target_mob.incapacitated(ignore_restraints = TRUE, ignore_grab = TRUE) || target_mob.IsKnockedDown())
+	return ismob(target_mob) && isturf(target_mob.loc) && (target_mob.incapacitated(ignore_restraints = TRUE, ignore_grab = TRUE) || target_mob.IsKnockedDown()) && !HAS_TRAIT(target_mob, TRAIT_FLOCK_BEING_CAGED)
 
 /datum/ai_behavior/flock/find_capture_target/perform(seconds_per_tick, datum/ai_controller/controller, mob/overmind_target)
 	..()
@@ -42,10 +42,6 @@
 	if(!succeeded && overmind_target)
 		controller.clear_blackboard_key(BB_PATH_MAX_LENGTH)
 		controller.clear_blackboard_key(BB_FLOCK_OVERMIND_CONTROL)
-
-/datum/ai_behavior/flock/find_capture_target/next_behavior(datum/ai_controller/controller, success)
-	if(success)
-		controller.queue_behavior(/datum/ai_behavior/flock/perform_capture)
 
 /datum/ai_behavior/flock/perform_capture
 	name = "capturing"
