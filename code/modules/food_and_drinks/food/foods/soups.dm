@@ -78,7 +78,7 @@
 
 /obj/item/food/soup/mysterysoup/Initialize(mapload)
 	. = ..()
-	extra_reagent = pick("capsaicin", "frostoil", "omnizine", "banana", "blood", "slimejelly", "toxin", "banana", "carbon", "oculine")
+	extra_reagent = pick("capsaicin", "frostoil", "omnizine", "banana", "blood", "hemolymph", "slimejelly", "toxin", "banana", "carbon", "oculine")
 	reagents.add_reagent("[extra_reagent]", 5)
 
 /obj/item/food/soup/wishsoup

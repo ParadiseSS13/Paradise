@@ -476,6 +476,7 @@
 	new /obj/item/reagent_containers/iv_bag/blood/random(src)
 	new /obj/item/reagent_containers/iv_bag/salglu(src)
 	new /obj/item/reagent_containers/iv_bag/slime(src)
+	new /obj/item/reagent_containers/iv_bag/blood/hemolymph(src)
 	new /obj/item/reagent_containers/iv_bag/blood/vox(src)
 
 /obj/structure/closet/crate/can
