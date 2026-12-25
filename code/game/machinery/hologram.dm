@@ -433,6 +433,9 @@ GLOBAL_LIST_EMPTY(holopads)
 			else
 				hologram.appearance = user.appearance
 				hologram.color = list(0.3,0.3,0.3, 0.59,0.59,0.59, 0.11,0.11,0.11, -0.07,0.03,0.11)
+				hologram.scanlines = new(hologram)
+				hologram.overlays += hologram.scanlines
+				hologram.filters += filter(type = "alpha", render_source = "*holo_pad_scanlines")
 			hologram.alpha = 100
 			hologram.Impersonation = user
 
@@ -560,16 +563,23 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 	else
 		ray.transform = turn(M.Scale(1, sqrt(distx*distx+disty*disty)), newangle)
 
+/obj/effect/overlay/holo_pad_scanlines
+	icon = 'icons/effects/effects.dmi'
+	icon_state = "scanline"
+	render_target = "*holo_pad_scanlines"
 
 /obj/effect/overlay/holo_pad_hologram
 	var/mob/living/Impersonation
 	var/datum/holocall/HC
 	flags_2 = HOLOGRAM_2
+	var/obj/effect/overlay/holo_pad_scanlines/scanlines
 
 /obj/effect/overlay/holo_pad_hologram/Destroy()
 	Impersonation = null
 	if(!QDELETED(HC))
 		HC.Disconnect(HC.calling_holopad)
+	if(scanlines)
+		qdel(scanlines)
 	return ..()
 
 /obj/effect/overlay/holo_pad_hologram/Process_Spacemove(movement_dir = 0, continuous_move = FALSE)
@@ -580,7 +590,6 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 		. = Impersonation.examine(user)
 	else
 		. = ..()
-
 
 /obj/effect/overlay/holoray
 	name = "holoray"
