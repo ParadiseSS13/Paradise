@@ -1375,13 +1375,14 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 	overlays.Cut()
 	update_rolling_icon()
 
-	// Dead or incapacitated.
-	if(stat == DEAD || (IsParalyzed() || IsStunned() || IsSleeping() || IsWeakened() || low_power_mode))
-		overlays -= "eyes"
-	else if((base_icon_state in grouped_eye_names) || (base_icon_state in sprites_with_variants))
+	// Eyes should be dark if dead or unconcious.
+	if(!(stat == DEAD || IsParalyzed() || IsStunned() || IsSleeping() || IsWeakened()))
 		overlays += "eyes-[base_icon_state]"
-	else
-		overlays += "eyes-[icon_state]"
+		if(lamp_intensity)
+			// We can, in fact, just use the light sprite as its own lightmask.
+			overlays += emissive_appearance(icon, "eyes-[base_icon_state]-lights")
+			overlays +="eyes-[base_icon_state]-lights" 
+
 	if(opened)
 		var/panelprefix = "ov"
 		if(custom_sprite) //Custom borgs also have custom panels, heh
