@@ -824,8 +824,7 @@
 /area/shuttle/escape)
 "PX" = (
 /obj/machinery/door/airlock/wood/glass{
-	name = "Escape Shuttle Cockpit";
-	dir = 4
+	name = "Escape Shuttle Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/grass,

@@ -8,9 +8,7 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/administration)
 "at" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/administration)
 "aI" = (
@@ -242,6 +240,10 @@
 /obj/effect/mapping_helpers/airlock/windoor/access/any/security/brig,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/administration)
+"rA" = (
+/obj/structure/sign/securearea,
+/turf/simulated/wall/mineral/titanium/nodiagonal,
+/area/shuttle/administration)
 "sq" = (
 /obj/structure/table/reinforced,
 /obj/item/kitchen/knife/combat{
@@ -290,9 +292,7 @@
 /area/shuttle/administration)
 "um" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /obj/machinery/door/poddoor{
 	density = 0;
 	icon_state = "open";
@@ -425,9 +425,7 @@
 /area/shuttle/administration)
 "zk" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /obj/effect/mapping_helpers/airlock/access/any/command/general,
 /obj/effect/mapping_helpers/airlock/access/any/security/brig,
 /obj/machinery/door/poddoor{
@@ -598,6 +596,9 @@
 	dir = 4
 	},
 /turf/simulated/floor/mineral/plastitanium/red,
+/area/shuttle/administration)
+"Iv" = (
+/turf/simulated/wall/mineral/titanium/nodiagonal,
 /area/shuttle/administration)
 "Jt" = (
 /obj/machinery/suit_storage_unit/standard_unit,
@@ -775,9 +776,7 @@
 /area/shuttle/administration)
 "So" = (
 /obj/structure/fans/tiny,
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
+/obj/machinery/door/airlock/external,
 /obj/docking_port/mobile/admin{
 	dwidth = 9;
 	height = 18;
@@ -997,7 +996,7 @@ vk
 xH
 NQ
 NQ
-kf
+rA
 "}
 (6,1,1) = {"
 vk
@@ -1241,22 +1240,22 @@ vk
 "}
 (18,1,1) = {"
 vk
-vk
+Iv
 uW
 uW
+Iv
 vk
 vk
-vk
-vk
+Iv
 uW
 uW
+Iv
 vk
 vk
-vk
-vk
+Iv
 uW
 uW
-vk
+Iv
 vk
 "}
 (19,1,1) = {"

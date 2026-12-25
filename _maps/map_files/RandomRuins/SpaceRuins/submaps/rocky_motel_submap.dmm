@@ -155,7 +155,7 @@
 /area/template_noop)
 "pp" = (
 /obj/effect/map_effect/marker/mapmanip/submap/extract/space_ruin/rocky_motel,
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/template_noop)
 "pJ" = (
 /obj/structure/closet/cabinet,
@@ -259,6 +259,9 @@
 /obj/structure/girder,
 /obj/item/stack/sheet/metal,
 /turf/simulated/floor/plating,
+/area/template_noop)
+"zj" = (
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/template_noop)
 "An" = (
 /obj/structure/girder,
@@ -388,9 +391,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/template_noop)
 "Oh" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -447,20 +448,12 @@
 /obj/effect/mapping_helpers/turfs/burn,
 /turf/simulated/floor/plating/asteroid/airless,
 /area/template_noop)
-"Xr" = (
-/obj/machinery/door/airlock/titanium{
-	dir = 4
-	},
-/turf/simulated/floor/mineral/titanium,
-/area/template_noop)
 "Yw" = (
 /obj/structure/machine_frame,
 /turf/space,
 /area/template_noop)
 "YB" = (
-/obj/machinery/door/airlock/hatch/syndicate{
-	dir = 4
-	},
+/obj/machinery/door/airlock/hatch/syndicate,
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/wood,
 /area/template_noop)
@@ -1106,7 +1099,7 @@ DF
 DF
 DF
 DF
-fZ
+zj
 fZ
 fZ
 fZ
@@ -1122,7 +1115,7 @@ DF
 DF
 DF
 DF
-fZ
+zj
 fZ
 fZ
 fZ
@@ -1156,7 +1149,7 @@ DF
 "}
 (37,1,1) = {"
 DF
-fZ
+zj
 fZ
 fZ
 fZ
@@ -1289,9 +1282,9 @@ DF
 "}
 (44,1,1) = {"
 DF
+zj
 fZ
-fZ
-fZ
+zj
 DF
 VT
 fZ
@@ -1303,7 +1296,7 @@ fZ
 fZ
 fZ
 fZ
-fZ
+zj
 gK
 "}
 (45,1,1) = {"
@@ -1329,14 +1322,14 @@ DF
 DF
 DF
 DF
-fZ
+zj
 DF
-fZ
+zj
 DF
 iy
 kT
 kT
-Xr
+lB
 DF
 DF
 DF

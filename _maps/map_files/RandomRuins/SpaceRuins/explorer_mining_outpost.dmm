@@ -6,7 +6,9 @@
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "aw" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -36,8 +38,7 @@
 /area/mine/space_outpost)
 "bf" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	name = "Main Airlock";
-	dir = 4
+	name = "Main Airlock"
 	},
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -1024,7 +1025,9 @@
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "OW" = (
-/obj/machinery/door/airlock/multi_tile/glass,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 4
+	},
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)

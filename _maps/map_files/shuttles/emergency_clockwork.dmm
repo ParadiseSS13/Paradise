@@ -500,9 +500,7 @@
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "Tr" = (
-/obj/machinery/door/airlock/clockwork{
-	dir = 4
-	},
+/obj/machinery/door/airlock/clockwork,
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)

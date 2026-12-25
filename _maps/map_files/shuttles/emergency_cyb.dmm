@@ -806,23 +806,14 @@
 /area/shuttle/escape)
 "Bf" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Escape Shuttle Cockpit";
-	dir = 4
+	name = "Escape Shuttle Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/doors,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
-"JT" = (
-/obj/machinery/door/airlock/medical/glass{
-	name = "Escape Shuttle Infirmary";
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/white,
-/area/shuttle/escape)
 "Nv" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Escape Shuttle Cockpit";
-	dir = 4
+	name = "Escape Shuttle Cockpit"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/plasteel/dark,
@@ -1296,7 +1287,7 @@ bT
 bT
 bT
 cg
-JT
+cl
 cp
 cs
 cv
@@ -1328,7 +1319,7 @@ bU
 bU
 bU
 ch
-JT
+cl
 cp
 cs
 cv
