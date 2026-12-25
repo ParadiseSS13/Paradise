@@ -1171,9 +1171,7 @@
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/bed/roller/holo,
 /turf/simulated/floor/plasteel/white,
 /area/centcom/control)
@@ -2981,10 +2979,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "kl" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/wood,
 /area/centcom/evac)
 "km" = (
@@ -8900,9 +8895,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/admin)
 "DL" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 4
 	},
@@ -8939,9 +8932,7 @@
 /turf/simulated/floor/engine,
 /area/admin)
 "DS" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
@@ -9974,10 +9965,7 @@
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel,
 /area/centcom/evac)
 "HB" = (
@@ -14986,9 +14974,7 @@
 /obj/structure/chair{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "Ya" = (

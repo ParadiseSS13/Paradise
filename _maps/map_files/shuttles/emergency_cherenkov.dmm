@@ -861,10 +861,7 @@
 /turf/simulated/floor/pod/dark,
 /area/shuttle/escape)
 "Bz" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "Ce" = (
@@ -1524,10 +1521,7 @@
 /obj/machinery/recharger{
 	pixel_y = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "Xo" = (
