@@ -443,7 +443,7 @@ GLOBAL_LIST_EMPTY(holopads)
 		hologram.set_light(2)	//hologram lighting
 		move_hologram()
 
-		eye = new /mob/camera/eye/hologram(src, user.name, src, user)
+		eye = new /mob/camera/eye/hologram(get_turf(src), user.name, src, user)
 		set_holo(user, hologram)
 
 		if(!masters[user])//If there is not already a hologram.

@@ -73,8 +73,11 @@
 /mob/living/simple_animal/hostile/venus_human_trap/handle_automated_action()
 	if(..())
 		for(var/mob/living/L in grasping)
+			var/datum/beam/B = grasping[L]
+			if(QDELETED(B))
+				grasping -= L
+				continue
 			if(L.stat == DEAD)
-				var/datum/beam/B = grasping[L]
 				qdel(B)
 				grasping -= L
 
