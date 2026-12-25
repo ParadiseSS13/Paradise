@@ -564,7 +564,6 @@ For the other part of the code, check silicon say.dm. Particularly robot talk.*/
 		ray.transform = turn(M.Scale(1, sqrt(distx*distx+disty*disty)), newangle)
 
 /obj/effect/overlay/holo_pad_scanlines
-	icon = 'icons/effects/effects.dmi'
 	icon_state = "scanline"
 	render_target = "*holo_pad_scanlines"
 
