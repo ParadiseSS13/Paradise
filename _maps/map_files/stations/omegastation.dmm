@@ -10564,6 +10564,16 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/cryo)
+"aUr" = (
+/obj/machinery/atmospherics/pipe/simple/visible/cyan,
+/obj/machinery/atmospherics/pipe/simple/visible/yellow{
+	dir = 4
+	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "aUs" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -11391,6 +11401,9 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/maintenance/fpmaint2)
 "aYE" = (
@@ -12199,6 +12212,9 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/visible/cyan,
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "bdw" = (
@@ -12588,7 +12604,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/structure/cable{
+/obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel/dark,
@@ -15374,6 +15390,9 @@
 	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-4"
+	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fpmaint2)
@@ -20212,6 +20231,13 @@
 /obj/effect/landmark/spawner/nukedisc_respawn,
 /turf/simulated/floor/plating/asteroid,
 /area/station/engineering/ai_transit_tube)
+"eFd" = (
+/obj/effect/turf_decal/stripes/line,
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "eFk" = (
 /obj/effect/turf_decal/tiles/department/security,
 /obj/structure/toilet/directional/north,
@@ -20789,6 +20815,16 @@
 "eUj" = (
 /turf/simulated/wall/indestructible/riveted,
 /area/station/science/toxins/test)
+"eUJ" = (
+/obj/effect/turf_decal/stripes/line,
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 4
+	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "eVn" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -20883,6 +20919,10 @@
 /obj/machinery/atmospherics/pipe/manifold/visible/purple{
 	dir = 8
 	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
+"eXU" = (
+/obj/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "eYh" = (
@@ -21701,6 +21741,9 @@
 /obj/machinery/atmospherics/pipe/simple/visible/purple{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "fsN" = (
@@ -22217,6 +22260,13 @@
 	},
 /turf/space,
 /area/station/engineering/solar/fore_starboard)
+"fHv" = (
+/obj/machinery/atmospherics/pipe/simple/visible/yellow,
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "fHN" = (
 /obj/effect/turf_decal/delivery,
 /obj/machinery/door/window/classic/normal{
@@ -22819,6 +22869,16 @@
 	icon_state = "asteroidplating"
 	},
 /area/mine/unexplored/omega/research)
+"fZf" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/visible/purple,
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "fZv" = (
 /obj/structure/chair/comfy/beige{
 	dir = 1
@@ -24307,6 +24367,13 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
+"gSn" = (
+/obj/machinery/atmospherics/pipe/simple/visible/cyan,
+/obj/structure/cable/extra_insulated{
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "gSq" = (
 /obj/machinery/light{
 	dir = 1
@@ -30829,6 +30896,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/port/north)
+"kqy" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "kqR" = (
 /obj/structure/disposalpipe/segment/corner,
 /turf/simulated/floor/carpet,
@@ -42589,6 +42660,9 @@
 "qMm" = (
 /obj/effect/turf_decal/stripes/corner,
 /obj/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "qMp" = (
@@ -42738,12 +42812,18 @@
 /area/station/engineering/transmission_laser)
 "qRu" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "qRv" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "qRL" = (
@@ -42766,7 +42846,10 @@
 /area/station/maintenance/apmaint)
 "qSj" = (
 /obj/structure/cable{
-	icon_state = "1-4"
+	icon_state = "1-2"
+	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
@@ -44973,11 +45056,11 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /obj/machinery/atmospherics/pipe/simple/visible/purple{
 	dir = 10
+	},
+/obj/structure/cable{
+	icon_state = "2-8"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
@@ -45602,6 +45685,9 @@
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 9
 	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "sEm" = (
@@ -45948,6 +46034,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
+	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
@@ -46685,6 +46774,9 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
 "sNq" = (
@@ -47005,6 +47097,9 @@
 	},
 /obj/machinery/camera/autoname{
 	dir = 9
+	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
@@ -48267,6 +48362,18 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard)
+"tAw" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/visible/purple{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/engineering/atmos)
 "tAE" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -49729,9 +49836,6 @@
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/turbine)
 "urV" = (
@@ -49788,6 +49892,9 @@
 	pixel_x = 27
 	},
 /obj/structure/closet/secure_closet/atmos_personal,
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/turbine)
 "utV" = (
@@ -52232,8 +52339,8 @@
 "vJt" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable{
-	icon_state = "2-8"
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-8"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
@@ -52292,20 +52399,13 @@
 	dir = 9
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/turbine)
 "vLb" = (
-/obj/machinery/power/smes/engineering,
-/obj/effect/turf_decal/stripes/end{
-	dir = 1
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
 	},
-/obj/structure/cable{
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/plating,
+/turf/simulated/floor/plasteel,
 /area/station/maintenance/turbine)
 "vLe" = (
 /obj/machinery/suit_storage_unit/industrial/ce/secure,
@@ -54667,20 +54767,16 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/ai_transit_tube)
 "wVU" = (
-/obj/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-8"
-	},
-/obj/effect/turf_decal/stripes/end,
 /obj/machinery/light{
 	dir = 4
 	},
 /obj/machinery/camera/autoname{
 	dir = 8
 	},
-/turf/simulated/floor/plating,
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/plasteel,
 /area/station/maintenance/turbine)
 "wVV" = (
 /obj/machinery/shower/directional/west,
@@ -55716,6 +55812,13 @@
 /obj/machinery/power/apc/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/public/dorms)
+"xsU" = (
+/obj/effect/spawner/window/reinforced,
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/turbine)
 "xtQ" = (
 /obj/machinery/economy/vending/cigarette,
 /turf/simulated/floor/plasteel/dark,
@@ -78411,14 +78514,14 @@ ofh
 owj
 pCh
 qfp
-qfp
-owj
+gSn
+aUr
 sEl
 sJj
-sMn
+eUJ
 sNp
 sOU
-tFK
+xsU
 utS
 vLb
 wVU
@@ -78668,7 +78771,7 @@ uhz
 owu
 uhz
 uhz
-uhz
+fHv
 rPr
 sEm
 sJk
@@ -79182,7 +79285,7 @@ ojD
 pCz
 pCz
 oXE
-bxl
+eFd
 rST
 sEK
 sJL
@@ -79439,7 +79542,7 @@ olk
 oBO
 pDN
 olk
-bxl
+eFd
 xZO
 sWt
 sWt
@@ -79696,7 +79799,7 @@ olk
 oGe
 pEr
 olk
-bxl
+eFd
 rXG
 sWt
 sLx
@@ -79953,7 +80056,7 @@ olk
 oMN
 pEt
 olk
-bxl
+eFd
 xZO
 sWt
 sLy
@@ -80210,7 +80313,7 @@ olk
 oOI
 olW
 pdy
-bxl
+eFd
 xZO
 sEL
 sLz
@@ -80467,7 +80570,7 @@ olk
 oQY
 slz
 qhG
-bxl
+eFd
 xZO
 sWt
 sLA
@@ -80724,7 +80827,7 @@ olk
 oTp
 paO
 mlp
-bxl
+eFd
 ncV
 sWt
 sLB
@@ -80981,7 +81084,7 @@ olk
 oTp
 pEA
 qiG
-bxl
+eFd
 sbs
 cle
 cle
@@ -81238,7 +81341,7 @@ olk
 oTp
 paO
 uSs
-bxl
+eFd
 ncV
 cle
 sLC
@@ -81495,7 +81598,7 @@ onw
 oWS
 paO
 uSs
-bxl
+eFd
 rXG
 cle
 sLD
@@ -81752,7 +81855,7 @@ oop
 oXE
 pFX
 uSs
-bxl
+eFd
 xZO
 sEN
 sLE
@@ -82008,7 +82111,7 @@ naw
 opq
 ojD
 pdy
-uSs
+eXU
 qRu
 sdL
 cle
@@ -82266,7 +82369,7 @@ oqc
 paO
 uSs
 uSs
-bxl
+eFd
 sfO
 cle
 sLG
@@ -82522,7 +82625,7 @@ dVC
 uSs
 olk
 uSs
-uSs
+kqy
 qRv
 sht
 sFn
@@ -82780,7 +82883,7 @@ aSQ
 pdy
 uSs
 uSs
-bxl
+eFd
 shT
 eOs
 eOs
@@ -83294,7 +83397,7 @@ eXy
 lSn
 lSn
 lSn
-lSn
+fZf
 bhV
 lCb
 uSs
@@ -83809,7 +83912,7 @@ wcs
 lfS
 lfS
 bgv
-fsJ
+tAw
 lCb
 uSs
 bxl
