@@ -13,6 +13,7 @@
 	bot_type = CLEAN_BOT
 	hackables = "cleaning software"
 	possessed_message = "You are a cleanbot! Clean the station to the best of your ability!"
+	can_attack_items = TRUE
 	ai_controller = /datum/ai_controller/basic_controller/bot/cleanbot
 	initial_access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
 	path_image_color = "#993299"
@@ -253,7 +254,14 @@
 		clean_target(target)
 		return FALSE
 
-	if(!(iscarbon(target) && (bot_access_flags & BOT_COVER_EMAGGED)) && !is_type_in_typecache(target, huntable_trash))
+	if(is_type_in_typecache(target, huntable_trash))
+		visible_message(SPAN_WARNING("[src] sprays hydrofluoric acid on [target], destroying it and cleaning the remains!"))
+		playsound(src, 'sound/effects/spray2.ogg', 50, TRUE, -6)
+		playsound(loc, 'sound/items/welder.ogg', 30, TRUE)
+		qdel(target)
+		return FALSE
+
+	if(!(iscarbon(target) && (bot_access_flags & BOT_COVER_EMAGGED)))
 		return FALSE
 
 	visible_message(SPAN_DANGER("[src] sprays hydrofluoric acid at [target]!"))
