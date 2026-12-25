@@ -99,6 +99,7 @@
 
 /obj/machinery/economy/vending
 	name = "\improper Vendomat"
+	pai_slot = TRUE
 	desc = "A generic vending machine."
 	icon = 'icons/obj/vending.dmi'
 	icon_state = "generic"
@@ -759,7 +760,10 @@
 
 	var/mob/living/user = ui.user
 
-	if(issilicon(user) && !isrobot(user))
+	// A pAI can sell things from the vendor it's running
+	var/mob/living/silicon/pai/pai = user
+	var/is_running_us = istype(pai) && pai.get_host_machine() == src
+	if(issilicon(user) && !isrobot(user) && !is_running_us)
 		to_chat(user, SPAN_WARNING("The vending machine refuses to interface with you, as you are not in its target demographic!"))
 		return
 	switch(action)
@@ -834,8 +838,14 @@
 		flick(icon_deny, src)
 		return
 
-	if(!ishuman(user) || currently_vending.price <= 0 || locked(user) != VENDOR_LOCKED)
-		// Either the purchaser is not human, or the item is free.
+	// Check this before we take the customer's cash
+	if(ispAI(user) && !allowed(user) && !emagged && scan_id)
+		to_chat(user, SPAN_WARNING("Access denied."))
+		flick(icon_deny, src)
+		return
+
+	if((!ishuman(user) && !ispAI(user)) || currently_vending.price <= 0 || locked(user) != VENDOR_LOCKED)
+		// Either the purchaser is not a human or a pAI, or the item is free.
 		// Skip all payment logic, and vend without a delay.
 		vend(currently_vending, user, FALSE)
 		add_fingerprint(user)
@@ -844,8 +854,11 @@
 
 	// --- THE REST OF THIS PROC IS JUST PAYMENT LOGIC ---
 
-	var/mob/living/carbon/human/H = user
-	var/obj/item/card/id/C = H.get_idcard(TRUE)
+	// pAIs have no ID, they can only sell for cash someone put in
+	var/obj/item/card/id/C
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		C = H.get_idcard(TRUE)
 
 	var/paid = FALSE
 
