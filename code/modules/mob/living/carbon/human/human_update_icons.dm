@@ -967,10 +967,6 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 			var/worn_icon_state = wear_suit.worn_icon_state || wear_suit.icon_state
 			var/mutable_appearance/standing = mutable_appearance(worn_icon, worn_icon_state, layer = -SUIT_LAYER, alpha = wear_suit.alpha, color = wear_suit.color)
 
-			if(wear_suit.breakouttime)
-				drop_l_hand()
-				drop_r_hand()
-
 			if(wear_suit.blood_DNA)
 				var/obj/item/clothing/suit/S = wear_suit
 				var/image/bloodsies = image("icon" = dna.species.blood_mask, "icon_state" = "[S.blood_overlay_type]blood")

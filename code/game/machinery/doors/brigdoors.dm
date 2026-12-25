@@ -300,7 +300,7 @@
 	var/list/data = list()
 	data["spns"] = list()
 	for(var/mob/living/carbon/human/H in range(4, get_turf(src)))
-		if(H.handcuffed)
+		if(HAS_TRAIT(H, TRAIT_RESTRAINED))
 			data["spns"] += H.name
 	return data
 
