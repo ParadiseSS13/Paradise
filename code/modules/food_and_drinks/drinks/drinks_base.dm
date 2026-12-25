@@ -224,7 +224,7 @@
 
 /obj/item/reagent_containers/drinks/h_chocolate
 	name = "Dutch hot coco"
-	desc = "Made in Space South America."
+	desc = "Contrary to the popular belief, does not come from 'Space Netherlands', nor 'Space South America'. This is just a brand."
 	icon = 'icons/obj/drinks/drinkingglass.dmi'
 	icon_state = "hot_coco"
 	inhand_icon_state = "coffee"
@@ -233,7 +233,7 @@
 
 /obj/item/reagent_containers/drinks/chocolate
 	name = "hot chocolate"
-	desc = "Made in Space Switzerland."
+	desc = "A cup of hot chocolate. Famously watered down somewhat after a controversy in which the previous formula was revealed to have 2000 calories per cup."
 	icon = 'icons/obj/drinks/drinkingglass.dmi'
 	icon_state = "hot_coco"
 	inhand_icon_state = "coffee"
