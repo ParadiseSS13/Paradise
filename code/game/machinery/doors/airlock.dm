@@ -98,10 +98,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	/// Synced with icon state for checking on callbacks
 	var/airlock_state
 
-	var/mutable_appearance/old_buttons_underlay
-	var/mutable_appearance/old_lights_underlay
-	var/mutable_appearance/old_damag_underlay
-	var/mutable_appearance/old_sparks_underlay
+	/// List of emissive underlays we added last update
+	var/list/old_emissive_underlays
 
 	var/doorOpen = 'sound/machines/airlock_open.ogg'
 	var/doorClose = 'sound/machines/airlock_close.ogg'
@@ -253,8 +251,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 
 /obj/machinery/door/airlock/proc/isElectrified()
 	if(electrified_until != 0)
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/machinery/door/airlock/proc/canAIControl()
 	return ((aiControlDisabled != AICONTROLDISABLED_ON) && (!isAllPowerLoss()))
@@ -264,7 +262,7 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 
 /obj/machinery/door/airlock/proc/arePowerSystemsOn()
 	if(stat & (NOPOWER|BROKEN))
-		return 0
+		return FALSE
 	return (main_power_lost_until==0 || backup_power_lost_until==0)
 
 /obj/machinery/door/airlock/requiresID()
@@ -272,10 +270,10 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 
 /obj/machinery/door/airlock/proc/isAllPowerLoss()
 	if(stat & (NOPOWER|BROKEN))
-		return 1
+		return TRUE
 	if(wires.is_cut(WIRE_MAIN_POWER1) && wires.is_cut(WIRE_BACKUP_POWER1))
-		return 1
-	return 0
+		return TRUE
+	return FALSE
 
 /obj/machinery/door/airlock/proc/loseMainPower()
 	main_power_lost_until = wires.is_cut(WIRE_MAIN_POWER1) ? -1 : world.time + 60 SECONDS
@@ -457,15 +455,31 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	var/image/damag_overlay
 	var/image/sparks_overlay
 	var/image/note_overlay
+	var/image/north_wall_overlay
 	var/notetype = note_type()
 	var/mutable_appearance/buttons_underlay
 	var/mutable_appearance/lights_underlay
 	var/mutable_appearance/damag_underlay
 	var/mutable_appearance/sparks_underlay
+
+	var/turf/north_turf = get_step(src, NORTH)
+	var/smooth_with_north = FALSE
+	if(iswallturf(north_turf))
+		smooth_with_north = TRUE
+	else
+		for(var/obj/structure/each_obj in north_turf.contents)
+			if(!istype(each_obj))
+				continue
+			if(istype(each_obj, /obj/structure/window/full))
+				smooth_with_north = TRUE
+				break
+
 	switch(state)
 		if(AIRLOCK_CLOSED)
 			frame_overlay = get_airlock_overlay(closed_icon_state, icon)
 			buttons_underlay = get_airlock_emissive_underlay("closed_lightmask", overlays_file)
+			if(smooth_with_north)
+				north_wall_overlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
 				filling_overlay = get_airlock_overlay("[airlock_material]_closed", overlays_file)
 			else
@@ -499,6 +513,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 			if(!arePowerSystemsOn())
 				return
 			frame_overlay = get_airlock_overlay(closed_icon_state, icon)
+			if(smooth_with_north)
+				north_wall_overlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
 				filling_overlay = get_airlock_overlay("[airlock_material]_closed", overlays_file)
 			else
@@ -527,6 +543,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 			buttons_underlay = get_airlock_emissive_underlay("closed_lightmask", overlays_file)
 			sparks_overlay = get_airlock_overlay("sparks", overlays_file)
 			sparks_underlay = get_airlock_emissive_underlay("sparks_lightmask", overlays_file)
+			if(smooth_with_north)
+				north_wall_overlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
 				filling_overlay = get_airlock_overlay("[airlock_material]_closed", overlays_file)
 			else
@@ -551,6 +569,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 		if(AIRLOCK_CLOSING)
 			frame_overlay = get_airlock_overlay(closing_icon_state, icon)
 			buttons_underlay = get_airlock_emissive_underlay("closing_lightmask", overlays_file)
+			if(smooth_with_north)
+				north_wall_overlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
 				filling_overlay = get_airlock_overlay("[airlock_material]_closing", overlays_file)
 			else
@@ -569,6 +589,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 
 		if(AIRLOCK_OPEN)
 			frame_overlay = get_airlock_overlay(open_icon_state, icon)
+			if(smooth_with_north)
+				north_wall_overlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
 				filling_overlay = get_airlock_overlay("[airlock_material]_open", overlays_file)
 			else
@@ -587,6 +609,8 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 		if(AIRLOCK_OPENING)
 			frame_overlay = get_airlock_overlay(opening_icon_state, icon)
 			buttons_underlay = get_airlock_emissive_underlay("opening_lightmask", overlays_file)
+			if(smooth_with_north)
+				north_wall_overlay = get_airlock_overlay("north_wall_underlay", overlays_file)
 			if(airlock_material)
 				filling_overlay = get_airlock_overlay("[airlock_material]_opening", overlays_file)
 			else
@@ -608,8 +632,9 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	else
 		filling_overlay.color = "#FFFFFF"
 
-	cut_overlays()
+	overlays.Cut() // cut_overlays() is queued and can leave the firelock stripes on top of the door
 
+	overlays += north_wall_overlay
 	overlays += frame_overlay
 	overlays += filling_overlay
 	overlays += lights_overlay
@@ -622,22 +647,15 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	overlays += check_unres()
 
 	//EMISSIVE ICONS
-	if(buttons_underlay != old_buttons_underlay)
-		underlays -= old_buttons_underlay
-		underlays += buttons_underlay
-		old_buttons_underlay = buttons_underlay
-	if(lights_underlay != old_lights_underlay)
-		underlays -= old_lights_underlay
-		underlays += lights_underlay
-		old_lights_underlay = lights_underlay
-	if(damag_underlay != old_damag_underlay)
-		underlays -= old_damag_underlay
-		underlays += damag_underlay
-		old_damag_underlay = damag_underlay
-	if(sparks_underlay != old_sparks_underlay)
-		underlays -= old_sparks_underlay
-		underlays += sparks_underlay
-		old_sparks_underlay = sparks_underlay
+	// First one in the list shows on top
+	var/list/emissive_underlays = list()
+	for(var/mutable_appearance/emissive in list(buttons_underlay, lights_underlay, damag_underlay, sparks_underlay, get_airlock_emissive_blocker_underlay(frame_overlay.icon_state, icon)))
+		emissive_underlays += emissive
+	// Always re-add these together or they get out of order
+	if(emissive_underlays ~! old_emissive_underlays)
+		underlays -= old_emissive_underlays
+		underlays += emissive_underlays
+		old_emissive_underlays = emissive_underlays
 
 /proc/get_airlock_overlay(icon_state, icon_file)
 	var/iconkey = "[icon_state][icon_file]"
@@ -651,6 +669,13 @@ GLOBAL_LIST_EMPTY(airlock_emissive_underlays)
 	if(GLOB.airlock_emissive_underlays[iconkey])
 		return GLOB.airlock_emissive_underlays[iconkey]
 	GLOB.airlock_emissive_underlays[iconkey] = emissive_appearance(icon_file, icon_state)
+	return GLOB.airlock_emissive_underlays[iconkey]
+
+/proc/get_airlock_emissive_blocker_underlay(icon_state, icon_file)
+	var/iconkey = "BLOCKER[icon_state][icon_file]"
+	if(GLOB.airlock_emissive_underlays[iconkey])
+		return GLOB.airlock_emissive_underlays[iconkey]
+	GLOB.airlock_emissive_underlays[iconkey] = emissive_blocker(icon_file, icon_state)
 	return GLOB.airlock_emissive_underlays[iconkey]
 
 /obj/machinery/door/airlock/do_animate(animation)
