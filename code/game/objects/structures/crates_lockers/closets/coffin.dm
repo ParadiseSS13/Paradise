@@ -11,12 +11,34 @@
 	close_sound = 'sound/machines/wooden_closet_close.ogg'
 	open_sound_volume = 25
 
+/obj/structure/closet/coffin/welder_act(mob/user, obj/item/I)
+	return // come back when you're a little mmm hammers and nails er
+
+/obj/structure/closet/coffin/crowbar_act(mob/living/user, obj/item/I)
+	. = TRUE
+	if(!I.use_tool(src, user, 20, volume = I.tool_volume))
+		return TRUE
+	deconstruct(TRUE)
+	user.visible_message(SPAN_NOTICE("[user] pries [src] apart."), \
+						SPAN_NOTICE("You pry apart [src]."), \
+						SPAN_NOTICE("You hear splitting wood."))
+
 /obj/structure/closet/coffin/sarcophagus
 	name = "sarcophagus"
 	icon_state = "sarc"
 	open_sound = 'sound/effects/stonedoor_openclose.ogg'
 	close_sound = 'sound/effects/stonedoor_openclose.ogg'
 	material_drop = /obj/item/stack/sheet/mineral/sandstone
+
+/obj/structure/closet/coffin/sarcophagus/crowbar_act(mob/living/user, obj/item/I)
+	. = TRUE
+	if(!I.use_tool(src, user, 20, volume = I.tool_volume))
+		return TRUE
+	deconstruct(TRUE)
+	user.visible_message(SPAN_NOTICE("[user] pries [src] apart."), \
+						SPAN_NOTICE("You pry apart [src]."), \
+						SPAN_NOTICE("You hear sliding stones."))
+
 
 /obj/structure/closet/coffin/vampire
 	max_integrity = 500
@@ -36,6 +58,10 @@
 	desc += "<br>This coffin's owner may not actually have been dear to anyone, or even departed quite yet.<br>\
 		[SPAN_WARNING("It appears impervious to everything but lasers and fire! Especially fire!")]"
 	vampire = user
+
+/obj/structure/closet/coffin/vampire/crowbar_act(mob/living/user, obj/item/I)
+	to_chat(user, SPAN_DANGER("Something wicked holds the coffin together!"))
+	return
 
 /obj/structure/closet/coffin/vampire/welder_act(mob/user, obj/item/I)
 	if(igniting)
