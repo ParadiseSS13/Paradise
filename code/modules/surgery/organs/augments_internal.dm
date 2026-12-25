@@ -626,8 +626,11 @@
 	if(!network_manager_uid) // MIXTODO - Fix runtime and failure when multi-tooling in hand.
 		var/list/controllers = list()
 		for(var/obj/machinery/computer/rnd_network_controller/RNC in GLOB.rnd_network_managers)
-			if(atoms_share_level(RNC, src))
+			if(atoms_share_level(RNC, user))
 				controllers += list("[RNC.network_name]" = RNC.UID())
+		if(!length(controllers))
+			to_chat(user, SPAN_WARNING("No research networks found to link to."))
+			return
 		var/cname = tgui_input_list(user, "Select research network", "Network management", controllers)
 		var/new_uid = controllers[cname]
 		var/obj/machinery/computer/rnd_network_controller/RNC2 = locateUID(new_uid)
@@ -646,15 +649,16 @@
 			to_chat(user, SPAN_WARNING("Device connection wiped!"))
 
 /obj/item/organ/internal/cyberimp/brain/neural_computer/on_life()
-	if(!owner.last_known_ckey) // If the owner has no ckey associated, they arent "sapient" and should not generate points.
-		return
 	if(disabled)
 		return
 	if(!network_manager_uid)
 		return
-	if(owner.getBrainLoss())
-		owner.adjustBrainLoss(-1)
-		return // dont generate any points if we're healing brain damage
+	if(owner.last_known_ckey)
+		if(owner.getBrainLoss())
+			owner.adjustBrainLoss(-1)
+			return // dont generate any points if we're healing brain damage
+	else
+		owner.adjustBrainLoss(1)
 	var/obj/machinery/computer/rnd_network_controller/RNC = locateUID(network_manager_uid)
 	RNC.research_files.adjust_points(point_gen)
 	var/temp = point_gen[1]
@@ -687,7 +691,7 @@
 	if(!network_manager_uid) // MIXTODO - Fix runtime and failure when multi-tooling in hand.
 		var/list/controllers = list()
 		for(var/obj/machinery/computer/rnd_network_controller/RNC in GLOB.rnd_network_managers)
-			if(atoms_share_level(RNC, src))
+			if(atoms_share_level(RNC, user))
 				controllers += list("[RNC.network_name]" = RNC.UID())
 		var/cname = tgui_input_list(user, "Select research network", "Network management", controllers)
 		var/new_uid = controllers[cname]
