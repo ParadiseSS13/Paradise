@@ -1,4 +1,4 @@
-import { Box, Button, Icon, NoticeBox, Section, Table, Tabs } from 'tgui-core/components';
+import { Box, NoticeBox, Stack, Tabs } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -6,6 +6,7 @@ import { AnalyzerMenu } from './AnalyzerMenu';
 import { DataDiskMenu } from './DataDiskMenu';
 import { LatheMenu } from './LatheMenu';
 import { LinkMenu } from './LinkMenu';
+import { NewResearchMenu } from './ResearchMenu';
 import { SettingsMenu } from './SettingsMenu';
 
 const Tab = Tabs.Tab;
@@ -29,7 +30,7 @@ export const PRINTER_MENU = {
 const decideTab = (tab) => {
   switch (tab) {
     case MENU.MAIN:
-      return <MainMenu />;
+      return <NewResearchMenu />;
     case MENU.DISK:
       return <DataDiskMenu />;
     case MENU.ANALYZE:
@@ -61,38 +62,41 @@ export const RndConsole = (properties) => {
   const { menu, linked_analyzer, linked_lathe, linked_imprinter, wait_message } = data;
 
   return (
-    <Window width={800} height={550}>
+    <Window width={800} height={650} theme="changeling">
       <Window.Content>
-        <Box className="RndConsole">
-          <Tabs>
-            <ConsoleTab icon="flask" menu={MENU.MAIN}>
-              Research
-            </ConsoleTab>
-            {!!linked_analyzer && (
-              <ConsoleTab icon="microscope" menu={MENU.ANALYZE}>
-                Analyze
+        <Stack fill vertical>
+          <Stack.Item>
+            <Tabs>
+              <ConsoleTab icon="flask" menu={MENU.MAIN}>
+                Research
               </ConsoleTab>
-            )}
-            {!!linked_lathe && (
-              <ConsoleTab icon="print" menu={MENU.LATHE}>
-                Protolathe
+              {!!linked_analyzer && (
+                <ConsoleTab icon="microscope" menu={MENU.ANALYZE}>
+                  Analyze
+                </ConsoleTab>
+              )}
+              {!!linked_lathe && (
+                <ConsoleTab icon="print" menu={MENU.LATHE}>
+                  Protolathe
+                </ConsoleTab>
+              )}
+              {!!linked_imprinter && (
+                <ConsoleTab icon="memory" menu={MENU.IMPRINTER}>
+                  Imprinter
+                </ConsoleTab>
+              )}
+              <ConsoleTab icon="floppy-disk" menu={MENU.DISK}>
+                Disk
               </ConsoleTab>
-            )}
-            {!!linked_imprinter && (
-              <ConsoleTab icon="memory" menu={MENU.IMPRINTER}>
-                Imprinter
+              <ConsoleTab icon="cog" menu={MENU.SETTINGS}>
+                Settings
               </ConsoleTab>
-            )}
-            <ConsoleTab icon="floppy-disk" menu={MENU.DISK}>
-              Disk
-            </ConsoleTab>
-            <ConsoleTab icon="cog" menu={MENU.SETTINGS}>
-              Settings
-            </ConsoleTab>
-          </Tabs>
-          {decideTab(menu)}
-          <WaitNotice />
-        </Box>
+            </Tabs>
+          </Stack.Item>
+          <Stack.Item>{decideTab(menu)}</Stack.Item>
+        </Stack>
+
+        <WaitNotice />
       </Window.Content>
     </Window>
   );
@@ -111,34 +115,5 @@ const WaitNotice = (props) => {
         <NoticeBox color="black">{wait_message}</NoticeBox>
       </Box>
     </Box>
-  );
-};
-
-const MainMenu = (props) => {
-  const { data } = useBackend();
-
-  const { tech_levels } = data;
-
-  return (
-    <Section>
-      <Table id="research-levels">
-        <Table.Row>
-          <Table.Cell />
-          <Table.Cell header>Research Field</Table.Cell>
-          <Table.Cell header>Level</Table.Cell>
-        </Table.Row>
-        {tech_levels.map(({ id, name, desc, level, ui_icon }) => (
-          <Table.Row key={id}>
-            <Table.Cell>
-              <Button icon="circle-info" tooltip={desc} />
-            </Table.Cell>
-            <Table.Cell>
-              <Icon name={ui_icon} /> {name}
-            </Table.Cell>
-            <Table.Cell>{level}</Table.Cell>
-          </Table.Row>
-        ))}
-      </Table>
-    </Section>
   );
 };

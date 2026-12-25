@@ -278,10 +278,7 @@ GLOBAL_DATUM_INIT(welding_sparks, /mutable_appearance, mutable_appearance('icons
 		var/message = "*--------*<br>"
 
 		if(origin_tech)
-			message += "[SPAN_NOTICE("Testing potentials:")]<br>"
-			var/list/tech_levels = params2list(origin_tech)
-			for(var/T in tech_levels)
-				message += "Tech: [GLOB.rnd_tech_id_to_name[T]] | Magnitude: [tech_levels[T]]<br>"
+			message += "[SPAN_NOTICE("Testing potentials:")]<BR>"
 		else
 			message += "[SPAN_DANGER("No tech origins detected.")]<br>"
 

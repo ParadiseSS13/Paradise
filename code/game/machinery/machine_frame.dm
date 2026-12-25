@@ -801,7 +801,7 @@ to destroy them and players will be able to make replacements.
 /obj/item/circuitboard/scientific_analyzer // fucking US spelling
 	board_name = "Scientific Analyzer"
 	icon_state = "science"
-	build_path = /obj/machinery/r_n_d/scientific_analyzer
+	build_path = /obj/machinery/rnd/scientific_analyzer
 	board_type = "machine"
 	origin_tech = "magnets=2;engineering=2;programming=2"
 	req_components = list(
@@ -831,7 +831,7 @@ to destroy them and players will be able to make replacements.
 /obj/item/circuitboard/protolathe
 	board_name = "Protolathe"
 	icon_state = "science"
-	build_path = /obj/machinery/r_n_d/protolathe
+	build_path = /obj/machinery/rnd/protolathe
 	board_type = "machine"
 	origin_tech = "engineering=2;programming=2"
 	req_components = list(
@@ -843,7 +843,7 @@ to destroy them and players will be able to make replacements.
 	name = "\improper Space Pod Fabricator - Engineering"
 	board_type = "machine"
 	origin_tech = "engineering=2;programming=2"
-	build_path = /obj/machinery/r_n_d/protolathe/pod_fabricator
+	build_path = /obj/machinery/rnd/protolathe/pod_fabricator
 	req_components = list(
 		/obj/item/stock_parts/matter_bin = 2,
 		/obj/item/stock_parts/manipulator = 1,
@@ -893,7 +893,7 @@ to destroy them and players will be able to make replacements.
 /obj/item/circuitboard/circuit_imprinter
 	board_name = "Circuit Imprinter"
 	icon_state = "science"
-	build_path = /obj/machinery/r_n_d/circuit_imprinter
+	build_path = /obj/machinery/rnd/circuit_imprinter
 	board_type = "machine"
 	origin_tech = "engineering=2;programming=2"
 	req_components = list(
@@ -904,7 +904,7 @@ to destroy them and players will be able to make replacements.
 /obj/item/circuitboard/pod_board_etcher
 	board_name = "Pod Circuit Etcher"
 	icon_state = "science"
-	build_path = /obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher
+	build_path = /obj/machinery/rnd/circuit_imprinter/pod_board_etcher
 	board_type = "machine"
 	origin_tech = "engineering=2;programming=2"
 	req_components = list(
@@ -938,7 +938,7 @@ to destroy them and players will be able to make replacements.
 /obj/item/circuitboard/rdserver
 	board_name = "R&D Server"
 	icon_state = "science"
-	build_path = /obj/machinery/r_n_d/server
+	build_path = /obj/machinery/rnd_server
 	board_type = "machine"
 	origin_tech = "programming=3"
 	req_components = list(
@@ -956,6 +956,17 @@ to destroy them and players will be able to make replacements.
 							/obj/item/stock_parts/manipulator = 1,
 							/obj/item/stock_parts/micro_laser = 1,
 							/obj/item/stack/sheet/glass = 1)
+
+/obj/item/circuitboard/doppler
+	board_name = "Doppler Array"
+	icon_state = "science"
+	build_path = /obj/machinery/doppler_array
+	board_type = "machine"
+	req_components = list(
+							/obj/item/stack/cable_coil = 2,
+							/obj/item/stock_parts/scanning_module = 1)
+	var/completed_tests = 0
+	var/maximum_tests = 4
 
 /obj/item/circuitboard/clonepod
 	board_name = "Clone Pod"

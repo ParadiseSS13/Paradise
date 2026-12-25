@@ -197,37 +197,36 @@ SLIME SCANNER
 	add_fingerprint(user)
 	return ITEM_INTERACT_COMPLETE
 
-/proc/slime_scan(mob/living/simple_animal/slime/T, mob/living/user)
-	to_chat(user, "========================")
-	to_chat(user, "<b>Slime scan results:</b>")
-	to_chat(user, SPAN_NOTICE("[T.colour] [T.is_adult ? "adult" : "baby"] slime"))
-	to_chat(user, "Nutrition: [T.nutrition]/[T.get_max_nutrition()]")
-	if(T.nutrition < T.get_starve_nutrition())
-		to_chat(user, SPAN_WARNING("Warning: slime is starving!"))
-	else if(T.nutrition < T.get_hunger_nutrition())
-		to_chat(user, SPAN_WARNING("Warning: slime is hungry"))
-	to_chat(user, "Electric change strength: [T.powerlevel]")
-	to_chat(user, "Health: [round(T.health/T.maxHealth,0.01)*100]%")
-	if(T.slime_mutation[4] == T.colour)
-		to_chat(user, "This slime does not evolve any further.")
-	else
-		if(T.slime_mutation[3] == T.slime_mutation[4])
-			if(T.slime_mutation[2] == T.slime_mutation[1])
-				to_chat(user, "Possible mutation: [T.slime_mutation[3]]")
-				to_chat(user, "Genetic destability: [T.mutation_chance] % chance of mutation on splitting")
-			else
-				to_chat(user, "Possible mutations: [T.slime_mutation[1]], [T.slime_mutation[2]], [T.slime_mutation[3]] (x2)")
-				to_chat(user, "Genetic destability: [T.mutation_chance] % chance of mutation on splitting")
+// While this being a global proc greatly pains me it works.
+/proc/slime_scan(mob/living/simple_animal/slime/T, mob/living/user, network_manager_uid)
+	var/list/scan_output = list()
+
+	scan_output.Insert(1,
+		"<b>Slime scan results:</b> [T.colour] [T.is_adult ? "adult" : "baby"] slime ",
+		"",
+		"<b>Nutrition:</b> [T.nutrition] / [T.get_max_nutrition()] - [T.get_nutrition_status()]",
+		"<b>Electric change strength:</b> [T.powerlevel]",
+		"<b>Health:</b> [round(T.health/T.maxHealth,0.01)*100]%",
+		"",
+		"[T.get_mutation_chances()]",
+		"<b>Genetic instability:</b> [T.mutation_chance]% chance of mutation on splitting",
+		"<b>Growth progress:</b> [T.amount_grown] / [SLIME_EVOLUTION_THRESHOLD]",
+	)
+	if(network_manager_uid)
+		var/obj/machinery/computer/rnd_network_controller/RNC = locateUID(network_manager_uid)
+		if(!(T.colour in RNC.research_files.scanned_slimes))
+			var/list/temp_value = T.point_value
+			for(var/r in temp_value)
+				temp_value[r] *= T.slime_colours[T.colour]
+				scan_output.Add("[temp_value[r]] [r] points awarded for new slime scan.")
+			RNC.research_files.scanned_slimes += T.colour
+			RNC.research_files.adjust_points(temp_value)
 		else
-			to_chat(user, "Possible mutations: [T.slime_mutation[1]], [T.slime_mutation[2]], [T.slime_mutation[3]], [T.slime_mutation[4]]")
-			to_chat(user, "Genetic destability: [T.mutation_chance] % chance of mutation on splitting")
-	if(T.cores > 1)
-		to_chat(user, "Multiple cores detected")
-	to_chat(user, "Growth progress: [T.amount_grown]/[SLIME_EVOLUTION_THRESHOLD]")
-	if(T.effectmod)
-		to_chat(user, SPAN_NOTICE("Core mutation in progress: [T.effectmod]"))
-		to_chat(user, SPAN_NOTICE("Progress in core mutation: [T.applied] / [SLIME_EXTRACT_CROSSING_REQUIRED]"))
-	to_chat(user, "========================")
+			scan_output.Add("No points awarded, slime type has already been scanned.")
+	else
+		scan_output.Add("No connected research server, cannot award points.")
+
+	to_chat(user, chat_box_notice(scan_output.Join("<br>")))
 
 // MARK: Research Scanner
 /obj/item/research_scanner
@@ -270,7 +269,7 @@ SLIME SCANNER
 			message += "[SPAN_NOTICE("Testing potentials:")]"
 			var/list/tech_levels = params2list(I.origin_tech)
 			for(var/T in tech_levels)
-				message += "Tech: [GLOB.rnd_tech_id_to_name[T]] | Magnitude: [tech_levels[T]]"
+				message += "Tech: [GLOB.rnd_technode_id_to_name[T]] | Magnitude: [tech_levels[T]]"
 		else
 			message += "[SPAN_DANGER("No tech origins detected.")]"
 

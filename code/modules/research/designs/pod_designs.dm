@@ -4,7 +4,6 @@
 	id = "spacefab"
 	build_path = /obj/item/circuitboard/podfabricator
 	build_type = IMPRINTER
-	req_tech = list("programming" = 2)
 	materials = list(
 		MAT_GLASS = MINERAL_MATERIAL_AMOUNT * 5,
 	)
@@ -16,7 +15,6 @@
 	build_path = /obj/item/spacepod_part/wing
 	build_type = PROTOLATHE
 	id = "spacepods_parts_wing"
-	req_tech = list("materials" = 1, "magnets" = 1)
 	materials = list(
 		MAT_METAL = MINERAL_MATERIAL_AMOUNT * 10,
 	)
@@ -27,7 +25,6 @@
 	build_path = /obj/item/spacepod_part/frame
 	build_type = PROTOLATHE
 	id = "spacepods_parts_frame"
-	req_tech = list("materials" = 1, "magnets" = 1)
 	materials = list(
 		MAT_METAL = MINERAL_MATERIAL_AMOUNT * 10,
 		MAT_PLASMA = MINERAL_MATERIAL_AMOUNT * 10,
@@ -39,7 +36,6 @@
 	build_path = /obj/item/spacepod_part/nacelle
 	build_type = PROTOLATHE
 	id = "spacepods_parts_nacelle"
-	req_tech = list("materials" = 1, "magnets" = 1)
 	materials = list(
 		MAT_METAL = MINERAL_MATERIAL_AMOUNT * 10,
 	)
@@ -50,7 +46,6 @@
 	build_path = /obj/item/spacepod_part/cockpit
 	build_type = PROTOLATHE
 	id = "spacepods_parts_cockpit"
-	req_tech = list("materials" = 1, "magnets" = 1)
 	materials = list(
 		MAT_METAL = MINERAL_MATERIAL_AMOUNT * 10,
 	)
@@ -61,7 +56,6 @@
 	build_path = /obj/item/spacepod_part/engine
 	build_type = PROTOLATHE
 	id = "spacepods_parts_engine"
-	req_tech = list("materials" = 1, "magnets" = 1)
 	materials = list(
 		MAT_PLASMA = MINERAL_MATERIAL_AMOUNT * 10,
 		MAT_TITANIUM = MINERAL_MATERIAL_AMOUNT * 10,
@@ -71,7 +65,6 @@
 	name = "Space Pod Central Control module"
 	desc = "Allows for the construction of a \"Raptor\" Central Control module."
 	id = "raptor_main"
-	req_tech = list("programming" = 1)
 	build_path = /obj/item/circuitboard/mecha/spacepod_main
 	build_type = IMPRINTER
 	materials = list(
@@ -83,7 +76,6 @@
 	name = "Space Pod Peripherals Control module"
 	desc = "Allows for the construction of a \"Raptor\" Peripheral Control module."
 	id = "raptor_peri"
-	req_tech = list("programming" = 1)
 	build_path = /obj/item/circuitboard/mecha/spacepod_peri
 	build_type = IMPRINTER
 	materials = list(
@@ -97,7 +89,6 @@
 	id = "spacepod_plate_basic"
 	build_path = /obj/item/spacepod_plate
 	build_type = PROTOLATHE
-	req_tech = list("materials" = 1)
 	materials = list(
 		MAT_METAL = MINERAL_MATERIAL_AMOUNT * 5,
 	)
@@ -110,7 +101,6 @@
 	id = "spacepod_plate_sci"
 	build_path = /obj/item/spacepod_plate/explorer
 	build_type = PROTOLATHE
-	req_tech = list("materials" = 2)
 	materials = list(
 		MAT_METAL = MINERAL_MATERIAL_AMOUNT * 10,
 	)
@@ -123,7 +113,6 @@
 	id = "spacepod_plate_sec"
 	build_path = /obj/item/spacepod_plate/sec
 	build_type = PROTOLATHE
-	req_tech = list("materials" = 4)
 	materials = list(
 		MAT_METAL = MINERAL_MATERIAL_AMOUNT * 10,
 		MAT_TITANIUM = MINERAL_MATERIAL_AMOUNT * 10,

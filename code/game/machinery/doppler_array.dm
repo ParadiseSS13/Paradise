@@ -6,12 +6,21 @@
 	density = TRUE
 	anchored = TRUE
 	atom_say_verb = "states coldly"
-	var/list/logged_explosions = list()
+	var/list/logged_explosions = list() // MIXTODO - Revisit after experiment multipliers.
 	var/explosion_target
-	var/datum/tech/toxins/toxins_tech
-	var/max_toxins_tech = 7
 	/// List of linked machines
 	var/list/linked_machines = list()
+
+	/// Points you get for being exactly on target
+	var/list/reward = list(RESEARCH_POINT_STANDARD = 3000)
+	var/list/stored_points = list()
+
+	/// Tests completed, shared with the circuit.
+	var/completed_tests = 0
+	/// Amount of tests we can currently do, increasing with upgrades.
+	var/possible_tests = 1
+	/// Maximum tests, set by the circuit.
+	var/maximum_tests = 4
 
 /datum/explosion_log
 	var/logged_time
@@ -28,20 +37,54 @@
 
 /obj/machinery/doppler_array/Initialize(mapload)
 	. = ..()
+	component_parts = list()
+	component_parts += new /obj/item/circuitboard/doppler(null)
+	component_parts += new /obj/item/stock_parts/scanning_module(null)
+	component_parts += new /obj/item/stack/cable_coil(null,1)
+	component_parts += new /obj/item/stack/cable_coil(null,1)
+
+	RefreshParts()
 	RegisterSignal(SSdcs, COMSIG_GLOB_EXPLOSION, PROC_REF(sense_explosion))
-	explosion_target = rand(8, 20)
-	toxins_tech = new /datum/tech/toxins(src)
+	roll_target()
+
+/obj/machinery/doppler_array/RefreshParts()
+	var/T = 0
+	for(var/obj/item/stock_parts/S in component_parts)
+		T += S.rating
+
+	possible_tests = T
+	share_board_info()
+
+/obj/machinery/doppler_array/proc/share_board_info()
+	var/obj/item/circuitboard/doppler/board = locate() in component_parts
+	if(!completed_tests)
+		completed_tests = board.completed_tests
+	else
+		board.completed_tests = completed_tests
+	maximum_tests = board.maximum_tests
 
 /obj/machinery/doppler_array/Destroy()
 	logged_explosions.Cut()
 	UnregisterSignal(SSdcs, COMSIG_GLOB_EXPLOSION)
 	return ..()
 
+/obj/machinery/doppler_array/examine(mob/user)
+	. = ..()
+	if(length(stored_points) > 0)
+		for(var/i in stored_points)
+			. += SPAN_NOTICE("There are [stored_points[i]] [i] points stored.")
+	else
+		. += SPAN_NOTICE("There are no points stored.")
+	. += SPAN_NOTICE("[completed_tests] / [possible_tests] tests completed.")
+
 /obj/machinery/doppler_array/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(istype(used, /obj/item/disk/tech_disk))
 		var/obj/item/disk/tech_disk/disk = used
-		disk.load_tech(toxins_tech)
-		to_chat(user, SPAN_NOTICE("You swipe the disk into [src]."))
+		var/list/tl = list(RESEARCH_POINT_STANDARD = stored_points)
+		var/i = disk.load_research(tl)
+		if(i)
+			to_chat(user, SPAN_NOTICE("You swipe the disk into [src], loading [stored_points] points."))
+			stored_points -= i
 		return ITEM_INTERACT_COMPLETE
 	return ..()
 
@@ -72,6 +115,9 @@
 
 /obj/machinery/doppler_array/AltClick(mob/user)
 	rotate(user)
+
+/obj/machinery/doppler_array/proc/roll_target()
+	explosion_target = rand(8, 20)
 
 /obj/machinery/doppler_array/proc/rotate(mob/user)
 	if(user.stat || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED) || !Adjacent(user))
@@ -150,14 +196,19 @@
 	logged_explosions.Insert(1, new /datum/explosion_log(station_time_timestamp(), "[coordinates]", "[devastation_range], [heavy_impact_range], [light_impact_range]", capped ? "[orig_dev_range], [orig_heavy_range], [orig_light_range]" : "n/a")) //Newer logs appear first
 	messages += "Event successfully logged in internal database."
 	var/miss_by = abs(explosion_target - orig_light_range)
-	var/tmp_tech = max_toxins_tech - miss_by
 	if(!miss_by)
 		messages += "Explosion size matches target."
+		if(completed_tests < possible_tests)
+			for(var/i in reward)
+				messages += "[reward[i]] [i] points generated. Swipe a technology disk to save data."
+				stored_points[i] += reward[i]
+			completed_tests++
+			share_board_info()
+		else
+			messages += "No points generated, scanning module insufficient."
+		roll_target()
 	else
 		messages += "Target ([explosion_target]) missed by : [miss_by]."
-	if(tmp_tech > toxins_tech.level)
-		toxins_tech.level = tmp_tech
-		messages += "Toxins technology level upgraded to [toxins_tech.level]. Swipe a technology disk to save data."
 	for(var/message in messages)
 		atom_say(message)
 	for(var/obj/machinery/anomaly_refinery/anom_refiner in linked_machines)
@@ -185,7 +236,7 @@
 		ui = new(user, src, "TachyonArray", name)
 		ui.open()
 
-/obj/machinery/doppler_array/ui_data(mob/user)
+/obj/machinery/doppler_array/ui_data(mob/user) // MIXTODO - Fix the UI point display and add completed/possible tests
 	var/list/data = list()
 	var/list/records = list()
 	for(var/i in 1 to length(logged_explosions))
@@ -197,7 +248,6 @@
 			"theoretical_size_message" = E.theoretical_size_message,
 			"index" = i))
 	data["explosion_target"] = explosion_target
-	data["toxins_tech"] = toxins_tech.level
 	data["records"] = records
 	data["printing"] = active_timers
 	return data

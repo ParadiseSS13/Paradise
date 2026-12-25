@@ -70,11 +70,11 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	/// Holder for the inserted design disk
 	var/obj/item/disk/design_disk/d_disk = null
 	/// Linked scientific analyser
-	var/obj/machinery/r_n_d/scientific_analyzer/linked_analyzer = null
+	var/obj/machinery/rnd/scientific_analyzer/linked_analyzer = null
 	/// Linked protolathe
-	var/obj/machinery/r_n_d/protolathe/linked_lathe = null
+	var/obj/machinery/rnd/protolathe/linked_lathe = null
 	/// Linked circuit imprinter
-	var/obj/machinery/r_n_d/circuit_imprinter/linked_imprinter = null
+	var/obj/machinery/rnd/circuit_imprinter/linked_imprinter = null
 	/// ID to autolink to, used in mapload
 	var/autolink_id = null
 	/// UID of the network that we use
@@ -91,7 +91,9 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	///Range to search for rnd devices in proximity to console
 	var/range = 3
 
-	req_one_access = list(ACCESS_TOX, ACCESS_ROBOTICS)
+	req_one_access = list(ACCESS_RESEARCH)
+
+	var/obj/item/radio/radio
 
 	var/selected_category
 	var/list/datum/design/matching_designs = list() //for the search function
@@ -124,21 +126,21 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	return capitalize(return_name)
 
 /obj/machinery/computer/rdconsole/proc/SyncRDevices() //Makes sure it is properly sync'ed up with the devices attached to it (if any).
-	for(var/obj/machinery/r_n_d/D in range(range, src))
+	for(var/obj/machinery/rnd/D in range(range, src))
 		if(!isnull(D.linked_console) || D.panel_open)
 			continue
 
-		if(istype(D, /obj/machinery/r_n_d/scientific_analyzer))
+		if(istype(D, /obj/machinery/rnd/scientific_analyzer))
 			if(linked_analyzer == null)
 				linked_analyzer = D
 				D.linked_console = src
 
-		else if(istype(D, /obj/machinery/r_n_d/protolathe))
+		else if(istype(D, /obj/machinery/rnd/protolathe))
 			if(linked_lathe == null)
 				linked_lathe = D
 				D.linked_console = src
 
-		else if(istype(D, /obj/machinery/r_n_d/circuit_imprinter))
+		else if(istype(D, /obj/machinery/rnd/circuit_imprinter))
 			if(linked_imprinter == null)
 				linked_imprinter = D
 				D.linked_console = src
@@ -147,6 +149,10 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	. = ..()
 	matching_designs = list()
 	SyncRDevices()
+	radio = new(src)
+	radio.listening = FALSE
+	radio.follow_target = src
+	radio.config(list("Science" = 0))
 	return INITIALIZE_HINT_LATELOAD
 
 /obj/machinery/computer/rdconsole/LateInitialize()
@@ -173,6 +179,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	if(RNC)
 		// Unlink us
 		RNC.consoles -= UID()
+
+	QDEL_NULL(radio)
 
 	if(wait_message_timer)
 		deltimer(wait_message_timer)
@@ -209,7 +217,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		to_chat(user, SPAN_NOTICE("You disable the security protocols"))
 		return TRUE
 
-/obj/machinery/computer/rdconsole/proc/prompt_eject_sheets(obj/machinery/r_n_d/machine, material_id, amount)
+/obj/machinery/computer/rdconsole/proc/prompt_eject_sheets(obj/machinery/rnd/machine, material_id, amount)
 	if(!machine)
 		return
 	if(!(material_id in machine.materials.materials))
@@ -235,11 +243,11 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	if(!files)
 		return
 	if(d_disk && d_disk.blueprint)
-		files.AddDesign2Known(d_disk.blueprint)
-	else if(t_disk && t_disk.tech_id)
-		var/datum/tech/tech = files.find_possible_tech_with_id(t_disk.tech_id)
-		if(!isnull(tech))
-			tech.level = t_disk.tech_level
+		files.unlock_design(d_disk.blueprint)
+	else if(t_disk)
+		var/disk_points = t_disk.stored_research
+		var/temp_points = t_disk.unload_research(disk_points)
+		files.adjust_points(temp_points)
 	SStgui.update_uis(src)
 
 /obj/machinery/computer/rdconsole/proc/find_devices()
@@ -264,21 +272,6 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		return
 
 	var/list/temp_tech = linked_analyzer.ConvertReqString2List(linked_analyzer.loaded_item.origin_tech)
-	var/pointless = FALSE
-
-	for(var/T in temp_tech)
-		if(files.IsTechHigher(T, temp_tech[T]))
-			pointless = TRUE
-			break
-
-	if(!pointless)
-		var/choice = alert(user, "This item does not raise tech levels. Proceed destroying loaded item anyway?", "Are you sure you want to destroy this item?", "Proceed", "Cancel")
-		if(choice == "Cancel" || !linked_analyzer)
-			return
-		// Prevent remote activation of the scanner, unless you're someone that's supposed to be able to do that.
-		if(!Adjacent(user) && !issilicon(user))
-			to_chat(user, SPAN_WARNING("You moved too far away from [src]!"))
-			return
 
 	linked_analyzer.busy = TRUE
 	add_wait_message("Processing and Updating Database...", DECONSTRUCT_DELAY)
@@ -341,8 +334,6 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	if(!linked_analyzer.loaded_item)
 		to_chat(user, SPAN_DANGER("[linked_analyzer] appears to be empty."))
 	else
-		for(var/T in temp_tech)
-			files.UpdateTech(T, temp_tech[T])
 		send_mats()
 		linked_analyzer.loaded_item = null
 
@@ -368,7 +359,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 
 
-/obj/machinery/computer/rdconsole/proc/start_machine(obj/machinery/r_n_d/machine, design_id, amount)
+/obj/machinery/computer/rdconsole/proc/start_machine(obj/machinery/rnd/machine, design_id, amount)
 	if(!machine)
 		to_chat(usr, SPAN_DANGER("No linked device detected."))
 		return
@@ -377,8 +368,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	if(!files)
 		return
 
-	var/is_lathe = istype(machine, /obj/machinery/r_n_d/protolathe)
-	var/is_imprinter = istype(machine, /obj/machinery/r_n_d/circuit_imprinter)
+	var/is_lathe = istype(machine, /obj/machinery/rnd/protolathe)
+	var/is_imprinter = istype(machine, /obj/machinery/rnd/circuit_imprinter)
 
 	if(!is_lathe && !is_imprinter)
 		to_chat(usr, SPAN_DANGER("Unexpected linked device type."))
@@ -450,7 +441,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	var/key = usr.key
 	addtimer(CALLBACK(src, PROC_REF(finish_machine), key, amount, enough_materials, machine, being_built, efficient_mats), time_to_construct)
 
-/obj/machinery/computer/rdconsole/proc/finish_machine(key, amount, enough_materials,  obj/machinery/r_n_d/machine, datum/design/being_built, list/efficient_mats)
+/obj/machinery/computer/rdconsole/proc/finish_machine(key, amount, enough_materials,  obj/machinery/rnd/machine, datum/design/being_built, list/efficient_mats)
 	if(machine)
 		if(enough_materials && being_built)
 			if(is_station_level(z))
@@ -595,7 +586,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 			selected_category = "Viewing Category [next_category]"
 
-		if("updt_tech") //Update the research holder with information from the technology disk.
+		if("take_from_disk") //Update the research holder with information from the technology disk.
 			add_wait_message("Updating Database...", TECH_UPDATE_DELAY)
 			addtimer(CALLBACK(src, PROC_REF(update_from_disk)), TECH_UPDATE_DELAY)
 
@@ -616,15 +607,21 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				to_chat(ui.user, SPAN_WARNING("Can not simultaneously wipe tech disk and design disk."))
 				return FALSE
 			if(t_disk)
-				t_disk.wipe_tech()
+				t_disk.wipe_research()
 			if(d_disk)
 				d_disk.wipe_blueprint()
 
-		if("copy_tech") //Copy some technology data from the research holder to the disk.
-			// Somehow this href makes me very nervous
-			var/datum/tech/known = files.known_tech[params["id"]]
-			if(t_disk && known)
-				t_disk.load_tech(known)
+		if("send_to_disk") //Copy some technology data from the research holder to the disk.
+			var/tpl = assoc_to_keys(files.research_points)
+			var/tpt = tgui_alert(usr, "Select Type", "Type", tpl)
+			var/amnt = input(usr, "Please enter amount to transfer", "Disk Transfer", 0)
+			if(!amnt || amnt <= 0)
+				return
+			var/list/to_send = list("[tpt]" = amnt)
+			var/list/i = t_disk.load_research(to_send)
+			for(var/r in i)
+				r[i] *= -1
+			files.adjust_points(i)
 
 		if("updt_design") //Updates the research holder with design data from the design disk.
 			add_wait_message("Updating Database...", DESIGN_UPDATE_DELAY)
@@ -645,6 +642,15 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 					linked_analyzer.loaded_item.forceMove(linked_analyzer.loc)
 					linked_analyzer.loaded_item = null
 					linked_analyzer.icon_state = "s_analyzer"
+
+		if("unlock_node")
+			var/type_path = text2path(params["type_path"])
+			for(var/datum/technode/node in files.possible_technodes)
+				if(node.type == type_path) // exact check
+					if(files.can_buy_technode(node) && files.buy_technode(node))
+						radio.autosay("<b>[node.name] has been researched.</b>", name, "Science")
+					else
+						to_chat(ui.user, SPAN_WARNING("Cannot research tech node [node.name] with current research points."))
 
 		if("deconstruct") //Deconstruct the item in the scientific analyzer and update the research holder.
 			start_analyzer_destroy(ui.user)
@@ -768,8 +774,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	var/datum/research/files = get_files()
 	if(!files)
 		return
-	for(var/T in files.known_tech)
-		files.UpdateTech(T, 8)
+	for(var/T in files.possible_technodes)
+		files.unlock_technode(T)
 	SStgui.update_uis(src)
 
 /obj/machinery/computer/rdconsole/attack_hand(mob/user)
@@ -789,7 +795,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		ui = new(user, src, "RndConsole", name)
 		ui.open()
 
-/obj/machinery/computer/rdconsole/proc/ui_machine_data(obj/machinery/r_n_d/machine, list/data)
+/obj/machinery/computer/rdconsole/proc/ui_machine_data(obj/machinery/rnd/machine, list/data)
 	if(!machine)
 		return
 
@@ -806,8 +812,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	data["loaded_materials"] = materials_list
 	data["loaded_chemicals"] = loaded_chemicals
 
-	var/is_lathe = istype(machine, /obj/machinery/r_n_d/protolathe)
-	var/is_imprinter = istype(machine, /obj/machinery/r_n_d/circuit_imprinter)
+	var/is_lathe = istype(machine, /obj/machinery/rnd/protolathe)
+	var/is_imprinter = istype(machine, /obj/machinery/rnd/circuit_imprinter)
 
 	if(!is_lathe && !is_imprinter)
 		return
@@ -900,6 +906,10 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	data["linked"] = TRUE
 	files.RefreshResearch()
 
+	data["research_points"] = list()
+	for(var/research_type in files.research_points)
+		data["research_points"][research_type] = files.research_points[research_type]
+
 	data["admin"] = check_rights(R_ADMIN, FALSE, user)
 	data["menu"] = menu
 	data["submenu_protolathe"] = submenu_protolathe
@@ -916,47 +926,143 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	data["category"] = selected_category
 
 	if(menu == MENU_MAIN)
-		var/list/tech_levels = list()
-		data["tech_levels"] = tech_levels
-		for(var/v in files.known_tech)
-			var/datum/tech/T = files.known_tech[v]
-			if(T.level <= 0)
-				continue
-			var/list/this_tech_list = list()
-			this_tech_list["id"] = T.id
-			this_tech_list["name"] = T.name
-			this_tech_list["level"] = T.level
-			this_tech_list["desc"] = T.desc
-			this_tech_list["ui_icon"] = T.ui_icon
-			tech_levels[++tech_levels.len] = this_tech_list
+		data["visible_nodes"] = list()
+		for(var/datum/technode/T in files.visible_technodes)
+			var/list/vis_node_data = list()
+			vis_node_data["name"] = T.name
+			vis_node_data["desc"] = T.desc
+			vis_node_data["id"] = T.id
+			vis_node_data["node_type"] = T.node_type
+			vis_node_data["type_path"] = T.type
+			vis_node_data["known"] = FALSE
 
-	else if(menu == MENU_DISK)
+			vis_node_data["cost"] = list()
+			for(var/i in T.cost)
+				var/list/temp_cost = list()
+				temp_cost["cost_type"] = i
+				temp_cost["amount"] = T.cost[i]
+				vis_node_data["cost"] += list(temp_cost)
 
+			vis_node_data["prereqs"] = list()
+			for(var/id in T.prereqs)
+				var/datum/technode/P = files.id_to_possible_technode(id)
+				var/list/temp_prereqs = list()
+				temp_prereqs["prereq_name"] = P.name
+				temp_prereqs["prereq_id"] = P.id
+
+				var/prereq_unlocked = FALSE
+				if(P.id in files.known_technodes)
+					prereq_unlocked = TRUE
+				temp_prereqs["prereq_is_unlocked"] = prereq_unlocked
+
+				vis_node_data["prereqs"] += list(temp_prereqs)
+
+			vis_node_data["unlocks"] = list()
+			for(var/id in T.unlocks)
+				var/datum/design/D = files.find_possible_design_by_id(id)
+				if(!istype(D))
+					continue
+				var/obj/O = D.build_path
+				var/list/temp_unlocks = list()
+				temp_unlocks["id"] = D.id
+				if(ispath(O, /obj/item/circuitboard))
+					var/obj/item/circuitboard/C = O
+					temp_unlocks["unlock_name"] = C.board_name
+					if(ispath(C.build_path, /obj/machinery))
+						var/obj/machinery/M = C.build_path
+						temp_unlocks["unlock_desc"] = M.desc
+						temp_unlocks["unlock_icon"] = M.icon
+						temp_unlocks["unlock_icon_state"] = M.icon_state
+					else
+						temp_unlocks["unlock_desc"] = C.desc
+						temp_unlocks["unlock_icon"] = C.icon
+						temp_unlocks["unlock_icon_state"] = C.icon_state
+				else
+					temp_unlocks["unlock_name"] = O.name
+					temp_unlocks["unlock_desc"] = O.desc
+					temp_unlocks["unlock_icon"] = O.icon
+					temp_unlocks["unlock_icon_state"] = O.icon_state
+				vis_node_data["unlocks"] += list(temp_unlocks)
+
+			data["visible_nodes"] += list(vis_node_data)
+
+		data["known_nodes"] = list()
+		for(var/tid in files.known_technodes)
+			var/datum/technode/T = files.id_to_possible_technode(tid)
+			var/list/known_node_data = list()
+			known_node_data["name"] = T.name
+			known_node_data["desc"] = T.desc
+			known_node_data["id"] = T.id
+			known_node_data["node_type"] = T.node_type
+			known_node_data["type_path"] = T.type
+			known_node_data["known"] = TRUE
+
+			known_node_data["cost"] = list() // Cost and prereqs arent super useful for known nodes, but its more effort to change the TGUI currently to not show them
+			for(var/i in T.cost)			 // MIXTODO - Eventually make TGUI not explode without this
+				var/list/temp_cost = list()
+				temp_cost["cost_type"] = i
+				temp_cost["amount"] = T.cost[i]
+				known_node_data["cost"] += list(temp_cost)
+
+			known_node_data["prereqs"] = list()
+			for(var/id in T.prereqs)
+				var/datum/technode/P = files.id_to_possible_technode(id)
+				var/list/temp_prereqs = list()
+				temp_prereqs["prereq_name"] = P.name
+				temp_prereqs["prereq_id"] = P.id
+
+				var/prereq_unlocked = FALSE
+				if(P.id in files.known_technodes)
+					prereq_unlocked = TRUE
+				temp_prereqs["prereq_is_unlocked"] = prereq_unlocked
+
+				known_node_data["prereqs"] += list(temp_prereqs)
+
+			known_node_data["unlocks"] = list()
+			for(var/id in T.unlocks)
+				var/datum/design/D = files.find_possible_design_by_id(id)
+				var/obj/O = D.build_path
+				var/list/temp_unlocks = list()
+				temp_unlocks["id"] = D.id
+				if(ispath(O, /obj/item/circuitboard))
+					var/obj/item/circuitboard/C = O
+					temp_unlocks["unlock_name"] = C.board_name
+					if(ispath(C.build_path, /obj/machinery))
+						var/obj/machinery/M = C.build_path
+						temp_unlocks["unlock_desc"] = M.desc
+						temp_unlocks["unlock_icon"] = M.icon
+						temp_unlocks["unlock_icon_state"] = M.icon_state
+					else
+						temp_unlocks["unlock_desc"] = C.desc
+						temp_unlocks["unlock_icon"] = C.icon
+						temp_unlocks["unlock_icon_state"] = C.icon_state
+				else
+					temp_unlocks["unlock_name"] = O.name
+					temp_unlocks["unlock_desc"] = O.desc
+					temp_unlocks["unlock_icon"] = O.icon
+					temp_unlocks["unlock_icon_state"] = O.icon_state
+				known_node_data["unlocks"] += list(temp_unlocks)
+			data["known_nodes"] += list(known_node_data)
+
+	else if(menu == MENU_DISK) // MIXTODO - Finish disks fully
 		if(t_disk != null)
-			if(t_disk.tech_id == null)
+			if(t_disk.stored_research.len == 0)
 				var/list/to_copy = list()
 				data["to_copy"] = to_copy
-				for(var/v in files.known_tech)
-					var/datum/tech/T = files.known_tech[v]
-					if(T.level <= 0)
-						continue
+				for(var/v in files.research_points)
 					var/list/item = list()
 					to_copy[++to_copy.len] = item
-					item["name"] = T.name
-					item["id"] = T.id
+					item["point_type"] = files.research_points[v]
+					item["amount"] = files.research_points[files.research_points[v]] // No im not sorry.
 			else
-				var/datum/tech/stored_tech = files.find_possible_tech_with_id(t_disk.tech_id)
 				var/list/disk_data = list()
 				data["disk_data"] = disk_data
-				if(isnull(stored_tech))
-					disk_data["name"] = "Unknown"
-					disk_data["level"] = 0
-					disk_data["desc"] = "Unrecognized technology detected in disk."
+				if(t_disk.stored_research.len == 0)
+					disk_data["data_type"] = null
+					disk_data["amount"] = 0
 				else
-					disk_data["name"] = stored_tech.name
-					disk_data["level"] = stored_tech.level
-					disk_data["desc"] = stored_tech.desc
-
+					disk_data["data_type"] = t_disk.stored_research[1]
+					disk_data["amount"] = t_disk.stored_research[t_disk.stored_research[1]]
 		else if(d_disk != null)
 			if(d_disk.blueprint == null)
 				var/list/to_copy = list()
@@ -996,10 +1102,9 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		data["loaded_item"] = loaded_item_list
 		data["can_discover"] = istype(linked_analyzer.loaded_item, /obj/item/relic)
 		loaded_item_list["name"] = linked_analyzer.loaded_item.name
-		var/list/temp_tech = linked_analyzer.ConvertReqString2List(linked_analyzer.loaded_item.origin_tech)
 		var/list/tech_levels = list()
 		data["tech_levels"] = tech_levels
-		for(var/v in files.known_tech)
+/*		for(var/v in files.known_tech) - MIXTODO
 			var/datum/tech/T = files.known_tech[v]
 			if(T.level <= 0)
 				continue
@@ -1011,6 +1116,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			this_tech_list["ui_icon"] = T.ui_icon
 			this_tech_list["object_level"] = temp_tech[T.id]
 			tech_levels[++tech_levels.len] = this_tech_list
+*/
 
 	else if(menu == MENU_LATHE && linked_lathe)
 		ui_machine_data(linked_lathe, data)
@@ -1047,6 +1153,12 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 /obj/machinery/computer/rdconsole/core/shipwright
 	req_one_access = list(ACCESS_SHIPWRIGHT)
+
+/obj/machinery/computer/rdconsole/core/shipwright/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(action == "unlock_node")
+		to_chat(ui.user, SPAN_WARNING("[src] cannot research nodes."))
+		return TRUE
+	return ..()
 
 /obj/machinery/computer/rdconsole/public
 	name = "public R&D console"

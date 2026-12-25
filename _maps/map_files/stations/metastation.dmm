@@ -157,6 +157,21 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fpmaint)
+"ack" = (
+/obj/machinery/door_control{
+	id = "rndlab2";
+	name = "Research Shutters Control";
+	pixel_x = 24;
+	pixel_y = 24;
+	req_access = list(7)
+	},
+/obj/effect/turf_decal/tiles/department/science/side{
+	dir = 9
+	},
+/obj/machinery/computer/guestpass/directional/north,
+/obj/machinery/rnd/protolathe/loaded,
+/turf/simulated/floor/plasteel/white,
+/area/station/science/rnd)
 "acv" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -7047,6 +7062,21 @@
 "bam" = (
 /turf/simulated/wall/r_wall,
 /area/station/command/office/ce)
+"baq" = (
+/obj/machinery/firealarm/directional/east,
+/obj/effect/landmark/spawner/flock,
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 10
+	},
+/obj/effect/turf_decal/siding{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/rnd_server/station,
+/turf/simulated/floor/bluegrid/telecomms/server,
+/area/station/science/server/coldroom)
 "bar" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -9574,7 +9604,6 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/robotics)
 "bmK" = (
@@ -42637,7 +42666,7 @@
 /area/station/medical/virology)
 "hXT" = (
 /obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "hXW" = (
@@ -42706,10 +42735,10 @@
 /area/station/hallway/secondary/bridge)
 "hYA" = (
 /obj/machinery/requests_console/directional/north,
-/obj/machinery/r_n_d/scientific_analyzer,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 1
 	},
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel/white,
 /area/station/science/rnd)
 "hYD" = (
@@ -49738,11 +49767,11 @@
 /area/station/maintenance/fpmaint)
 "keg" = (
 /obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-8"
 	},
 /obj/machinery/power/apc/reinforced/directional/east,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/shipwright)
 "ken" = (
@@ -52955,21 +52984,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/toxins/mixing)
-"leR" = (
-/obj/machinery/door_control{
-	id = "rndlab2";
-	name = "Research Shutters Control";
-	pixel_x = 24;
-	pixel_y = 24;
-	req_access = list(7)
-	},
-/obj/effect/turf_decal/tiles/department/science/side{
-	dir = 9
-	},
-/obj/machinery/r_n_d/protolathe/loaded,
-/obj/machinery/computer/guestpass/directional/north,
-/turf/simulated/floor/plasteel/white,
-/area/station/science/rnd)
 "leT" = (
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 10
@@ -55408,7 +55422,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 8
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
+/obj/machinery/rnd/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/white,
 /area/station/science/rnd)
 "lVI" = (
@@ -68654,17 +68668,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/execution)
-"qub" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 6
-	},
-/obj/effect/turf_decal/siding{
-	dir = 4
-	},
-/obj/machinery/ai_node/network_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/bluegrid/telecomms/server,
-/area/station/science/server/coldroom)
 "quh" = (
 /obj/structure/table,
 /obj/item/storage/backpack/duffel/security{
@@ -68963,21 +68966,6 @@
 /obj/effect/spawner/random/barrier/grille_maybe,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore)
-"qyJ" = (
-/obj/machinery/firealarm/directional/east,
-/obj/machinery/ai_node/processing_node,
-/obj/effect/landmark/spawner/flock,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 10
-	},
-/obj/effect/turf_decal/siding{
-	dir = 8
-	},
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/floor/bluegrid/telecomms/server,
-/area/station/science/server/coldroom)
 "qyM" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/barrier/grille_often,
@@ -71463,6 +71451,17 @@
 /obj/item/book/manual/wiki/security_space_law,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
+"rqe" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 6
+	},
+/obj/effect/turf_decal/siding{
+	dir = 4
+	},
+/obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
+/turf/simulated/floor/bluegrid/telecomms/server,
+/area/station/science/server/coldroom)
 "rqj" = (
 /obj/effect/spawner/window/reinforced,
 /obj/structure/sign/medical/surgery,
@@ -123791,7 +123790,7 @@ ixQ
 eOI
 bbg
 cmo
-leR
+ack
 bVZ
 lVF
 xIS
@@ -128429,7 +128428,7 @@ cFB
 gSO
 ipj
 cmB
-qub
+rqe
 cyR
 cyP
 hGS
@@ -128943,7 +128942,7 @@ cte
 cte
 cte
 cmB
-qyJ
+baq
 xcw
 cyP
 dcs
