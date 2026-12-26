@@ -146,7 +146,6 @@
 			installed_software[PSD.id] = PSD
 
 	active_software = installed_software["mainmenu"] // Default us to the main menu
-	force_fold_out()
 
 /mob/living/silicon/pai/examine(mob/user)
 	. = ..()
