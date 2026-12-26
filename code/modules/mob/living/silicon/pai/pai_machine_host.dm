@@ -401,7 +401,7 @@
 /// and for screens too small for a face: the beam, and how far across the hologram moves to sit over it.
 /datum/component/pai_host/proc/get_screen()
 	var/static/list/screens = list(
-		list('icons/obj/computer.dmi', "arcade", "large", 1, 1, "bg_arcade", "#6dff5f", null, 0),
+		list('icons/obj/computer.dmi', "arcade", "arcade", 0, 0, "bg_arcade", "#6dff5f", null, 0),
 		list('icons/obj/biogenerator.dmi', "biogen", "large", -5, 1, "bg_biogenerator", "#8ff0ff", null, 0),
 		list('icons/obj/kitchen.dmi', "mw", "large", -5, -3, null, "#a8ecff", null, 0),
 		list('icons/obj/vending.dmi', "smartfridge", null, 0, 0, null, null, "smartfridge", 7),
