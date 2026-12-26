@@ -75,6 +75,7 @@
 	if(!update && !force_update)
 		return
 
+	handle_lighting()
 	if(force_update || update & 1) // Updating the icon state
 		..(UPDATE_ICON_STATE)
 
@@ -223,6 +224,19 @@
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_icon), TRUE), 10)
 
 	return TRUE
+
+/obj/machinery/power/apc/proc/handle_lighting()
+	if(update_overlay)
+		if(update_overlay & APC_UPOVERLAY_CHARGEING2)
+			set_light(l_power = 1.5, l_color = COLOR_GREEN_GRAY)
+		else if(update_overlay & APC_UPOVERLAY_CHARGEING1)
+			set_light(l_power = 1.5, l_color = COLOR_SUN)
+		else if(update_overlay & APC_UPOVERLAY_CHARGEING0)
+			set_light(l_power = 1.5, l_color = COLOR_RED_LIGHT)
+	else if(update_state & UPSTATE_BLUESCREEN)
+		set_light(l_power = 1.5, l_color = COLOR_CYAN_BLUE)
+	else
+		remove_light()
 
 #undef APC_UPDATE_ICON_COOLDOWN
 
