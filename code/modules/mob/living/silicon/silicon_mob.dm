@@ -462,7 +462,11 @@
 	return STATUS_UPDATE_NONE
 
 /mob/living/silicon/get_access()
-	return IGNORE_ACCESS //silicons always have access
+	if(!ispAI(src))
+		return IGNORE_ACCESS // Non-pAI silicons always have access.
+
+	var/mob/living/silicon/pai/the_snowflake // The linters do not like there being a pAI subtype of `get_access()`, for reasons beyond my ken.
+	return the_snowflake.accesses
 
 /mob/living/silicon/flash_eyes(intensity = 1, override_blindness_check = 0, affect_silicon = 0, visual = 0, laser_pointer = FALSE, flash_type = /atom/movable/screen/fullscreen/stretch/flash/noise)
 	if(affect_silicon)

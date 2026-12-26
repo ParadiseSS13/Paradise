@@ -296,9 +296,6 @@
 	changeNext_move(CLICK_CD_MELEE)
 	custom_emote(EMOTE_VISIBLE, "nuzzles [A].")
 	return
-
-/mob/living/silicon/pai/get_access()
-	return accesses
 	
 /mob/living/silicon/pai/can_unbuckle()
 	return FALSE
