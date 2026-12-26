@@ -1,6 +1,6 @@
-// MARK: Security HUD
+// MARK: Skills HUD
 /datum/pai_software/sec_hud
-	name = "Security HUD"
+	name = "Skills HUD"
 	ram_cost = 20
 	id = "sec_hud"
 	ui_icon = "exclamation-triangle"
@@ -101,33 +101,6 @@
 	return user.translator_on
 
 /datum/pai_software/translator/Destroy(force, ...)
-	if(is_active(pai_holder))
-		toggle(pai_holder)
-	..()
-
-// MARK: FLashlight
-/datum/pai_software/flashlight
-	name = "Flashlight"
-	ram_cost = 5
-	id = "flashlight"
-	ui_icon = "lightbulb"
-	toggle_software = TRUE
-
-/datum/pai_software/flashlight/toggle(mob/living/silicon/pai/user)
-	var/atom/movable/actual_location = istype(user.loc, /obj/item/paicard) ? user.loc : user
-	if(!user.flashlight_on)
-		actual_location.set_light(2)
-		user.card.set_light(2)
-	else
-		actual_location.set_light(0)
-		user.card.set_light(0)
-
-	user.flashlight_on = !user.flashlight_on
-
-/datum/pai_software/flashlight/is_active(mob/living/silicon/pai/user)
-	return user.flashlight_on
-
-/datum/pai_software/flashlight/Destroy(force, ...)
 	if(is_active(pai_holder))
 		toggle(pai_holder)
 	..()

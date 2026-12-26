@@ -15,6 +15,6 @@
 
 	diag_hud_set_status()
 	diag_hud_set_health()
-
+	update_health_hud()
 	if(icon_state != "[chassis]_dead" || cleanWipe)
 		qdel(src)

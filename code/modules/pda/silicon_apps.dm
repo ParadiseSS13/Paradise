@@ -8,6 +8,10 @@
 	if(!pda.silent)
 		playsound(pda, 'sound/machines/terminal_select.ogg', 15, TRUE)
 
+/datum/data/pda/utility/robot_headlamp/pai
+	name = "Adjust Flashlight"
+	icon = "lightbulb-o"
+
 /datum/data/pda/utility/robot_self_diagnosis
 	name = "Run Self-Diagnostics"
 

@@ -3,13 +3,13 @@
 	icon = 'icons/mob/pai.dmi'
 	icon_state = "repairbot"
 	emote_type = 2		// pAIs emotes are heard, not seen, so they can be seen through a container (eg. person).
-	mob_size = MOB_SIZE_TINY
-	ventcrawler = TRUE // They're tiny, they can go in the tube.
+	mob_size = MOB_SIZE_SMALL // Minimum size required to bump open airlocks.
 	pull_force = MOVE_FORCE_VERY_WEAK // Small items.
 	can_hide = TRUE // Tiny. They can't hurt you, no problem.
 	pass_flags = PASSTABLE
 	density = FALSE
 	holder_type = /obj/item/holder/pai
+	hud_type = /datum/hud/pai
 
 	/// Our accesses.
 	var/list/accesses = list() // Start with none, user can add theirs.
@@ -22,7 +22,8 @@
 	/// Our primary radio.
 	var/obj/item/radio/borg/radio
 
-	var/chassis = "repairbot"   // A record of your chosen chassis.
+	/// Our currently selected appearance (when unfolded).
+	var/chassis = "repairbot" 
 	var/global/list/possible_chassis = list(
 		"Drone" = "repairbot",
 		"Cat" = "cat",
@@ -64,11 +65,19 @@
 	/// Which specific function of the main screen is being displayed.
 	var/subscreen
 
-	var/obj/item/pda/silicon/pai/pda = null
+	var/obj/item/pda/silicon/pai/pda
 
-	var/secHUD = FALSE			// Toggles whether the Security HUD is active or not
-	var/medHUD = FALSE			// Toggles whether the Medical  HUD is active or not
-	var/dHUD = FALSE			// Toggles whether the Diagnostic HUD is active or not
+// HUD stuff.
+	var/atom/movable/screen/lamp_button
+	var/atom/movable/screen/thruster_button
+	var/atom/movable/screen/pda_button
+
+	/// Is our security HUD active?
+	var/secHUD = FALSE
+	/// Is our medical HUD active?
+	var/medHUD = FALSE
+	/// Is our diagnostic HUD active?
+	var/dHUD = FALSE
 
 	/// Currently active software.
 	var/datum/pai_software/active_software
@@ -256,15 +265,38 @@
 
 	ram = initial(ram)
 
-// WORK IN PROGRESS // WORK IN PROGRESS // WORK IN PROGRESS
 /mob/living/silicon/pai/UnarmedAttack(atom/A)
-	if(istype(A, /obj/machinery)) // Machine interface.
+	if(isturf(A))
+		return
+
+	// ANGERY PAI!
+	if(a_intent == INTENT_HARM)
+		changeNext_move(CLICK_CD_MELEE)
+		if(A == src)
+			visible_message(
+			SPAN_WARNING("[src] attacks itself and gets forcibly folded back up!"),
+			SPAN_USERDANGER("You attack yourself and get yourself folded back up into a card!"),
+			SPAN_HEAR("You hear a tiny metallic impact.")
+			)
+			close_up()
+			return
+
+		visible_message(
+			SPAN_WARNING("[src] ineffectively lunges at [A]!"),
+			SPAN_WARNING("You viciously lunge at [A], but it has no effect!"),
+			SPAN_HEAR("You hear a tiny metallic impact.")
+		)
+		do_attack_animation(A, ATTACK_EFFECT_SMASH)
+		playsound(loc, 'sound/weapons/tap.ogg', 50, TRUE, -1)
+		return
+
+	if(istype(A, /obj/machinery/computer)) // Computer interface.
 		A.attack_hand(src)
 		return
 
+	changeNext_move(CLICK_CD_MELEE)
 	custom_emote(EMOTE_VISIBLE, "nuzzles [A].")
 	return
-// WORK IN PROGRESS // WORK IN PROGRESS // WORK IN PROGRESS
 
 /mob/living/silicon/pai/get_access()
 	return accesses
@@ -301,7 +333,6 @@
 		var/timeleft = round((silence_time - world.timeofday)/10 ,1)
 		return list("Communications system reboot in:", "-[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]")
 
-
 /mob/living/silicon/pai/get_status_tab_items()
 	var/list/status_tab_data = ..()
 	. = status_tab_data
@@ -310,13 +341,15 @@
 /mob/living/silicon/pai/blob_act()
 	if(stat != DEAD)
 		adjustBruteLoss(60)
-		return 1
-	return 0
+		return TRUE
+
+	return FALSE
 
 /mob/living/silicon/pai/restrained()
 	if(istype(loc,/obj/item/paicard))
 		return FALSE
-	..()
+
+	return ..()
 
 /mob/living/silicon/pai/emp_act(severity)
 	// 20% chance to kill
@@ -367,13 +400,33 @@
 			if(stat != DEAD)
 				adjustBruteLoss(30)
 
-// See software.dm for ui_act()
-/mob/living/silicon/pai/attack_animal(mob/living/simple_animal/M)
-	. = ..()
-	if(.)
-		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		add_attack_logs(M, src, "Animal attacked for [damage] damage")
-		adjustBruteLoss(damage)
+//I'm not sure how much of this is necessary, but I would rather avoid issues.
+/mob/living/silicon/pai/proc/close_up()
+	stand_up()
+	if(loc == card)
+		return
+
+	visible_message(SPAN_NOTICE("[src] neatly folds inwards, compacting down to a rectangular card."), SPAN_NOTICE("You neatly fold inwards, compacting down to a rectangular card."))
+
+	stop_pulling()
+	reset_perspective(card)
+
+// If we are being held, handle removing our holder from their inv.
+	var/obj/item/holder/H = loc
+	if(istype(H))
+		var/mob/living/M = H.loc
+		if(istype(M))
+			M.drop_item_to_ground(H)
+		H.loc = get_turf(src)
+		loc = get_turf(H)
+
+	// Move us into the card and move the card to the ground
+	//This seems redundant but not including the forced loc setting messes the behavior up.
+	loc = card
+	card.loc = get_turf(card)
+	forceMove(card)
+	card.forceMove(card.loc)
+	icon_state = "[chassis]"
 
 // Procs/code after this point is used to convert the stationary pai item into a
 // mobile pai mob. This also includes handling some of the general shit that can occur
@@ -399,7 +452,10 @@
 		return TRUE
 	pai_user.force_fold_out()
 
-	pai_user.visible_message(SPAN_NOTICE("[pai_user] folds outwards, expanding into a mobile form."), SPAN_NOTICE("You fold outwards, expanding into a mobile form."))
+	pai_user.visible_message(
+		SPAN_NOTICE("[pai_user] folds outwards, expanding into a mobile form."), 
+		SPAN_NOTICE("You fold outwards, expanding into a mobile form.")
+	)
 	return TRUE
 
 /mob/living/silicon/pai/proc/force_fold_out()
@@ -429,64 +485,77 @@
 
 	update_icons()
 
-/mob/living/silicon/pai/attack_by(obj/item/used, mob/living/user, params)
-	if(..())
-		return FINISH_ATTACK
+/mob/living/silicon/pai/proc/radio_menu()
+	radio.interact(src)
 
-	if(used.force)
-		visible_message(SPAN_DANGER("[user] attacks [src] with [used]!"))
-		adjustBruteLoss(used.force)
-	else
-		visible_message(SPAN_WARNING("[user] bonks [src] harmlessly with [used]."))
-	spawn(1)
-		if(stat != DEAD)
-			close_up()
-
-/mob/living/silicon/pai/attack_hand(mob/user as mob)
-	if(stat == DEAD)
-		return
-	if(user.a_intent == INTENT_HELP)
-		user.visible_message(SPAN_NOTICE("[user] pets [src]."))
-		playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
-	else
-		visible_message(SPAN_DANGER("[user.name] boops [src] on the head."))
-		spawn(1)
-			close_up()
-
-//I'm not sure how much of this is necessary, but I would rather avoid issues.
-/mob/living/silicon/pai/proc/close_up()
-	stand_up()
-	if(loc == card)
+/mob/living/silicon/pai/proc/sensor_mode()
+	to_chat(src, SPAN_NOTICE("Please select sensor type."))
+	var/list/sensor_choices = list(
+		"Security" = image(icon = 'icons/obj/clothing/glasses.dmi', icon_state = "securityhud"),
+		"Medical" = image(icon = 'icons/obj/clothing/glasses.dmi', icon_state = "healthhud"),
+		"Diagnostic" = image(icon = 'icons/obj/clothing/glasses.dmi', icon_state = "diagnostichud"),
+		"None" = image(icon = 'icons/mob/screen_gen.dmi', icon_state = "x")
+	)
+	if(!installed_software["sec_hud"])
+		sensor_choices -= "Security"
+	if(!installed_software["med_hud"])
+		sensor_choices -= "Medical"
+	if(!installed_software["d_hud"])
+		sensor_choices -= "Diagnostic"
+	var/sensor_type = show_radial_menu(src, src, sensor_choices)
+	if(!sensor_type)
 		return
 
-	visible_message(SPAN_NOTICE("[src] neatly folds inwards, compacting down to a rectangular card."), SPAN_NOTICE("You neatly fold inwards, compacting down to a rectangular card."))
+	remove_med_sec_hud()
+	// Verify that the pAI hasn't been reset while radial menu has been left open.
+	var/cheapskate_attempt
+	switch(sensor_type)
+		if("Security")
+			if(!installed_software["sec_hud"])
+				cheapskate_attempt = TRUE
+		if("Medical")
+			if(!installed_software["med_hud"])
+				cheapskate_attempt = TRUE
+		if("Diagnostic")
+			if(!installed_software["d_hud"])
+				cheapskate_attempt = TRUE
 
-	stop_pulling()
-	reset_perspective(card)
+	// No free HUD for you, boyo!
+	if(cheapskate_attempt)
+		to_chat(src, SPAN_USERDANGER("ERROR: [uppertext(sensor_type)] HUD SOFTWARE WAS UNINSTALLED BEFORE [uppertext(sensor_type)] HUD ACTIVATION COULD BE COMPLETED."))
+		to_chat(src, SPAN_DANGER("RE-INSTALL [uppertext(sensor_type)] HUD SOFTWARE BEFORE ATTEMPTING TO ACTIVATE [uppertext(sensor_type)] HUD."))
 
-// If we are being held, handle removing our holder from their inv.
-	var/obj/item/holder/H = loc
-	if(istype(H))
-		var/mob/living/M = H.loc
-		if(istype(M))
-			M.drop_item_to_ground(H)
-		H.loc = get_turf(src)
-		loc = get_turf(H)
+	switch(sensor_type)
+		if("Security")
+			add_sec_hud()
+			to_chat(src, SPAN_NOTICE("Security records overlay enabled."))
+		if("Medical")
+			add_med_hud()
+			to_chat(src, SPAN_NOTICE("Life signs monitor overlay enabled."))
+		if("Diagnostic")
+			add_diag_hud()
+			to_chat(src, SPAN_NOTICE("Robotics diagnostic overlay enabled."))
+		if("None")
+			to_chat(src, SPAN_NOTICE("Sensor augmentations disabled."))
 
-	// Move us into the card and move the card to the ground
-	//This seems redundant but not including the forced loc setting messes the behavior up.
-	loc = card
-	card.loc = get_turf(card)
-	forceMove(card)
-	card.forceMove(card.loc)
-	icon_state = "[chassis]"
+/mob/living/silicon/pai/proc/control_headlamp()
+	if(stat)
+		to_chat(src, SPAN_DANGER("This function is currently offline!"))
+		return
 
-/mob/living/silicon/pai/bullet_act(obj/projectile/Proj)
-	..(Proj)
-	if(stat != 2)
-		spawn(1)
-			close_up()
-	return 2
+	var/atom/movable/actual_location = istype(loc, /obj/item/paicard) ? loc : src
+	if(!flashlight_on)
+		actual_location.set_light(2)
+		card.set_light(2)
+	else
+		actual_location.set_light(0)
+		card.set_light(0)
+
+	flashlight_on = !flashlight_on
+	return flashlight_on
+
+/mob/living/silicon/pai/open_pda()
+	pda.ui_interact(src)
 
 // No binary for pAIs.
 /mob/living/silicon/pai/binarycheck()

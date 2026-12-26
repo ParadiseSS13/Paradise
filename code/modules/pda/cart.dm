@@ -289,6 +289,13 @@
 		new /datum/data/pda/app/janitor,
 	)
 
+/obj/item/cartridge/pai
+	name = "pAI's pAI Cartridge"
+	desc = "A data cartidge made for the internal PDAs of personal AIs."
+	programs = list(
+		new /datum/data/pda/utility/robot_headlamp/pai,
+	)
+
 /obj/item/cartridge/syndicate
 	name = "Detomatix Cartridge"
 	desc = "Allows you to remotely detonate other people's PDAs through the messenger program."
