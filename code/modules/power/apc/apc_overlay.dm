@@ -73,9 +73,9 @@
 						// 1 if we need to update the icon_state
 						// 2 if we need to update the overlays
 	if(!update && !force_update)
-		handle_lighting()
 		return
 
+	handle_lighting()
 	if(force_update || update & 1) // Updating the icon state
 		..(UPDATE_ICON_STATE)
 
@@ -86,7 +86,6 @@
 
 	if(force_update || update & 2)
 		..(UPDATE_OVERLAYS)
-	handle_lighting()
 
 /obj/machinery/power/apc/update_icon_state()
 	if(update_state & UPSTATE_ALLGOOD)
