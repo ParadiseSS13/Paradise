@@ -87,7 +87,8 @@
 /obj/item/pda/silicon/ai/can_use()
 	var/mob/living/silicon/ai/AI = usr
 	if(!istype(AI))
-		return 0
+		return FALSE
+
 	return ..() && !AI.check_unable(AI_CHECK_WIRELESS)
 
 /obj/item/pda/silicon/robot
@@ -96,17 +97,17 @@
 /obj/item/pda/silicon/robot/can_use()
 	var/mob/living/silicon/robot/R = usr
 	if(!istype(R))
-		return 0
+		return FALSE
+
 	return ..() && R.cell.charge > 0
 
 /obj/item/pda/silicon/pai
+	default_cartridge = /obj/item/cartridge/pai
 	ttone = "assist"
 
 /obj/item/pda/silicon/pai/can_use()
 	var/mob/living/silicon/pai/pAI = usr
 	if(!istype(pAI))
 		return FALSE
-	if(!pAI.installed_software["messenger"])
-		to_chat(usr, SPAN_WARNING("You have not purchased the digital messenger!"))
-		return FALSE
+
 	return ..() && !pAI.silence_time

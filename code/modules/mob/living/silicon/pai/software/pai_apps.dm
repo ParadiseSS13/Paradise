@@ -105,7 +105,7 @@
 				pai_holder.icon = 'icons/mob/pai.dmi'
 
 
-// Directives //
+// MARK: Directives
 /datum/pai_software/directives
 	name = "Directives"
 	id = "directives"
@@ -148,7 +148,7 @@
 			else
 				to_chat(usr, SPAN_WARNING("[M] does not seem like [M.p_they()] [M.p_are()] going to provide a DNA sample willingly."))
 
-// Crew Manifest //
+// MARK: Manifest
 /datum/pai_software/crew_manifest
 	name = "Crew Manifest"
 	id = "manifest"
@@ -164,7 +164,7 @@
 
 	return data
 
-// Med Records //
+// MARK: Med Records
 /datum/pai_software/med_records
 	name = "Medical Records"
 	ram_cost = 15
@@ -186,7 +186,7 @@
 	// Double proxy here
 	integrated_records.ui_act(action, params, ui, state)
 
-// Sec Records //
+// MARK: Sec Records
 /datum/pai_software/sec_records
 	name = "Security Records"
 	ram_cost = 15
@@ -208,85 +208,7 @@
 	// Double proxy here
 	integrated_records.ui_act(action, params, ui, state)
 
-// Atmos Scan //
-/datum/pai_software/atmosphere_sensor
-	name = "Atmosphere Sensor"
-	ram_cost = 5
-	id = "atmos_sense"
-	template_file = "pai_atmosphere"
-	ui_icon = "fire"
-	/// Integrated PDA atmos scan module to reduce duplicated code
-	var/datum/data/pda/app/atmos_scanner/scanner = new
-
-/datum/pai_software/atmosphere_sensor/get_app_data(mob/living/silicon/pai/user)
-	var/list/data = list()
-	// Just grab the stuff internally
-	scanner.update_ui(user, data)
-	return data
-
-// Messenger //
-/datum/pai_software/messenger
-	name = "Digital Messenger"
-	id = "messenger"
-	default = TRUE
-	template_file = "pai_messenger"
-	ui_icon = "envelope"
-
-/datum/pai_software/messenger/get_app_data(mob/living/silicon/pai/user)
-	var/list/data = list()
-
-	// Some safety checks
-	if(!user.pda)
-		CRASH("pAI found without PDA.")
-
-	var/datum/data/pda/app/messenger/PM = user.pda.find_program(/datum/data/pda/app/messenger)
-	if(!PM)
-		CRASH("pAI PDA lacks a messenger program")
-
-	// Grab the internal data
-	PM.update_ui(user, data)
-
-	return data
-
-/datum/pai_software/messenger/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
-	if(..())
-		return
-
-	// Grab their messenger
-	var/datum/data/pda/app/messenger/PM = pai_holder.pda.find_program(/datum/data/pda/app/messenger)
-	// Double proxy here
-	PM.ui_act(action, params, ui, state)
-
-// Radio
-/datum/pai_software/radio_config
-	name = "Radio Configuration"
-	id = "radio"
-	default = TRUE
-	template_file = "pai_radio"
-	ui_icon = "broadcast-tower"
-
-/datum/pai_software/radio_config/get_app_data(mob/living/silicon/pai/user)
-	var/list/data = list()
-	data["frequency"] = user.radio.frequency
-	data["minFrequency"] = PUBLIC_LOW_FREQ
-	data["maxFrequency"] = PUBLIC_HIGH_FREQ
-	data["broadcasting"] = user.radio.broadcasting
-	return data
-
-/datum/pai_software/radio_config/ui_act(action, list/params)
-	if(..())
-		return
-
-	switch(action)
-		if("toggleBroadcast")
-			// Just toggle it
-			pai_holder.radio.broadcasting = !pai_holder.radio.broadcasting
-
-		if("freq")
-			var/new_frequency = sanitize_frequency(text2num(params["freq"]) * 10)
-			pai_holder.radio.set_frequency(new_frequency)
-
-// Signaler //
+// MARK: Signaller
 /datum/pai_software/signaler
 	name = "Remote Signaler"
 	ram_cost = 5
@@ -319,7 +241,7 @@
 		if("code")
 			pai_holder.integ_signaler.code = clamp(text2num(params["code"]), 1, 100)
 
-// Door Jack //
+// MARK: Door Jack
 /datum/pai_software/door_jack
 	name = "Door Jack"
 	ram_cost = 30
@@ -404,35 +326,16 @@
 	QDEL_NULL(cable)
 	hacking = FALSE
 
-// Host Bioscan //
-/datum/pai_software/host_scan
-	name = "Host Bioscan"
-	ram_cost = 5
-	id = "bioscan"
-	template_file = "pai_bioscan"
-	ui_icon = "heartbeat"
-
-/datum/pai_software/host_scan/get_app_data(mob/living/silicon/pai/user)
-	var/list/data = list()
-
-	var/mob/living/held = get_holding_mob(FALSE)
-
-	if(isliving(held))
-		data["holder"] = held.name
-		data["dead"] = (held.stat > UNCONSCIOUS)
-		data["health"] = held.health
-		data["brute"] = held.getBruteLoss()
-		data["oxy"] = held.getOxyLoss()
-		data["tox"] = held.getToxLoss()
-		data["burn"] = held.getFireLoss()
-
-	return data
+/datum/pai_software/door_jack/Destroy(force, ...)
+	cleanup_hack()
+	..()
 
 /obj/item/pai_cable
 	name = "data cable"
 	desc = "A flexible coated cable with a universal jack on one end."
 	icon = 'icons/obj/power.dmi'
 	icon_state = "wire1"
+	w_class = WEIGHT_CLASS_TINY
 	var/obj/machinery/machine
 	new_attack_chain = TRUE
 
@@ -458,3 +361,27 @@
 
 	src.plugin(target, user)
 	return ITEM_INTERACT_COMPLETE
+
+//MARK: Host Bioscan
+/datum/pai_software/host_scan
+	name = "Host Bioscan"
+	ram_cost = 5
+	id = "bioscan"
+	template_file = "pai_bioscan"
+	ui_icon = "heartbeat"
+
+/datum/pai_software/host_scan/get_app_data(mob/living/silicon/pai/user)
+	var/list/data = list()
+
+	var/mob/living/held = get_holding_mob(FALSE)
+
+	if(isliving(held))
+		data["holder"] = held.name
+		data["dead"] = (held.stat > UNCONSCIOUS)
+		data["health"] = held.health
+		data["brute"] = held.getBruteLoss()
+		data["oxy"] = held.getOxyLoss()
+		data["tox"] = held.getToxLoss()
+		data["burn"] = held.getFireLoss()
+
+	return data

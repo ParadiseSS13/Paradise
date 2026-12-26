@@ -3092,6 +3092,8 @@
 #include "code\modules\mob\living\silicon\decoy\decoy_life.dm"
 #include "code\modules\mob\living\silicon\pai\pai.dm"
 #include "code\modules\mob\living\silicon\pai\pai_death.dm"
+#include "code\modules\mob\living\silicon\pai\pai_defense.dm"
+#include "code\modules\mob\living\silicon\pai\pai_hud.dm"
 #include "code\modules\mob\living\silicon\pai\pai_life.dm"
 #include "code\modules\mob\living\silicon\pai\pai_login.dm"
 #include "code\modules\mob\living\silicon\pai\pai_machine_host.dm"

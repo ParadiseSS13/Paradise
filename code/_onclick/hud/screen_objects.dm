@@ -108,6 +108,9 @@
 /atom/movable/screen/act_intent/robot
 	icon = 'icons/mob/screen_robot.dmi'
 
+/atom/movable/screen/act_intent/pai
+	icon = 'icons/mob/screen_robot.dmi'
+
 /atom/movable/screen/act_intent/robot/ai
 	screen_loc = "SOUTH+1:6,EAST-1:32"
 
@@ -359,6 +362,9 @@
 /atom/movable/screen/zone_sel/robot
 	icon = 'icons/mob/screen_robot.dmi'
 
+/atom/movable/screen/zone_sel/pai
+	icon = 'icons/mob/screen_robot.dmi'
+
 /atom/movable/screen/craft
 	name = "crafting menu"
 	icon = 'icons/mob/screen_midnight.dmi'
@@ -534,6 +540,10 @@
 	screen_loc = UI_BORG_HEALTH
 
 /atom/movable/screen/healths/robot
+	icon = 'icons/mob/screen_robot.dmi'
+	screen_loc = UI_BORG_HEALTH
+
+/atom/movable/screen/healths/pai
 	icon = 'icons/mob/screen_robot.dmi'
 	screen_loc = UI_BORG_HEALTH
 

@@ -1,20 +1,29 @@
 /mob/living/silicon/pai
 	name = "pAI"
-	icon = 'icons/mob/pai.dmi'//
+	icon = 'icons/mob/pai.dmi'
 	icon_state = "repairbot"
-
-	emote_type = 2		// pAIs emotes are heard, not seen, so they can be seen through a container (eg. person)
-	mob_size = MOB_SIZE_TINY
+	emote_type = 2		// pAIs emotes are heard, not seen, so they can be seen through a container (eg. person).
+	mob_size = MOB_SIZE_SMALL // Minimum size required to bump open airlocks.
+	pull_force = MOVE_FORCE_VERY_WEAK // Small items.
+	can_hide = TRUE // Tiny. They can't hurt you, no problem.
 	pass_flags = PASSTABLE
 	density = FALSE
 	holder_type = /obj/item/holder/pai
+	hud_type = /datum/hud/pai
 
-	var/ram = 100	// Used as currency to purchase different abilities
-	var/userDNA		// The DNA string of our assigned user
-	var/obj/item/paicard/card	// The card we inhabit
-	var/obj/item/radio/radio		// Our primary radio
+	/// Our accesses.
+	var/list/accesses = list() // Start with none, user can add theirs.
+	/// Used as currency to purchase different abilities.
+	var/ram = 100
+	/// The DNA string of our assigned user.
+	var/userDNA
+	/// The card we inhabit.
+	var/obj/item/paicard/card
+	/// Our primary radio.
+	var/obj/item/radio/borg/radio
 
-	var/chassis = "repairbot"   // A record of your chosen chassis.
+	/// Our currently selected appearance (when unfolded).
+	var/chassis = "repairbot" 
 	var/global/list/possible_chassis = list(
 		"Drone" = "repairbot",
 		"Cat" = "cat",
@@ -28,7 +37,6 @@
 		"Fairy" = "fairy",
 		"Snake" = "snake"
 		)
-
 	var/global/list/possible_say_verbs = list(
 		"Robotic" = list("states","declares","queries"),
 		"Natural" = list("says","yells","asks"),
@@ -38,35 +46,46 @@
 		"Canine" = list("yaps","barks","growls"),
 		"Hiss" = list("hisses","hisses","hisses")
 		)
-
-
-	var/master				// Name of the one who commands us
-	var/master_dna			// DNA string for owner verification
-							// Keeping this separate from the laws var, it should be much more difficult to modify
+	/// Name of the mob who owns us.
+	var/master				
+	/// DNA string for owner verification.
+	var/master_dna			
+	/// Keeping this separate from the laws var, it should be much more difficult to modify.
 	var/pai_law0 = "Serve your master."
-	var/pai_laws				// String for additional operating instructions our master might give us
+	/// String for additional operating instructions our master might give us.
+	var/pai_laws
+	// Timestamp when we were silenced (normally via EMP burst), set to `null` after silence has faded.
+	var/silence_time
 
-	var/silence_time			// Timestamp when we were silenced (normally via EMP burst), set to null after silence has faded
+	// Various software-specific vars
+	/// General error reporting text contained here will typically be shown once and cleared.
+	var/temp
+	/// Which screen our main window displays.
+	var/screen
+	/// Which specific function of the main screen is being displayed.
+	var/subscreen
 
-// Various software-specific vars
+	var/obj/item/pda/silicon/pai/pda
 
-	var/temp				// General error reporting text contained here will typically be shown once and cleared
-	var/screen				// Which screen our main window displays
-	var/subscreen			// Which specific function of the main screen is being displayed
+// HUD stuff.
+	var/atom/movable/screen/lamp_button
+	var/atom/movable/screen/thruster_button
+	var/atom/movable/screen/pda_button
 
-	var/obj/item/pda/silicon/pai/pda = null
+	/// Is our security HUD active?
+	var/secHUD = FALSE
+	/// Is our medical HUD active?
+	var/medHUD = FALSE
+	/// Is our diagnostic HUD active?
+	var/dHUD = FALSE
 
-	var/secHUD = FALSE			// Toggles whether the Security HUD is active or not
-	var/medHUD = FALSE			// Toggles whether the Medical  HUD is active or not
-	var/dHUD = FALSE			// Toggles whether the Diagnostic HUD is active or not
-
-	/// Currently active software
+	/// Currently active software.
 	var/datum/pai_software/active_software
 
-	/// List of all installed software
+	/// List of all installed software.
 	var/list/datum/pai_software/installed_software = list()
 
-	/// Integrated remote signaler for signalling
+	/// Integrated remote signaler for signalling.
 	var/obj/item/assembly/signaler/integ_signaler
 
 	var/translator_on = FALSE // keeps track of the translator module
@@ -94,7 +113,7 @@
 
 	if(card)
 		if(!card.radio)
-			card.radio = new /obj/item/radio(card)
+			card.radio = new /obj/item/radio/borg(card)
 		radio = card.radio
 
 	//Default languages without universal translator software
@@ -106,6 +125,8 @@
 	AddSpell(new /datum/spell/access_software_pai)
 	AddSpell(new /datum/spell/unfold_chassis_pai)
 
+	var/datum/action/innate/hide/hide = new()
+	hide.Grant(src)
 	//PDA
 	pda = new(src)
 	pda.ownjob = "Personal Assistant"
@@ -126,6 +147,156 @@
 
 	active_software = installed_software["mainmenu"] // Default us to the main menu
 
+/mob/living/silicon/pai/examine(mob/user)
+	. = ..()
+
+	switch(stat)
+		if(CONSCIOUS)
+			if(!client)
+				. += SPAN_NOTICE("It appears to be in stand-by mode.") // AFK
+		if(UNCONSCIOUS)
+			. += SPAN_WARNING("It doesn't seem to be responding.")
+		if(DEAD)
+			. += SPAN_DEADSAY("It looks completely unsalvageable.")
+
+	if(radio.keyslot)
+		. += SPAN_NOTICE("It contains a radio encryption key. Use a screwdriver to remove it.")
+	else
+		. += SPAN_NOTICE("It has a slot for a radio encryption key.")
+
+	if(print_flavor_text())
+		. += SPAN_NOTICE(print_flavor_text())
+
+	if(pose)
+		if(findtext(pose,".",length(pose)) == 0 && findtext(pose,"!",length(pose)) == 0 && findtext(pose,"?",length(pose)) == 0)
+			pose = addtext(pose,".") // Makes sure all emotes end with a period.
+		. += SPAN_NOTICE("It is [pose]")
+
+/mob/living/silicon/pai/screwdriver_act(mob/living/user, obj/item/I)
+	if(user.a_intent == INTENT_HARM)
+		return FALSE // STAB EM!
+
+	if(!radio.keyslot)
+		to_chat(user, SPAN_WARNING("There's no encryption key inside [src]!"))
+		return TRUE
+
+	radio.screwdriver_act(user, I)
+	return TRUE
+
+/mob/living/silicon/pai/multitool_act(mob/living/user, obj/item/I)
+	var/list/options = list("Reset programs", "Wipe ID accesses")
+	var/selected_option = tgui_input_list(user, "Would you like to reset [src]'s downloaded programs or wipe their ID accesses?", "pAI maintenance interface", options)
+	if(!Adjacent(user) && !user.Adjacent(src))
+		to_chat(user, SPAN_WARNING("You have moved too far away!"))
+		return TRUE
+
+	switch(selected_option)
+		if("Reset programs")
+			to_chat(user, SPAN_NOTICE("You reset [src]'s downloaded programs."))
+			to_chat(src, SPAN_NOTICE("[user] resets your downloaded programs."))
+			reset_software()
+		if("Wipe ID accesses")
+			to_chat(user, SPAN_NOTICE("You wipe [src]'s ID accesses."))
+			to_chat(src, SPAN_USERDANGER("[user] wipes your ID accesses!"))
+			accesses = list()
+		else
+			return TRUE // No option.
+
+	return TRUE
+
+/mob/living/silicon/pai/welder_act()
+	return
+
+/mob/living/silicon/pai/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(istype(used, /obj/item/encryptionkey))
+		radio.item_interaction(user, used, modifiers)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/card/id))
+		copy_id_access(user, used)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/stack/nanopaste))
+		var/obj/item/stack/nanopaste/N = used
+		if(stat == DEAD)
+			to_chat(user, SPAN_DANGER("[src] is beyond help, at this point."))
+			return ITEM_INTERACT_COMPLETE
+
+		if(getBruteLoss() || getFireLoss())
+			heal_overall_damage(15, 15)
+			N.use(1)
+			user.visible_message(
+				SPAN_NOTICE("[user.name] applies some [used] to [src]'s damaged areas."),
+				SPAN_NOTICE("You apply some [used] to [src]'s damaged areas.")
+			)
+			return ITEM_INTERACT_COMPLETE
+
+		to_chat(user, SPAN_NOTICE("All of [src]'s systems are nominal."))
+		return ITEM_INTERACT_COMPLETE
+
+	return ..()
+
+/mob/living/silicon/pai/proc/copy_id_access(mob/living/user, obj/item/card/id/used)
+	accesses = used.access.Copy()
+	to_chat(user, SPAN_NOTICE("You swipe [used] over [src], granting it the accesses on [used]."))
+	to_chat(src, SPAN_NOTICE("[user] swipes over you, your microsensors copy the accesses."))
+
+/mob/living/silicon/pai/proc/reset_software()
+	// Reset to main menu so we can't stay in a software menu that's being deleted.
+	active_software = installed_software["mainmenu"]
+
+	// Disable all HUDs.
+	remove_med_sec_hud()
+	secHUD = FALSE
+	medHUD = FALSE
+	dHUD = FALSE
+
+	// Begin the removal process.
+	for(var/software_key in installed_software)
+		var/datum/pai_software/software_program = installed_software[software_key]
+
+		// Don't remove default software.
+		if(software_program.default)
+			continue
+
+		installed_software -= software_key
+		QDEL_NULL(software_program)
+
+	ram = initial(ram)
+
+/mob/living/silicon/pai/UnarmedAttack(atom/A)
+	if(isturf(A))
+		return
+
+	// ANGERY PAI!
+	if(a_intent == INTENT_HARM)
+		changeNext_move(CLICK_CD_MELEE)
+		if(A == src)
+			visible_message(
+			SPAN_WARNING("[src] attacks itself and gets forcibly folded back up!"),
+			SPAN_USERDANGER("You attack yourself and get yourself folded back up into a card!"),
+			SPAN_HEAR("You hear a tiny metallic impact.")
+			)
+			close_up()
+			return
+
+		visible_message(
+			SPAN_WARNING("[src] ineffectively lunges at [A]!"),
+			SPAN_WARNING("You viciously lunge at [A], but it has no effect!"),
+			SPAN_HEAR("You hear a tiny metallic impact.")
+		)
+		do_attack_animation(A, ATTACK_EFFECT_SMASH)
+		playsound(loc, 'sound/weapons/tap.ogg', 50, TRUE, -1)
+		return
+
+	if(istype(A, /obj/machinery/computer)) // Computer interface.
+		A.attack_hand(src)
+		return
+
+	changeNext_move(CLICK_CD_MELEE)
+	custom_emote(EMOTE_VISIBLE, "nuzzles [A].")
+	return
+	
 /mob/living/silicon/pai/can_unbuckle()
 	return FALSE
 
@@ -135,7 +306,6 @@
 /mob/living/silicon/pai/movement_delay()
 	. = ..()
 	. += slowdown
-	. += 1 //A bit slower than humans, so they're easier to smash
 	. += GLOB.configuration.movement.robot_delay
 
 /mob/living/silicon/pai/update_icons()
@@ -159,7 +329,6 @@
 		var/timeleft = round((silence_time - world.timeofday)/10 ,1)
 		return list("Communications system reboot in:", "-[(timeleft / 60) % 60]:[add_zero(num2text(timeleft % 60), 2)]")
 
-
 /mob/living/silicon/pai/get_status_tab_items()
 	var/list/status_tab_data = ..()
 	. = status_tab_data
@@ -168,29 +337,31 @@
 /mob/living/silicon/pai/blob_act()
 	if(stat != DEAD)
 		adjustBruteLoss(60)
-		return 1
-	return 0
+		return TRUE
+
+	return FALSE
 
 /mob/living/silicon/pai/restrained()
 	if(istype(loc,/obj/item/paicard))
-		return 0
-	..()
+		return FALSE
+
+	return ..()
 
 /mob/living/silicon/pai/emp_act(severity)
-	// Silence for 2 minutes
 	// 20% chance to kill
+	// Silence for 2 minutes
 		// 33% chance to unbind
 		// 33% chance to change prime directive (based on severity)
 		// 33% chance of no additional effect
 
-	silence_time = world.timeofday + 120 * 10		// Silence for 2 minutes
-	to_chat(src, "<font color=green><b>Communication circuit overload. Shutting down and reloading communication circuits - speech and messaging functionality will be unavailable until the reboot is complete.</b></font>")
 	if(prob(20))
 		var/turf/T = get_turf(loc)
 		for(var/mob/M in viewers(T))
-			M.show_message(SPAN_WARNING("A shower of sparks spray from [src]'s inner workings."), 3, SPAN_WARNING("You hear and smell the ozone hiss of electrical sparks being expelled violently."), 2)
+			M.show_message(SPAN_DANGER("A shower of sparks spray from [src]'s inner workings."), 3, SPAN_DANGER("You hear and smell the ozone hiss of electrical sparks being expelled violently."), 2)
 		return death(0)
 
+	silence_time = world.timeofday + 120 * 10		// Silence for 2 minutes
+	to_chat(src, "<font color=green><b>Communication circuit overload. Shutting down and reloading communication circuits - speech and messaging functionality will be unavailable until the reboot is complete.</b></font>")
 	switch(pick(1, 2, 3))
 		if(1)
 			master = null
@@ -225,14 +396,33 @@
 			if(stat != DEAD)
 				adjustBruteLoss(30)
 
-// See software.dm for ui_act()
+//I'm not sure how much of this is necessary, but I would rather avoid issues.
+/mob/living/silicon/pai/proc/close_up()
+	stand_up()
+	if(loc == card)
+		return
 
-/mob/living/silicon/pai/attack_animal(mob/living/simple_animal/M)
-	. = ..()
-	if(.)
-		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
-		add_attack_logs(M, src, "Animal attacked for [damage] damage")
-		adjustBruteLoss(damage)
+	visible_message(SPAN_NOTICE("[src] neatly folds inwards, compacting down to a rectangular card."), SPAN_NOTICE("You neatly fold inwards, compacting down to a rectangular card."))
+
+	stop_pulling()
+	reset_perspective(card)
+
+// If we are being held, handle removing our holder from their inv.
+	var/obj/item/holder/H = loc
+	if(istype(H))
+		var/mob/living/M = H.loc
+		if(istype(M))
+			M.drop_item_to_ground(H)
+		H.loc = get_turf(src)
+		loc = get_turf(H)
+
+	// Move us into the card and move the card to the ground
+	//This seems redundant but not including the forced loc setting messes the behavior up.
+	loc = card
+	card.loc = get_turf(card)
+	forceMove(card)
+	card.forceMove(card.loc)
+	icon_state = "[chassis]"
 
 // Procs/code after this point is used to convert the stationary pai item into a
 // mobile pai mob. This also includes handling some of the general shit that can occur
@@ -258,7 +448,10 @@
 		return TRUE
 	pai_user.force_fold_out()
 
-	pai_user.visible_message(SPAN_NOTICE("[pai_user] folds outwards, expanding into a mobile form."), SPAN_NOTICE("You fold outwards, expanding into a mobile form."))
+	pai_user.visible_message(
+		SPAN_NOTICE("[pai_user] folds outwards, expanding into a mobile form."), 
+		SPAN_NOTICE("You fold outwards, expanding into a mobile form.")
+	)
 	return TRUE
 
 /mob/living/silicon/pai/proc/force_fold_out()
@@ -288,120 +481,83 @@
 
 	update_icons()
 
-//Overriding this will stop a number of headaches down the track.
-/mob/living/silicon/pai/item_interaction(mob/living/user, obj/item/W, list/modifiers)
-	if(istype(W, /obj/item/stack/nanopaste))
-		var/obj/item/stack/nanopaste/N = W
-		if(stat == DEAD)
-			to_chat(user, SPAN_DANGER("\The [src] is beyond help, at this point."))
-		else if(getBruteLoss() || getFireLoss())
-			heal_overall_damage(15, 15)
-			N.use(1)
-			user.visible_message(SPAN_NOTICE("[user.name] applied some [W] at [src]'s damaged areas."),\
-				SPAN_NOTICE("You apply some [W] at [name]'s damaged areas."))
-		else
-			to_chat(user, SPAN_NOTICE("All [name]'s systems are nominal."))
+/mob/living/silicon/pai/proc/radio_menu()
+	radio.interact(src)
 
-		return ITEM_INTERACT_COMPLETE
-
-/mob/living/silicon/pai/attack_by(obj/item/W, mob/living/user, params)
-	if(..())
-		return FINISH_ATTACK
-
-	if(W.force)
-		visible_message(SPAN_DANGER("[user.name] attacks [src] with [W]!"))
-		adjustBruteLoss(W.force)
-	else
-		visible_message(SPAN_WARNING("[user.name] bonks [src] harmlessly with [W]."))
-	spawn(1)
-		if(stat != 2)
-			close_up()
-
-/mob/living/silicon/pai/welder_act()
-	return
-
-/mob/living/silicon/pai/attack_hand(mob/user as mob)
-	if(stat == DEAD)
-		return
-	if(user.a_intent == INTENT_HELP)
-		user.visible_message(SPAN_NOTICE("[user] pets [src]."))
-		playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
-	else
-		visible_message(SPAN_DANGER("[user.name] boops [src] on the head."))
-		spawn(1)
-			close_up()
-
-//I'm not sure how much of this is necessary, but I would rather avoid issues.
-/mob/living/silicon/pai/proc/close_up()
-	stand_up()
-	if(loc == card)
+/mob/living/silicon/pai/proc/sensor_mode()
+	to_chat(src, SPAN_NOTICE("Please select sensor type."))
+	var/list/sensor_choices = list(
+		"Security" = image(icon = 'icons/obj/clothing/glasses.dmi', icon_state = "securityhud"),
+		"Medical" = image(icon = 'icons/obj/clothing/glasses.dmi', icon_state = "healthhud"),
+		"Diagnostic" = image(icon = 'icons/obj/clothing/glasses.dmi', icon_state = "diagnostichud"),
+		"None" = image(icon = 'icons/mob/screen_gen.dmi', icon_state = "x")
+	)
+	if(!installed_software["sec_hud"])
+		sensor_choices -= "Security"
+	if(!installed_software["med_hud"])
+		sensor_choices -= "Medical"
+	if(!installed_software["d_hud"])
+		sensor_choices -= "Diagnostic"
+	var/sensor_type = show_radial_menu(src, src, sensor_choices)
+	if(!sensor_type)
 		return
 
-	visible_message(SPAN_NOTICE("[src] neatly folds inwards, compacting down to a rectangular card."), SPAN_NOTICE("You neatly fold inwards, compacting down to a rectangular card."))
+	remove_med_sec_hud()
+	// Verify that the pAI hasn't been reset while radial menu has been left open.
+	var/cheapskate_attempt
+	switch(sensor_type)
+		if("Security")
+			if(!installed_software["sec_hud"])
+				cheapskate_attempt = TRUE
+		if("Medical")
+			if(!installed_software["med_hud"])
+				cheapskate_attempt = TRUE
+		if("Diagnostic")
+			if(!installed_software["d_hud"])
+				cheapskate_attempt = TRUE
 
-	stop_pulling()
-	reset_perspective(card)
+	// No free HUD for you, boyo!
+	if(cheapskate_attempt)
+		to_chat(src, SPAN_USERDANGER("ERROR: [uppertext(sensor_type)] HUD SOFTWARE WAS UNINSTALLED BEFORE [uppertext(sensor_type)] HUD ACTIVATION COULD BE COMPLETED."))
+		to_chat(src, SPAN_DANGER("RE-INSTALL [uppertext(sensor_type)] HUD SOFTWARE BEFORE ATTEMPTING TO ACTIVATE [uppertext(sensor_type)] HUD."))
 
-// If we are being held, handle removing our holder from their inv.
-	var/obj/item/holder/H = loc
-	if(istype(H))
-		var/mob/living/M = H.loc
-		if(istype(M))
-			M.drop_item_to_ground(H)
-		H.loc = get_turf(src)
-		loc = get_turf(H)
+	switch(sensor_type)
+		if("Security")
+			add_sec_hud()
+			to_chat(src, SPAN_NOTICE("Security records overlay enabled."))
+		if("Medical")
+			add_med_hud()
+			to_chat(src, SPAN_NOTICE("Life signs monitor overlay enabled."))
+		if("Diagnostic")
+			add_diag_hud()
+			to_chat(src, SPAN_NOTICE("Robotics diagnostic overlay enabled."))
+		if("None")
+			to_chat(src, SPAN_NOTICE("Sensor augmentations disabled."))
 
-	// Move us into the card and move the card to the ground
-	//This seems redundant but not including the forced loc setting messes the behavior up.
-	loc = card
-	card.loc = get_turf(card)
-	forceMove(card)
-	card.forceMove(card.loc)
-	icon_state = "[chassis]"
+/mob/living/silicon/pai/proc/control_headlamp()
+	if(stat)
+		to_chat(src, SPAN_DANGER("This function is currently offline!"))
+		return
 
-/mob/living/silicon/pai/Bump()
-	return
+	var/atom/movable/actual_location = istype(loc, /obj/item/paicard) ? loc : src
+	if(!flashlight_on)
+		actual_location.set_light(2)
+		card.set_light(2)
+	else
+		actual_location.set_light(0)
+		card.set_light(0)
 
-/mob/living/silicon/pai/Bumped()
-	return
+	flashlight_on = !flashlight_on
+	return flashlight_on
 
-/mob/living/silicon/pai/start_pulling(atom/movable/AM, state, force = pull_force, show_message = FALSE)
-	return FALSE
-
-/mob/living/silicon/pai/examine(mob/user)
-	. = ..()
-
-	switch(stat)
-		if(CONSCIOUS)
-			if(!client)
-				. += SPAN_NOTICE("It appears to be in stand-by mode.") // AFK
-		if(UNCONSCIOUS)
-			. += SPAN_WARNING("It doesn't seem to be responding.")
-		if(DEAD)
-			. += SPAN_DEADSAY("It looks completely unsalvageable.")
-
-	if(print_flavor_text())
-		. += SPAN_NOTICE(print_flavor_text())
-
-	if(pose)
-		if(findtext(pose,".",length(pose)) == 0 && findtext(pose,"!",length(pose)) == 0 && findtext(pose,"?",length(pose)) == 0)
-			pose = addtext(pose,".") //Makes sure all emotes end with a period.
-		. += SPAN_NOTICE("It is [pose]")
-
-/mob/living/silicon/pai/bullet_act(obj/projectile/Proj)
-	..(Proj)
-	if(stat != 2)
-		spawn(1)
-			close_up()
-	return 2
+/mob/living/silicon/pai/open_pda()
+	pda.ui_interact(src)
 
 // No binary for pAIs.
 /mob/living/silicon/pai/binarycheck()
-	return 0
+	return FALSE
 
 // Handle being picked up.
-
-
 /mob/living/silicon/pai/get_scooped(mob/living/carbon/grabber)
 	var/obj/item/holder/H = ..()
 	if(!istype(H))

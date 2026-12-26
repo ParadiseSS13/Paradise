@@ -37,6 +37,18 @@
 	var/mob/living/silicon/robot/M = C.mob
 	M.a_intent_change(INTENT_HOTKEY_LEFT)
 
+/datum/keybinding/pai/can_use(client/C, mob/M)
+	return ispAI(M) && ..()
+
+/datum/keybinding/pai/switch_intent
+	name = "Switch Intents"
+	keys = list("4")
+
+/datum/keybinding/pai/switch_intent/down(client/C)
+	. = ..()
+	var/mob/living/silicon/pai/M = C.mob
+	M.a_intent_change(INTENT_HOTKEY_LEFT)
+
 /datum/keybinding/robot/cycle_modules
 	name = "Cycle Modules"
 	keys = list("X")
