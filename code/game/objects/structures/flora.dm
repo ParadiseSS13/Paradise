@@ -33,7 +33,7 @@
 	icon_state = "pine_c"
 
 /obj/structure/flora/tree/pine/xmas/presentless
-	desc = "A wondrous decorated Christmas tree. It has presents, though none of them seem to have your name on them."
+	desc = "A wondrously decorated Christmas tree. It has presents, though none of them seem to have your name on them."
 
 /obj/structure/flora/tree/pine/xmas/presentless/Initialize(mapload)
 	. = ..()
