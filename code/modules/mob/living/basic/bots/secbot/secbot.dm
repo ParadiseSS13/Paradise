@@ -9,6 +9,7 @@
 	health = 25
 	maxHealth = 25
 	damage_coeff = list(BRUTE = 0.5, BURN = 0.7, TOX = 0, STAMINA = 0, OXY = 0)
+	bot_mode_flags = BOT_MODE_ON | BOT_MODE_REMOTE_ENABLED | BOT_MODE_ROUNDSTART_POSSESSION
 
 	req_one_access = list(ACCESS_SECURITY)
 	radio_channel = "Security" // Security channel

@@ -114,3 +114,7 @@ If ever any of these procs are useful for non-shuttles, rename it to proc/rotate
 /obj/machinery/light/shuttleRotate(rotation, params)
 	. = ..()
 	offset_by_dir()
+
+/obj/machinery/camera/shuttleRotate(rotation, params)
+	. = ..()
+	offset_by_dir()

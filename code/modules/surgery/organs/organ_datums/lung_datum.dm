@@ -2,17 +2,26 @@
 	organ_tag = ORGAN_DATUM_LUNGS
 
 	//Breath damage
-
-	var/safe_oxygen_min = 16 // Minimum safe partial pressure of O2, in kPa
+	/// Minimum partial pressure of O2 required to breathe, in kPa.
+	var/safe_oxygen_min = 16
+	/// Maximum partial pressure of O2 that can be tolerated before being poisoned by it, in kPa.
 	var/safe_oxygen_max = 0
+	/// Minimum partial pressure of N2 required to breathe, in kPa.
 	var/safe_nitro_min = 0
+	/// Maximum partial pressure of N2 that can be tolerated before being poisoned by it, in kPa.
 	var/safe_nitro_max = 0
+	/// Minimum partial pressure of CO2 required to breathe, in kPa.
 	var/safe_co2_min = 0
-	var/safe_co2_max = 10 // Yes it's an arbitrary value who cares?
+	/// Maximum partial pressure of CO2 that can be tolerated before being poisoned by it, in kPa.
+	var/safe_co2_max = 10 // Yes it's an arbitrary value! Who cares?
+	/// Minimum partial pressure of Toxin required to breathe, in kPa.
 	var/safe_toxins_min = 0
+	/// Maximum partial pressure of Toxin that can be tolerated before being poisoned by it, in kPa.
 	var/safe_toxins_max = 0.05
-	var/SA_para_min = 1 //Sleeping agent
-	var/SA_sleep_min = 5 //Sleeping agent
+	/// Partial pressure of N2O that will cause paralysis when inhaled, in kPa.
+	var/SA_para_min = 1
+	/// Partial pressure of N2O that will cause unconciousness when inhaled, in kPa.
+	var/SA_sleep_min = 5
 
 
 	var/oxy_breath_dam_min = MIN_TOXIC_GAS_DAMAGE
@@ -32,7 +41,7 @@
 	var/cold_level_1_threshold = 260
 	var/cold_level_2_threshold = 200
 	var/cold_level_3_threshold = 120
-	var/cold_level_1_damage = COLD_GAS_DAMAGE_LEVEL_1 //Keep in mind with gas damage levels, you can set these to be negative, if you want someone to heal, instead.
+	var/cold_level_1_damage = COLD_GAS_DAMAGE_LEVEL_1 // Keep in mind with gas damage levels, you can set these to be negative, if you want someone to heal, instead.
 	var/cold_level_2_damage = COLD_GAS_DAMAGE_LEVEL_2
 	var/cold_level_3_damage = COLD_GAS_DAMAGE_LEVEL_3
 	var/cold_damage_types = list(BURN = 1)
@@ -300,20 +309,20 @@
 
 
 /datum/organ/lungs/vox
-	safe_oxygen_min = 0 //We don't breathe this
-	safe_oxygen_max = 0.05 //This is toxic to us
-	safe_nitro_min = 16 //We breathe THIS!
-	oxy_damage_type = TOX //And it poisons us
+	safe_oxygen_min = 0 // We don't breathe this.
+	safe_oxygen_max = 0.05 // This is toxic to us.
+	safe_nitro_min = 16 // We breathe THIS!
+	oxy_damage_type = TOX // And it poisons us.
 
 /datum/organ/lungs/plasmamen
-	safe_oxygen_min = 0 //We don't breath this
-	safe_toxins_min = 16 //We breathe THIS!
+	safe_oxygen_min = 0 // We don't breath this.
+	safe_toxins_min = 16 // We breathe THIS!
 	safe_toxins_max = 0
 
 /datum/organ/lungs/drask
 	cold_message = "an invigorating coldness"
 	cold_level_3_threshold = 60
-	cold_level_1_damage = -COLD_GAS_DAMAGE_LEVEL_1 //They heal when the air is cold
+	cold_level_1_damage = -COLD_GAS_DAMAGE_LEVEL_1 // They heal when the air is cold.
 	cold_level_2_damage = -COLD_GAS_DAMAGE_LEVEL_2
 	cold_level_3_damage = -COLD_GAS_DAMAGE_LEVEL_3
 	cold_damage_types = list(BRUTE = 0.5, BURN = 0.25)
@@ -359,20 +368,31 @@
 	. = ..()
 	make_advanced()
 
+// Summary of stats:
+//
+// Only needs 1/2 the oxygen/nitrogen/plasma of standard lungs to breathe. Enterprising users can double their internals' endurance.
+// Can resist up to 2 atmospheres of toxic gasses (not including N2O).
+// Can safely breathe gasses 60 degrees lower than normal lungs, takes medium damage 60 degrees lower than normal lungs, and takes max damage 20 degrees lower than normal lungs.
+//
 /datum/organ/lungs/proc/make_advanced()
-	safe_toxins_max = 20
-	safe_co2_max = 20
+	safe_oxygen_min = 8
+	safe_toxins_max = 200
+	safe_co2_max = 200
 
+	// Technically bad for drasks, but it's easy enough (and desirable for them) to make internals colder than the last threshold. Something something it interferes with their cold metabolism a bit.
 	cold_level_1_threshold = 200
 	cold_level_2_threshold = 140
 	cold_level_3_threshold = 100
 
 /datum/organ/lungs/vox/make_advanced()
 	. = ..()
-	safe_oxygen_max = 20
+	safe_oxygen_max = 200
+	safe_oxygen_min = 0
+	safe_nitro_min = 8
 
 /datum/organ/lungs/plasmamen/make_advanced()
 	. = ..()
-	safe_oxygen_max = 20
+	safe_oxygen_max = 200
 	safe_toxins_max = 0
+	safe_toxins_min = 8
 

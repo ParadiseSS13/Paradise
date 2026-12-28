@@ -345,6 +345,8 @@
 /obj/machinery/door/window/crowbar_act(mob/user, obj/item/I)
 	if(operating)
 		return
+	if(pry_barricade(user, I))
+		return TRUE
 	if(flags & NODECONSTRUCT)
 		return
 	. = TRUE

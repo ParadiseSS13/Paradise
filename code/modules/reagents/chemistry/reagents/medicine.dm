@@ -11,7 +11,8 @@
 
 	handle_addiction(M, total_depletion_rate)
 	sate_addiction(M)
-	holder.remove_reagent(id, total_depletion_rate) //medicine reagents stay longer if you have a better metabolism
+	// Draining a reagent won't start a reaction. Pass safety = TRUE to skip handle_reactions().
+	holder.remove_reagent(id, total_depletion_rate, safety = TRUE) //medicine reagents stay longer if you have a better metabolism
 	return STATUS_UPDATE_NONE
 
 /datum/reagent/medicine/hydrocodone
@@ -460,7 +461,7 @@
 	if(prob(50))
 		for(var/datum/reagent/R in M.reagents.reagent_list)
 			if(R != src)
-				M.reagents.remove_reagent(R.id,1)
+				M.reagents.remove_reagent(R.id, 1, safety = TRUE)
 	return ..() | update_flags
 
 /datum/reagent/medicine/omnizine
@@ -563,7 +564,7 @@
 	var/update_flags = STATUS_UPDATE_NONE
 	for(var/datum/reagent/R in M.reagents.reagent_list)
 		if(R != src)
-			M.reagents.remove_reagent(R.id,5)
+			M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 	if(M.health > 20)
 		update_flags |= M.adjustToxLoss(5*REAGENTS_EFFECT_MULTIPLIER, FALSE)
 	if(prob(6))
@@ -597,7 +598,7 @@
 	var/update_flags = STATUS_UPDATE_NONE
 	for(var/datum/reagent/R in M.reagents.reagent_list)
 		if(R != src)
-			M.reagents.remove_reagent(R.id,4)
+			M.reagents.remove_reagent(R.id, 4, safety = TRUE)
 	M.radiation = max(0, M.radiation-70)
 	if(prob(75))
 		update_flags |= M.adjustToxLoss(-4*REAGENTS_EFFECT_MULTIPLIER, FALSE)
@@ -813,14 +814,15 @@
 /datum/reagent/medicine/morphine
 	name = "Morphine"
 	id = "morphine"
-	description = "A strong but highly addictive opiate painkiller with sedative side effects."
+	description = "An analgesic opioid used for treating severe acute and chronic pain. Common side effects include diziness, drowsiness, confusion, and euphoria. \
+	In serious cases, may cause dangerous respiritory depression. It has a high risk of addiction and abuse."
 	reagent_state = LIQUID
 	color = "#700258"
 	overdose_threshold = 20
 	addiction_chance = 10
-	addiction_threshold = 15
-	metabolization_rate = 0.25 //Lasts for 120 seconds
-	shock_reduction = 50
+	addiction_threshold = 10
+	metabolization_rate = 0.25 // 30u lasts for 120 seconds.
+	shock_reduction = 300
 	harmless = FALSE
 	taste_description = "a delightful numbing"
 	allowed_overdose_process = TRUE
@@ -832,12 +834,43 @@
 		if(1 to 15)
 			if(prob(7))
 				M.emote("yawn")
+			if(prob(10))
+				to_chat(M, SPAN_NOTICE("[pick("You feel a comforting warmth come over you...", "You begin to feel more cozy...", "You begin to relax...", "Everything feels a little bit better.")]"))
 		if(16 to 35)
-			M.Drowsy(40 SECONDS)
+			M.Drowsy(20 SECONDS)
+			if(prob(20))
+				M.AdjustConfused(2 SECONDS)
+			if(prob(15))
+				to_chat(M, SPAN_NOTICE("[pick("You feel wonderful.", "Everything feels so much better.", "All your unhappy thoughts begin to melt away...", "All pain feels so far away...")]"))
 		if(36 to INFINITY)
-			M.Paralyse(30 SECONDS)
 			M.Drowsy(40 SECONDS)
+			if(prob(40))
+				M.AdjustConfused(5 SECONDS)
+			if(prob(10))
+				to_chat(M, SPAN_NOTICE("[pick("You feel absolutely incredible!", "The world feels perfect.", "You are awash in a sea of bliss.", "You've never felt so good in your life!", "Nothing will ever beat this.")]"))
 	return ..() | update_flags
+
+/datum/reagent/medicine/morphine/overdose_process(mob/living/M, severity)
+	var/update_flags = STATUS_UPDATE_NONE
+	if(current_cycle < 5)
+		return update_flags
+
+	if(prob(20))
+		M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // Respiritory depression.
+	if(M.get_drunkenness())
+		M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // Alcohol and opioids are a bad mix.
+
+	if(prob(10) && !M.stat == UNCONSCIOUS)
+		M.AdjustStunned(4 SECONDS)
+		to_chat(M, SPAN_WARNING("You stare off into space and let the world fade away..."))
+
+	if(prob(5) && !M.stat == UNCONSCIOUS)
+		to_chat(M, SPAN_WARNING("You feel so warm and cozy... You could just nap for a while..."))
+		M.AdjustSleeping(10 SECONDS, bound_upper = 2 MINUTES)
+		if(prob(50))
+			M.AdjustLoseBreath(10 SECONDS, bound_upper = 60 SECONDS) // MORE respiritory depression.
+
+	return update_flags
 
 /datum/reagent/medicine/oculine
 	name = "Oculine"
@@ -1442,7 +1475,7 @@
 	for(var/I in M.reagents.reagent_list)
 		var/datum/reagent/R = I
 		if(drug_list.Find(R.id))
-			M.reagents.remove_reagent(R.id, 5)
+			M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 	M.AdjustDruggy(-10 SECONDS)
 	M.AdjustHallucinate(-5 SECONDS)
 	M.AdjustJitter(-10 SECONDS)
@@ -1557,9 +1590,9 @@
 		if(R != src)
 			if(R.id == "ultralube" || R.id == "lube")
 				// Flushes lube and ultra-lube even faster than other chems
-				M.reagents.remove_reagent(R.id, 5)
+				M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 			else
-				M.reagents.remove_reagent(R.id, 1)
+				M.reagents.remove_reagent(R.id, 1, safety = TRUE)
 	return ..() | update_flags
 
 /datum/reagent/medicine/degreaser/reaction_turf(turf/simulated/T, volume)
@@ -1713,7 +1746,7 @@
 				update_flags |= M.adjustFireLoss(1 * REAGENTS_EFFECT_MULTIPLIER, FALSE)
 			for(var/datum/reagent/R in M.reagents.reagent_list)
 				if(stimulant_list.Find(R.id))
-					M.reagents.remove_reagent(R.id, 0.5) //We will be generous (for nukies really) and purge out the chemicals during this phase, so they don't fucking die during the next phase. Of course, if they try to use adrenals in the next phase, well...
+					M.reagents.remove_reagent(R.id, 0.5, safety = TRUE) //We will be generous (for nukies really) and purge out the chemicals during this phase, so they don't fucking die during the next phase. Of course, if they try to use adrenals in the next phase, well...
 		if(20 to 43)
 			//If they have stimulants or stimulant drugs then just apply toxin damage instead.
 			if(has_stimulant)

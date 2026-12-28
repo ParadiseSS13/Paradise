@@ -113,7 +113,7 @@
 		)
 
 /obj/item/clothing/suit/apron/overalls
-	name = "coveralls"
+	name = "overalls"
 	desc = "A set of denim overalls."
 	icon_state = "overalls"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS
@@ -1470,7 +1470,7 @@
 	)
 
 /obj/item/clothing/suit/hooded/abaya/proc/reskin_abaya(mob/living/L)
-	var/choice = input(L, "You may only change the color once.", "Reskin Abaya") in options
+	var/choice = direct_input_list(L, "You may only change the color once.", "Reskin Abaya", options)
 
 	if(!options[choice] || HAS_TRAIT(L, TRAIT_HANDS_BLOCKED) || !in_range(L, src))
 		return

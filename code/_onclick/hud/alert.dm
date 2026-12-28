@@ -642,6 +642,13 @@ so as to remain in compliance with the most up-to-date laws."
 /atom/movable/screen/alert/ghost/cryo
 	desc = "Would you like to ghost? Your body will automatically be moved into cryostorage."
 
+/atom/movable/screen/alert/ghost/cryo/handle_ghosting(mob/living/carbon/human/target)
+	// The alert can outlive the pod if the body was moved out some other way.
+	if(!istype(target.loc, /obj/machinery/cryopod))
+		target.clear_alert("cryopod")
+		return
+	return ..()
+
 /atom/movable/screen/alert/ghost/xeno
 	desc = "Would you like to ghost? You will be notified when your body is removed from the nest."
 

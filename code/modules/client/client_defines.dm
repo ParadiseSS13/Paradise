@@ -165,6 +165,10 @@
 	*/
 	/// Was used to handle view modifications. Now only used for a mecha module. Please just edit the string in the future
 	var/list/ViewMods = list()
+	/// Where the map divider goes back to when Auto Fit is turned off
+	var/manual_map_split
+	/// The view size a ghost has zoomed to, null when not zoomed
+	var/ghost_zoom_view
 	/// Stores the viewmod we set using this system. Only used for a mecha module
 	var/ViewModsActive = FALSE
 	/// Stores the icon size we use for skins. As the server has control freak enabled, this is always static

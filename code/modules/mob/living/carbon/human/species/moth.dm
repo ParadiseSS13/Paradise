@@ -1,5 +1,6 @@
 #define COCOON_HARM_AMOUNT 50
 #define COCOON_NUTRITION_AMOUNT -200
+#define COCOON_HEAL_AMOUNT 25
 
 /datum/species/moth
 	name = "Nian"
@@ -243,8 +244,17 @@
 
 	for(var/mob/living/carbon/human/H in contents)
 		H.remove_status_effect(STATUS_EFFECT_COCOONED)
+		H.adjustBruteLoss(-COCOON_HEAL_AMOUNT)
+		H.adjustFireLoss(-COCOON_HEAL_AMOUNT)
 		H.adjust_nutrition(COCOON_NUTRITION_AMOUNT)
 		H.WakeUp()
+		var/obj/item/organ/internal/eyes/E = H.get_int_organ(/obj/item/organ/internal/eyes)
+		if(E)
+			E.damage = 0
+		H.cure_blind()
+		H.cure_nearsighted()
+		H.SetEyeBlind(0)
+		H.SetEyeBlurry(0)
 		H.forceMove(loc)
 		H.create_log(MISC_LOG, "has emerged from their cocoon with the nutrition level of [H.nutrition][H.nutrition <= NUTRITION_LEVEL_STARVING ? ", now starving" : ""]")
 	return ..()
@@ -270,6 +280,7 @@
 
 #undef COCOON_HARM_AMOUNT
 #undef COCOON_NUTRITION_AMOUNT
+#undef COCOON_HEAL_AMOUNT
 
 /datum/species/moth/generate_random_appearance(prosthesis_prob = 5, datum/character_save/appearance = null, use_gender = null)
 	if(!istype(appearance))

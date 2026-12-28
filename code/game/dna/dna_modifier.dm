@@ -539,7 +539,7 @@
 			radiation_intensity = clamp(text2num(params["value"]), 1, 10)
 	////////////////////////////////////////////////////////
 		if("changeUITarget")
-			selected_ui_target = clamp(text2num(params["value"]), 1, 15)
+			selected_ui_target = clamp(text2num(params["value"]), 0, 15)
 			selected_ui_target_hex = num2text(selected_ui_target, 1, 16)
 		if("selectUIBlock") // This chunk of code updates selected block / sub-block based on click
 			var/select_block = text2num(params["block"])

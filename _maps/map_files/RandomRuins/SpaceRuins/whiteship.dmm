@@ -72,7 +72,7 @@
 /area/shuttle/abandoned)
 "qK" = (
 /obj/structure/table/reinforced,
-/obj/item/whiteship_port_generator,
+/obj/item/port_generator/whiteship,
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/abandoned)
 "ri" = (
@@ -100,10 +100,7 @@
 /turf/simulated/floor/plating,
 /area/shuttle/abandoned)
 "uA" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/abandoned)
 "vz" = (

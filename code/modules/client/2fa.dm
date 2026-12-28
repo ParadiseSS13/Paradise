@@ -14,7 +14,7 @@
 		B.set_content("[title_text][img_data]")
 		B.open(FALSE)
 
-		var/entered_code = input(usr, "Please enter a code from your auth app. Failure to enter the code correctly will abort 2FA setup.", "2FA Validation")
+		var/entered_code = stripped_input(usr, "Please enter a code from your auth app. Failure to enter the code correctly will abort 2FA setup.\nDO NOT INCLUDE SPACES OR A DASH - JUST 123456", "2FA Validation")
 		if(!entered_code)
 			alert(usr, "2FA Setup aborted!")
 			B.close()
@@ -37,10 +37,12 @@
 			"secret" = mfa_secret
 		))
 
-		if(!insert_qry.warn_execute())
+		// Don't log errors here, they would have the secret in them
+		if(!insert_qry.warn_execute(log_error = FALSE))
 			qdel(insert_qry)
 			alert(usr, "MFA failed to save to the DB - please inform the server host.")
 			return
+		qdel(insert_qry)
 
 		// Default to IP change only
 		prefs._2fa_status = _2FA_ENABLED_IP
@@ -74,7 +76,7 @@
 					return
 
 			// Prompt them for a code to make sure they know what they are doing
-			var/entered_code = input(usr, "Please enter a code from your auth app", "2FA Validation")
+			var/entered_code = stripped_input(usr, "Please enter a code from your auth app\nDO NOT INCLUDE SPACES OR A DASH - JUST 123456", "2FA Validation")
 			if(!entered_code)
 				alert(usr, "2FA deactivation aborted!")
 				return
@@ -109,6 +111,7 @@
 			// If we are here, they authed properly
 			var/datum/db_query/dbq = SSdbcore.NewQuery("DELETE FROM 2fa_secrets WHERE ckey=:ckey", list("ckey" = ckey))
 			dbq.warn_execute()
+			qdel(dbq)
 			prefs._2fa_status = _2FA_DISABLED
 			prefs.save_preferences(src)
 			prefs.ShowChoices(usr)
