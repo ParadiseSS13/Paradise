@@ -44,7 +44,8 @@
 	if(istype(buckled, /obj/structure/chair) || istype(buckled, /obj/vehicle/bike) || !isturf(loc))
 		return
 
-	for(var/limb_tag in list("l_leg","r_leg","l_foot","r_foot"))
+	var/static/list/leg_tags = list("l_leg", "r_leg", "l_foot", "r_foot")
+	for(var/limb_tag in leg_tags)
 		var/obj/item/organ/external/E = bodyparts_by_name[limb_tag]
 		if(!E || (E.status & ORGAN_DEAD) || E.is_malfunctioning() || !E.properly_attached || HAS_TRAIT(src, TRAIT_PARAPLEGIC))
 			if(E?.status & ORGAN_DEAD && HAS_TRAIT(src, TRAIT_I_WANT_BRAINS))

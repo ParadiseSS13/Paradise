@@ -1,24 +1,19 @@
 /datum/ai_controller/basic_controller/minebot/abandoned_minebot_ranged
 	blackboard = list(
-		BB_BASIC_MOB_CURRENT_TARGET = null,
-		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic/always_check_factions,
-		BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION = null,
+		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
 		BB_RANGED_SKIRMISH_MIN_DISTANCE = 4,
 		BB_RANGED_SKIRMISH_MAX_DISTANCE = 6,
 		BB_AUTOMATED_MINING = TRUE,
 		BB_TARGET_MINIMUM_STAT = UNCONSCIOUS,
-		BB_TARGET_MINERAL_TURF = null,
 		BB_BLACKLIST_MINERAL_TURFS = list(),
-		BB_PREVIOUS_UNREACHABLE_WALL = null,
-		BB_MINEBOT_GIBTONITE_RUN = null
 	)
 
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/flee_target/minebot_gibtonite,
-		/datum/ai_planning_subtree/find_and_hunt_target/hunt_ores/abandoned_minebot,
-		/datum/ai_planning_subtree/simple_find_target/not_while_observed,
+		/datum/ai_planning_subtree/simple_find_target,
 		/datum/ai_planning_subtree/maintain_distance,
 		/datum/ai_planning_subtree/basic_ranged_attack_subtree/abandoned_minebot,
+		/datum/ai_planning_subtree/find_and_hunt_target/hunt_ores/abandoned_minebot,
 		/datum/ai_planning_subtree/minebot_mining
 	)
 
@@ -31,7 +26,7 @@
 /datum/ai_planning_subtree/find_and_hunt_target/hunt_ores/abandoned_minebot/select_behaviors(datum/ai_controller/controller, seconds_per_tick)
 	// if we're not mining, don't pick up ores
 	if(!controller.blackboard[BB_AUTOMATED_MINING])
-		return
+		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
 
 	return ..()
 

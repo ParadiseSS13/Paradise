@@ -919,14 +919,8 @@
 
 					viewrange = actual_new_range
 
-					if(actual_new_range != parent.view)
-						parent.view = actual_new_range
-						// Update the size of the click catcher
-						var/list/actualview = getviewsize(parent.view)
-						parent.void.UpdateGreed(actualview[1],actualview[2])
-
-					parent.fit_viewport()
-					parent.debug_text_overlay?.update_view(parent)
+					parent.end_ghost_zoom()
+					parent.set_map_view(actual_new_range, TRUE)
 
 				if("afk_watch")
 					if(!(toggles2 & PREFTOGGLE_2_AFKWATCH))
