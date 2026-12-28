@@ -42,7 +42,6 @@ GLOBAL_LIST_INIT(gas_recipe_meta, gas_recipes_list())
 	min_temp = 50000
 	max_temp = 150000
 	energy_release = -2500000
-	//requirements = list("hydrogen" = 300, "agent_b" = 50)
 	requirements = list("hydrogen" = 300)
 	products = list(/obj/item/stack/sheet/mineral/metal_hydrogen = 1)
 
