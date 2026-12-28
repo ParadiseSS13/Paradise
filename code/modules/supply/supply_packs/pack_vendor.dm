@@ -57,7 +57,7 @@
 
 /datum/supply_packs/vending/imported
 	name = "Imported Vending Machines"
-	cost = 500
+	cost = 800
 	contains = list(/obj/item/vending_refill/sustenance,
 					/obj/item/vending_refill/robotics,
 					/obj/item/vending_refill/sovietsoda,
