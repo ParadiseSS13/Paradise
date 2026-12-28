@@ -23,6 +23,12 @@
 	desc = "A powdered wig."
 	icon_state = "pwig"
 	icon_monitor = 'icons/mob/clothing/species/machine/monitor/hat.dmi'
+	sprite_sheets = list(
+		"Drask" = 'icons/mob/clothing/species/drask/head.dmi',
+		"Grey" = 'icons/mob/clothing/species/grey/head.dmi',
+		"Kidan" = 'icons/mob/clothing/species/kidan/head.dmi',
+		"Vox" = 'icons/mob/clothing/species/vox/head.dmi'
+	)
 
 /obj/item/clothing/head/justice_wig
 	name = "justice wig"
@@ -30,6 +36,12 @@
 	icon_state = "jwig"
 	dog_fashion = /datum/dog_fashion/head/justice_wig
 	icon_monitor = 'icons/mob/clothing/species/machine/monitor/hat.dmi'
+	sprite_sheets = list(
+		"Drask" = 'icons/mob/clothing/species/drask/head.dmi',
+		"Grey" = 'icons/mob/clothing/species/grey/head.dmi',
+		"Kidan" = 'icons/mob/clothing/species/kidan/head.dmi',
+		"Vox" = 'icons/mob/clothing/species/vox/head.dmi'
+	)
 
 /obj/item/clothing/head/that
 	name = "top-hat"

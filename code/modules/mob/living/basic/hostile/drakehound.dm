@@ -1,6 +1,6 @@
 /mob/living/basic/drakehound_breacher
 	name = "Drakehound Breacher"
-	desc = "A unathi raider with a viscious streak."
+	desc = "A unathi raider with a vicious streak."
 	icon = 'icons/mob/simple_human.dmi'
 	icon_state = "drakehound"
 	icon_living = "drakehound"
