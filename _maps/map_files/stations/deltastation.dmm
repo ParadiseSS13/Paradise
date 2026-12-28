@@ -62930,6 +62930,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/door/airlock/engineering,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/aft_starboard)
 "jMD" = (
