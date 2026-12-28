@@ -23803,7 +23803,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 10
 	},
-/obj/machinery/r_n_d/protolathe/loaded,
+/obj/machinery/rnd/protolathe/loaded/upgraded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "bNu" = (
@@ -24364,18 +24364,6 @@
 "bPy" = (
 /obj/machinery/mecha_part_fabricator/loaded/station,
 /turf/simulated/floor/plasteel/dark,
-/area/station/science/robotics)
-"bPz" = (
-/obj/machinery/light_switch/directional/north,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
-/obj/effect/turf_decal/tiles/department/science/corner{
-	dir = 4
-	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
-/turf/simulated/floor/plasteel,
 /area/station/science/robotics)
 "bPA" = (
 /obj/machinery/space_heater,
@@ -51650,7 +51638,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
 	},
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "gOk" = (
@@ -55247,16 +55235,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry)
-"iqL" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/effect/turf_decal/delivery/white/hollow,
-/obj/effect/turf_decal/tiles/department/command,
-/obj/machinery/ai_node/processing_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark,
-/area/station/science/server/coldroom)
 "iqM" = (
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
@@ -59853,6 +59831,16 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
+"knN" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 4
+	},
+/obj/effect/turf_decal/delivery/white/hollow,
+/obj/effect/turf_decal/tiles/department/command,
+/obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
+/turf/simulated/floor/plasteel/dark,
+/area/station/science/server/coldroom)
 "knT" = (
 /obj/structure/disposalpipe/trunk,
 /obj/machinery/disposal,
@@ -63559,10 +63547,10 @@
 /turf/simulated/floor/carpet,
 /area/station/supply/qm)
 "lTr" = (
-/obj/machinery/r_n_d/scientific_analyzer,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 5
 	},
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "lTs" = (
@@ -64814,6 +64802,17 @@
 	},
 /turf/simulated/floor/catwalk,
 /area/station/command/teleporter)
+"muq" = (
+/obj/machinery/light_switch/directional/north,
+/obj/item/radio/intercom{
+	name = "east bump";
+	pixel_x = 28
+	},
+/obj/effect/turf_decal/tiles/department/science/corner{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel,
+/area/station/science/robotics)
 "muD" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/decal/cleanable/dirt,
@@ -67935,7 +67934,7 @@
 /area/station/science/xenobiology)
 "nNQ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/purple,
-/obj/machinery/atmospherics/meter,
+/obj/item/pipe_meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "nOo" = (
@@ -71891,6 +71890,17 @@
 /obj/effect/turf_decal/tiles/department/virology/side,
 /turf/simulated/floor/plasteel,
 /area/station/medical/virology)
+"pyp" = (
+/obj/machinery/computer/guestpass/directional/north,
+/obj/effect/turf_decal/tiles/department/science/side{
+	dir = 9
+	},
+/obj/machinery/button/windowtint/offset/west{
+	id = "rnd"
+	},
+/obj/machinery/rnd/circuit_imprinter/loaded,
+/turf/simulated/floor/plasteel,
+/area/station/science/rnd)
 "pyw" = (
 /obj/structure/table/reinforced,
 /obj/effect/decal/cleanable/dirt,
@@ -72449,7 +72459,7 @@
 /area/station/hallway/secondary/entry/north)
 "pJF" = (
 /obj/effect/turf_decal/tiles/department/engineering/side,
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/shipwright)
 "pJU" = (
@@ -75435,17 +75445,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plasteel,
 /area/station/public/storage/tools/auxiliary)
-"qUx" = (
-/obj/machinery/computer/guestpass/directional/north,
-/obj/effect/turf_decal/tiles/department/science/side{
-	dir = 9
-	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
-/obj/machinery/button/windowtint/offset/west{
-	id = "rnd"
-	},
-/turf/simulated/floor/plasteel,
-/area/station/science/rnd)
 "qUH" = (
 /turf/simulated/floor/plasteel/stairs/right,
 /area/station/command/bridge)
@@ -77823,8 +77822,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
 "rWB" = (
+/obj/item/pipe_meter,
 /obj/machinery/atmospherics/pipe/manifold/visible/red,
-/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "rWJ" = (
@@ -86002,16 +86001,6 @@
 /obj/effect/turf_decal/delivery/blue/hollow,
 /turf/simulated/floor/plasteel,
 /area/station/supply/storage)
-"vIO" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/effect/turf_decal/delivery/white/hollow,
-/obj/effect/turf_decal/tiles/department/command,
-/obj/machinery/ai_node/network_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark,
-/area/station/science/server/coldroom)
 "vJm" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -137991,10 +137980,10 @@ ten
 jIA
 vwC
 cbd
-iqL
+knN
 ukV
 crR
-vIO
+knN
 cbd
 iXW
 xdY
@@ -139261,7 +139250,7 @@ yef
 yef
 bKo
 bIa
-bPz
+muq
 bRp
 bTg
 tJA
@@ -141312,7 +141301,7 @@ bFH
 bHU
 bwv
 bED
-qUx
+pyp
 bLo
 bNt
 qvO

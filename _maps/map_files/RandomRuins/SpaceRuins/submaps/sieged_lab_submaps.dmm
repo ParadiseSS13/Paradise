@@ -84,10 +84,6 @@
 /obj/effect/spawner/random/dirt/often,
 /turf/simulated/floor/plating,
 /area/template_noop)
-"bD" = (
-/obj/structure/salvageable/circuit_imprinter,
-/turf/simulated/floor/plasteel/white,
-/area/template_noop)
 "bL" = (
 /obj/structure/barricade/sandbags,
 /turf/simulated/floor/plating,
@@ -1487,6 +1483,10 @@
 /obj/effect/mapping_helpers/turfs/burn,
 /obj/effect/spawner/random/blood/maybe,
 /turf/simulated/floor/plating,
+/area/template_noop)
+"FL" = (
+/obj/structure/salvageable/circuit_imprinter,
+/turf/simulated/floor/plasteel/white,
 /area/template_noop)
 "FU" = (
 /obj/structure/table,
@@ -4482,7 +4482,7 @@ nK
 Iy
 np
 KG
-bD
+FL
 KG
 Ea
 nK

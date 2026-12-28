@@ -29,16 +29,6 @@
 	},
 /turf/simulated/floor/carpet/grimey,
 /area/station/security/detective)
-"aar" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 6
-	},
-/obj/machinery/ai_node/network_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
-/area/station/science/server/coldroom)
 "aas" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -11029,7 +11019,7 @@
 /area/station/maintenance/security/starboard)
 "bKq" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/r_n_d/protolathe/loaded,
+/obj/machinery/rnd/protolathe/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "bKv" = (
@@ -20637,10 +20627,10 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/meeting_room)
 "djd" = (
-/obj/machinery/r_n_d/scientific_analyzer,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 9
 	},
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "djh" = (
@@ -28803,6 +28793,16 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/toxins/launch)
+"eSO" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 6
+	},
+/obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
+/turf/simulated/floor/plasteel/dark/telecomms{
+	icon_state = "bcircuit"
+	},
+/area/station/science/server/coldroom)
 "eST" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -42624,7 +42624,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 10
 	},
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "hWd" = (
@@ -67182,16 +67182,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/security/processing)
-"nfq" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 5
-	},
-/obj/machinery/ai_node/processing_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
-/area/station/science/server/coldroom)
 "nfv" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -84730,6 +84720,16 @@
 /obj/effect/spawner/random/maintenance,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/science/fore)
+"qUw" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 5
+	},
+/obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
+/turf/simulated/floor/plasteel/dark/telecomms{
+	icon_state = "bcircuit"
+	},
+/area/station/science/server/coldroom)
 "qUG" = (
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
@@ -96294,7 +96294,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 8
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
+/obj/machinery/rnd/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "tyK" = (
@@ -104214,7 +104214,6 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 1
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/robotics)
 "vhk" = (
@@ -116429,8 +116428,8 @@
 /area/station/service/bar)
 "xLe" = (
 /obj/effect/turf_decal/tiles/department/engineering/side,
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
 /obj/machinery/alarm/directional/south,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "xLj" = (
@@ -133623,9 +133622,9 @@ bSv
 ahD
 jOi
 wXW
-aar
+eSO
 fIu
-nfq
+qUw
 wXW
 dCt
 irG

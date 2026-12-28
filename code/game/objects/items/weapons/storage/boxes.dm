@@ -752,6 +752,7 @@
 	new /obj/item/circuitboard/protolathe(src)
 	new /obj/item/circuitboard/scientific_analyzer(src)
 	new /obj/item/circuitboard/circuit_imprinter(src)
+	new /obj/item/circuitboard/doppler(src)
 	new /obj/item/stock_parts/manipulator(src)
 	new /obj/item/stock_parts/manipulator(src)
 	new /obj/item/stock_parts/manipulator(src)

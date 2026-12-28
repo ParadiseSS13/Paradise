@@ -10450,11 +10450,11 @@
 /obj/machinery/ai_status_display{
 	pixel_y = 32
 	},
-/obj/machinery/ai_node/processing_node,
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 6
 	},
 /obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "aTJ" = (
@@ -10853,7 +10853,6 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/robotics)
 "aVn" = (
-/obj/machinery/r_n_d/circuit_imprinter,
 /obj/machinery/camera{
 	c_tag = "Robotics Lab";
 	dir = 4;
@@ -18720,7 +18719,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
-/obj/machinery/r_n_d/scientific_analyzer,
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "dPb" = (
@@ -19540,7 +19539,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
-/obj/machinery/r_n_d/protolathe/loaded,
+/obj/machinery/rnd/protolathe/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "elI" = (
@@ -27043,24 +27042,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
-"igj" = (
-/obj/machinery/door/airlock/security/glass{
-	name = "Solitary Confinement 2";
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/access/all/security/brig,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/effect/turf_decal/tiles/department/security,
-/obj/effect/turf_decal/tiles/department/security,
-/turf/simulated/floor/plasteel,
-/area/station/security/permabrig)
 "igA" = (
 /obj/effect/turf_decal/stripes/line,
 /turf/simulated/floor/plating,
@@ -29061,7 +29042,7 @@
 	dir = 6
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
+/obj/machinery/rnd/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "jnZ" = (
@@ -30250,7 +30231,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
 "jXZ" = (
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "jYh" = (
@@ -43777,7 +43758,7 @@
 /area/station/service/theatre)
 "rAL" = (
 /obj/machinery/computer/rdconsole/core/shipwright{
-	dir = 2
+	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
@@ -49598,11 +49579,11 @@
 	dir = 8;
 	network = list("SS13", "Research")
 	},
-/obj/machinery/ai_node/network_node,
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 10
 	},
 /obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
 /turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "unK" = (
@@ -54012,7 +53993,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard/north)
 "wDS" = (
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "wEh" = (
@@ -84783,7 +84764,7 @@ kYH
 nnU
 kWS
 gnv
-igj
+iaP
 ans
 who
 aui

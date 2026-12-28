@@ -1,16 +1,41 @@
-// These currently dont actually do anything
-// They will serve a purpose once the R&D rework is done
-
-/obj/machinery/r_n_d/server
+/obj/machinery/rnd_server
 	name = "\improper R&D Server"
-	icon_state = "RD-server-off"
+	desc = "A server dedicated to performing various research operations automatically."
+	icon = 'icons/obj/machines/research.dmi'
+	icon_state = "rd-server"
+	density = TRUE
+	anchored = TRUE
+	idle_power_consumption = 10
+	active_power_consumption = 1200
+	var/active = FALSE
 	/// ID to autolink to, used in mapload
 	var/autolink_id = null
 	/// UID of the network that we use
 	var/network_manager_uid = null
+	/// Do we send our points to the server or store them?
+	var/send_points = FALSE
+	var/efficiency_coeff = 0.5
+	// Multiple types of points is technically supported codewise, but not supported by TGUI as its not expected, TGUI will just fetch the first in the list.
+	/// How many points this generates each process() call
+	var/list/point_generation = list(RESEARCH_POINT_STANDARD = 4) // MIXTODO - Balance later.
+	/// Points stored within this server.
+	var/list/stored_points = list()
+	/// Total points this server has generated.
+	var/list/total_points = list()
+	var/obj/item/disk/tech_disk/t_disk = null
+	/// How much heat does this put out?
+	var/heat_amount = 25000
+	/// Are we overheating?
+	var/overheating = FALSE // MIXTODO - Make the overheat sprite actually display
+	// What's the overheat temperature?
+	var/overheat_temp = 324
+	/// Used to ensure it takes a few seconds of being hot before overheating
+	var/overheat_counter = 0
+	/// Milla controller
+	var/datum/milla_safe/rnd_server_process/milla = new()
 
 
-/obj/machinery/r_n_d/server/Initialize(mapload)
+/obj/machinery/rnd_server/Initialize(mapload)
 	..()
 	component_parts = list()
 	component_parts += new /obj/item/circuitboard/rdserver(null)
@@ -18,57 +43,209 @@
 	component_parts += new /obj/item/stack/cable_coil(null,1)
 	component_parts += new /obj/item/stack/cable_coil(null,1)
 	RefreshParts()
+	update_icon(UPDATE_ICON_STATE)
 	return INITIALIZE_HINT_LATELOAD
 
 
-/obj/machinery/r_n_d/server/LateInitialize()
+/obj/machinery/rnd_server/LateInitialize()
 	for(var/obj/machinery/computer/rnd_network_controller/RNC in GLOB.rnd_network_managers)
 		if(RNC.network_name == autolink_id)
 			network_manager_uid = RNC.UID()
 			RNC.servers += UID()
 
+/obj/machinery/rnd_server/examine(mob/user)
+	. = ..()
+	. += SPAN_NOTICE("This machine is temperature sensitive. Any temperature colder than 273K will freeze it, while any temperature higher than [overheat_temp]K will cause it to overheat.")
+	for(var/i in point_generation)
+		. += SPAN_NOTICE("It is generating [(point_generation[i] * efficiency_coeff)] [i] points per second")
 
-/obj/machinery/r_n_d/server/update_icon_state()
-	if(stat & NOPOWER)
-		icon_state = "RD-server-off"
+/obj/machinery/rnd_server/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(istype(used, /obj/item/disk))
+		. = ITEM_INTERACT_COMPLETE
+		if(t_disk)
+			to_chat(user, "A disk is already loaded into the [src]!")
+			return
+		t_disk = used
+		if(!user.transfer_item_to(used, src))
+			return
+		playsound(src, used.drop_sound, DROP_SOUND_VOLUME, ignore_walls = FALSE)
+		to_chat(user, SPAN_NOTICE("You add the disk to the [src]."))
 	else
-		icon_state = "RD-server-on"
+		return ..()
+	SStgui.update_uis(src)
+
+/obj/machinery/rnd_server/proc/points_to_disk(list/points_list)
+	for(var/i in points_list)
+		if(stored_points[i] <= 0)
+			return // No point doing all that if we have no points to give.
+		if(stored_points[i] < points_list[i])
+			points_list[i] = stored_points[i]
+		var/list/t = t_disk.load_research(points_list)
+		stored_points[i] -= t[i]
+	SStgui.update_uis(src)
+
+/// Switches `send_points`
+/obj/machinery/rnd_server/proc/switch_mode()
+	if(send_points)
+		send_points = FALSE
+	else
+		send_points = TRUE
+	SStgui.update_uis(src)
+
+/// Input: Opposite of what you want: TRUE/FALSE, none will switch between the two.
+/obj/machinery/rnd_server/proc/switch_on()
+	if(active)
+		active = FALSE
+		change_power_mode(IDLE_POWER_USE)
+	else
+		active = TRUE
+		change_power_mode(ACTIVE_POWER_USE)
+
+	update_icon(UPDATE_ICON_STATE)
+	SStgui.update_uis(src)
+
+/obj/machinery/rnd_server/update_icon_state()
+	if(panel_open)
+		icon_state = "[initial(icon_state)]-wires"
+	else if(overheating)
+		icon_state = "[initial(icon_state)]-bad"
+	else if(has_power() && active)
+		icon_state = "[initial(icon_state)]-active"
+	else if(has_power())
+		icon_state = "[initial(icon_state)]-on"
+	else
+		icon_state = "[initial(icon_state)]"
+
+	// Keep the emissive underlay in sync with the current server state.
+	update_icon(UPDATE_OVERLAYS)
 
 
-/obj/machinery/r_n_d/server/power_change()
+/obj/machinery/rnd_server/update_overlays()
+	. = ..()
+	underlays.Cut()
+
+	if(!panel_open && (overheating || has_power()))
+		underlays += emissive_appearance(icon, "[icon_state]_lightmask")
+
+	return .
+
+
+/obj/machinery/rnd_server/RefreshParts()
+	var/T = 0
+	for(var/obj/item/stock_parts/S in component_parts)
+		T += S.rating
+	efficiency_coeff = initial(efficiency_coeff) * T
+
+/obj/machinery/rnd_server/process()
+	if(active)
+		if(send_points && !network_manager_uid)	// We cant send points to the aether if theres no connected network.
+			send_points = FALSE
+		var/list/temp_points = list()
+		for(var/i in point_generation)
+			temp_points[i] = point_generation[i]
+			temp_points[i] = FLOOR(temp_points[i] * efficiency_coeff, 1)
+			total_points[i] += temp_points[i]
+		if(send_points)
+			var/obj/machinery/computer/rnd_network_controller/RNC = locateUID(network_manager_uid)
+			RNC.research_files.adjust_points(temp_points)
+		else
+			for(var/p in temp_points)
+				stored_points[p] += temp_points[p]
+		milla.invoke_async(src)
+	SStgui.update_uis(src)
+
+/obj/machinery/rnd_server/power_change()
 	if(!..())
 		return
 	update_icon(UPDATE_ICON_STATE)
 
 
-/obj/machinery/r_n_d/server/crowbar_act(mob/living/user, obj/item/I)
+/obj/machinery/rnd_server/crowbar_act(mob/living/user, obj/item/I)
 	if(!panel_open)
 		return
 	. = TRUE
 	default_deconstruction_crowbar(user, I)
 
 
-/obj/machinery/r_n_d/server/screwdriver_act(mob/living/user, obj/item/I)
-	default_deconstruction_screwdriver(user, "RD-server-on_t", "RD-server-on", I)
-	return TRUE
+/obj/machinery/rnd_server/screwdriver_act(mob/living/user, obj/item/I)
+	if(!active)
+		default_deconstruction_screwdriver(user, "RD-server-wires", "RD-server", I)
+		update_icon()
+		return TRUE
+	else
+		to_chat(user, SPAN_WARNING("The [src] must be turned off first!"))
+		return TRUE
 
-/obj/machinery/r_n_d/server/proc/unlink()
+/obj/machinery/rnd_server/proc/unlink()
 	network_manager_uid = null
 	SStgui.update_uis(src)
 
-/obj/machinery/r_n_d/server/attack_hand(mob/user)
+/obj/machinery/rnd_server/attack_hand(mob/user)
 	ui_interact(user)
 
+/obj/machinery/rnd_server/proc/overheat()
+	overheating = TRUE
+	active = FALSE
+	atom_say("ERROR: Heat critical!")
+	change_power_mode(IDLE_POWER_USE)
+	update_icon()
 
-/obj/machinery/r_n_d/server/ui_interact(mob/user, datum/tgui/ui = null)
+/obj/machinery/rnd_server/ui_interact(mob/user, datum/tgui/ui = null)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "RndServer", name)
 		ui.open()
 
 
-/obj/machinery/r_n_d/server/ui_data(mob/user)
+/obj/machinery/rnd_server/ui_data(mob/user)
 	var/list/data = list()
+
+	var/list/point_gen = list()
+	for(var/i in point_generation)
+		var/list/point_info = list()
+		point_info["type"] = i
+		point_info["amount"] = point_generation[i] / 2
+		point_gen[++point_gen.len] = point_info
+	data["point_gen"] = point_gen
+
+	var/list/point_stored = list()
+	if(length(stored_points))
+		for(var/i in stored_points)
+			var/list/point_info = list()
+			point_info["type"] = i
+			point_info["amount"] = stored_points[i]
+			point_stored[++point_stored.len] = point_info
+	else
+		for(var/i in point_generation) // Unlike the other two points arent guarenteed to be stored, so we use the point gen types to fill it.
+			var/list/point_info = list()
+			point_info["type"] = i
+			point_info["amount"] = 0
+			point_stored[++point_stored.len] = point_info
+
+	data["stored_points"] = point_stored
+
+	var/list/point_total = list()
+	for(var/i in total_points)
+		var/list/point_info = list()
+		point_info["type"] = i
+		point_info["amount"] = total_points[i]
+		point_total[++point_total.len] = point_info
+	data["total_points"] = point_total
+
+	data["mode"] = send_points
+
+	var/list/disk_points = list()
+	if(t_disk)
+		for(var/i in t_disk.stored_research)
+			var/list/point_info = list()
+			point_info["type"] = i
+			point_info["amount"] = t_disk.stored_research[i]
+			disk_points[++disk_points.len] = point_info
+	data["disk_stored"] = disk_points
+
+	data["disk"] = t_disk
+
+	data["active"] = active
 
 	var/obj/machinery/computer/rnd_network_controller/RNC
 	if(network_manager_uid)
@@ -94,7 +271,7 @@
 	return data
 
 
-/obj/machinery/r_n_d/server/ui_act(action, list/params)
+/obj/machinery/rnd_server/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	// Check against href exploits
 	if(..())
 		return
@@ -102,6 +279,30 @@
 	. = TRUE
 
 	switch(action)
+		if("mode")
+			switch_mode()
+
+		if("switch_on")
+			switch_on()
+
+		if("load")
+			if(!t_disk || !stored_points)
+				return
+			var/p_type = params["type"]
+			var/amnt = tgui_input_number(usr, "Please enter amount to transfer", "Disk Transfer")
+			if(amnt < 0 || !amnt)
+				return // No.
+			var/list/to_send = list()
+			to_send[p_type] = amnt
+			points_to_disk(to_send)
+
+		if("eject_disk")
+			if(t_disk)
+				t_disk.forceMove(loc)
+				if(Adjacent(ui.user) && !issilicon(ui.user))
+					ui.user.put_in_hands(t_disk)
+				t_disk = null
+
 		if("unlink")
 			if(!network_manager_uid)
 				return
@@ -114,6 +315,7 @@
 				if(RNC)
 					RNC.servers -= UID()
 				network_manager_uid = null
+			SStgui.update_uis(src)
 
 		// You should only be able to link if its not linked, to prevent weirdness
 		if("link")
@@ -142,5 +344,39 @@
 
 // PRESETS //
 
-/obj/machinery/r_n_d/server/station
+/obj/machinery/rnd_server/station
 	autolink_id = "station_rnd"
+	active = TRUE
+	send_points = TRUE
+
+
+/datum/milla_safe/rnd_server_process
+
+/datum/milla_safe/rnd_server_process/on_run(obj/machinery/rnd_server/server) // Generously donated from ai_resource.dm, along with any other heat stuff.
+	var/turf/simulated/L = get_turf(server)
+	if(!istype(L))
+		return
+	var/datum/gas_mixture/env = get_turf_air(L)
+	var/transfer_moles = 0.25 * env.total_moles()
+	var/datum/gas_mixture/removed = env.remove(transfer_moles)
+	if(!removed)
+		server.overheat_counter++
+		if(server.overheat_counter >= 5)
+			server.overheat()
+		return
+	var/heat_capacity = removed.heat_capacity()
+	if(heat_capacity)
+		removed.set_temperature(removed.temperature() + server.heat_amount / heat_capacity)
+	env.merge(removed)
+	// Heat check
+	if(env.temperature() > server.overheat_temp || env.temperature() < 273) // If the temperature is outside 0-100C...
+		// Turn the server off due to temperature problems
+		server.overheat_counter++
+		if(server.overheat_counter >= 5)
+			server.overheat()
+		return
+	if(server.overheat_counter)
+		server.overheat_counter--
+		if(!server.overheat_counter)
+			server.overheating = FALSE
+			server.update_icon()

@@ -113,7 +113,7 @@
 			if(!do_after_once(user, 12 SECONDS, target = attacked_obj, allow_moving = FALSE, attempt_cancel_message = "You stop hacking [attacked_obj] before completing the download."))
 				return TRUE
 			var/obj/machinery/computer/rnd_network_controller/rnd = attacked_obj
-			rnd.research_files.known_tech = list()
+			rnd.research_files.known_technodes = list()
 			complete_objective(user, ninja_obj)
 			return TRUE
 		if(istype(ninja_obj, /datum/objective/ninja/hack_rnd) && istype(attacked_obj, /obj/machinery/computer/rdconsole))

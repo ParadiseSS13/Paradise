@@ -2461,7 +2461,8 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
 "aAn" = (
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
+/obj/machinery/rnd/protolathe/pod_fabricator,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "aAq" = (
@@ -12538,24 +12539,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/warden)
-"cyk" = (
-/obj/structure/bed,
-/obj/item/bedsheet/brown,
-/obj/machinery/camera{
-	c_tag = "Perma Cell 4";
-	network = list("Prison","SS13");
-	dir = 8
-	},
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_x = 28
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/effect/turf_decal/tiles/department/security,
-/turf/simulated/floor/plasteel,
-/area/station/security/permabrig)
 "cyl" = (
 /obj/structure/table/glass,
 /obj/item/reagent_containers/iv_bag/blood/random,
@@ -12879,7 +12862,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 5
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
+/obj/machinery/rnd/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "cBP" = (
@@ -18116,6 +18099,24 @@
 "dDL" = (
 /turf/simulated/floor/wood,
 /area/station/legal/courtroom)
+"dDM" = (
+/obj/structure/bed,
+/obj/item/bedsheet/brown,
+/obj/machinery/camera{
+	c_tag = "Perma Cell 4";
+	network = list("Prison","SS13");
+	dir = 8
+	},
+/obj/item/radio/intercom/locked/prison{
+	name = "Prison Intercom (General)";
+	pixel_x = 28
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/effect/turf_decal/tiles/department/security,
+/turf/simulated/floor/plasteel,
+/area/station/security/permabrig)
 "dDS" = (
 /obj/structure/table,
 /obj/item/stack/cable_coil{
@@ -28329,6 +28330,21 @@
 /obj/effect/turf_decal/tiles/department/security/checker,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
+"fEq" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 6
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/machinery/firealarm/directional/north,
+/obj/effect/turf_decal/tiles/department/command/side{
+	dir = 5
+	},
+/obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
+/turf/simulated/floor/plasteel/dark,
+/area/station/science/server/coldroom)
 "fEB" = (
 /obj/structure/railing/cap{
 	dir = 5
@@ -28632,21 +28648,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/nw)
-"fHa" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 6
-	},
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/machinery/firealarm/directional/north,
-/obj/effect/turf_decal/tiles/department/command/side{
-	dir = 5
-	},
-/obj/machinery/ai_node/processing_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark,
-/area/station/science/server/coldroom)
 "fHd" = (
 /obj/effect/spawner/window/reinforced/grilled,
 /obj/structure/cable{
@@ -38882,7 +38883,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 9
 	},
-/obj/machinery/r_n_d/protolathe/loaded,
+/obj/machinery/rnd/protolathe/loaded,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "hHu" = (
@@ -49479,6 +49480,24 @@
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint2)
+"jPr" = (
+/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 5
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/item/radio/intercom{
+	name = "south bump";
+	pixel_y = -28
+	},
+/obj/effect/turf_decal/tiles/department/command/side{
+	dir = 6
+	},
+/obj/effect/landmark/spawner/flock,
+/obj/machinery/rnd_server/station,
+/turf/simulated/floor/plasteel/dark,
+/area/station/science/server/coldroom)
 "jPu" = (
 /obj/machinery/alarm/directional/north,
 /turf/simulated/floor/carpet,
@@ -59051,7 +59070,6 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 1
 	},
-/obj/machinery/r_n_d/circuit_imprinter/loaded,
 /turf/simulated/floor/plasteel/white,
 /area/station/science/robotics)
 "lNy" = (
@@ -106770,7 +106788,7 @@
 	},
 /area/station/medical/cryo)
 "vhb" = (
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
+/obj/machinery/rnd/circuit_imprinter/pod_board_etcher,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/shipwright)
 "vhh" = (
@@ -111668,10 +111686,10 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry)
 "wdX" = (
-/obj/machinery/r_n_d/scientific_analyzer,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 10
 	},
+/obj/machinery/rnd/scientific_analyzer,
 /turf/simulated/floor/plasteel,
 /area/station/science/rnd)
 "wdY" = (
@@ -113730,24 +113748,6 @@
 "wAh" = (
 /turf/simulated/wall/indestructible/fakeglass/titanium_window,
 /area/shuttle/arrival/station)
-"wAu" = (
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 5
-	},
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
-/obj/effect/turf_decal/tiles/department/command/side{
-	dir = 6
-	},
-/obj/machinery/ai_node/network_node,
-/obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark,
-/area/station/science/server/coldroom)
 "wAw" = (
 /turf/simulated/floor/plasteel{
 	icon_state = "cult"
@@ -168506,9 +168506,9 @@ kmv
 dwx
 aqW
 iLJ
-fHa
+fEq
 tXq
-wAu
+jPr
 iLJ
 ybH
 eYc
@@ -176856,7 +176856,7 @@ gTg
 gLW
 eTx
 kQR
-cyk
+dDM
 fjJ
 mTP
 tfV
