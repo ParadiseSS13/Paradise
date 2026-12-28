@@ -81,7 +81,7 @@
 /datum/research/proc/technode_has_prereqs(datum/technode/T)
 	if(T.starting_node)
 		return TRUE
-	if(T.cost_hidden.len > 0 && T.prereqs == 0)
+	if(T.cost_hidden.len > 0 && T.prereqs.len == 0)
 		return TRUE // Special case for nodes that are hidden with no prereqs.
 	var/prereqs_met = 0
 	for(var/i in T.prereqs)
@@ -133,9 +133,9 @@
 		if(T in visible_technodes)
 			visible_technodes -= T
 		return FALSE // Technode is already known, we don't need to check this.
-	if(!T.starting_node && T.prereqs.len == 0)
+	if(!T.starting_node && T.prereqs.len == 0 && T.cost_hidden.len == 0)
 		return FALSE
-	if(T.cost_hidden.len > 0 && T.prereqs == 0)
+	if(T.cost_hidden.len > 0 && T.prereqs.len == 0)
 		var/tc = 0
 		for(var/i in T.cost_hidden)
 			if(total_points[i] > T.cost_hidden[i])

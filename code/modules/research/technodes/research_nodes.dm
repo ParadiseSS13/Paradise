@@ -34,7 +34,7 @@
 	name = "Experimental Machine Parts"
 	desc = "Various experimental parts utilizing advanced materials and bluespace to create and improve machinery."
 	id = "blueparts"
-	prereqs = list("arti_bs")
+	prereqs = list("superparts")
 	unlocks = list("quadratic_capacitor", "triphasic_scanning", "femto_mani", "quadultra_micro_laser", "bluespace_matter_bin")
 	cost = list(RESEARCH_POINT_STANDARD = 2500)
 
@@ -220,7 +220,6 @@
 /datum/technode/rnd/spacepod
 	name = "Space Pod Equipment"
 	desc = "Equipment used to create space pods."
-	#warn very creative, i know
 	id = "space_pod"
 	unlocks = list("spacefab", "spacepods_parts_wing", "spacepods_parts_frame", "spacepods_parts_nacelle", "spacepods_parts_cockpit", "spacepods_parts_engine", "raptor_main", "raptor_peri", "spacepod_plate_basic", "spacepod_plate_sci", "spacepod_plate_sec", "pod_board_etcher")
 	starting_node = TRUE
@@ -271,7 +270,7 @@
 	name = "Low-Light Technology"
 	desc = "Goggles capable of amplifying low-light conditions."
 	id = "nvgs"
-	prereqs = list("scanners", "mining")
+	prereqs = list("scanners")
 	unlocks = list("night_vision_goggles", "nvgmesons")
 	cost = list(RESEARCH_POINT_STANDARD = 800)
 
@@ -281,6 +280,14 @@
 	id = "personal_equip"
 	unlocks = list("breathmask", "emergencyoxygen", "oxygentank", "magboots")
 	starting_node = TRUE
+
+/datum/technode/rnd/emergency_equip
+	name = "Emergency Equipment"
+	desc = "Essential emergency survival equipment for hostile environments."
+	id = "emergency_equip"
+	starting_node = TRUE
+	unlocks = list("breathmask", "emergencyoxygen", "oxygentank", "magboots")
+	cost = list(RESEARCH_POINT_STANDARD = 250)
 
 // MARK: Engineering
 /datum/technode/rnd/power_tools
@@ -594,7 +601,7 @@
 	name = "Universal Cyborg Enhancements"
 	desc = "Upgrades for all types of cyborg."
 	id = "borg_uni"
-	prereqs = list("advparts")
+	prereqs = list("advparts", "borg_engi")
 	unlocks = list("borg_upgrade_vtec", "borg_upgrade_thrusters", "borg_upgrade_selfrepair", "borg_upgrade_reset", "borg_upgrade_rename", "borg_upgrade_restart")
 	cost = list(RESEARCH_POINT_STANDARD = 500)
 
@@ -602,7 +609,7 @@
 	name = "Engineering Cyborg Enhancements"
 	desc = "Upgrades for engineering cyborgs."
 	id = "borg_engi"
-	prereqs = list("borg_uni")
+	prereqs = list("advparts")
 	unlocks = list("borg_upgrade_RCD", "borg_upgrade_RPED")
 	cost = list(RESEARCH_POINT_STANDARD = 750)
 
@@ -795,14 +802,6 @@
 	cost = list(RESEARCH_POINT_STANDARD = 750)
 
 // MARK: Miscellaneous
-#warn yeah
-// /datum/technode/rnd/basic_stock_parts
-// 	name = "Basic Stock Parts"
-// 	desc = "Tier 1 basic machine parts used in early construction."
-// 	id = "basic_stock_parts"
-// 	prereqs = list()
-// 	unlocks = list("basic_capacitor", "basic_sensor", "micro_mani", "basic_micro_laser", "basic_matter_bin")
-// 	cost = list(RESEARCH_POINT_STANDARD = 100)
 
 #warn desperately needs to be broken up
 /datum/technode/rnd/misc_items

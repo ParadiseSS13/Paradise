@@ -21,9 +21,8 @@
 	if(prereqs.len == 0 && !starting_node)
 		log_debug("Technode [src] and its designs are inaccessable!")
 
-#warn SPACE POD STUFF and paper shredder
-#warn mech teleporter
-#warn aac_device - maybe have a misc equipment for stuff like AAC and paper shredder (communication things)
 #warn AI program that generates points instead of a strict level increase
 #warn ghost UI for the server
 #warn make the neural computer deal brain damage to non sapients
+#warn make some evil fucked up brain hurting point harvesting mode
+#warn alien nodes to actually appear

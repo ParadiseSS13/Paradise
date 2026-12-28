@@ -1,4 +1,4 @@
-import { Button, Icon, LabeledList, Section, Table } from 'tgui-core/components';
+import { Button, LabeledList, Section, Table } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
@@ -6,7 +6,7 @@ import { useBackend } from '../../backend';
 export const AnalyzerMenu = (props) => {
   const { data, act } = useBackend();
 
-  const { tech_levels, loaded_item, linked_analyzer, can_discover } = data;
+  const { loaded_item, linked_analyzer, can_discover } = data;
 
   if (!linked_analyzer) {
     return <Section title="Analysis Menu">NO SCIENTIFIC ANALYZER LINKED TO CONSOLE</Section>;
@@ -52,45 +52,26 @@ export const AnalyzerMenu = (props) => {
           <LabeledList.Item label="Name">{loaded_item.name}</LabeledList.Item>
         </LabeledList>
       </Section>
-      <Section>
-        <Table id="research-levels">
-          <Table.Row>
-            <Table.Cell />
-            <Table.Cell header>Research Field</Table.Cell>
-            <Table.Cell header>Current Level</Table.Cell>
-            <Table.Cell header>Object Level</Table.Cell>
-            <Table.Cell header>New Level</Table.Cell>
-          </Table.Row>
-          {tech_levels.map((techLevel) => (
-            <TechnologyRow key={techLevel.id} techLevel={techLevel} />
-          ))}
-        </Table>
-      </Section>
-    </>
-  );
-};
-
-const TechnologyRow = (props) => {
-  const {
-    techLevel: { name, desc, level, object_level, ui_icon },
-  } = props;
-  const objectLevelDefined = object_level !== undefined && object_level !== null;
-  const newLevel = objectLevelDefined ? (object_level >= level ? Math.max(object_level, level + 1) : level) : level;
-  return (
-    <Table.Row>
-      <Table.Cell>
-        <Button icon="circle-info" tooltip={desc} />
-      </Table.Cell>
-      <Table.Cell>
-        <Icon name={ui_icon} /> {name}
-      </Table.Cell>
-      <Table.Cell>{level}</Table.Cell>
-      {objectLevelDefined ? (
-        <Table.Cell>{object_level}</Table.Cell>
-      ) : (
-        <Table.Cell className="research-level-no-effect">-</Table.Cell>
+      {loaded_item.analysis_point_type && (
+        <Section title="Research Points">
+          <Table id="research-points">
+            <Table.Row>
+              <Table.Cell />
+              <Table.Cell header>Point Type</Table.Cell>
+              <Table.Cell header>Current</Table.Cell>
+              <Table.Cell header>Gained</Table.Cell>
+              <Table.Cell header>New Total</Table.Cell>
+            </Table.Row>
+            <Table.Row>
+              <Table.Cell />
+              <Table.Cell>{loaded_item.analysis_point_type}</Table.Cell>
+              <Table.Cell>{loaded_item.analysis_points_current}</Table.Cell>
+              <Table.Cell>{loaded_item.analysis_points_gained}</Table.Cell>
+              <Table.Cell className={classes([loaded_item.analysis_points_gained > 0 && 'upgraded-level'])}>{loaded_item.analysis_points_new}</Table.Cell>
+            </Table.Row>
+          </Table>
+        </Section>
       )}
-      <Table.Cell className={classes([newLevel !== level && 'upgraded-level'])}>{newLevel}</Table.Cell>
-    </Table.Row>
+    </>
   );
 };

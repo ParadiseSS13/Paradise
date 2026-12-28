@@ -18,6 +18,8 @@
 	id = "alien_medical"
 	prereqs = list()
 	unlocks = list("alien_scalpel", "alien_hemostat", "alien_retractor", "alien_saw", "alien_drill", "alien_bonegel", "alien_bonesetter", "alien_fixovein", "dissection_manager_alien", "ci-med-abductor", "alienalloy")
+	cost = list(RESEARCH_POINT_ALIEN = 60)
+	starting_node = TRUE
 
 /datum/technode/alien/alien_jani
 	name = "Alien Janitorial Equipment"

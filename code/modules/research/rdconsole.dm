@@ -335,6 +335,9 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		to_chat(user, SPAN_DANGER("[linked_analyzer] appears to be empty."))
 	else
 		send_mats()
+		if(temp_tech["abductor"])
+			// we're multiplying 20 by here so something that is abductor 2 will get us 40 points for example
+			files.adjust_points(list(RESEARCH_POINT_ALIEN = temp_tech["abductor"] * 20))
 		linked_analyzer.loaded_item = null
 
 	for(var/obj/I in linked_analyzer.contents)
@@ -1102,6 +1105,14 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		data["loaded_item"] = loaded_item_list
 		data["can_discover"] = istype(linked_analyzer.loaded_item, /obj/item/relic)
 		loaded_item_list["name"] = linked_analyzer.loaded_item.name
+		var/list/temp_tech = linked_analyzer.ConvertReqString2List(linked_analyzer.loaded_item.origin_tech)
+		if(temp_tech["abductor"])
+			var/points_gained = temp_tech["abductor"] * 20
+			var/current_points = files.research_points[RESEARCH_POINT_ALIEN]
+			loaded_item_list["analysis_point_type"] = RESEARCH_POINT_ALIEN
+			loaded_item_list["analysis_points_current"] = current_points
+			loaded_item_list["analysis_points_gained"] = points_gained
+			loaded_item_list["analysis_points_new"] = current_points + points_gained
 		var/list/tech_levels = list()
 		data["tech_levels"] = tech_levels
 /*		for(var/v in files.known_tech) - MIXTODO
