@@ -6,7 +6,7 @@
 /obj/structure/extinguisher_cabinet
 	name = "extinguisher cabinet"
 	desc = "A small wall mounted cabinet designed to hold a fire extinguisher. \"Don't break the glass\" is written next to the handle."
-	icon = 'icons/obj/closet.dmi'
+	icon = 'icons/obj/wallbumps/extinguisher_cabinet.dmi'
 	icon_state = "extinguisher"
 	anchored = TRUE
 	max_integrity = 200
@@ -22,7 +22,7 @@
 	name = "extinguisher cabinet"
 	if(direction)
 		setDir(direction)
-		set_pixel_offsets_from_dir(28, -28, 30, -30)
+		set_pixel_offsets_from_dir(32, -16, 32, -32)
 	switch(extinguishertype)
 		if(NO_EXTINGUISHER)
 			return
@@ -31,6 +31,8 @@
 		else
 			stored_extinguisher = new /obj/item/extinguisher(src)
 	update_icon(UPDATE_ICON_STATE)
+
+MAPPING_DIRECTIONAL_HELPERS_CUSTOM(/obj/structure/extinguisher_cabinet, 32, -16, 32, -32)
 
 /obj/structure/extinguisher_cabinet/examine(mob/user)
 	. = ..()
@@ -194,6 +196,8 @@
 
 /obj/structure/extinguisher_cabinet/empty
 	extinguishertype = NO_EXTINGUISHER
+
+MAPPING_DIRECTIONAL_HELPERS_CUSTOM(/obj/structure/extinguisher_cabinet/empty, 32, -32, 32, -32)
 
 #undef NO_EXTINGUISHER
 #undef NORMAL_EXTINGUISHER

@@ -124,9 +124,7 @@
 /turf/simulated/floor/plating/asteroid/snow/atmosphere,
 /area/ruin/powered/snow_biodome)
 "aE" = (
-/obj/structure/extinguisher_cabinet{
-	name = "custom placement"
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/wall/mineral/wood,
 /area/ruin/powered/snow_cabin)
 "aF" = (

@@ -297,10 +297,7 @@
 /turf/simulated/floor/carpet/purple,
 /area/shuttle/trade/sol)
 "pK" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
 "qd" = (

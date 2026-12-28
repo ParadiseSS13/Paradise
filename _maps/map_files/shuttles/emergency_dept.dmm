@@ -569,8 +569,11 @@
 /turf/simulated/floor/mineral/titanium/yellow,
 /area/shuttle/escape)
 "cc" = (
-/obj/structure/extinguisher_cabinet,
-/turf/simulated/wall/mineral/titanium,
+/obj/effect/turf_decal/woodsiding{
+	dir = 8
+	},
+/obj/structure/extinguisher_cabinet/directional/south,
+/turf/simulated/floor/mineral/titanium/yellow,
 /area/shuttle/escape)
 "cd" = (
 /obj/machinery/door/airlock/research/glass{
@@ -716,6 +719,11 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
+/area/shuttle/escape)
+"iQ" = (
+/obj/effect/turf_decal/delivery/hollow,
+/obj/structure/extinguisher_cabinet/directional/south,
+/turf/simulated/floor/plating,
 /area/shuttle/escape)
 "ja" = (
 /obj/item/flag/atmos,
@@ -1307,7 +1315,7 @@ RU
 re
 VV
 gj
-ba
+iQ
 ab
 bu
 bw
@@ -1397,7 +1405,7 @@ re
 ca
 aD
 bY
-cc
+ab
 bR
 bX
 bY
@@ -1462,7 +1470,7 @@ Xf
 Xf
 Xf
 Xf
-Xf
+cc
 ab
 bu
 bw
@@ -1583,7 +1591,7 @@ re
 ca
 aD
 bY
-cc
+ab
 bR
 bX
 bY

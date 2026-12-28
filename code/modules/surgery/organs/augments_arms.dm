@@ -267,8 +267,8 @@
 	return FALSE
 
 /datum/action/item_action/organ_action/toggle/abductor_belt
-	button_icon = 'icons/obj/abductor.dmi'
-	button_icon_state = "belt"
+	button_icon = 'icons/obj/clothing/belts.dmi'
+	button_icon_state = "abductor"
 
 /obj/item/organ/internal/cyberimp/arm/toolset_abductor
 	name = "alien toolset implant"
@@ -285,7 +285,7 @@
 	parent_organ = "l_arm"
 
 /datum/action/item_action/organ_action/toggle/abductor_janibelt
-	button_icon = 'icons/obj/abductor.dmi'
+	button_icon = 'icons/obj/clothing/belts.dmi'
 	button_icon_state = "janibelt_abductor"
 
 /obj/item/organ/internal/cyberimp/arm/janitorial_abductor
@@ -295,7 +295,7 @@
 	origin_tech = "materials=5;engineering=5;biotech=5;powerstorage=4;abductor=2"
 	materials = list(MAT_METAL = 20000, MAT_SILVER = 10000, MAT_PLASMA = 9000, MAT_TITANIUM = 8000, MAT_DIAMOND = 8000)
 	contents = newlist(/obj/item/mop/advanced/abductor, /obj/item/soap/syndie/abductor, /obj/item/lightreplacer/bluespace/abductor, /obj/item/holosign_creator/janitor, /obj/item/melee/flyswatter/abductor, /obj/item/reagent_containers/spray/cleaner/safety/abductor)
-	actions_types = list(/datum/action/item_action/organ_action/toggle/abductor_belt)
+	actions_types = list(/datum/action/item_action/organ_action/toggle/abductor_janibelt)
 	augment_state = "toolkit_jani"
 	do_extra_render = TRUE
 

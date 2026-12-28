@@ -213,9 +213,7 @@
 /area/shuttle/escape)
 "bb" = (
 /obj/item/flag/cult,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "bc" = (
@@ -300,9 +298,7 @@
 /area/shuttle/escape)
 "fk" = (
 /obj/item/flag/cult,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "fQ" = (
@@ -316,9 +312,7 @@
 	pixel_x = 4;
 	pixel_y = 6
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "hs" = (
@@ -341,16 +335,12 @@
 /area/shuttle/escape)
 "jO" = (
 /obj/structure/chair/comfy/cult/no_metal,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "mQ" = (
 /obj/item/flag/cult,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 28
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "nj" = (
@@ -394,9 +384,7 @@
 /obj/structure/chair/comfy/cult/no_metal{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 28
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "xk" = (
@@ -486,9 +474,7 @@
 /obj/structure/chair/comfy/cult/no_metal{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "Hz" = (
