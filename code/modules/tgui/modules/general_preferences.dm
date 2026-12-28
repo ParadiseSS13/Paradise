@@ -69,7 +69,8 @@ GLOBAL_LIST_EMPTY(prefs_tgui_info)
 			if(!istype(toggle, /datum/preference_toggle))
 				to_chat(ui.user, SPAN_ALERT("uh oh something went wrong please Ahelp or file a bug report, toggle action."))
 				return
-			if(!check_rights(toggle.rights_required, FALSE, ui.user))
-				to_chat(ui.user, SPAN_ALERT("You do not have the required rights to do that."))
-				return
+			if(toggle.preftoggle_category == PREFTOGGLE_CATEGORY_ADMIN)
+				if(!check_rights(toggle.rights_required, FALSE, ui.user))
+					to_chat(ui.user, SPAN_ALERT("You do not have the required rights to do that."))
+					return
 			toggle.set_toggles(client)
