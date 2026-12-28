@@ -60,7 +60,7 @@
 	vampire = user
 
 /obj/structure/closet/coffin/vampire/crowbar_act(mob/living/user, obj/item/I)
-	to_chat(user, SPAN_DANGER("Something wicked holds the coffin together!"))
+	to_chat(user, SPAN_WARNING("Something wicked holds the coffin together!"))
 	return
 
 /obj/structure/closet/coffin/vampire/welder_act(mob/user, obj/item/I)
