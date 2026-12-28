@@ -107,3 +107,14 @@
 	var/atom/throw_target = get_edge_target_turf(target, get_dir(src, get_step_away(target, src)))
 	target.throw_at(throw_target, 5, 1)
 	return FINISH_ATTACK
+
+/obj/item/fireaxe/metal_h2_axe
+	name = "metallic hydrogen axe"
+	desc = "A lightweight crowbar with an extreme sharp fire axe head attached. It trades its heft as a weapon by making it easier to carry around when holstered to suits without having to sacrifice your backpack."
+	icon_state = "metalh2_axe0"
+	base_icon_state = "metalh2_axe"
+	force_unwielded = 5
+	force_wielded = 20
+	tool_behaviour = TOOL_CROWBAR
+	toolspeed = 1
+	usesound = 'sound/items/crowbar.ogg'

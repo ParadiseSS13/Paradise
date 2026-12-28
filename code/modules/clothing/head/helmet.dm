@@ -249,6 +249,17 @@
 	strip_delay = 100
 	sprite_sheets = list("Grey" = 'icons/mob/clothing/species/grey/head.dmi')
 
+/obj/item/clothing/head/helmet/elder_atmosian
+	name = "\improper Elder Atmosian Helmet"
+	desc = "A superb helmet made with the toughest and rarest materials available to man."
+	icon_state = "h2helmet"
+	inhand_icon_state = "h2_helmet"
+	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE
+	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH
+	armor = list(MELEE = 25, BULLET = 20, LASER = 30, ENERGY = 30, BOMB = 85, FIRE = 65, ACID = 40)
+	cold_protection = HEAD
+	heat_protection = HEAD
+
 /obj/item/clothing/head/helmet/durathread
 	name = "durathread helmet"
 	desc = "A helmet made from durathread and leather."

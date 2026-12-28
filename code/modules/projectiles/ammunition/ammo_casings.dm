@@ -599,3 +599,10 @@
 	caliber = "c_foam"
 	projectile_type = /obj/projectile/c_foam
 	muzzle_flash_color = LIGHT_COLOR_DARKRED
+
+/obj/item/ammo_casing/rebar/hydrogen
+	name = "metallic hydrogen bolt"
+	desc = "An ultra-sharp rod made from pure metallic hydrogen. Armor may as well not exist."
+	caliber = "rebar"
+	icon_state = "rod_hydrogen"
+	projectile_type = /obj/projectile/bullet/rebar/hydrogen
