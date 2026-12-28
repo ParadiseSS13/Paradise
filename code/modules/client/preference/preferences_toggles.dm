@@ -1,7 +1,7 @@
 /client/verb/setup_character()
 	set name = "Game Preferences"
 	set category = "Special Verbs"
-	prefs.current_tab = 1
+	prefs.current_tab = TAB_GAME
 	prefs.ShowChoices(usr)
 
 // Preference toggles
