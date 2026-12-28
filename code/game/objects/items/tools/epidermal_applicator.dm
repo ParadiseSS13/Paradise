@@ -23,11 +23,13 @@
 
 /obj/item/epidermal_applicator/examine(mob/user)
 	. = ..()
+	. += SPAN_NOTICE("Alt-click [src] to select a skin tone.")
 	. += SPAN_NOTICE("It has [metal_stored] metal sheets stored of a maximum [max_metal_stored].")
 	if(metal_stored >= metal_per_use)
 		. += SPAN_NOTICE("It is ready to apply an epidermal layer to a body part.")
 	else
 		. += SPAN_NOTICE("It needs [metal_per_use - metal_stored] more metal sheets to be usable.")
+
 
 /obj/item/epidermal_applicator/proc/is_insertion_ready(mob/user)
 	if(!user)
@@ -78,9 +80,6 @@
 		to_chat(user, SPAN_NOTICE("You decide not to select a skin tone. Maybe another day..."))
 		return
 
-/obj/item/epidermal_applicator/examine(mob/user)
-	. = ..()
-	. += SPAN_NOTICE("Alt-click [src] to select a skin tone.")
 
 /obj/item/epidermal_applicator/attack(mob/living/M, mob/living/user, params)
 	. = ..(M, user, params)
