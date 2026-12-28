@@ -4175,7 +4175,7 @@
 /area/station/engineering/control)
 "OA" = (
 /obj/machinery/atmospherics/pipe/simple/visible/purple,
-/obj/item/pipe_meter,
+/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "OC" = (
@@ -4428,8 +4428,8 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Rm" = (
-/obj/item/pipe_meter,
 /obj/machinery/atmospherics/pipe/manifold/visible/red,
+/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Rn" = (

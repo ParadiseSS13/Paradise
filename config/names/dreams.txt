@@ -1,42 +1,114 @@
-an ID card
-a bottle
-a familiar face
-a crewmember
-a toolbox
-a security officer
-the captain
-voices from all around
-deep space
-a doctor
-the engine
-a traitor
+a diona
+a drask
+a grey
+a human
+an IPC
+a kidan
+a plasmaman
+a skkulakin
+a skrell
+a slime
+a tajaran
+a unathi
+a vox
+a vulpkanin
+the AI core
+a maintenance drone
+a cyborg
+Nanotrasen
+a mouse
 an ally
-darkness
-light
+a Special Operations Officer
+a Nanotrasen Navy Officer
+an ERT member
+the captain
+the blueshield
+the Nanotrasen representative
+the magistrate
+a member of Internal Affairs
+the Head of Security
+the warden
+the detective
+the pod pilot
+the brig physician
+a security officer
+the Head of Personnel
+the janitor
+a botanist
+the chaplain
+the chef
+the bartender
+the librarian
+the barber
+the Chief Engineer
+the mechanic
+the shipwright
+an atmospheric technician
+a station engineer
+the Research Director
+a geneticist
+a roboticist
 a scientist
-a monkey
-a catastrophe
-a loved one
-a gun
-warmth
-freezing
-the sun
-a hat
+the Chief Medical Officer
+the virologist
+the psychologist
+a chemist
+a doctor
+the quartermaster
+a shaft miner
+a cargo technician
+the Trurl
 the Cyberiad
 the Cerebron
 the Kerberos
-a ruined station
-a planet
-plasma
-air
-the medical bay
+the Farragus
+the Diagoras
+the Legaria
+the mining outpost
+the research outpost
+the engineering outpost
 the bridge
+the medical bay
+the engine room
+the land of atmosia
+the hydroponics bay
+the kitchen
+the research division
+the brig
+the bar
+the chapel
+the cargo bay
+the holodeck
+the incinerator
+the abandoend bar
+the solar arrays
+a maintenance tunnel
+deep space
+a ruined station
+an abandoned laboratory
+a planet
+a beach
+a smokey room
+a gateway
+the sun
+the moon
+the stars
+the world
+the wheel of fortune
+an ID card
+light
+a bottle
+a familiar face
+a toolbox
+voices from all around
+a crewmember
+a monkey
+a loved one
+warmth
+a hat
+air
 blinking lights
 a blue light
-an abandoned laboratory
-Nanotrasen
-The Syndicate
-blood
 healing
 power
 respect
@@ -50,63 +122,16 @@ water
 flames
 ice
 melons
+cigarettes
+cigars
 flying
 the eggs
 money
-the head of personnel
-the head of security
-a chief engineer
-a research director
-a chief medical officer
-the detective
-the warden
-a member of internal affairs
-a station engineer
-the janitor
-atmospheric technician
-the quartermaster
-a cargo technician
-the botanist
-a shaft miner
-the psychologist
-the chemist
-the geneticist
-the virologist
-the roboticist
-the chef
-the bartender
-the chaplain
-the librarian
-the brig physician
-the pod pilot
-the barber
-the mechanic
-the magistrate
-the nanotrasen representative
-the blueshield
-a mouse
-an ert member
-a beach
-the holodeck
-a smokey room
 the cold
 an operating table
-the bar
 the rain
-a skrell
-an unathi
-a tajaran
-a vulpkanin
-a slime
-an ipc
-a vox
-a plasmaman
-a grey
-a kidan
-a diona
-a drask
-the AI core
-the mining station
-the research station
 a beaker of strange liquid
 Captain DREAMER
+DREAMER has mastered the Golden Blast
+we're awarding a medal to DREAMER
+DREAMER is getting a pay rise

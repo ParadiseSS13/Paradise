@@ -1490,6 +1490,11 @@
 		/obj/item/bio_chip_implanter/dust = 1
 		)
 
+	species_outfits = list(
+		"Plasmaman" = /datum/outfit/admin/observer/plasmaman,
+		"Vox" = /datum/outfit/admin/observer/vox
+	)
+
 /datum/outfit/admin/observer/plasmaman
 	name = "Observer (Plasma)"
 
@@ -1840,3 +1845,8 @@
 		P.owner = H.real_name
 		P.ownjob = "Visitor"
 		P.name = "PDA-[H.real_name] ([P.ownjob])"
+
+/datum/outfit/admin/prescription_glasses
+	name = "Prescription Glasses"
+
+	glasses = /obj/item/clothing/glasses/regular

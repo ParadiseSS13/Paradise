@@ -497,6 +497,9 @@
 	input_level_max = initial(input_level) * IO
 	output_level_max = initial(input_level) * IO
 
+/obj/machinery/power/smes/transformer/update_overlays()
+	return
+
 /obj/machinery/power/smes/magical
 	name = "magical power storage unit"
 	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. Magically produces power."

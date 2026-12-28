@@ -938,6 +938,11 @@
 	icon_state = "blahaj"
 	attack_verb = list("gnawed", "gnashed", "chewed")
 
+/obj/item/toy/plushie/spacewhale
+	name = "space whale plushie"
+	desc = "A plushie depicting a space whale. Its big eyes seem to sparkle in the light."
+	icon_state = "space_whale"
+
 /obj/item/toy/plushie/abductor
 	name = "abductor plushie"
 	desc = "A plushie depicting an alien abductor. The tag on it is in an indecipherable language."
