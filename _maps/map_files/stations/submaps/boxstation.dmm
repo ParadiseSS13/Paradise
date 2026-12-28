@@ -66,10 +66,7 @@
 /turf/simulated/wall/r_wall,
 /area/station/maintenance/storage)
 "aM" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/atmospherics/pipe/simple/visible/purple{
 	dir = 10
 	},
@@ -2085,10 +2082,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "tL" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -3264,10 +3258,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "EQ" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/atmospherics/pipe/simple/visible/purple{
 	dir = 10
 	},
