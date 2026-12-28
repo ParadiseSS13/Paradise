@@ -9,11 +9,11 @@
 
 /obj/item/bot_assembly/firebot/Initialize(mapload)
 	. = ..()
-	add_overlay("[base_icon_state]_arm")
+	add_overlay("[base_icon_state]_arm_idle")
 
 /obj/item/bot_assembly/firebot/proc/set_skin(skin)
-	src.skin = skin
 	if(skin)
+		src.skin = skin
 		icon_state = "[base_icon_state]_[skin]"
 
 /obj/item/bot_assembly/firebot/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
@@ -21,11 +21,18 @@
 		if(ASSEMBLY_FIRST_STEP)
 			if(!istype(tool, /obj/item/clothing/head/hardhat))
 				return NONE
+			if(istype(tool, /obj/item/clothing/head/hardhat/pumpkinhead) || istype(tool, /obj/item/clothing/head/hardhat/reindeer))
+				return NONE
 			if(!user.unequip(tool))
 				return ITEM_INTERACT_COMPLETE
 			to_chat(user,SPAN_NOTICE("You add the [tool] to [src]!"))
 			var/obj/item/clothing/head/hardhat/new_hat = tool
-			hat = new_hat.hat_color
+			if(new_hat.hat_color == "atmos")
+				hat = "yellow"
+			else if(new_hat.hat_color == "durathread")
+				hat = "dblue"
+			else
+				hat = new_hat.hat_color
 			add_overlay("[base_icon_state]_hat_[hat]_idle")
 			desc = "An incomplete firebot assembly with a fire helmet."
 			qdel(tool)

@@ -519,10 +519,7 @@
 /turf/simulated/floor/wood,
 /area/ruin/space/syndicate_listening_station)
 "Mv" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/syndicate_listening_station)
 "MF" = (

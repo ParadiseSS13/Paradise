@@ -290,10 +290,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/freegolem)
 "yn" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 8
 	},
@@ -441,10 +438,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/freegolem)
 "Sv" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 8
 	},

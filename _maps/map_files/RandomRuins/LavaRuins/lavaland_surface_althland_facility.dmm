@@ -79,9 +79,7 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_processing)
 "bL" = (
@@ -1239,9 +1237,7 @@
 "In" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_processing/utilities)
 "Io" = (
@@ -1757,9 +1753,7 @@
 /area/lavaland/surface/outdoors)
 "WY" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_processing/dorms)
 "Xn" = (
