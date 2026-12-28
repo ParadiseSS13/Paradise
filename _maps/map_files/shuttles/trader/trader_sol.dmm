@@ -382,10 +382,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/trade/sol)
 "NG" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/command/side,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/trade/sol)

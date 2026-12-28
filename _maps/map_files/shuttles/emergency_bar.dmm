@@ -283,10 +283,7 @@
 /obj/effect/turf_decal/woodsiding{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/carpet/royalblack,
 /area/shuttle/escape)
 "bn" = (
@@ -698,10 +695,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/escape)
 "Bf" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
@@ -899,10 +893,7 @@
 /turf/simulated/floor/carpet/purple,
 /area/shuttle/escape)
 "MZ" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "Na" = (
@@ -1077,10 +1068,7 @@
 /obj/structure/chair/comfy/shuttle{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)

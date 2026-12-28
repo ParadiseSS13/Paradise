@@ -21,10 +21,7 @@
 	pixel_y = -24
 	},
 /obj/item/flag/species/skrell,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
 "cW" = (
@@ -183,10 +180,7 @@
 	pixel_y = -24
 	},
 /obj/item/flag/species/skrell,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/wood,
 /area/shuttle/trade/sol)
 "wf" = (
