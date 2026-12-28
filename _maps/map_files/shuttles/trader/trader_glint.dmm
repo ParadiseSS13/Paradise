@@ -222,10 +222,7 @@
 /turf/simulated/floor/plating/airless,
 /area/shuttle/trade/sol)
 "yR" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/trade/sol)
 "Ao" = (
@@ -342,10 +339,7 @@
 /turf/simulated/floor/mineral/plastitanium,
 /area/shuttle/trade/sol)
 "IX" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/trade/sol)
 "JQ" = (

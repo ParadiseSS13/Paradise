@@ -12,7 +12,7 @@
 	light_color = "#99ccff"
 	status_flags = (CANPUSH | CANSTUN)
 	ai_controller = /datum/ai_controller/basic_controller/bot/medbot
-
+	var/sticker = null
 	req_one_access = list(ACCESS_ROBOTICS, ACCESS_MEDICAL)
 	radio_channel = "Medical"
 	bot_type = MED_BOT
@@ -179,6 +179,9 @@
 		. += image(icon, "[base_icon_state]_overlay_incapacitated")
 		. += emissive_appearance(icon, "[base_icon_state]_overlay_incapacitated", src, alpha = src.alpha)
 
+	if(sticker)
+		. += "sticker_[sticker]"
+
 // this is sin
 /mob/living/basic/bot/medbot/generate_speak_list()
 	var/static/list/finalized_speak_list = (idle_lines + wait_announcements + afterheal_announcements + near_death_announcements + emagged_announcements + tipped_announcements + untipped_announcements + worried_announcements + misc_announcements)
@@ -227,6 +230,10 @@
 
 /mob/living/basic/bot/medbot/examine()
 	. = ..()
+	if(sticker)
+		. += "It has \a [sticker] face drawn on it."
+	else
+		. += "You can use a pen or a crayon to draw a face on it."
 	if(!(medical_mode_flags & MEDBOT_TIPPED_MODE))
 		return
 	var/static/list/panic_state = list(
@@ -237,6 +244,45 @@
 		SPAN_WARNING(SPAN_BOLD("They are freaking out from being tipped over!"))
 	)
 	. += pick(panic_state)
+
+/mob/living/basic/bot/medbot/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(!istype(used, /obj/item/pen) && !istype(used, /obj/item/toy/crayon))
+		return ..()
+
+	var/chosen_face = tgui_input_list(user, "What face would you like to add?", "Face", list("none", "flat", "smiley", "angry", "surprised", "mischievous"))
+	if(!chosen_face || (!sticker && chosen_face == "none"))
+		return ITEM_INTERACT_COMPLETE
+
+	if(chosen_face == sticker)
+		to_chat(user, SPAN_WARNING("[src] already has \a [chosen_face] face!"))
+		return ITEM_INTERACT_COMPLETE
+
+	if(!do_after_once(user, 3 SECONDS, target = src))
+		return ITEM_INTERACT_COMPLETE
+
+	if(chosen_face != "none")
+		sticker = chosen_face
+		user.visible_message(
+			SPAN_NOTICE("[user] draws \a [chosen_face] face on [src]."),
+			SPAN_NOTICE("You draw \a [chosen_face] face on [src]."),
+			SPAN_HEAR("You hear scribbling...")
+		)
+	else
+		user.visible_message(
+			SPAN_NOTICE("[user] wipes the cartoonish [sticker] face off of [src]."),
+			SPAN_NOTICE("You remove the cartoonish [sticker] face from [src]."),
+			SPAN_HEAR("You hear scrubbing...")
+		)
+		sticker = null
+	update_icon(UPDATE_OVERLAYS)
+	return ITEM_INTERACT_COMPLETE
+
+/mob/living/basic/bot/medbot/cleaning_act(mob/user, atom/cleaner, cleanspeed, text_verb, text_description, text_targetname)
+	. = ..()
+	if(sticker)
+		sticker = null
+		update_icon(UPDATE_OVERLAYS)
+
 /*
  * Proc used in a callback for before this medibot is tipped by the tippable component.
  *

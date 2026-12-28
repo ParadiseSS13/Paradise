@@ -138,6 +138,7 @@
 				return TRUE
 			var/obj/machinery/clonepod/pod = attacked_obj
 			pod.emag_act()
+			pod.sabotaged = TRUE
 			complete_objective(user, ninja_obj)
 			return TRUE
 		if(istype(ninja_obj, /datum/objective/ninja/sabotage_gravity) && istype(attacked_obj, /obj/machinery/gravity_generator))

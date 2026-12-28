@@ -359,6 +359,7 @@
 
 	// Setup widescreen
 	view = prefs.viewrange
+	INVOKE_ASYNC(src, PROC_REF(load_viewport_layout))
 
 	prefs.init_keybindings(prefs.keybindings_overrides) //The earliest sane place to do it where prefs are not null, if they are null you can't do crap at lobby
 	fps = prefs.clientfps
@@ -1236,7 +1237,7 @@
 		winset(usr, "mainwindow", "menu=menu")
 	var/fullscreen_state = fullscreen ? "on" : "off"
 	to_chat(usr, "Toggled fullscreen [fullscreen_state]. To Toggle fullscreen; Go to the tab OOC -> Toggle fullscreen or press F11")
-	fit_viewport()
+	queue_viewport_fit(TRUE)
 
 /client/proc/try_open_reagent_editor(atom/target)
 	var/target_UID = target.UID()

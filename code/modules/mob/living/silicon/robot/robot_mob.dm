@@ -111,7 +111,6 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 	/// Used when generating the number in default robot names.
 	var/ident = 0
 	//var/list/laws = list()
-	var/viewalerts = FALSE
 	/// What specialisation the robot has.
 	var/modtype = "Default"
 	var/datum/effect_system/spark_spread/spark_system //So they can initialize sparks whenever/N
@@ -172,7 +171,8 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 	var/datum/ui_module/destination_tagger/mail_setter
 	silicon_subsystems = list(
 		/mob/living/silicon/robot/proc/self_diagnosis,
-		/mob/living/silicon/proc/subsystem_law_manager)
+		/mob/living/silicon/proc/subsystem_law_manager,
+		/mob/living/silicon/proc/silicon_alerts)
 
 /mob/living/silicon/robot/get_cell()
 	return cell
@@ -872,36 +872,7 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 	if(usr.stat == DEAD)
 		to_chat(src, SPAN_USERDANGER("Alert: You are dead."))
 		return //won't work if dead
-	robot_alerts()
-
-/mob/living/silicon/robot/proc/robot_alerts()
-	var/list/dat = list()
-	var/list/list/temp_alarm_list = GLOB.alarm_manager.alarms.Copy()
-	for(var/cat in temp_alarm_list)
-		if(!(cat in alarms_listened_for))
-			continue
-		dat += "<B>[cat]</B><BR>\n"
-		var/list/list/L = temp_alarm_list[cat].Copy()
-		for(var/alarm in L)
-			var/list/list/alm = L[alarm].Copy()
-			var/list/list/sources = alm[3].Copy()
-			var/area_name = alm[1]
-			for(var/thing in sources)
-				var/atom/A = locateUID(thing)
-				if(A && A.z != z)
-					L -= alarm
-					continue
-				dat += "<NOBR>"
-				dat += "-- [area_name]"
-				dat += "</NOBR><BR>\n"
-		if(!length(L))
-			dat += "-- All Systems Nominal<BR>\n"
-		dat += "<BR>\n"
-
-	var/datum/browser/alerts = new(usr, "robotalerts", "Current Station Alerts", 400, 410)
-	var/dat_text = dat.Join("")
-	alerts.set_content(dat_text)
-	alerts.open()
+	silicon_alerts(src)
 
 /mob/living/silicon/robot/proc/ionpulse()
 	if(!ionpulse_on)
@@ -1375,13 +1346,14 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 	overlays.Cut()
 	update_rolling_icon()
 
-	// Dead or incapacitated.
-	if(stat == DEAD || (IsParalyzed() || IsStunned() || IsSleeping() || IsWeakened() || low_power_mode))
-		overlays -= "eyes"
-	else if((base_icon_state in grouped_eye_names) || (base_icon_state in sprites_with_variants))
+	// Eyes should be dark if dead or unconcious.
+	if(!(stat == DEAD || IsParalyzed() || IsStunned() || IsSleeping() || IsWeakened()))
 		overlays += "eyes-[base_icon_state]"
-	else
-		overlays += "eyes-[icon_state]"
+		if(lamp_intensity)
+			// We can, in fact, just use the light sprite as its own lightmask.
+			overlays += emissive_appearance(icon, "eyes-[base_icon_state]-lights")
+			overlays +="eyes-[base_icon_state]-lights" 
+
 	if(opened)
 		var/panelprefix = "ov"
 		if(custom_sprite) //Custom borgs also have custom panels, heh
@@ -1437,7 +1409,7 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 
 	//Show alerts window if user clicked on "Show alerts" in chat
 	if(href_list["showalerts"])
-		robot_alerts()
+		silicon_alerts(src)
 		return TRUE
 
 	if(href_list["deact"])

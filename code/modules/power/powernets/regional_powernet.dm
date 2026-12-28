@@ -120,7 +120,7 @@
 
 #define MINIMUM_PW_SHOCK 1000
 #define MINIMUM_SHOCK_DAMAGE 20
-#define MAXIMUM_SHOCK_DAMAGE 195
+#define MAXIMUM_SHOCK_DAMAGE 300
 #define WATT_TO_DAMAGE_RATIO 25000
 
 /datum/regional_powernet/proc/get_electrocute_damage()

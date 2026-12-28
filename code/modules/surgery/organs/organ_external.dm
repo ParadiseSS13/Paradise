@@ -70,6 +70,8 @@
 	var/synthetic_skin_identity = null
 	/// Stored skin color for synthetic skin
 	var/synthetic_skin_colour = null
+	/// Stored tone for IPC synthetic skin (because they're so special)
+	var/synthetic_skin_robot_tone = 'icons/mob/human_races/r_human.dmi'
 
 // When the limb is not on a person, make sure it faces south so it's always visible.
 /obj/item/organ/external/setDir()
@@ -338,7 +340,7 @@
 			if(limb_brute + limb_burn >= max_limb_damage && prob(original_burn / 2))
 				droplimb(0, DROPLIMB_BURN)
 
-	if(owner_old)
+	if(owner_old && updating_health)
 		owner_old.updatehealth("limb receive damage")
 	brute_dam = round_health(brute_dam)
 	burn_dam = round_health(burn_dam)
