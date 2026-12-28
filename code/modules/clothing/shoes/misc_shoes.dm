@@ -243,6 +243,7 @@
 	min_cold_protection_temperature = SHOES_MIN_TEMP_PROTECT
 	heat_protection = FEET|LEGS
 	max_heat_protection_temperature = SHOES_MAX_TEMP_PROTECT
+	knife_slot = TRUE
 
 /obj/item/clothing/shoes/winterboots
 	name = "winter boots"
