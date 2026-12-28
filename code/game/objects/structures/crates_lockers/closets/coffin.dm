@@ -39,7 +39,6 @@
 						SPAN_NOTICE("You pry apart [src]."), \
 						SPAN_NOTICE("You hear sliding stones."))
 
-
 /obj/structure/closet/coffin/vampire
 	max_integrity = 500
 	anchored = TRUE
