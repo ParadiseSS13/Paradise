@@ -16,6 +16,9 @@
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered)
+"ae" = (
+/turf/simulated/wall/indestructible/titanium/nodiagonal,
+/area/ruin/space/powered)
 "af" = (
 /obj/structure/computerframe,
 /obj/effect/mapping_helpers/turfs/damage,
@@ -484,9 +487,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/powered)
 "xW" = (
-/obj/machinery/door/airlock/maintenance_hatch{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance_hatch,
 /turf/simulated/floor/wood,
 /area/ruin/space/powered)
 "EZ" = (
@@ -550,14 +551,14 @@ aa
 aa
 aa
 bH
-bH
-bH
-bH
-bH
-bH
-bH
-bH
-bH
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
 bH
 aa
 aa
@@ -580,17 +581,17 @@ aa
 aa
 aa
 bH
-bH
+ae
 aY
 EZ
 bl
 bq
-bH
+ae
 bw
 bA
 bD
-bH
-bH
+ae
+ae
 aa
 "}
 (4,1,1) = {"
@@ -604,19 +605,19 @@ ac
 ac
 ac
 bH
-bH
+ae
+al
+ae
+ae
 al
 bH
-bH
-al
-bH
-bH
-bH
+ae
+ae
 bc
 aS
 aS
 bg
-bH
+ae
 bx
 bJ
 bx
@@ -634,7 +635,7 @@ ac
 ac
 ac
 ac
-bH
+ae
 am
 au
 aC
@@ -647,7 +648,7 @@ aZ
 aS
 aZ
 aS
-bH
+ae
 bB
 bK
 bM
@@ -678,7 +679,7 @@ aZ
 bf
 aS
 aS
-bH
+ae
 bx
 bL
 bx
@@ -695,8 +696,8 @@ ac
 ac
 ac
 ac
-bH
-bH
+ae
+ae
 ao
 aw
 aC
@@ -709,12 +710,12 @@ aU
 be
 aU
 aU
-bH
+ae
 aS
 aS
 aS
-bH
-bH
+ae
+ae
 aa
 "}
 (8,1,1) = {"
@@ -740,7 +741,7 @@ aC
 aC
 bm
 aC
-bH
+ae
 by
 bJ
 bx
@@ -787,7 +788,7 @@ ac
 ac
 ac
 ac
-bH
+ae
 ag
 ak
 aC
@@ -802,7 +803,7 @@ aC
 aC
 aC
 aC
-bH
+ae
 by
 bL
 bx
@@ -819,8 +820,8 @@ ac
 ac
 ac
 ac
-bH
-bH
+ae
+ae
 ar
 ag
 aC
@@ -833,12 +834,12 @@ aU
 bh
 aU
 aU
-bH
+ae
 aS
 aS
 aS
-bH
-bH
+ae
+ae
 aa
 "}
 (12,1,1) = {"
@@ -864,7 +865,7 @@ ba
 bi
 bn
 bi
-bH
+ae
 bx
 bJ
 bx
@@ -882,7 +883,7 @@ ac
 ac
 ac
 ac
-bH
+ae
 at
 aB
 aD
@@ -895,7 +896,7 @@ bb
 bj
 bo
 bs
-bH
+ae
 bB
 bK
 bM
@@ -914,19 +915,19 @@ ac
 ac
 ac
 bH
-bH
+ae
 al
-bH
-bH
+ae
+ae
 aM
 bH
-bH
-bH
+ae
+ae
 bd
 bE
 bn
 bt
-bH
+ae
 bx
 bL
 bx
@@ -952,17 +953,17 @@ aa
 aa
 aa
 bH
-bH
+ae
 bC
 bk
 bp
 bu
-bH
+ae
 bz
 bP
 bN
-bH
-bH
+ae
+ae
 aa
 "}
 (16,1,1) = {"
@@ -984,14 +985,14 @@ aa
 aa
 aa
 bH
-bH
-bH
-bH
-bH
-bH
-bH
-bH
-bH
+ae
+ae
+ae
+ae
+ae
+ae
+ae
+ae
 bH
 aa
 aa

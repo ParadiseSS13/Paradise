@@ -112,8 +112,7 @@
 /area/ruin/space/clockwork_monastery)
 "mk" = (
 /obj/machinery/door/airlock/clockwork{
-	name = "Chapel";
-	dir = 4
+	name = "Chapel"
 	},
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
@@ -131,8 +130,7 @@
 /area/ruin/unpowered)
 "oS" = (
 /obj/machinery/door/airlock/clockwork/glass{
-	name = "Feretory";
-	dir = 4
+	name = "Feretory"
 	},
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
@@ -486,22 +484,19 @@
 /area/ruin/space/clockwork_monastery)
 "Of" = (
 /obj/machinery/door/airlock/clockwork/glass{
-	name = "Workshop";
-	dir = 4
+	name = "Workshop"
 	},
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
 "Pc" = (
 /obj/machinery/door/airlock/clockwork{
-	name = "Rotunda";
-	dir = 4
+	name = "Rotunda"
 	},
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
 "PJ" = (
 /obj/machinery/door/airlock/clockwork{
-	name = "Inner Narthex";
-	dir = 4
+	name = "Inner Narthex"
 	},
 /turf/simulated/floor/clockwork,
 /area/ruin/space/clockwork_monastery)
@@ -536,8 +531,7 @@
 /area/ruin/space/clockwork_monastery)
 "Sv" = (
 /obj/machinery/door/airlock/clockwork{
-	name = "Outer Narthex";
-	dir = 4
+	name = "Outer Narthex"
 	},
 /obj/structure/fans/tiny,
 /turf/simulated/floor/clockwork,

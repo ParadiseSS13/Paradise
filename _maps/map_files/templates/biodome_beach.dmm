@@ -395,8 +395,7 @@
 /area/ruin/powered/beach)
 "fO" = (
 /obj/machinery/door/airlock/sandstone{
-	name = "Restroom";
-	dir = 4
+	name = "Restroom"
 	},
 /obj/effect/turf_decal/sand,
 /turf/simulated/floor/plating,
@@ -506,8 +505,7 @@
 /area/ruin/powered/beach)
 "Kv" = (
 /obj/machinery/door/airlock/sandstone{
-	name = "Bar";
-	dir = 4
+	name = "Bar"
 	},
 /obj/effect/turf_decal/sand,
 /turf/simulated/floor/plating,

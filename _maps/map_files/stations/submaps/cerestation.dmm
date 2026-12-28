@@ -51,9 +51,7 @@
 /turf/simulated/floor/plasteel/freezer,
 /area/station/hallway/spacebridge/scidock)
 "dY" = (
-/obj/machinery/door/airlock/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/glass,
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plating,
@@ -73,9 +71,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/maintcentral)
 "gw" = (
-/obj/machinery/door/airlock/research{
-	dir = 4
-	},
+/obj/machinery/door/airlock/research,
 /obj/effect/decal/cleanable/blood/tracks/mapped,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plasteel/freezer,
@@ -134,9 +130,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/maintcentral)
 "ol" = (
-/obj/machinery/door/airlock/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/glass,
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plating{
@@ -158,9 +152,7 @@
 /turf/simulated/wall,
 /area/station/hallway/spacebridge/scidock)
 "sa" = (
-/obj/machinery/door/airlock/research{
-	dir = 4
-	},
+/obj/machinery/door/airlock/research,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plasteel/white,
 /area/station/hallway/spacebridge/scidock)
@@ -196,9 +188,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/hallway/spacebridge/scidock)
 "vN" = (
-/obj/machinery/door/airlock/research{
-	dir = 4
-	},
+/obj/machinery/door/airlock/research,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plasteel/freezer,
@@ -211,9 +201,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/hallway/spacebridge/scidock)
 "wh" = (
-/obj/machinery/door/airlock/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/glass,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plating{
 	icon_state = "asteroidplating"
@@ -238,9 +226,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/hallway/spacebridge/scidock)
 "BJ" = (
-/obj/machinery/door/airlock/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/glass,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/simulated/floor/plating,
 /area/station/maintenance/maintcentral)

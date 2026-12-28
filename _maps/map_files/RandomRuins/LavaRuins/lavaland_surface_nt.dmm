@@ -9,8 +9,10 @@
 	},
 /obj/structure/table,
 /obj/item/paper_bin,
-/obj/machinery/button/windowtint/offset/north{
-	id = "smith_workshop"
+/obj/machinery/button/windowtint{
+	id = "smith_workshop";
+	pixel_x = 6;
+	pixel_y = 24
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/mine/outpost/smith_workshop)
@@ -27,8 +29,7 @@
 "ao" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/maintenance/external/glass{
-	name = "Landing Pad";
-	dir = 4
+	name = "Landing Pad"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /obj/effect/turf_decal/tiles/department/security/mono,
@@ -36,17 +37,14 @@
 /area/mine/laborcamp/security)
 "ap" = (
 /obj/machinery/door/airlock/glass{
-	name = "Cafeteria";
-	dir = 4
+	name = "Cafeteria"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /obj/effect/mapping_helpers/airlock/access/any/supply/mining_station,
 /obj/effect/turf_decal/tiles/dark/checker,
@@ -145,8 +143,7 @@
 /area/mine/laborcamp)
 "be" = (
 /obj/machinery/door/airlock/maintenance{
-	name = "Central Hallway Maintence";
-	dir = 4
+	name = "Central Hallway Maintence"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -226,8 +223,7 @@
 /area/mine/outpost/maintenance/south)
 "bX" = (
 /obj/machinery/door/airlock/maintenance/external{
-	name = "Processing Room";
-	dir = 4
+	name = "Processing Room"
 	},
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
@@ -329,8 +325,10 @@
 "cB" = (
 /obj/structure/table/glass,
 /obj/item/storage/firstaid/regular,
-/obj/machinery/light_switch/directional/west{
-	name = "West Switch"
+/obj/machinery/light_switch{
+	pixel_x = -24;
+	name = "West Switch";
+	dir = 4
 	},
 /obj/machinery/defibrillator_mount/loaded/locked{
 	pixel_y = -32
@@ -511,9 +509,7 @@
 "dD" = (
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/spawner/random/dirt/maybe,
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance,
 /turf/simulated/floor/plating,
 /area/mine/outpost/maintenance/south)
 "dI" = (
@@ -554,9 +550,7 @@
 "dK" = (
 /obj/structure/fans/tiny,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/sign/cargo/xenos{
 	pixel_x = 32
 	},
@@ -706,8 +700,7 @@
 "eC" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/maintenance/external{
-	name = "Catwalk Access";
-	dir = 4
+	name = "Catwalk Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
@@ -755,12 +748,9 @@
 /area/mine/outpost/hallway/west)
 "eV" = (
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/security/glass{
-	name = "Labor Camp Security";
-	dir = 4
+	name = "Labor Camp Security"
 	},
 /obj/machinery/door/poddoor/preopen{
 	id_tag = "Labor";
@@ -822,8 +812,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/light_switch/directional/north{
-	name = "North Switch"
+/obj/machinery/light_switch{
+	name = "North Switch";
+	pixel_y = 24
 	},
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel/white{
@@ -1008,8 +999,11 @@
 	pixel_y = 5;
 	req_access = list(54)
 	},
-/obj/machinery/light_switch/offset/east{
-	name = "East Switch"
+/obj/machinery/light_switch{
+	pixel_x = 24;
+	name = "East Switch";
+	dir = 8;
+	pixel_y = -5
 	},
 /obj/machinery/power/apc/directional/south,
 /obj/structure/cable,
@@ -1903,8 +1897,7 @@
 "lk" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/airlock{
-	name = "Organic Toilet";
-	dir = 4
+	name = "Organic Toilet"
 	},
 /turf/simulated/floor/plasteel/freezer,
 /area/mine/laborcamp)
@@ -2017,8 +2010,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /obj/machinery/door/airlock/maintenance{
-	name = "Infirmary Maintence";
-	dir = 4
+	name = "Infirmary Maintence"
 	},
 /turf/simulated/floor/plating,
 /area/mine/outpost/medbay)
@@ -2609,10 +2601,16 @@
 /turf/simulated/floor/plasteel,
 /area/mine/laborcamp)
 "ph" = (
-/obj/machinery/light_switch/offset/east{
-	name = "East Switch"
+/obj/machinery/light_switch{
+	pixel_x = 24;
+	name = "East Switch";
+	dir = 8;
+	pixel_y = -5
 	},
-/obj/machinery/button/windowtint/offset/northeast{
+/obj/machinery/button/windowtint{
+	dir = 8;
+	pixel_x = 24;
+	pixel_y = 5;
 	id = "mining qm"
 	},
 /obj/machinery/camera{
@@ -3005,20 +3003,19 @@
 "rD" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /obj/machinery/door/airlock/mining/glass{
-	name = "Labor Camp Equipment Storage";
-	dir = 4
+	name = "Labor Camp Equipment Storage"
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plasteel,
 /area/mine/laborcamp)
 "rI" = (
-/obj/machinery/light_switch/directional/west{
-	name = "West Switch"
+/obj/machinery/light_switch{
+	pixel_x = -24;
+	name = "West Switch";
+	dir = 4
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -3245,8 +3242,7 @@
 "sM" = (
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /obj/machinery/door/airlock/titanium/glass{
-	name = "Labor Shuttle Airlock";
-	dir = 4
+	name = "Labor Shuttle Airlock"
 	},
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/siberia)
@@ -3423,8 +3419,7 @@
 /area/shuttle/siberia)
 "tt" = (
 /obj/machinery/door/airlock/maintenance{
-	name = "Airlock Maintence";
-	dir = 4
+	name = "Airlock Maintence"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
@@ -3731,13 +3726,10 @@
 /obj/machinery/atmospherics/pipe/simple/visible/supply,
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /obj/machinery/door/airlock/engineering{
-	name = "Labor Camp Maintenance";
-	dir = 4
+	name = "Labor Camp Maintenance"
 	},
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /turf/simulated/floor/catwalk,
 /area/mine/laborcamp)
 "uU" = (
@@ -3785,8 +3777,7 @@
 	},
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/maintenance/external{
-	name = "Processing Room Access";
-	dir = 4
+	name = "Processing Room Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
@@ -4098,8 +4089,10 @@
 /area/mine/laborcamp/security)
 "ww" = (
 /obj/machinery/suit_storage_unit/lavaland,
-/obj/machinery/light_switch/directional/west{
-	name = "West Switch"
+/obj/machinery/light_switch{
+	pixel_x = -24;
+	name = "West Switch";
+	dir = 4
 	},
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
@@ -4466,7 +4459,8 @@
 /area/shuttle/siberia)
 "yI" = (
 /obj/machinery/door/airlock/multi_tile/glass{
-	name = "Main Airlock"
+	name = "Main Airlock";
+	dir = 4
 	},
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
@@ -4492,8 +4486,7 @@
 /area/mine/outpost/smith_workshop)
 "yP" = (
 /obj/machinery/door/airlock/glass{
-	name = "Construction Site";
-	dir = 4
+	name = "Construction Site"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -4516,8 +4509,7 @@
 "yS" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/maintenance/external/glass{
-	name = "Landing Pad";
-	dir = 4
+	name = "Landing Pad"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /obj/effect/mapping_helpers/airlock/unres,
@@ -4878,13 +4870,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/mine/laborcamp)
-"AW" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/turf/simulated/floor/plating,
-/area/mine/outpost/storage)
 "Ba" = (
 /obj/structure/sign/fire,
 /obj/effect/baseturf_helper/lava_land,
@@ -5059,16 +5044,13 @@
 /area/shuttle/siberia)
 "Cc" = (
 /obj/machinery/door/airlock/command/glass{
-	name = "Quartermaster's Office";
-	dir = 4
+	name = "Quartermaster's Office"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -5455,8 +5437,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/machinery/light_switch/directional/north{
-	name = "North Switch"
+/obj/machinery/light_switch{
+	name = "North Switch";
+	pixel_y = 24
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -6005,8 +5988,10 @@
 /turf/simulated/floor/plasteel/white,
 /area/mine/laborcamp)
 "GV" = (
-/obj/machinery/light_switch/directional/east{
-	name = "East Switch"
+/obj/machinery/light_switch{
+	pixel_x = 24;
+	name = "East Switch";
+	dir = 8
 	},
 /obj/machinery/telepad_cargo,
 /turf/simulated/floor/plasteel/dark,
@@ -6060,8 +6045,7 @@
 "Hg" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/airlock{
-	name = "Synthetic Toilet";
-	dir = 4
+	name = "Synthetic Toilet"
 	},
 /turf/simulated/floor/plasteel/freezer,
 /area/mine/laborcamp)
@@ -6115,10 +6099,12 @@
 /area/mine/outpost/hallway/west)
 "Hu" = (
 /obj/machinery/computer/crew,
+/obj/machinery/computer/guestpass{
+	pixel_y = 30
+	},
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
-/obj/machinery/computer/guestpass/directional/north,
 /turf/simulated/floor/carpet,
 /area/mine/outpost/quartermaster)
 "Hv" = (
@@ -6171,12 +6157,9 @@
 	dir = 1
 	},
 /obj/machinery/door/airlock/atmos{
-	name = "Life Support";
-	dir = 4
+	name = "Life Support"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
 /obj/effect/mapping_helpers/airlock/access/any/supply/mining_station,
@@ -6409,16 +6392,13 @@
 /area/mine/outpost/hallway/west)
 "IW" = (
 /obj/machinery/door/airlock/mining/glass{
-	name = "EVA Storage";
-	dir = 4
+	name = "EVA Storage"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/outpost/storage)
@@ -7243,8 +7223,9 @@
 /turf/simulated/floor/plasteel/dark,
 /area/mine/laborcamp/security)
 "MW" = (
-/obj/machinery/light_switch/directional/north{
-	name = "North Switch"
+/obj/machinery/light_switch{
+	name = "North Switch";
+	pixel_y = 24
 	},
 /obj/machinery/alarm/directional/east,
 /obj/structure/closet/secure_closet/miner,
@@ -7456,8 +7437,7 @@
 "Oe" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/maintenance/external/glass{
-	name = "Landing Pad";
-	dir = 4
+	name = "Landing Pad"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
@@ -7835,12 +7815,9 @@
 /area/mine/outpost/smith_workshop)
 "Qs" = (
 /obj/machinery/door/airlock/medical/glass{
-	name = "Infirmary";
-	dir = 4
+	name = "Infirmary"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden,
@@ -8390,8 +8367,10 @@
 /obj/machinery/shower/directional/east,
 /obj/effect/turf_decal/delivery/white/hollow,
 /obj/structure/sign/poster/official/random/directional/north,
-/obj/machinery/light_switch/directional/east{
-	name = "East Switch"
+/obj/machinery/light_switch{
+	pixel_x = 24;
+	name = "East Switch";
+	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/mine/outpost/airlock)
@@ -8488,9 +8467,7 @@
 /turf/simulated/floor/plasteel,
 /area/mine/laborcamp)
 "Tq" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/spawner/window/reinforced/plasma/grilled,
 /turf/simulated/floor/plating,
 /area/mine/outpost/airlock)
@@ -8920,14 +8897,11 @@
 "Wc" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/multi_tile/glass{
-	name = "Main Airlock";
-	dir = 4
+	name = "Main Airlock"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/outpost/airlock)
 "Wf" = (
@@ -9001,8 +8975,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/door/airlock/maintenance/external/glass{
-	name = "Landing Pad";
-	dir = 4
+	name = "Landing Pad"
 	},
 /turf/simulated/floor/catwalk,
 /area/mine/outpost/hallway/west)
@@ -9181,14 +9154,11 @@
 /area/mine/outpost/medbay)
 "Xj" = (
 /obj/machinery/door/airlock/maintenance/external/glass{
-	name = "Catwalk Access";
-	dir = 4
+	name = "Catwalk Access"
 	},
 /obj/structure/fans/tiny,
 /obj/effect/mapping_helpers/airlock/access/all/supply/mining_station,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/outpost/hallway/west)
 "Xm" = (
@@ -9349,9 +9319,7 @@
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors/outpost/catwalk)
 "XV" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/spawner/window/reinforced/plasma/grilled,
 /turf/simulated/floor/plating,
 /area/mine/outpost/cafeteria)
@@ -9419,12 +9387,9 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/mining)
 "Yj" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/mining{
-	name = "Box Storage";
-	dir = 4
+	name = "Box Storage"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -9719,9 +9684,7 @@
 /turf/simulated/floor/plasteel,
 /area/mine/laborcamp)
 "ZL" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/effect/spawner/window/reinforced/plasma/grilled,
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/plating,
@@ -19272,7 +19235,7 @@ IJ
 Yh
 Yh
 Yh
-AW
+pA
 Yl
 vE
 ww
@@ -19434,7 +19397,7 @@ Yh
 Yh
 Yh
 IJ
-AW
+pA
 TG
 ut
 QO
@@ -19758,7 +19721,7 @@ Yh
 Yh
 Yr
 Yr
-AW
+pA
 TG
 zI
 cQ
@@ -19920,7 +19883,7 @@ IJ
 Yr
 Yr
 Yr
-AW
+pA
 nx
 Fi
 JI

@@ -97,8 +97,7 @@
 "gH" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/trader{
 	height = 19;
@@ -335,9 +334,7 @@
 /turf/simulated/floor/plating,
 /area/shuttle/trade/sol)
 "Bm" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/plasteel,
 /area/shuttle/trade/sol)
@@ -499,9 +496,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/trade/sol)
 "NN" = (
-/obj/machinery/door/airlock/titanium/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/titanium/glass,
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders,
 /turf/simulated/floor/plating,
 /area/shuttle/trade/sol)
@@ -535,8 +530,7 @@
 "OP" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	dir = 4
+	id_tag = "s_docking_airlock"
 	},
 /turf/simulated/floor/plasteel,
 /area/shuttle/trade/sol)
@@ -596,6 +590,9 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/shuttle/trade/sol)
+"Tv" = (
+/turf/simulated/wall/mineral/titanium/nodiagonal,
+/area/shuttle/trade/sol)
 "Ty" = (
 /obj/machinery/computer/shuttle/trade/sol,
 /obj/effect/decal/cleanable/dirt,
@@ -630,10 +627,10 @@ EK
 EK
 EK
 hc
-hc
+Tv
 Go
 Go
-hc
+Tv
 hc
 EK
 EK
@@ -648,14 +645,14 @@ EK
 EK
 EK
 hc
-hc
-hc
-hc
+Tv
+Tv
+Tv
 JE
 vU
 UT
 JY
-hc
+Tv
 hc
 EK
 EK
@@ -677,34 +674,34 @@ ah
 ah
 ah
 ew
-hc
-hc
-hc
-hc
-hc
-hc
+Tv
+Tv
+Tv
+Tv
+Tv
+Tv
 hc
 EK
 "}
 (4,1,1) = {"
 hc
-hc
-hc
+Tv
+Tv
 ON
-hc
-hc
+Tv
+Tv
 gv
 uM
 ah
 ah
 QV
-hc
+Tv
 bw
 rw
 lv
 rw
 HZ
-hc
+Tv
 hc
 "}
 (5,1,1) = {"
@@ -713,7 +710,7 @@ wu
 fz
 ah
 Qs
-hc
+Tv
 jb
 kd
 xC
@@ -729,7 +726,7 @@ Mv
 oM
 "}
 (6,1,1) = {"
-hc
+Tv
 Xl
 ah
 ah
@@ -740,10 +737,10 @@ ah
 RG
 xC
 Ek
-hc
-hc
+Tv
+Tv
 xe
-hc
+Tv
 gK
 KF
 Mv
@@ -761,10 +758,10 @@ BC
 ah
 xC
 vu
-hc
+Tv
 ut
 Fw
-hc
+Tv
 kV
 uY
 Mv
@@ -782,17 +779,17 @@ BC
 ah
 xC
 Ma
-hc
+Tv
 wQ
 Pq
-hc
+Tv
 Ty
 uY
 Mv
 oM
 "}
 (9,1,1) = {"
-hc
+Tv
 fv
 ah
 ah
@@ -803,10 +800,10 @@ ah
 SC
 xC
 fO
-hc
-hc
+Tv
+Tv
 xe
-hc
+Tv
 gK
 uB
 Mv
@@ -818,7 +815,7 @@ ml
 Bt
 ah
 PX
-hc
+Tv
 fg
 jo
 xC
@@ -835,23 +832,23 @@ oM
 "}
 (11,1,1) = {"
 hc
-hc
-hc
+Tv
+Tv
 Nl
-hc
-hc
+Tv
+Tv
 Oj
 rw
 ah
 ah
 QV
-hc
+Tv
 zJ
 uM
 uo
 uM
 DW
-hc
+Tv
 hc
 "}
 (12,1,1) = {"
@@ -866,12 +863,12 @@ ah
 ah
 ah
 ya
-hc
-hc
-hc
-hc
-hc
-hc
+Tv
+Tv
+Tv
+Tv
+Tv
+Tv
 hc
 EK
 "}
@@ -879,14 +876,14 @@ EK
 EK
 EK
 hc
-hc
-hc
-hc
+Tv
+Tv
+Tv
 yg
 Cr
 qS
 uk
-hc
+Tv
 hc
 EK
 EK
@@ -903,10 +900,10 @@ EK
 EK
 EK
 hc
-hc
+Tv
 Go
 Go
-hc
+Tv
 hc
 EK
 EK

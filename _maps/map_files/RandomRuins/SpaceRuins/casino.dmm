@@ -428,9 +428,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered/casino/arrivals)
 "lc" = (
-/obj/machinery/door/airlock{
-	dir = 4
-	},
+/obj/machinery/door/airlock,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/floor)
 "lj" = (
@@ -642,9 +640,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/maints)
 "ri" = (
-/obj/machinery/door/airlock{
-	dir = 4
-	},
+/obj/machinery/door/airlock,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/maints)
 "rp" = (
@@ -656,9 +652,7 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/ruin/space/powered/casino/docked_ships)
 "rM" = (
-/obj/machinery/door/airlock/multi_tile/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/multi_tile/glass,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/powered/casino/arrivals)
 "sx" = (
@@ -1166,8 +1160,7 @@
 /area/ruin/space/powered/casino/arrivals)
 "HI" = (
 /obj/machinery/door/airlock/security{
-	name = "Evidence Storage";
-	dir = 4
+	name = "Evidence Storage"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -1257,9 +1250,7 @@
 /turf/simulated/wall,
 /area/ruin/space/powered/casino/arrivals)
 "Mm" = (
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/kitchen)
 "Mt" = (
@@ -1350,9 +1341,7 @@
 	},
 /area/ruin/space/powered/casino/kitchen)
 "Pr" = (
-/obj/machinery/door/airlock{
-	dir = 4
-	},
+/obj/machinery/door/airlock,
 /turf/simulated/floor/plasteel/freezer,
 /area/ruin/space/powered/casino/hall)
 "Pz" = (
@@ -1746,16 +1735,8 @@
 /obj/item/storage/bag/garment,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/maints)
-"Zs" = (
-/obj/machinery/door/airlock/external{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/ruin/space/powered/casino/arrivals)
 "ZH" = (
-/obj/machinery/door/airlock/maintenance{
-	dir = 4
-	},
+/obj/machinery/door/airlock/maintenance,
 /obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/maints)
@@ -2639,7 +2620,7 @@ wg
 "}
 (20,1,1) = {"
 wg
-Zs
+xw
 Dv
 Yy
 DR
@@ -2684,7 +2665,7 @@ wg
 "}
 (21,1,1) = {"
 wg
-Zs
+xw
 wD
 jK
 zg

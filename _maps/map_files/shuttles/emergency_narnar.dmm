@@ -281,9 +281,7 @@
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "dy" = (
-/obj/machinery/door/airlock/cult/glass/friendly{
-	dir = 4
-	},
+/obj/machinery/door/airlock/cult/glass/friendly,
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
@@ -503,12 +501,6 @@
 	},
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
-"Hz" = (
-/obj/machinery/door/airlock/cult/glass/friendly{
-	dir = 4
-	},
-/turf/simulated/floor/engine/cult,
-/area/shuttle/escape)
 "HF" = (
 /obj/item/radio/intercom{
 	pixel_y = 28
@@ -554,13 +546,6 @@
 "Mb" = (
 /obj/structure/table/reinforced/cult/no_metal,
 /obj/item/tome,
-/turf/simulated/floor/engine/cult,
-/area/shuttle/escape)
-"MF" = (
-/obj/machinery/door/airlock/cult/glass/friendly{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/access/any/security/doors,
 /turf/simulated/floor/engine/cult,
 /area/shuttle/escape)
 "MR" = (
@@ -748,7 +733,7 @@ aj
 aj
 aj
 aj
-Hz
+aa
 aj
 aj
 aj
@@ -917,7 +902,7 @@ aj
 LV
 aj
 aj
-MF
+OM
 aj
 aj
 ah

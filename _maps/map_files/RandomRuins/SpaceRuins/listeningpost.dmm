@@ -1,8 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aQ" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Telecommunications";
-	dir = 4
+	name = "Telecommunications"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/syndicate_listening_station)
@@ -84,8 +83,7 @@
 /area/ruin/space/syndicate_listening_station/asteroid)
 "hI" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Engineering";
-	dir = 4
+	name = "Engineering"
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -130,7 +128,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/syndicate_listening_station)
 "kJ" = (
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/space/syndicate_listening_station)
 "le" = (
 /turf/simulated/floor/plasteel/dark,
@@ -175,8 +173,7 @@
 /area/ruin/space/syndicate_listening_station)
 "qD" = (
 /obj/machinery/door/airlock/silver{
-	name = "Bathroom";
-	dir = 4
+	name = "Bathroom"
 	},
 /turf/simulated/floor/mineral/silver,
 /area/ruin/space/syndicate_listening_station)
@@ -201,7 +198,7 @@
 /area/ruin/space/syndicate_listening_station/asteroid)
 "se" = (
 /obj/effect/spawner/airlock/w_to_e,
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/space/syndicate_listening_station)
 "sf" = (
 /obj/structure/cable/yellow{
@@ -310,8 +307,7 @@
 /area/ruin/space/syndicate_listening_station/asteroid)
 "xG" = (
 /obj/machinery/door/airlock/hatch/syndicate{
-	name = "Cabin";
-	dir = 4
+	name = "Cabin"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/syndicate_listening_station)
@@ -601,7 +597,7 @@
 /obj/item/gps/ruin{
 	gpstag = "Encrypted Signal"
 	},
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/space/syndicate_listening_station)
 "UC" = (
 /obj/effect/spawner/random/cobweb/right/rare,
@@ -632,13 +628,13 @@
 /area/ruin/space/syndicate_listening_station)
 "Wc" = (
 /obj/effect/spawner/airlock/e_to_w,
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/space/syndicate_listening_station)
 "Wf" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/simulated/wall/mineral/plastitanium,
+/turf/simulated/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/space/syndicate_listening_station)
 "WN" = (
 /obj/structure/cable/yellow{

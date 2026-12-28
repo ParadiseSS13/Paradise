@@ -159,13 +159,10 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms,
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Satellite";
-	dir = 4
+	name = "Telecoms Satellite"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms/tele)
 "dn" = (
@@ -290,7 +287,9 @@
 	},
 /area/ruin/space/telecomms/chamber)
 "fq" = (
-/obj/machinery/light_switch/directional/north,
+/obj/machinery/light_switch{
+	pixel_y = 28
+	},
 /turf/simulated/floor/bluegrid{
 	name = "Mainframe Base";
 	nitrogen = 400;
@@ -376,7 +375,9 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/light_switch/directional/south,
+/obj/machinery/light_switch{
+	pixel_y = -28
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms/tele)
 "gR" = (
@@ -836,12 +837,9 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms,
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Satellite";
-	dir = 4
+	name = "Telecoms Satellite"
 	},
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/poddoor/preopen{
 	id = "dvorak";
 	id_tag = "dvorak"
@@ -885,13 +883,10 @@
 "qm" = (
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms,
 /obj/machinery/door/airlock/hatch{
-	name = "Telecoms Lounge";
-	dir = 4
+	name = "Telecoms Lounge"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/poddoor{
 	id = "dvorak";
 	id_tag = "dvorak"
@@ -952,7 +947,9 @@
 /area/ruin/space/telecomms)
 "qM" = (
 /obj/structure/table,
-/obj/machinery/light_switch/directional/south,
+/obj/machinery/light_switch{
+	pixel_y = -28
+	},
 /obj/effect/spawner/random/maintenance,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms)
@@ -1285,7 +1282,9 @@
 	},
 /area/ruin/space/telecomms/chamber)
 "vJ" = (
-/obj/machinery/light_switch/directional/south,
+/obj/machinery/light_switch{
+	pixel_y = -28
+	},
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 1
 	},
@@ -1374,17 +1373,16 @@
 /area/ruin/space/telecomms/powercontrol)
 "wQ" = (
 /obj/structure/fans/tiny/invisible,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/maintenance_hatch{
-	name = "Core Access";
-	dir = 4
+	name = "Core Access"
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/telecomms/chamber)
 "wW" = (
-/obj/machinery/light_switch/directional/north,
+/obj/machinery/light_switch{
+	pixel_y = 28
+	},
 /obj/machinery/computer/message_monitor,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms/computer)
@@ -1619,7 +1617,9 @@
 /obj/structure/table,
 /obj/machinery/cell_charger,
 /obj/item/stock_parts/cell/bluespace/trapped,
-/obj/machinery/light_switch/directional/south,
+/obj/machinery/light_switch{
+	pixel_y = -28
+	},
 /turf/simulated/floor/catwalk,
 /area/ruin/space/telecomms/powercontrol)
 "Aj" = (

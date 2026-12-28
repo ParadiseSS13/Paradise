@@ -319,20 +319,17 @@
 /turf/simulated/floor/plating/airless,
 /area/shuttle/escape)
 "nG" = (
-/obj/machinery/door/airlock/public/glass{
-	dir = 4
-	},
+/obj/machinery/door/airlock/public/glass,
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
 "tH" = (
-/turf/simulated/wall/indestructible/fakeglass/plastitanium,
+/turf/simulated/wall/indestructible/opsglass,
 /area/shuttle/escape)
 "Ct" = (
 /obj/machinery/door/airlock/titanium{
 	aiControlDisabled = 1;
 	hackProof = 1;
-	name = "Shuttle Cargo Hatch";
-	dir = 4
+	name = "Shuttle Cargo Hatch"
 	},
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
@@ -340,12 +337,11 @@
 /turf/simulated/wall/indestructible/syndicate,
 /area/shuttle/escape)
 "MA" = (
-/turf/simulated/wall/indestructible/titanium,
+/turf/simulated/wall/indestructible/titanium/nodiagonal,
 /area/shuttle/escape)
 "RA" = (
 /obj/machinery/door/airlock/medical/glass{
-	name = "Escape Shuttle Infirmary";
-	dir = 4
+	name = "Escape Shuttle Infirmary"
 	},
 /turf/simulated/floor/plasteel/white,
 /area/shuttle/escape)
