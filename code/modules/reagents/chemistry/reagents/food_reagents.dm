@@ -787,7 +787,7 @@
 		update_flags |= M.adjustFireLoss(-1 * REAGENTS_EFFECT_MULTIPLIER, FALSE)
 		for(var/datum/reagent/R in M.reagents.reagent_list)
 			if(!R.harmless)
-				M.reagents.remove_reagent(R.id, 5) // Purge those meme chems!
+				M.reagents.remove_reagent(R.id, 5, safety = TRUE) // Purge those meme chems.
 	return ..() | update_flags
 
 /datum/reagent/consumable/nutriment/plantmatter/olivepaste
