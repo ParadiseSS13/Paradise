@@ -1,4 +1,8 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"ah" = (
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "aq" = (
 /obj/effect/turf_decal/tiles/department/cargo/corner{
 	dir = 1
@@ -190,6 +194,20 @@
 /obj/effect/turf_decal/tiles/white/corner,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"fB" = (
+/obj/effect/turf_decal/tiles/white/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/economy/vending/cigarette,
+/turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
+"fY" = (
+/obj/machinery/door/airlock/public{
+	id_tag = "asteroid_unit2"
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "gb" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -204,16 +222,16 @@
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "gn" = (
-/obj/machinery/camera{
-	c_tag = "Asteroid Outpost - Diner";
-	dir = 4;
-	network = list("Mining Outpost")
-	},
-/obj/machinery/economy/vending/chinese,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "gr" = (
@@ -256,10 +274,6 @@
 /obj/effect/map_effect/dynamic_airlock/door/interior,
 /turf/simulated/floor/plating,
 /area/mine/space_outpost)
-"iz" = (
-/obj/effect/spawner/window/reinforced/grilled,
-/turf/simulated/floor/plating/airless,
-/area/mine/space_outpost/teleporter)
 "iC" = (
 /obj/structure/ore_box,
 /obj/effect/turf_decal/delivery/hollow,
@@ -450,6 +464,20 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"qG" = (
+/obj/machinery/shower/directional/west,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = "asteroid_unit2";
+	name = "Door Bolt Control";
+	normaldoorcontrol = 1;
+	pixel_y = -25;
+	specialfunctions = 4
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "ra" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
@@ -480,6 +508,12 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
+"si" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "sj" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -537,6 +571,12 @@
 "tx" = (
 /turf/simulated/wall/r_wall,
 /area/mine/space_outpost)
+"tA" = (
+/obj/machinery/door/airlock/public{
+	id_tag = "asteroid_unit3"
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "ue" = (
 /obj/machinery/computer/teleporter,
 /turf/simulated/floor/plasteel,
@@ -558,6 +598,14 @@
 /obj/effect/turf_decal/tiles/white/corner,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"vx" = (
+/obj/effect/turf_decal/tiles/white/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/economy/vending/chinese,
+/turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
 "vN" = (
 /obj/machinery/door/airlock/external/glass{
 	dir = 4
@@ -576,6 +624,9 @@
 	},
 /obj/effect/turf_decal/tiles/white/corner,
 /turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
+"wn" = (
+/turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost)
 "ww" = (
 /obj/structure/cable{
@@ -606,6 +657,19 @@
 /obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/catwalk,
 /area/mine/space_outpost/life_support)
+"wA" = (
+/obj/effect/turf_decal/tiles/white/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
 "wS" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/plasteel,
@@ -690,6 +754,19 @@
 	dir = 1
 	},
 /obj/machinery/economy/vending/wallmed/directional/north,
+/turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
+"zX" = (
+/obj/effect/turf_decal/tiles/white/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "Aj" = (
@@ -805,6 +882,12 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"En" = (
+/obj/machinery/door/airlock/public{
+	id_tag = "asteroid_unit1"
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "EG" = (
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 6
@@ -902,6 +985,20 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"IF" = (
+/obj/structure/toilet/directional/west,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/machinery/door_control{
+	id = "asteroid_unit3";
+	name = "Door Bolt Control";
+	normaldoorcontrol = 1;
+	pixel_y = -25;
+	specialfunctions = 4
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "IJ" = (
 /obj/machinery/door/airlock/external/glass{
 	dir = 4
@@ -947,6 +1044,13 @@
 	},
 /obj/effect/map_effect/dynamic_airlock/door,
 /turf/simulated/floor/plating,
+/area/mine/space_outpost)
+"LG" = (
+/obj/structure/sink/directional/east,
+/obj/structure/mirror{
+	pixel_x = 28
+	},
+/turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost)
 "Mb" = (
 /obj/effect/spawner/random/dirt/maybe,
@@ -1023,6 +1127,15 @@
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"OR" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "OW" = (
 /obj/machinery/door/airlock/multi_tile/glass,
 /obj/machinery/door/firedoor,
@@ -1065,6 +1178,17 @@
 /obj/machinery/atmospherics/pipe/simple/visible/universal,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
+"PR" = (
+/obj/machinery/recharge_station,
+/obj/machinery/door_control{
+	id = "asteroid_unit1";
+	name = "Door Bolt Control";
+	normaldoorcontrol = 1;
+	pixel_y = -25;
+	specialfunctions = 4
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "PX" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -1187,6 +1311,12 @@
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/teleporter)
+"TO" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "Uv" = (
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -1194,11 +1324,15 @@
 /turf/simulated/floor/plasteel/dark,
 /area/mine/space_outpost/life_support)
 "Vd" = (
-/obj/machinery/economy/vending/coffee,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/camera{
+	c_tag = "Asteroid Outpost - Diner";
+	dir = 4;
+	network = list("Mining Outpost")
+	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "Vq" = (
@@ -1226,10 +1360,6 @@
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/teleporter)
 "WC" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
 /obj/structure/chair{
 	dir = 1
 	},
@@ -1237,6 +1367,12 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 1
+	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "WD" = (
@@ -1301,6 +1437,16 @@
 /obj/effect/spawner/random/toy/carp_plushie,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"YI" = (
+/obj/machinery/door/airlock/public,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/white,
+/area/mine/space_outpost)
 "YS" = (
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
@@ -1340,12 +1486,16 @@
 /turf/simulated/floor/catwalk,
 /area/mine/space_outpost/life_support)
 "Zw" = (
-/obj/machinery/economy/vending/cigarette,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/white/corner,
+/obj/machinery/economy/vending/coffee,
 /turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
+"ZC" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost)
 "ZL" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -8557,12 +8707,12 @@ so
 so
 so
 so
-ex
-ex
-ex
-ex
-so
-so
+tx
+tx
+tx
+tx
+tx
+tx
 lN
 Ty
 mY
@@ -8659,13 +8809,13 @@ so
 so
 so
 so
-so
-so
-so
-so
-so
-so
-iz
+tx
+PR
+ES
+qG
+ES
+IF
+BC
 ue
 mY
 wS
@@ -8761,13 +8911,13 @@ so
 so
 so
 so
-so
-so
-so
-so
-so
-so
-iz
+tx
+En
+ES
+fY
+ES
+tA
+BC
 Th
 mY
 Nz
@@ -8863,13 +9013,13 @@ so
 so
 so
 so
-so
-so
-so
-so
-so
-so
-iz
+tx
+si
+wn
+wn
+ah
+TO
+BC
 Oj
 mY
 kn
@@ -8965,13 +9115,13 @@ so
 so
 so
 so
-so
-so
-so
-so
-so
-so
-lN
+tx
+LG
+LG
+LG
+ZC
+OR
+BC
 Ty
 nx
 mY
@@ -9067,13 +9217,13 @@ so
 so
 so
 so
-so
-so
 tx
 tx
 tx
-tx
-lN
+ES
+ES
+YI
+BC
 gQ
 BC
 ib
@@ -9175,8 +9325,8 @@ tx
 Zw
 Vd
 gn
-ft
-ft
+wA
+fB
 oG
 aq
 Yn
@@ -9274,10 +9424,10 @@ so
 so
 so
 Dm
+vx
 ft
 ft
-ft
-ft
+zX
 ft
 bf
 aq
