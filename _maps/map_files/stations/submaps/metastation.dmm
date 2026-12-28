@@ -654,7 +654,9 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "gF" = (
-/obj/machinery/power/reactor_power,
+/obj/machinery/power/reactor_power{
+	dir = 2
+	},
 /obj/structure/cable/yellow,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)

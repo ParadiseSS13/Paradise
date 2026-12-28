@@ -1970,15 +1970,7 @@
 	pixel_y = -23;
 	req_access = list(150)
 	},
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 3;
-	height = 5;
-	id = "sit_away";
-	name = "Syndicate Base";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 11
-	},
+/obj/docking_port/stationary/syndicate/sit_away,
 /turf/simulated/floor/plating,
 /area/shuttle/syndicate_sit)
 "hm" = (
@@ -2101,15 +2093,7 @@
 	},
 /obj/docking_port/mobile/sst,
 /obj/structure/fans/tiny,
-/obj/docking_port/stationary{
-	dir = 4;
-	dwidth = 7;
-	height = 5;
-	id = "sst_away";
-	name = "Syndicate Base";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 11
-	},
+/obj/docking_port/stationary/syndicate/sst_away,
 /turf/simulated/floor/plating,
 /area/shuttle/syndicate_elite)
 "hC" = (
@@ -3101,14 +3085,7 @@
 /turf/simulated/floor/plating/asteroid/snow,
 /area/syndicate_mothership)
 "kC" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod2_away";
-	name = "recovery ship bay 2";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_two,
 /turf/space,
 /area/space/centcomm)
 "kD" = (
@@ -4093,14 +4070,7 @@
 	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/ferry,
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 2;
-	height = 12;
-	id = "ferry_away";
-	name = "centcom bay 2";
-	width = 5
-	},
+/obj/docking_port/stationary/centcom/port_two,
 /turf/simulated/floor/plating,
 /area/shuttle/transport)
 "nx" = (
@@ -4269,15 +4239,7 @@
 /turf/simulated/floor/plasteel/freezer,
 /area/admin)
 "nV" = (
-/obj/docking_port/stationary{
-	area_type = /area/syndicate_mothership;
-	dwidth = 16;
-	height = 21;
-	id = "emergency_syndicate";
-	name = "404 Not Found";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 41
-	},
+/obj/docking_port/stationary/syndicate/evac,
 /turf/simulated/floor/plating/asteroid/snow,
 /area/syndicate_mothership)
 "nW" = (
@@ -6610,14 +6572,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/admin)
 "vL" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod1_away";
-	name = "recovery ship bay 1";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_one,
 /turf/space,
 /area/space/centcomm)
 "vM" = (
@@ -7275,14 +7230,7 @@
 /turf/simulated/floor/wood,
 /area/ghost_bar)
 "xR" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod4_away";
-	name = "recovery ship bay 4";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_four,
 /turf/space,
 /area/space/centcomm)
 "xS" = (
@@ -8623,15 +8571,8 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /obj/docking_port/mobile/supply,
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 5;
-	height = 7;
-	id = "supply_away";
-	name = "supply centcom";
-	width = 12
-	},
 /obj/structure/fans/tiny,
+/obj/docking_port/stationary/centcom/supply,
 /turf/simulated/floor/plating,
 /area/shuttle/supply)
 "CF" = (
@@ -9471,14 +9412,7 @@
 /turf/simulated/floor/wood,
 /area/ninja/outpost)
 "FC" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod3_away";
-	name = "recovery ship bay 3";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_three,
 /turf/space,
 /area/space/centcomm)
 "FD" = (
@@ -10063,22 +9997,12 @@
 	req_access = list(150)
 	},
 /obj/docking_port/mobile/nuke_ops,
-/obj/docking_port/stationary{
-	area_type = /area/syndicate_mothership;
-	dheight = 9;
-	dir = 2;
-	dwidth = 5;
-	height = 22;
-	id = "syndicate_away";
-	name = "syndicate base";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 18
-	},
 /obj/machinery/door/airlock/external/glass{
 	id_tag = "syndishuttle_door_ext";
 	name = "Ship External Airlock";
 	dir = 4
 	},
+/obj/docking_port/stationary/syndicate/nukie_away,
 /turf/simulated/floor/plating,
 /area/shuttle/syndicate)
 "HC" = (
@@ -12907,14 +12831,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/tdome/tdomeobserve)
 "QH" = (
-/obj/docking_port/stationary{
-	dir = 4;
-	dwidth = 16;
-	height = 21;
-	id = "emergency_away";
-	name = "emergency centcom";
-	width = 41
-	},
+/obj/docking_port/stationary/centcom/evac,
 /turf/space,
 /area/space/centcomm)
 "QK" = (
@@ -14122,15 +14039,7 @@
 	dir = 4
 	},
 /obj/docking_port/mobile/admin,
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 9;
-	height = 18;
-	id = "admin_away";
-	name = "centcom bay 1";
-	timid = 1;
-	width = 19
-	},
+/obj/docking_port/stationary/centcom/port_one,
 /turf/simulated/floor/plating,
 /area/shuttle/administration)
 "UU" = (
@@ -14622,14 +14531,7 @@
 	},
 /obj/docking_port/mobile/specops,
 /obj/structure/fans/tiny,
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 2;
-	height = 11;
-	id = "specops_away";
-	name = "centcom bay 3";
-	width = 5
-	},
+/obj/docking_port/stationary/centcom/port_three,
 /turf/simulated/floor/plating,
 /area/shuttle/specops)
 "WE" = (

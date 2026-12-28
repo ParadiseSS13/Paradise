@@ -12538,6 +12538,24 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/warden)
+"cyk" = (
+/obj/structure/bed,
+/obj/item/bedsheet/brown,
+/obj/machinery/camera{
+	c_tag = "Perma Cell 4";
+	network = list("Prison","SS13");
+	dir = 8
+	},
+/obj/item/radio/intercom/locked/prison{
+	name = "Prison Intercom (General)";
+	pixel_x = 28
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/effect/turf_decal/tiles/department/security,
+/turf/simulated/floor/plasteel,
+/area/station/security/permabrig)
 "cyl" = (
 /obj/structure/table/glass,
 /obj/item/reagent_containers/iv_bag/blood/random,
@@ -18098,24 +18116,6 @@
 "dDL" = (
 /turf/simulated/floor/wood,
 /area/station/legal/courtroom)
-"dDM" = (
-/obj/structure/bed,
-/obj/item/bedsheet/brown,
-/obj/machinery/camera{
-	c_tag = "Perma Cell 4";
-	network = list("Prison","SS13");
-	dir = 8
-	},
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_x = 28
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/effect/turf_decal/tiles/department/security,
-/turf/simulated/floor/plasteel,
-/area/station/security/permabrig)
 "dDS" = (
 /obj/structure/table,
 /obj/item/stack/cable_coil{
@@ -63702,6 +63702,10 @@
 	pixel_y = 3
 	},
 /obj/item/pen/multi,
+/obj/item/toner{
+	pixel_y = -4;
+	pixel_x = -4
+	},
 /turf/simulated/floor/plasteel{
 	icon_state = "cult"
 	},
@@ -66814,7 +66818,9 @@
 /area/station/maintenance/aft2)
 "nrm" = (
 /obj/structure/table/wood,
-/obj/machinery/computer/library,
+/obj/machinery/computer/library{
+	dir = 4
+	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/maintenance/apmaint2)
@@ -97458,6 +97464,9 @@
 "tnB" = (
 /obj/structure/table,
 /obj/item/storage/photo_album,
+/obj/item/toner{
+	pixel_y = 6
+	},
 /turf/simulated/floor/wood,
 /area/station/security/permabrig)
 "tnK" = (
@@ -176847,7 +176856,7 @@ gTg
 gLW
 eTx
 kQR
-dDM
+cyk
 fjJ
 mTP
 tfV
