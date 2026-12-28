@@ -353,3 +353,17 @@
 /obj/projectile/bullet/cap/fire()
 	loc = null
 	qdel(src)
+
+/obj/projectile/bullet/rebar/hydrogen
+	name = "metallic hydrogen bolt"
+	icon_state = "rebar_hydrogen"
+	damage = 40
+	speed = 3
+	pass_flags = PASSMOB
+	armor_penetration_flat = 30
+	range = 205
+	damage_type = BRUTE
+	dismemberment = 0
+
+/obj/projectile/bullet/rebar/hydrogen/on_hit(atom/target, blocked = 0, hit_zone)
+	return ..()
