@@ -28,7 +28,7 @@
 /obj/effect/spawner/random/dirt/frequent,
 /obj/machinery/atmospherics/pipe/manifold4w/hidden,
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "aV" = (
 /obj/machinery/door/airlock/external/glass,
 /obj/effect/map_effect/dynamic_airlock/door/interior,
@@ -68,7 +68,7 @@
 /obj/effect/map_effect/dynamic_airlock/door/exterior,
 /obj/machinery/access_button/offset/north,
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "bW" = (
 /obj/structure/disposalpipe/trunk,
 /obj/structure/disposaloutlet{
@@ -100,9 +100,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
-"cz" = (
-/turf/simulated/wall/r_wall,
-/area/space)
 "cA" = (
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 1
@@ -131,6 +128,9 @@
 /obj/structure/closet/crate/freezer,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"cG" = (
+/turf/simulated/wall/r_wall,
+/area/mine/space_outpost/hangar)
 "cM" = (
 /obj/machinery/alarm/directional/south,
 /obj/effect/turf_decal/tiles/department/cargo/corner{
@@ -339,7 +339,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "iY" = (
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -369,7 +369,7 @@
 	pixel_y = 32
 	},
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "jX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -446,7 +446,7 @@
 /obj/effect/map_effect/dynamic_airlock/door,
 /obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "mD" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -457,7 +457,7 @@
 /obj/machinery/atmospherics/portable/canister/air,
 /obj/structure/sign/poster/official/soul/directional/north,
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "mY" = (
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/teleporter)
@@ -528,14 +528,14 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "oy" = (
 /obj/effect/map_effect/dynamic_airlock/door,
 /obj/effect/spawner/random/dirt/frequent,
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/spawner/random/oil/maybe,
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "oG" = (
 /obj/effect/spawner/window/reinforced,
 /turf/simulated/floor/plating/airless,
@@ -556,7 +556,7 @@
 /obj/machinery/door/airlock/external/glass,
 /obj/effect/map_effect/dynamic_airlock/door/exterior,
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "pA" = (
 /obj/structure/closet/crate/freezer/iv_storage,
 /turf/simulated/floor/plasteel/white,
@@ -615,6 +615,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
+"rm" = (
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating/airless,
+/area/mine/space_outpost/hangar)
 "sf" = (
 /obj/structure/cable/orange{
 	icon_state = "1-4"
@@ -701,7 +705,7 @@
 /obj/effect/spawner/random/dirt/frequent,
 /obj/machinery/airlock_controller/air_cycler/directional/west,
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "tv" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan,
 /obj/machinery/alarm/directional/south,
@@ -845,7 +849,7 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "xF" = (
 /obj/machinery/iv_drip,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -924,7 +928,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "zn" = (
 /turf/simulated/floor/plating/asteroid/airless,
 /area/mine/unexplored/space_asteroid)
@@ -935,7 +939,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "zF" = (
 /obj/effect/turf_decal/tiles/department/cargo/corner{
 	dir = 1
@@ -1055,7 +1059,7 @@
 	},
 /obj/machinery/suit_storage_unit/standard_unit,
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "CC" = (
 /obj/machinery/sleeper{
 	dir = 4
@@ -1251,7 +1255,7 @@
 /obj/machinery/firealarm/directional/south,
 /obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "IF" = (
 /obj/structure/toilet/directional/west,
 /obj/machinery/light/small{
@@ -1324,7 +1328,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "Kl" = (
 /obj/docking_port/stationary/whiteship{
 	id = "whiteship_outpost";
@@ -1339,14 +1343,14 @@
 /obj/effect/map_effect/dynamic_airlock/door/interior,
 /obj/machinery/access_button/offset/southwest,
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "KP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "Lp" = (
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/light/small{
@@ -1403,7 +1407,7 @@
 	pixel_y = 6
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "Nz" = (
 /obj/machinery/bluespace_beacon,
 /obj/machinery/hologram/holopad,
@@ -1495,7 +1499,7 @@
 	},
 /obj/machinery/power/apc/directional/south,
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "OW" = (
 /obj/machinery/door/airlock/multi_tile/glass,
 /obj/machinery/door/firedoor,
@@ -1609,7 +1613,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark/full,
-/area/space)
+/area/mine/space_outpost/hangar)
 "RM" = (
 /obj/structure/ore_box,
 /obj/effect/turf_decal/delivery/hollow,
@@ -1674,7 +1678,7 @@
 /obj/effect/map_effect/dynamic_airlock/door/interior,
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/plasteel/dark,
-/area/space)
+/area/mine/space_outpost/hangar)
 "SQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1902,7 +1906,7 @@
 	},
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/plasteel/dark,
-/area/mine/space_outpost)
+/area/mine/space_outpost/hangar)
 "YS" = (
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
@@ -10799,13 +10803,13 @@ tx
 xi
 Zi
 kh
-tx
-tx
-tx
-tx
-tx
+cG
+cG
+cG
+cG
+cG
 YJ
-Dm
+rm
 tx
 tx
 tx
@@ -10901,14 +10905,14 @@ tx
 tx
 aV
 tx
-tx
+cG
 Rj
 tr
 iF
-cz
+cG
 xD
 Nx
-ol
+cG
 Mb
 iY
 Mb
@@ -11010,7 +11014,7 @@ zB
 Kw
 ow
 OS
-ol
+cG
 dc
 QA
 Uv
@@ -11112,7 +11116,7 @@ aD
 SP
 KP
 IE
-ol
+cG
 Mb
 dJ
 Mb
@@ -11206,15 +11210,15 @@ so
 so
 so
 so
-cz
+cG
 mo
 JX
 mo
 JX
-cz
+cG
 mD
 Ct
-ol
+cG
 ol
 ol
 ol
@@ -11308,15 +11312,15 @@ so
 so
 so
 so
-cz
+cG
 bJ
 pb
 pb
-cz
-cz
-cz
-cz
-cz
+cG
+cG
+cG
+cG
+cG
 so
 so
 FE
