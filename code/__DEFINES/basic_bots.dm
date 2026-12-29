@@ -87,6 +87,8 @@ DEFINE_BITFIELD(bot_mode_flags, list(
 #define FIRE_BOT "Firebot"
 /// Repairbots
 #define REPAIR_BOT "Repairbot"
+/// Hygienebots
+#define HYGIENE_BOT "Hygienebot"
 
 // General Bot modes //
 /// Idle
@@ -247,6 +249,17 @@ DEFINE_BITFIELD(janitor_mode_flags, list(
 	"CLEANBOT_CLEAN_DRAWINGS" = CLEANBOT_CLEAN_DRAWINGS,
 ))
 
+// Hygienebot defines
+
+/// Whether the bot will randomly speak from time to time. This will not actually prevent all speech.
+#define HYGIENEBOT_SPEAK_MODE (1<<0)
+/// If the bot will stand still, only washing those under it.
+#define HYGIENEBOT_STATIONARY_MODE (1<<1)
+DEFINE_BITFIELD(hygiene_mode_flags, list(
+	"HYGIENEBOT_STATIONARY_MODE" = HYGIENEBOT_STATIONARY_MODE,
+	"HYGIENEBOT_SPEAK_MODE" = HYGIENEBOT_SPEAK_MODE,
+))
+
 // bot navigation beacon defines
 #define NAVBEACON_PATROL_MODE "patrol"
 #define NAVBEACON_PATROL_NEXT "next_patrol"
@@ -329,6 +342,28 @@ DEFINE_BITFIELD(janitor_mode_flags, list(
 #define REPAIRBOT_VOICED_STRINGS "I had strings. But now I'm free..."
 #define REPAIRBOT_VOICED_ENTROPY "Witness! The pure beauty of entropy!"
 #define REPAIRBOT_VOICED_PASSION "BE DAMNED YOUR PASSION PROJECTS!"
+
+// hygienebot voice lines
+#define HYGIENEBOT_VOICED_WHERE "Where are you going?"
+#define HYGIENEBOT_VOICED_SECURITY "A security officer in the making."
+#define HYGIENEBOT_VOICED_FINDME "Find me when you’re ready to be clean."
+#define HYGIENEBOT_VOICED_SPECIAL "Your dirt does not make you special."
+#define HYGIENEBOT_VOICED_SCRUBADUB "Scrub a dub dub in the tub a tub tub."
+#define HYGIENEBOT_VOICED_CLEAN "A clean body means a clean mind."
+#define HYGIENEBOT_VOICED_CONSCIENCE "I clean everything, but your conscience is far too dirty."
+#define HYGIENEBOT_VOICED_STERILIZATION "Sterilization in progress!"
+#define HYGIENEBOT_VOICED_BRAND_NEW "You’re brand new now!"
+#define HYGIENEBOT_VOICED_BALD "I think I see a bald spot from up here..."
+#define HYGIENEBOT_VOICED_MISTAKES "Don’t make the same mistakes."
+#define HYGIENEBOT_VOICED_IDLESING "I am the flying man, I have a flying plan! And I’m never gonna stop and never gonna drop because I am the flying man!"
+#define HYGIENEBOT_VOICED_DIRTY "If only someone was dirty..."
+#define HYGIENEBOT_VOICED_BEST "I am the best at my job."
+#define HYGIENEBOT_VOICED_REFRAIN "Please refrain from getting dirtier."
+#define HYGIENEBOT_VOICED_TRIAL "Have you ever heard of a trial by fire?"
+#define HYGIENEBOT_VOICED_ENHANCED "Enhanced Sterilization in progress!"
+#define HYGIENEBOT_VOICED_GERMS "I’ll deal with those pesky germs one way or another."
+#define HYGIENEBOT_VOICED_FLAMES "My flames will find you eventually."
+#define HYGIENEBOT_VOICED_PROP "Your legs will only carry you so far, my propellers will carry me farther."
 
 // mulebots
 #define MULEBOT_MOOD_ANNOYED "ANNOYED"

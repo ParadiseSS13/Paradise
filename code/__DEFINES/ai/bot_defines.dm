@@ -124,6 +124,22 @@
 /// Key that holds materials we can refill
 #define BB_REFILLABLE_TARGET "refillable_target"
 
+// Hygienebots
+/// Frustation
+#define BB_WASH_FRUSTRATION "wash_frustration"
+/// Target to clean
+#define BB_WASH_TARGET "wash_target"
+/// Lines to say when target is found
+#define BB_HYGIENEBOT_FOUND "found_speech"
+/// Lines to say when target is found and emagged
+#define BB_HYGIENEBOT_FOUND_EMAGGED "found_emagged_speech"
+/// What we will say to our patient after we clean them
+#define BB_HYGIENEBOT_WASHED "cleaned_speech"
+/// Speech when we are chasing a dirty target
+#define BB_HYGIENEBOT_CHASED_SPEECH "chased_speech"
+/// Speech when we are chasing a target while emagged
+#define BB_HYGIENEBOT_CHASED_EMAGGED_SPEECH "chased_emagged_speech"
+
 /// key that holds our delivery destination's name
 #define BB_MULEBOT_DESTINATION_BEACON "mulebot_destination"
 /// key that holds our home port's name
