@@ -89,3 +89,6 @@
 #define CONNECTION_TYPE_DROPPED_BANNED "DROPPED - BANNED"
 /// Client was disallowed due to invalid data
 #define CONNECTION_TYPE_DROPPED_INVALID "DROPPED - INVALID"
+
+/// Admin dropped a client into a mob; useful for assigning antaghud to admin-spawned mobs for instance
+#define COMSIG_GHOST_DROP "ghost_drop"
