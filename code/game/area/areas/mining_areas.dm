@@ -97,7 +97,7 @@
 
 /area/mine/space_outpost/hangar
 	name = "Asteroid Outpost Hangar"
-	icon_state = "mining_eva"
+	icon_state = "mining_hangar"
 	area_icon_text = "MINING\nHANGAR"
 
 /area/mine/space_outpost/teleporter
