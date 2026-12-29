@@ -485,9 +485,9 @@
 /obj/item/robot_module/engineering/handle_death(mob/living/silicon/robot/R, gibbed)
 	..()
 	var/obj/item/storage/part_replacer/P = locate(/obj/item/storage/part_replacer) in modules
-	var/obj/item/storage/bag/construction/B = locate(/obj/item/storage/bag/construction) in modules
 	if(istype(P))
 		P.drop_inventory(R)
+	var/obj/item/storage/bag/construction/B = locate(/obj/item/storage/bag/construction) in modules
 	if(istype(B))
 		B.drop_inventory(R)
 
