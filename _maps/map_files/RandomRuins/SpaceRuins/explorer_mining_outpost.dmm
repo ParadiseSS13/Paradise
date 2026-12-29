@@ -1561,6 +1561,9 @@
 	specialfunctions = 4
 	},
 /obj/effect/spawner/random/dirt/maybe,
+/obj/machinery/light/small{
+	dir = 1
+	},
 /turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost)
 "PX" = (
@@ -1921,6 +1924,7 @@
 	dir = 8
 	},
 /obj/effect/spawner/random/dirt/maybe,
+/obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "YT" = (
