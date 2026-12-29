@@ -543,6 +543,7 @@ pub(crate) fn post_process(
             x,
             y,
             z,
+            prev,
             next,
             my_tile,
             my_index,
@@ -613,12 +614,47 @@ pub(crate) fn sanitize(my_next_tile: &mut Tile, my_tile: &Tile) -> bool {
     sanitized
 }
 
+fn outgoing_wind(z_level: &ZLevel, x: i32, y: i32, my_index: usize) -> (f32, f32) {
+    let my_tile = z_level.get_tile(my_index);
+    let mut wind_x: f32 = 0.0;
+    if my_tile.wind[AXIS_X] > 0.0 {
+        wind_x += my_tile.wind[AXIS_X] * WIND_SPEED * BYOND_WIND_MULTIPLIER;
+    }
+    if let Some(index) = ZLevel::maybe_get_index(x - 1, y) {
+        let their_tile = z_level.get_tile(index);
+        if their_tile.wind[AXIS_X] < 0.0 {
+            // This is negative, but that's good, because we want it to fight against the wind
+            // towards +X.
+            wind_x += their_tile.wind[AXIS_X] * BYOND_WIND_MULTIPLIER;
+        }
+    }
+    let mut wind_y: f32 = 0.0;
+    if my_tile.wind[AXIS_Y] > 0.0 {
+        wind_y += my_tile.wind[AXIS_Y] * BYOND_WIND_MULTIPLIER;
+    }
+    if let Some(index) = ZLevel::maybe_get_index(x, y - 1) {
+        let their_tile = z_level.get_tile(index);
+        if their_tile.wind[AXIS_Y] < 0.0 {
+            // This is negative, but that's good, because we want it to fight against the wind
+            // towards +Y.
+            wind_y += their_tile.wind[AXIS_Y] * BYOND_WIND_MULTIPLIER;
+        }
+    }
+    if wind_x == 0.0 && wind_y == 0.0 {
+        return (0.0, 0.0);
+    }
+    let pressure = my_tile.pressure();
+    (wind_x * pressure, wind_y * pressure)
+}
+
 #[allow(clippy::if_same_then_else)]
+#[allow(clippy::too_many_arguments)]
 /// Checks a tile to see if it's "interesting" and should be sent to BYOND.
 pub(crate) fn check_interesting(
     x: i32,
     y: i32,
     z: i32,
+    prev: &ZLevel,
     next: &mut ZLevel,
     my_tile: &Tile,
     my_index: usize,
@@ -664,35 +700,17 @@ pub(crate) fn check_interesting(
         }
     }
     let my_next_tile = next.get_tile(my_index);
-    let mut wind_x: f32 = 0.0;
-    if my_next_tile.wind[AXIS_X] > 0.0 {
-        wind_x += my_next_tile.wind[AXIS_X] * WIND_SPEED * BYOND_WIND_MULTIPLIER;
-    }
-    if let Some(index) = ZLevel::maybe_get_index(x - 1, y) {
-        let their_next_tile = next.get_tile(index);
-        if their_next_tile.wind[AXIS_X] < 0.0 {
-            // This is negative, but that's good, because we want it to fight against the wind
-            // towards +X.
-            wind_x += their_next_tile.wind[AXIS_X] * BYOND_WIND_MULTIPLIER;
-        }
-    }
-    wind_x *= my_next_tile.pressure();
-    let mut wind_y: f32 = 0.0;
-    if my_next_tile.wind[AXIS_Y] > 0.0 {
-        wind_y += my_next_tile.wind[AXIS_Y] * BYOND_WIND_MULTIPLIER;
-    }
-    if let Some(index) = ZLevel::maybe_get_index(x, y - 1) {
-        let their_next_tile = next.get_tile(index);
-        if their_next_tile.wind[AXIS_Y] < 0.0 {
-            // This is negative, but that's good, because we want it to fight against the wind
-            // towards +Y.
-            wind_y += their_next_tile.wind[AXIS_Y] * BYOND_WIND_MULTIPLIER;
-        }
-    }
-    wind_y *= my_next_tile.pressure();
-    if wind_x.powi(2) + wind_y.powi(2) > 1.0 {
+    let (wind_x, wind_y) = outgoing_wind(next, x, y, my_index);
+    let strength = wind_x.powi(2) + wind_y.powi(2);
+    if strength > 1.0 {
         // Pressure flowing out of this tile might move stuff.
         reasons |= ReasonFlags::WIND;
+        let (old_x, old_y) = outgoing_wind(prev, x, y, my_index);
+        let old_strength = old_x.powi(2) + old_y.powi(2);
+        // Strength is squared, so 4x is really double the wind.
+        if old_strength <= 1.0 || strength > old_strength * 4.0 {
+            reasons |= ReasonFlags::GUST;
+        }
     }
 
     if !reasons.is_empty() {

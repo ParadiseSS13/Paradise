@@ -87,8 +87,8 @@
 /proc/get_milla_tick_time()
 	return RUSTLIB_CALL(milla_get_tick_time)
 
-/proc/get_interesting_atmos_tiles()
-	return RUSTLIB_CALL(milla_get_interesting_tiles)
+/proc/get_interesting_atmos_tiles(skip_steady_wind = FALSE)
+	return RUSTLIB_CALL(milla_get_interesting_tiles, skip_steady_wind)
 
 /proc/get_tracked_pressure_tiles()
 	return RUSTLIB_CALL(milla_get_tracked_pressure_tiles)
@@ -382,6 +382,8 @@
 #define MILLA_INTERESTING_REASON_WET		(1 << 3)
 /// Interesting because water condensed on it this tick and froze.
 #define MILLA_INTERESTING_REASON_ICY		(1 << 4)
+/// Interesting because the wind on it just started or suddenly got stronger.
+#define MILLA_INTERESTING_REASON_GUST		(1 << 5)
 
 // One bit for each gas, in MILLA's order. Must match the gas order in milla/src/constants.rs
 #define MILLA_WATCHED_GAS_OXYGEN			(1 << 0)

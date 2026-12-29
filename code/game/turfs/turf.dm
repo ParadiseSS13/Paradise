@@ -842,30 +842,15 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	active_hotspot.update_tick = (active_hotspot.update_tick + 1) % active_hotspot.update_interval
 	return TRUE
 
-/turf/simulated/proc/update_wind()
-	if(wind_tick != SSair.milla_tick)
-		QDEL_NULL(wind_effect)
-		wind_tick = null
-		return FALSE
-
+/turf/simulated/proc/update_wind(flow_x, flow_y)
 	if(isnull(wind_effect))
 		wind_effect = new(src)
 
-	wind_effect.dir = wind_direction(wind_x, wind_y)
+	wind_effect.dir = wind_direction(flow_x, flow_y)
 
-	// This is a horrible (but fast) way to do this. Don't copy it.
-	// It's only used here because we know we're in safe code and this method is called a ton.
-	var/moles
-	if(isnull(bound_air) || bound_air.good_until < SSair.milla_frame)
-		// This tile's copy of its air is out of date, but MILLA sent its moles along with the wind.
-		moles = wind_moles
-	else
-		moles = bound_air.total_moles()
-
-	var/wind = sqrt(wind_x ** 2 + wind_y ** 2)
-	var/wind_strength = wind * moles / MOLES_CELLSTANDARD
+	var/wind = sqrt(flow_x ** 2 + flow_y ** 2)
+	var/wind_strength = wind * wind_moles / MOLES_CELLSTANDARD
 	wind_effect.alpha = min(255, 5 + wind_strength * 25)
-	return TRUE
 
 /turf/return_analyzable_air()
 	return get_readonly_air()

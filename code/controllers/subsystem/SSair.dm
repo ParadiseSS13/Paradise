@@ -7,6 +7,9 @@
 #define SSAIR_PRESSURE_OVERLAY 7
 #define SSAIR_MILLA_TICK 8
 
+/// Check on the wind every 4 ticks
+#define ATMOS_WIND_CYCLES 4
+
 SUBSYSTEM_DEF(air)
 	name = "Atmospherics"
 	init_order = INIT_ORDER_AIR
@@ -82,9 +85,7 @@ SUBSYSTEM_DEF(air)
 	/// The set of tiles that are still on fire after this tick.
 	var/list/new_hotspots
 	/// The set of tiles that are currently experiencing wind.
-	var/list/windy_tiles
-	/// The set of tiles that are still experiencing wind after this tick.
-	var/list/new_windy_tiles
+	var/list/windy_tiles = list()
 
 	/// A list of atmos machinery to set up in Initialize.
 	var/list/machinery_to_construct = list()
@@ -402,7 +403,7 @@ SUBSYSTEM_DEF(air)
 /datum/controller/subsystem/air/proc/process_interesting_tiles(resumed = 0)
 	if(!resumed)
 		// Fetch the list of interesting tiles from MILLA.
-		src.currentrun = get_interesting_atmos_tiles()
+		src.currentrun = get_interesting_atmos_tiles(skip_steady_wind = milla_tick % ATMOS_WIND_CYCLES)
 		interesting_tile_count = length(src.currentrun) / MILLA_INTERESTING_TILE_SIZE
 	//cache for sanic speed (lists are references anyways)
 	var/list/currentrun = src.currentrun
@@ -480,10 +481,8 @@ SUBSYSTEM_DEF(air)
 					// Didn't have wind before, add it.
 					windy_tiles += S
 				S.wind_tick = milla_tick
-				S.wind_x = x_flow
-				S.wind_y = y_flow
-				// Same order as total_moles(), so update_wind() gets the number it would from reading the tile.
 				S.wind_moles = currentrun[offset + MILLA_INDEX_OXYGEN] + currentrun[offset + MILLA_INDEX_CARBON_DIOXIDE] + currentrun[offset + MILLA_INDEX_NITROGEN] + currentrun[offset + MILLA_INDEX_TOXINS] + currentrun[offset + MILLA_INDEX_SLEEPING_AGENT] + currentrun[offset + MILLA_INDEX_AGENT_B] + currentrun[offset + MILLA_INDEX_HYDROGEN] + currentrun[offset + MILLA_INDEX_WATER_VAPOR]
+				S.update_wind(x_flow, y_flow)
 			T.high_pressure_movements(x_flow, y_flow)
 
 		currentrun.len -= MILLA_INTERESTING_TILE_SIZE
@@ -517,25 +516,25 @@ SUBSYSTEM_DEF(air)
 
 /datum/controller/subsystem/air/proc/process_windy_tiles(resumed = 0)
 	if(!resumed)
-		src.currentrun = windy_tiles
-		new_windy_tiles = list()
+		if(milla_tick % ATMOS_WIND_CYCLES)
+			return
+		src.currentrun = windy_tiles.Copy()
 	//cache for sanic speed (lists are references anyways)
 	var/list/currentrun = src.currentrun
 	while(length(currentrun))
 		var/turf/simulated/S = currentrun[length(currentrun)]
 		currentrun.len--
 
-		if(!istype(S))
-			continue
-
-		if(S.update_wind())
-			// Still has wind, keep it.
-			new_windy_tiles += S
+		if(istype(S))
+			if(S.wind_tick == milla_tick)
+				// Still has wind, keep it.
+				continue
+			QDEL_NULL(S.wind_effect)
+			S.wind_tick = null
+		windy_tiles -= S
 
 		if(MC_TICK_CHECK)
 			return
-
-	windy_tiles = new_windy_tiles
 
 /datum/controller/subsystem/air/proc/process_pressure_overlay(resumed = 0)
 	if(!resumed)
@@ -962,6 +961,7 @@ SUBSYSTEM_DEF(air)
 	var/datum/gas_mixture/turf_air = get_turf_air(T)
 	turf_air.copy_from(air)
 
+#undef ATMOS_WIND_CYCLES
 #undef SSAIR_PIPENETS
 #undef SSAIR_ATMOSMACHINERY
 #undef SSAIR_INTERESTING_TILES

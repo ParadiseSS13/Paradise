@@ -750,12 +750,15 @@ fn milla_set_byond_finishes_ticks(enabled: ByondValue) -> eyre::Result<ByondValu
 /// * Turfs that are hot eough to cause fires.
 /// * Turfs that just passed the threshold for showing plasma or sleeping gas.
 /// * Turfs with strong airflow out.
+/// skip_steady_wind skips turfs that only have wind, unless it's a new gust.
 #[byondapi::bind]
-fn milla_get_interesting_tiles() -> eyre::Result<ByondValue> {
+fn milla_get_interesting_tiles(skip_steady_wind: ByondValue) -> eyre::Result<ByondValue> {
     logging::setup_panic_handler();
+    let skip_steady_wind = skip_steady_wind.is_true();
     let interesting_tiles = INTERESTING_TILES.lock().unwrap();
     let byond_interesting_tiles = interesting_tiles
         .iter()
+        .filter(|v| !(skip_steady_wind && v.reasons == ReasonFlags::WIND))
         .flat_map(|v| Vec::from(v))
         .collect::<Vec<ByondValue>>();
     Ok(byond::new_plain_list(byond_interesting_tiles)?)
