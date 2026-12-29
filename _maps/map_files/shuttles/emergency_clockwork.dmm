@@ -113,15 +113,11 @@
 /turf/simulated/floor/carpet/royalblack,
 /area/shuttle/escape)
 "my" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "mO" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "ny" = (
@@ -162,9 +158,7 @@
 /turf/simulated/floor/clockwork/reebe,
 /area/shuttle/escape)
 "pZ" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "re" = (
@@ -192,9 +186,7 @@
 /area/shuttle/escape)
 "xa" = (
 /obj/structure/table/reinforced/brass,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/item/storage/firstaid/regular,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
@@ -296,9 +288,7 @@
 /obj/structure/reagent_dispensers/fueltank/chem{
 	pixel_x = 32
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/item/clothing/glasses/welding{
 	pixel_y = 5;
 	pixel_x = -4
@@ -317,9 +307,7 @@
 /obj/machinery/recharger{
 	pixel_y = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "FM" = (
@@ -429,9 +417,7 @@
 /obj/structure/closet/fireaxecabinet{
 	pixel_x = 32
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/recharger{
 	pixel_y = 4
 	},

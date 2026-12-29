@@ -604,10 +604,7 @@
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/control)
 "fW" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/structure/closet/crate/can,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -654,7 +651,9 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "gF" = (
-/obj/machinery/power/reactor_power,
+/obj/machinery/power/reactor_power{
+	dir = 2
+	},
 /obj/structure/cable/yellow,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
@@ -3388,10 +3387,7 @@
 /area/station/engineering/engine/reactor)
 "Iw" = (
 /obj/effect/turf_decal/loading_area,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/engine/reactor)
 "Ix" = (
@@ -3963,10 +3959,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Nw" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},

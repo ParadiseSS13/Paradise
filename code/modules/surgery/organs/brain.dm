@@ -15,6 +15,9 @@
 	var/mmi_icon = 'icons/obj/assemblies.dmi'
 	var/mmi_icon_state = "mmi_full"
 
+	/// Did we commit suicide?
+	var/suicided = FALSE
+
 	/// If it's a fake brain without a mob assigned that should still be treated like a real brain.
 	var/decoy_brain = FALSE
 	/// Do we have temporary brain max hp reduction?
@@ -47,6 +50,8 @@
 		brainmob.real_name = H.real_name
 	brainmob.dna = dna.Clone() // Silly baycode, what you do
 	brainmob.timeofhostdeath = H.timeofdeath
+	brainmob.suiciding = H.suiciding
+	suicided = H.suiciding
 	if(H.mind)
 		H.mind.transfer_to(brainmob)
 
@@ -54,6 +59,9 @@
 
 /obj/item/organ/internal/brain/examine(mob/user) // -- TLE
 	. = ..()
+	if(suicided)
+		. +=  "[SPAN_DEADSAY("It appears to have committed suicide... There is no hope of recovery.")]\n"
+		return
 	if(brainmob && brainmob.client)//if thar be a brain inside... the brain.
 		. += "You can feel a bright spark of life in this one!"
 		return
@@ -61,7 +69,6 @@
 		if(brainmob.check_ghost_client())
 			. += "You can feel the small spark of life still left in this one."
 			return
-
 	. += "This one seems particularly lifeless. Perhaps it will regain some of its luster later.."
 
 /obj/item/organ/internal/brain/remove(mob/living/user, special = 0)
