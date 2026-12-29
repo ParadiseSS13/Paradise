@@ -12508,24 +12508,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/warden)
-"cyk" = (
-/obj/structure/bed,
-/obj/item/bedsheet/brown,
-/obj/machinery/camera{
-	c_tag = "Perma Cell 4";
-	network = list("Prison","SS13");
-	dir = 8
-	},
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_x = 28
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/effect/turf_decal/tiles/department/security,
-/turf/simulated/floor/plasteel,
-/area/station/security/permabrig)
 "cyl" = (
 /obj/structure/table/glass,
 /obj/item/reagent_containers/iv_bag/blood/random,
@@ -18071,6 +18053,24 @@
 "dDL" = (
 /turf/simulated/floor/wood,
 /area/station/legal/courtroom)
+"dDM" = (
+/obj/structure/bed,
+/obj/item/bedsheet/brown,
+/obj/machinery/camera{
+	c_tag = "Perma Cell 4";
+	network = list("Prison","SS13");
+	dir = 8
+	},
+/obj/item/radio/intercom/locked/prison{
+	name = "Prison Intercom (General)";
+	pixel_x = 28
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/effect/turf_decal/tiles/department/security,
+/turf/simulated/floor/plasteel,
+/area/station/security/permabrig)
 "dDS" = (
 /obj/structure/table,
 /obj/item/stack/cable_coil{
@@ -52809,15 +52809,13 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
 "kzP" = (
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/smes)
 "kzQ" = (
@@ -61648,9 +61646,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor{
-	name = "Grid Power Monitoring Computer"
-	},
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
 "mrR" = (
@@ -73428,12 +73424,14 @@
 /turf/simulated/floor/plasteel,
 /area/station/ai_monitored/storage/eva)
 "oGu" = (
-/obj/machinery/computer/monitor{
-	dir = 8;
-	name = "Grid Power Monitoring Computer"
-	},
 /obj/machinery/newscaster/directional/east,
 /obj/effect/turf_decal/tiles/department/engineering/corner,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 8
+	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/hardsuitstorage)
 "oGv" = (
@@ -81440,14 +81438,14 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor{
-	dir = 8
-	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/fore_starboard)
@@ -81596,11 +81594,11 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor,
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
 /obj/effect/turf_decal/stripes/line,
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/fore_starboard)
 "qkq" = (
@@ -85513,6 +85511,9 @@
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	icon_state = "1-4"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/hardsuitstorage)
@@ -116266,15 +116267,14 @@
 /turf/simulated/floor/engine/o2,
 /area/station/engineering/atmos)
 "xgv" = (
-/obj/machinery/computer/monitor{
-	dir = 1;
-	name = "Backup Power Monitoring Console"
-	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-4"
 	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/electrical/aft_starboard)
@@ -176541,7 +176541,7 @@ gTg
 gLW
 eTx
 kQR
-cyk
+dDM
 fjJ
 mTP
 tfV
