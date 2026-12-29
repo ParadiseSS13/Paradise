@@ -2372,7 +2372,7 @@
 					fax = F
 
 
-		var/input_value = clean_input("Please enter a message to send a fax via secure connection. Use extended pencode.", "Outgoing message from Centcomm")
+		var/input_value = stripped_multiline_input("Please enter a message to send a fax via secure connection. Use extended pencode.", "Outgoing message from Centcomm")
 		if(!input_value)
 			qdel(P)
 			return

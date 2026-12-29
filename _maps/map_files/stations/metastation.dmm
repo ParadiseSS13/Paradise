@@ -169,10 +169,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/north)
@@ -755,10 +752,7 @@
 "ajH" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/wood,
 /area/station/command/office/hos)
 "ajO" = (
@@ -2022,10 +2016,7 @@
 /area/station/security/prison)
 "atN" = (
 /obj/structure/closet/lasertag/red,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/fitness)
 "atO" = (
@@ -2239,19 +2230,13 @@
 /area/station/maintenance/fsmaint)
 "avJ" = (
 /obj/machinery/economy/vending/cigarette,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/fitness)
 "avK" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/box/monkeycubes,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
@@ -2659,10 +2644,7 @@
 /area/station/security/permabrig)
 "azb" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/cargo/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/supply/port)
@@ -3871,10 +3853,7 @@
 /turf/simulated/floor/carpet,
 /area/station/legal/lawoffice)
 "aHV" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 1
 	},
@@ -5215,10 +5194,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/public/locker)
 "aOX" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 8
 	},
@@ -5588,6 +5564,9 @@
 /area/station/engineering/engine/reactor)
 "aRf" = (
 /obj/structure/cable/yellow,
+/obj/machinery/power/reactor_power{
+	dir = 2
+	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "aRi" = (
@@ -6405,10 +6384,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/public/fitness)
 "aWi" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/kirbyplants/small/small3,
 /turf/simulated/floor/wood,
 /area/station/legal/courtroom)
@@ -6451,10 +6427,7 @@
 	pixel_x = -3;
 	pixel_y = 5
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
@@ -6713,20 +6686,14 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine_foyer)
 "aXR" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/north)
 "aXZ" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/item/kirbyplants/large,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 1
@@ -6945,6 +6912,10 @@
 /obj/item/pen/blue{
 	pixel_x = 5;
 	pixel_y = 5
+	},
+/obj/item/toner{
+	pixel_y = -2;
+	pixel_x = -5
 	},
 /turf/simulated/floor/wood,
 /area/station/service/library)
@@ -7981,10 +7952,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/office/ce)
 "beR" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/kirbyplants/large/plant1,
 /obj/structure/sign/double/map/right{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
@@ -8155,10 +8123,7 @@
 /area/station/hallway/primary/central/se)
 "bfJ" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/cargo/side,
 /turf/simulated/floor/plasteel,
 /area/station/supply/expedition)
@@ -8759,10 +8724,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 10
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/security/checkpoint/secondary)
 "biB" = (
@@ -9029,10 +8991,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint)
 "bjD" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
@@ -9081,10 +9040,7 @@
 	pixel_x = 4;
 	pixel_y = 5
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/megaphone,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/office/ce)
@@ -10229,10 +10185,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/hallway/secondary/entry/west)
 "bpI" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/se)
@@ -10785,10 +10738,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/aisat/interior)
 "bsV" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
@@ -11265,10 +11215,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/aisat/interior)
 "buV" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard/east)
@@ -11396,10 +11343,7 @@
 /turf/simulated/floor/wood,
 /area/station/command/office/hop)
 "bvr" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/camera{
 	c_tag = "Bridge - Starboard";
 	dir = 8
@@ -11822,10 +11766,7 @@
 /area/station/telecomms/computer)
 "bxe" = (
 /obj/machinery/economy/slot_machine,
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/wood,
 /area/station/service/bar)
 "bxf" = (
@@ -14033,10 +13974,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard2)
 "bHH" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/carpet,
 /area/station/command/office/captain)
 "bHI" = (
@@ -15640,10 +15578,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/pasture)
 "bPi" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/structure/table/reinforced,
 /obj/item/storage/toolbox/electrical{
 	pixel_x = 1;
@@ -15757,10 +15692,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/asmaint)
 "bPO" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/economy/vending/hydrodrobe,
 /turf/simulated/floor/plasteel,
 /area/station/service/hydroponics)
@@ -16169,10 +16101,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 4
 	},
@@ -16604,10 +16533,7 @@
 /area/station/science/rnd)
 "bUy" = (
 /obj/machinery/light,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/economy/vending/scidrobe,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 10
@@ -18273,10 +18199,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/service/hydroponics)
 "cdE" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/se)
@@ -19106,10 +19029,7 @@
 /obj/structure/chair{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 8
 	},
@@ -20109,10 +20029,7 @@
 	req_access = list(12)
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/computer/turbine_computer{
 	id = "incineratorturbine";
 	dir = 1
@@ -21154,10 +21071,7 @@
 /turf/simulated/wall,
 /area/station/medical/coldroom)
 "ctQ" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
@@ -26439,10 +26353,7 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/exit)
 "cWE" = (
@@ -27118,10 +27029,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/hallway/primary/central/se)
 "dbl" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/item/flash{
 	pixel_x = -5
 	},
@@ -29031,10 +28939,7 @@
 /area/station/hallway/secondary/entry/west)
 "dBS" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -29411,10 +29316,7 @@
 "dJG" = (
 /obj/effect/turf_decal/tiles/dark/checker,
 /obj/machinery/processor,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plasteel/white,
 /area/station/service/kitchen)
 "dJM" = (
@@ -30851,10 +30753,7 @@
 	pixel_x = -2;
 	pixel_y = 3
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/camera{
 	c_tag = "Engineering - Desk";
 	dir = 1;
@@ -30910,10 +30809,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 10
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/security/lobby)
 "eiZ" = (
@@ -31495,10 +31391,7 @@
 /turf/simulated/floor/wood,
 /area/station/service/library)
 "esi" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 1
 	},
@@ -31811,10 +31704,7 @@
 "exj" = (
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/carpet/purple,
 /area/station/service/library)
 "exl" = (
@@ -32549,10 +32439,7 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "4-8"
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -34453,10 +34340,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/engine/reactor)
 "fmR" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/west)
@@ -36855,10 +36739,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
 "gcK" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
@@ -37051,10 +36932,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel,
 /area/station/security/lobby)
 "gft" = (
@@ -37137,10 +37015,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/service/barber)
 "ggK" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 4
 	},
@@ -37420,10 +37295,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
@@ -38340,10 +38212,7 @@
 /turf/simulated/floor/grass,
 /area/station/security/permabrig)
 "gCA" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
@@ -38529,10 +38398,7 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "2-4"
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fore2)
 "gFT" = (
@@ -39468,10 +39334,7 @@
 /obj/effect/turf_decal/tiles/department/virology/side{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/virology)
@@ -39845,10 +39708,7 @@
 /area/station/security/permabrig)
 "gYc" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/cargo/side{
 	dir = 4
 	},
@@ -41493,10 +41353,7 @@
 /area/station/security/execution)
 "hDp" = (
 /obj/effect/turf_decal/loading_area,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/engine/reactor)
 "hDr" = (
@@ -42026,10 +41883,7 @@
 /turf/simulated/floor/bluegrid,
 /area/station/turret_protected/ai)
 "hLP" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/item/radio/intercom{
 	name = "north bump";
 	pixel_y = 28
@@ -43152,10 +43006,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/asmaint)
 "ifr" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 5
 	},
@@ -43630,10 +43481,7 @@
 /area/station/maintenance/starboard2)
 "ipn" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/light_switch/directional/south,
 /turf/simulated/floor/wood,
 /area/station/service/cafeteria)
@@ -44061,10 +43909,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/supply/storage)
 "ixB" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/west)
@@ -44388,10 +44233,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos/distribution)
 "iBq" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
@@ -44465,10 +44307,7 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/security/corner{
 	dir = 8
 	},
@@ -47018,10 +46857,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "jsq" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/exit)
 "jst" = (
@@ -49272,10 +49108,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison)
 "jWJ" = (
@@ -50180,10 +50013,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
 "kjl" = (
@@ -50956,10 +50786,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/xenobiology)
 "kzm" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft/south)
 "kzx" = (
@@ -51556,10 +51383,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/supply/miningdock)
 "kIX" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
@@ -52843,10 +52667,7 @@
 /area/station/engineering/engine/reactor)
 "lcd" = (
 /obj/structure/disposalpipe/segment,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/medbay)
 "lcg" = (
@@ -52873,10 +52694,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
 "lcn" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel{
 	icon_state = "cult"
 	},
@@ -54167,10 +53985,7 @@
 /turf/simulated/floor/plating/airless,
 /area/station/hallway/secondary/exit)
 "lyp" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
@@ -54773,10 +54588,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/virology/side,
 /obj/effect/turf_decal/tiles/department/medical/corner,
 /turf/simulated/floor/plasteel,
@@ -55962,10 +55774,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint)
 "mdT" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/disposalpipe/segment,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 4
@@ -56419,10 +56228,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 9
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
 "mmq" = (
@@ -58324,10 +58130,7 @@
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 8
 	},
@@ -58493,10 +58296,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
 "mYv" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -62011,10 +61811,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/department/cargo/corner,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/supply/aft)
 "ogl" = (
@@ -62346,10 +62143,7 @@
 /area/station/hallway/primary/central/south)
 "omx" = (
 /obj/structure/disposalpipe/segment,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 8
 	},
@@ -62897,10 +62691,7 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/xenobiology)
 "oxY" = (
@@ -64236,10 +64027,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fsmaint)
 "oTz" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/photocopier,
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -65322,10 +65110,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
 "pmN" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/structure/chair{
 	dir = 1
 	},
@@ -66501,10 +66286,7 @@
 /turf/simulated/floor/wood,
 /area/station/supply/qm)
 "pHC" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/cargo/corner{
 	dir = 8
 	},
@@ -66550,10 +66332,7 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -67654,10 +67433,7 @@
 /area/station/maintenance/port)
 "qag" = (
 /obj/machinery/hologram/holopad,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 8
 	},
@@ -70522,10 +70298,7 @@
 /area/station/maintenance/apmaint)
 "qXo" = (
 /obj/machinery/chem_master,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/engine,
 /area/station/science/misc_lab)
 "qXv" = (
@@ -71184,10 +70957,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/aft2)
 "rjA" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
@@ -71586,10 +71356,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/paramedic)
 "rqv" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -73361,10 +73128,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/turbine)
 "rQB" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/catwalk,
 /area/station/science/testrange)
 "rRk" = (
@@ -73394,10 +73158,7 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/medical/side,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/cloning)
@@ -74142,10 +73903,7 @@
 /turf/simulated/floor/plating,
 /area/station/security/prison/cell_block/a)
 "seB" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 8
 	},
@@ -74635,10 +74393,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/supply/aft)
 "soa" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/cargo/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/supply)
@@ -74701,10 +74456,7 @@
 /obj/machinery/atmospherics/unary/thermomachine/freezer/on/server{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/camera{
 	c_tag = "Science - Server Room";
 	dir = 8;
@@ -74814,10 +74566,7 @@
 /obj/structure/closet/toolcloset,
 /obj/item/clothing/glasses/meson/engine,
 /obj/effect/turf_decal/delivery/hollow,
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/map_effect/marker/mapmanip/submap/insert/station/metastation/engine,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine_foyer)
@@ -76748,10 +76497,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/cryo)
 "sWV" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/nw)
@@ -77790,10 +77536,7 @@
 /obj/effect/turf_decal/tiles/department/science/corner{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
 "tnP" = (
@@ -78191,10 +77934,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/lobby)
 "tuY" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/table/reinforced,
 /obj/machinery/cell_charger,
 /obj/item/stock_parts/cell/high,
@@ -79466,10 +79206,7 @@
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/bridge)
 "tSy" = (
@@ -81134,12 +80871,12 @@
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/engineering/shipwright)
 "uuu" = (
-/obj/machinery/computer/library{
-	dir = 8
-	},
 /obj/structure/table/reinforced,
 /obj/machinery/light{
 	dir = 4
+	},
+/obj/machinery/computer/library/perma{
+	dir = 8
 	},
 /turf/simulated/floor/wood,
 /area/station/security/permabrig)
@@ -81495,10 +81232,7 @@
 "uCW" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/carpet,
 /area/station/legal/magistrate)
 "uCZ" = (
@@ -81797,6 +81531,9 @@
 	},
 /obj/item/book/manual/wiki/sop_legal{
 	pixel_y = 7
+	},
+/obj/item/toner{
+	pixel_y = -3
 	},
 /turf/simulated/floor/wood,
 /area/station/security/permabrig)
@@ -82335,10 +82072,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/range)
 "uPu" = (
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/structure/closet/wardrobe/mixed,
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
@@ -83327,10 +83061,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel,
 /area/station/service/hydroponics)
 "vfv" = (
@@ -83349,10 +83080,7 @@
 /turf/simulated/floor/carpet/grimey,
 /area/station/telecomms/computer)
 "vfz" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 8
 	},
@@ -84100,10 +83828,7 @@
 /area/station/public/vacant_office)
 "vsg" = (
 /obj/structure/rack,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/command/teleporter)
 "vso" = (
@@ -85051,10 +84776,7 @@
 /area/station/supply/qm)
 "vEB" = (
 /obj/effect/landmark/lightsout,
-/obj/structure/extinguisher_cabinet{
-	name = "south bump";
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tiles/department/cargo/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/supply/port)
@@ -85664,10 +85386,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
@@ -86820,10 +86539,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft2)
 "wlL" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -87497,10 +87213,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 5
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/security/range)
 "wxb" = (
@@ -87809,10 +87522,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/gravitygenerator)
 "wBM" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 4
 	},
@@ -88550,10 +88260,7 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/lobby)
 "wNc" = (
@@ -88832,10 +88539,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/north)
 "wRt" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/table/glass,
 /obj/item/stack/package_wrap{
 	pixel_x = -5;
@@ -89054,10 +88758,7 @@
 "wVp" = (
 /obj/structure/janitorialcart/full,
 /obj/effect/turf_decal/delivery/hollow,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/service/janitor)
 "wVq" = (
@@ -89816,10 +89517,7 @@
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 5
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/light{
 	dir = 4
 	},
@@ -90848,10 +90546,7 @@
 /area/station/security/processing)
 "xvu" = (
 /obj/effect/turf_decal/tiles/department/medical,
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft/south)
 "xvw" = (
@@ -91125,10 +90820,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "xAe" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore2)
 "xAl" = (
@@ -92856,10 +92548,7 @@
 /turf/simulated/floor/carpet,
 /area/station/science/robotics/showroom)
 "ybX" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/medbay)
 "ycb" = (

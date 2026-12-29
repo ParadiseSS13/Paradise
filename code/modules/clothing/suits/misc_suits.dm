@@ -113,7 +113,7 @@
 		)
 
 /obj/item/clothing/suit/apron/overalls
-	name = "coveralls"
+	name = "overalls"
 	desc = "A set of denim overalls."
 	icon_state = "overalls"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS
