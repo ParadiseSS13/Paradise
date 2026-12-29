@@ -73,6 +73,22 @@
 	flock = null
 	old_flock?.overmind = null // to prevent infinite loop
 	old_flock.game_over()
+	for(var/mob/M as anything in GLOB.player_list)
+		if(!M.mind)
+			continue
+		if(isflockmob(M) || isobserver(M))
+			M.playsound_local(M, 'sound/goonstation/flockmind/flockmind_deathcry.ogg', 30, FALSE)
+			continue
+		if(!ishuman(M))
+			continue
+		var/mob/living/carbon/human/guy = M
+		var/obj/item/radio/worn_radio
+		for(var/obj/item/I in guy.get_contents())
+			if(istype(I, /obj/item/radio))
+				worn_radio = I
+				break
+		if(istype(worn_radio) && guy.can_hear() && worn_radio.listening)
+			guy.playsound_local(guy, 'sound/goonstation/flockmind/flockmind_deathcry.ogg', 30, FALSE)
 	. = ..()
 
 /mob/camera/flock/overmind/proc/spawn_rift(turf/T)
