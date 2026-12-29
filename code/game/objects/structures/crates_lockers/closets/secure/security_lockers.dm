@@ -343,3 +343,5 @@
 	new /obj/item/radio/headset/headset_iaa(src)
 	new /obj/item/radio/headset/headset_iaa(src)
 	new /obj/item/clothing/accessory/legal_badge/iaa(src)
+	new /obj/item/clipboard(src)
+	new /obj/item/clipboard(src)
