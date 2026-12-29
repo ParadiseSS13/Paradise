@@ -7,7 +7,6 @@
 	base_icon_state = "hygienebot"
 	pass_flags = parent_type::pass_flags | PASSTABLE
 	layer = ABOVE_MOB_LAYER
-	density = FALSE
 	health = 25
 	maxHealth = 25
 	path_image_color = "#80dae7"
