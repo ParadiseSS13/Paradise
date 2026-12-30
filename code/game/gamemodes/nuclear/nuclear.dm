@@ -407,21 +407,6 @@
 
 		return text.Join("")
 
-/proc/nukelastname(mob/M as mob) //--All praise goes to NEO|Phyte, all blame goes to DH, and it was Cindi-Kate's idea. Also praise Urist for copypasta ho.
-	var/randomname = pick(GLOB.last_names)
-	var/newname = sanitize(copytext_char(input(M,"You are the nuke operative [pick("Czar", "Boss", "Commander", "Chief", "Kingpin", "Director", "Overlord")]. Please choose a last name for your family.", "Name change", randomname), 1, MAX_NAME_LEN))
-
-	if(!newname)
-		newname = randomname
-
-	else
-		if(newname == "Unknown" || newname == "floor" || newname == "wall" || newname == "rwall" || newname == "_")
-			to_chat(M, "That name is reserved.")
-			return nukelastname(M)
-
-	return newname
-
-
 /datum/game_mode/nuclear/set_scoreboard_vars()
 	var/datum/scoreboard/scoreboard = SSticker.score
 	var/foecount = 0

@@ -39,9 +39,25 @@
 	display_name = "Top hat"
 	path = /obj/item/clothing/head/that
 
+/datum/gear/hat/zepelli
+	display_name = "Chequered diamond hat"
+	path = /obj/item/clothing/head/zepelli
+
+/datum/gear/hat/beaverhat
+	display_name = "Beaver hat"
+	path = /obj/item/clothing/head/beaverhat
+
+/datum/gear/hat/bowlerhat
+	display_name = "Bowler hat"
+	path = /obj/item/clothing/head/bowlerhat
+
 /datum/gear/hat/flatcap
 	display_name = "Flat cap"
 	path = /obj/item/clothing/head/flatcap
+
+/datum/gear/hat/boaterhat
+	display_name = "Boater hat"
+	path = /obj/item/clothing/head/boaterhat
 
 /datum/gear/hat/witch
 	display_name = "Witch hat"
@@ -58,6 +74,14 @@
 /datum/gear/hat/rasta
 	display_name = "Rasta hat"
 	path = /obj/item/clothing/head/beanie/rasta
+
+/datum/gear/hat/cuban_hat
+	display_name = "Rhumba hat"
+	path = /obj/item/clothing/head/cuban_hat
+
+/datum/gear/hat/ushanka
+	display_name = "Ushanka"
+	path = /obj/item/clothing/head/ushanka
 
 /datum/gear/hat/bfedora
 	display_name = "Fedora, black"

@@ -172,7 +172,7 @@
 	// They're on the same z-level as us!
 	else
 		var/dist = get_dist(our_turf, their_turf)
-		var/dir = get_dir(our_turf, their_turf)
+		var/dir = angle2dir(get_angle(our_turf, their_turf))
 
 
 		switch(dist)

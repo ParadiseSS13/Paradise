@@ -13,12 +13,12 @@
 	/// The first person to have used the item. If this is set already, no one else can use it.
 	var/mob/owner = null
 
-/obj/item/pinpointer/crew/contractor/point_at(atom/target)
+/obj/item/pinpointer/crew/contractor/point_at_target(atom/target)
 	if(target && trackable(target))
 		// Calc dir
 		var/turf/T = get_turf(target)
 		var/turf/L = get_turf(src)
-		dir = get_dir(L, T)
+		dir = angle2dir(get_angle(L, T))
 		// Calc dist
 		var/dist = get_dist(L, T)
 		if(ISINRANGE(dist, -1, min_range))

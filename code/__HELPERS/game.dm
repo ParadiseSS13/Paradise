@@ -26,6 +26,9 @@
 
 /proc/get_open_turf_in_dir(atom/center, dir)
 	var/turf/T = get_ranged_target_turf(center, dir, 1)
+	// MILLA has no tiles until atmos starts. Check the turf and what's on it.
+	if(T && !SSair.initialized)
+		return T.CanAtmosPass(dir) ? T : null
 	if(T)
 		var/list/milla = new/list(MILLA_TILE_SIZE)
 		get_tile_atmos(T, milla)
@@ -511,7 +514,7 @@
 			candidate_ghosts -= G
 
 	for(var/i = max_slots, (i > 0 && length(candidate_ghosts)), i--)
-		var/this_ghost = input("Pick players. This will go on until there either no more ghosts to pick from or the [i] remaining slot(s) are full.", "Candidates") as null|anything in candidate_ghosts
+		var/this_ghost = direct_input_list(adminclient, "Pick players. This will go on until there either no more ghosts to pick from or the [i] remaining slot(s) are full.", "Candidates", candidate_ghosts)
 		candidate_ghosts -= this_ghost
 		selected_ghosts += this_ghost
 	return selected_ghosts

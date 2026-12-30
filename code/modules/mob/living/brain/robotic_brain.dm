@@ -165,9 +165,9 @@
 		return
 	switch(severity)
 		if(EMP_HEAVY)
-			brainmob.emp_damage += rand(5, 10)
+			brainmob.emp_damage += HAS_TRAIT(brainmob, TRAIT_EMP_WEAK) ? rand(20, 30) : rand(5, 10)
 		if(EMP_LIGHT)
-			brainmob.emp_damage += rand(1, 5)
+			brainmob.emp_damage += HAS_TRAIT(brainmob, TRAIT_EMP_WEAK) ? rand(10, 20) : rand(1, 5)
 	..()
 
 /obj/item/mmi/robotic_brain/Initialize(mapload)

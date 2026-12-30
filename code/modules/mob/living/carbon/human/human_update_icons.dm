@@ -121,20 +121,6 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 //DAMAGE OVERLAYS
 //constructs damage icon for each organ from mask * damage field and saves it in our overlays_ lists
 /mob/living/carbon/human/UpdateDamageIcon()
-	// first check whether something actually changed about damage appearance
-	var/list/damage_appearance = list()
-
-	for(var/obj/item/organ/external/O in bodyparts)
-		damage_appearance += O.damage_state
-
-	var/list_string_damage_appearance = damage_appearance.Join("")
-
-	if(damage_appearance == list_string_damage_appearance)
-		// nothing to do here
-		return
-
-	previous_damage_appearance = list_string_damage_appearance
-
 	remove_overlay(H_DAMAGE_LAYER)
 	var/mutable_appearance/damage_overlay = mutable_appearance(dna.species.damage_overlays, "00", layer = -H_DAMAGE_LAYER)
 	overlays_standing[H_DAMAGE_LAYER] = damage_overlay
@@ -163,6 +149,8 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 
 //BASE MOB SPRITE
 /mob/living/carbon/human/proc/update_body(rebuild_base = FALSE)
+	if(icon_updates_held)
+		return
 	remove_overlay(LIMBS_LAYER) // So we don't get the old species' sprite splatted on top of the new one's
 	remove_overlay(UNDERWEAR_LAYER)
 
@@ -433,6 +421,8 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 //HANDS OVERLAY
 //Exists to stop the need to cut holes in jumpsuit sprites
 /mob/living/carbon/human/proc/update_hands_layer()
+	if(icon_updates_held) // Needs the body drawn first. regenerate_icons() does it when the hold ends.
+		return
 	remove_overlay(HANDS_LAYER)
 
 	if(w_uniform?.body_parts_covered & HANDS)
@@ -572,9 +562,21 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 			overlays_standing[FIRE_LAYER] = mutable_appearance(fire_dmi, fire_sprite, layer = -FIRE_LAYER)
 	apply_overlay(FIRE_LAYER)
 
+/// Ends icon_updates_held and draws what was skipped while it was on
+/mob/living/carbon/human/proc/release_icon_updates()
+	if(!icon_updates_held)
+		return
+	icon_updates_held = FALSE
+	if(notransform) // regenerate_icons() skips mobs with notransform. The body still has to be drawn.
+		update_body(TRUE)
+	else
+		regenerate_icons()
+
 /* --------------------------------------- */
 //For legacy support.
 /mob/living/carbon/human/regenerate_icons()
+	if(icon_updates_held)
+		return
 	..()
 	if(notransform)
 		return

@@ -274,7 +274,7 @@
 /datum/design/autoclave
 	name = "Machine Design (Autoclave)"
 	desc = "The circuit board for an Autoclave."
-	id = "reagentgrinder"
+	id = "autoclave"
 	req_tech = list("biotech" = 2, "materials" = 3, "magnets" = 4)
 	build_type = IMPRINTER
 	materials = list(MAT_GLASS = 1000)
@@ -330,6 +330,16 @@
 	materials = list(MAT_GLASS = 1000)
 	build_path = /obj/item/circuitboard/circuit_imprinter
 	category = list("Research Machinery")
+
+/datum/design/pod_board_etcher
+	name = "Machine Board (Pod Board Etcher)"
+	desc = "The circuit board for a Pod Board Etcher."
+	id = "pod_board_etcher"
+	req_tech = list("programming" = 2, "engineering" = 2)
+	build_type = IMPRINTER
+	materials = list(MAT_GLASS = 1000)
+	build_path = /obj/item/circuitboard/pod_board_etcher
+	category = list("Engineering Machinery")
 
 /datum/design/cyborgrecharger
 	name = "Machine Board (Cyborg Recharger)"

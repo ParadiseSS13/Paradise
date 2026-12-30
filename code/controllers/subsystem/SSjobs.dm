@@ -10,6 +10,7 @@ SUBSYSTEM_DEF(jobs)
 	var/list/occupations = list()
 	var/list/name_occupations = list()	//Dict of all jobs, keys are titles
 	var/list/type_occupations = list()	//Dict of all jobs, keys are types
+	var/alist/define_occupations = alist() //Dict of all jobs with defines, keys are defines
 	var/list/prioritized_jobs = list() // List of jobs set to priority by HoP/Captain
 	var/list/id_change_records = list() // List of all job transfer records
 	var/probability_of_antag_role_restriction = 100 // Dict probability of a job rolling an antagonist role
@@ -29,6 +30,9 @@ SUBSYSTEM_DEF(jobs)
 	var/datum/job_selector/job_selector
 
 /datum/controller/subsystem/jobs/Initialize()
+	define_occupations[JOBCAT_SUPPORT] = alist()
+	define_occupations[JOBCAT_MEDSCI] = alist()
+	define_occupations[JOBCAT_ENGSEC] = alist()
 	if(!length(occupations))
 		SetupOccupations()
 	for(var/department_type in subtypesof(/datum/station_department))
@@ -57,6 +61,8 @@ SUBSYSTEM_DEF(jobs)
 		occupations += job
 		name_occupations[job.title] = job
 		type_occupations[J] = job
+		if(job.department_flag == JOBCAT_SUPPORT || job.department_flag == JOBCAT_ENGSEC || job.department_flag == JOBCAT_MEDSCI)
+			define_occupations[job.department_flag][job.flag] = job
 
 	return 1
 
@@ -539,6 +545,7 @@ SUBSYSTEM_DEF(jobs)
 
 			if(C.mob.mind.special_role)
 				play_records[C.ckey][EXP_TYPE_SPECIAL] += minutes
+				added_differential[EXP_TYPE_SPECIAL] += minutes
 				if(announce)
 					to_chat(C.mob, SPAN_NOTICE("You got: [minutes] Special EXP!"))
 
@@ -568,7 +575,7 @@ SUBSYSTEM_DEF(jobs)
 		var/datum/db_query/update_query_history = SSdbcore.NewQuery({"
 			INSERT INTO playtime_history (ckey, date, time_living, time_crew, time_special, time_ghost, time_command, time_engineering, time_medical, time_science, time_supply, time_security, time_silicon, time_service)
 			VALUES (:ckey, CURDATE(), :addedliving, :addedcrew, :addedspecial, :addedghost, :addedcommand, :addedengineering, :addedmedical, :addedscience, :addedsupply, :addedsecurity, :addedsilicon, :addedservice)
-			ON DUPLICATE KEY UPDATE time_living=time_living + VALUES(time_living), time_crew=time_crew + VALUES(time_crew), time_crew=time_special + VALUES(time_special), time_ghost=time_ghost + VALUES(time_ghost), time_command=time_command + VALUES(time_command), time_engineering=time_engineering + VALUES(time_engineering), time_medical=time_medical + VALUES(time_medical), time_science=time_science + VALUES(time_science), time_supply=time_supply + VALUES(time_supply), time_security=time_security + VALUES(time_security), time_silicon=time_silicon + VALUES(time_silicon), time_service=time_service + VALUES(time_service)"},
+			ON DUPLICATE KEY UPDATE time_living=time_living + VALUES(time_living), time_crew=time_crew + VALUES(time_crew), time_special=time_special + VALUES(time_special), time_ghost=time_ghost + VALUES(time_ghost), time_command=time_command + VALUES(time_command), time_engineering=time_engineering + VALUES(time_engineering), time_medical=time_medical + VALUES(time_medical), time_science=time_science + VALUES(time_science), time_supply=time_supply + VALUES(time_supply), time_security=time_security + VALUES(time_security), time_silicon=time_silicon + VALUES(time_silicon), time_service=time_service + VALUES(time_service)"},
 			list(
 				"ckey" = C.ckey,
 				"addedliving" = added_differential[EXP_TYPE_LIVING],

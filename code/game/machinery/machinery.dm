@@ -31,6 +31,8 @@
 	var/list/component_parts = null //list of all the parts used to build it, if made from certain kinds of frames.
 	var/panel_open = FALSE
 	var/interact_offline = FALSE // Can the machine be interacted with while de-powered.
+	/// Can a pAI card be slotted in to run this machine
+	var/pai_slot = FALSE
 	/// This is if the machinery is being repaired
 	var/being_repaired = FALSE
 	/// The `world.time` when we last short circuited.
@@ -236,7 +238,8 @@
 	if(try_attack_hand(user))
 		return TRUE
 
-	add_fingerprint(user)
+	if(!isobserver(user))
+		add_fingerprint(user)
 
 	return ..()
 
@@ -296,7 +299,7 @@
 			for(var/obj/item/I in component_parts)
 				I.forceMove(loc)
 			component_parts.Cut()
-	qdel(src)
+	return ..()
 
 /obj/machinery/proc/spawn_frame(disassembled)
 	var/obj/structure/machine_frame/M = new /obj/structure/machine_frame(loc)
@@ -311,6 +314,7 @@
 /obj/machinery/obj_break(damage_flag)
 	if(!(flags & NODECONSTRUCT))
 		stat |= BROKEN
+	return ..()
 
 /obj/machinery/proc/default_deconstruction_crowbar(user, obj/item/I, ignore_panel = 0)
 	if(I.tool_behaviour != TOOL_CROWBAR)

@@ -111,7 +111,7 @@
 	return ..()
 
 /obj/machinery/atmospherics/reactor_chamber/Destroy()
-	if(held_rod && held_rod.reactor_overheat_modifier)
+	if(held_rod && held_rod.reactor_overheat_modifier && linked_reactor)
 		linked_reactor.update_overheat_threshold(-held_rod.reactor_overheat_modifier)
 	QDEL_NULL(held_rod)
 	if(linked_reactor)
@@ -541,10 +541,11 @@
 		playsound(loc, 'sound/items/deconstruct.ogg', 50, TRUE)
 	if(!held_rod)
 		return
-	if(held_rod && held_rod.reactor_overheat_modifier)
+	// Chambers keep their rods after the reactor is destroyed. There may be no reactor to tell
+	if(held_rod.reactor_overheat_modifier && linked_reactor)
 		linked_reactor.update_overheat_threshold(-held_rod.reactor_overheat_modifier)
 	if(istype(held_rod, /obj/item/nuclear_rod/fuel))
-		if(linked_reactor.offline)
+		if(!linked_reactor || linked_reactor.offline)
 			held_rod.start_rads()
 		else
 			held_rod.start_rads(linked_reactor.reactivity_multiplier)
@@ -586,7 +587,7 @@
 		return
 
 	held_rod.stop_rads()
-	if(held_rod.reactor_overheat_modifier)
+	if(held_rod.reactor_overheat_modifier && linked_reactor)
 		linked_reactor.update_overheat_threshold(held_rod.reactor_overheat_modifier)
 	previous_durability_level = clamp(ROUND_UP(((held_rod.durability / held_rod.max_durability) * 5) - 0.8), 0, 5)
 	if(check_status())

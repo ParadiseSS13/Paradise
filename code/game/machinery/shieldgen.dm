@@ -311,6 +311,9 @@
 	req_access = list(ACCESS_TELEPORTER)
 	flags = CONDUCT
 	power_state = NO_POWER_USE
+	light_range = 3
+	light_power = 0
+	light_color = LIGHT_COLOR_BLUE
 
 	var/activated = FALSE
 	var/locked = TRUE
@@ -383,6 +386,7 @@
 /obj/machinery/shieldwallgen/proc/activate()
 	activated = TRUE
 	START_PROCESSING(SSmachines, src)
+	set_light(2.5, 2, LIGHT_COLOR_BLUE)
 	update_icon(UPDATE_ICON_STATE)
 	for(var/direction in GLOB.cardinal)
 		INVOKE_ASYNC(src, PROC_REF(try_link_generators), direction)
@@ -417,6 +421,7 @@
 /obj/machinery/shieldwallgen/proc/deactivate()
 	activated = FALSE
 	STOP_PROCESSING(SSmachines, src)
+	set_light(0)
 	for(var/direction in GLOB.cardinal)
 		cut_overlay("shield_[direction]")
 		var/list/L = active_shields["[direction]"]
@@ -471,6 +476,8 @@
 	move_resist = INFINITY
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	light_range = 3
+	light_power = 0.7
+	light_color = LIGHT_COLOR_BLUE
 	var/needs_power = FALSE
 	var/active = TRUE
 	var/obj/machinery/shieldwallgen/gen_primary
@@ -483,6 +490,7 @@
 	if(A && B)
 		needs_power = TRUE
 	GLOB.tesla_containment += src
+	update_icon(UPDATE_OVERLAYS)
 
 /obj/machinery/shieldwall/Destroy()
 	gen_primary?.remove_active_shield(src, dir)
@@ -491,6 +499,10 @@
 	gen_secondary = null
 	GLOB.tesla_containment -= src
 	return ..()
+
+/obj/machinery/shieldwall/update_overlays()
+	. = ..()
+	. += emissive_appearance(icon, icon_state, alpha = 200)
 
 /obj/machinery/shieldwall/attack_hand(mob/user)
 	return

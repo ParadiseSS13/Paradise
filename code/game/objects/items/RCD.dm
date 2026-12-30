@@ -109,6 +109,7 @@
 		T.polarized_glass = rcd.electrochromic
 	T.name = rcd.door_name
 	T.autoclose = TRUE
+	T.dir = turn(user.dir, 90)
 	if(rcd.one_access)
 		T.req_one_access = rcd.selected_accesses.Copy()
 	else

@@ -268,10 +268,6 @@
 /obj/effect/mapping_helpers/airlock/access/all/command/general,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
-"aT" = (
-/obj/structure/extinguisher_cabinet,
-/turf/simulated/wall/mineral/titanium,
-/area/shuttle/escape)
 "aU" = (
 /obj/machinery/computer/atmos_alert{
 	dir = 4
@@ -328,9 +324,7 @@
 "bc" = (
 /obj/structure/table,
 /obj/item/folder/blue,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "be" = (
@@ -422,6 +416,7 @@
 	on = 1
 	},
 /obj/effect/turf_decal/delivery,
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "bA" = (
@@ -634,9 +629,7 @@
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "ca" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/space_heater,
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/plasteel,
@@ -698,6 +691,11 @@
 /obj/machinery/light,
 /turf/simulated/floor/plasteel,
 /area/shuttle/escape)
+"fO" = (
+/obj/structure/chair/comfy/shuttle,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/simulated/floor/mineral/titanium,
+/area/shuttle/escape)
 "ln" = (
 /obj/docking_port/mobile/emergency{
 	dir = 2;
@@ -729,6 +727,13 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/simulated/floor/plating,
+/area/shuttle/escape)
+"vK" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
+	},
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/simulated/floor/plasteel,
 /area/shuttle/escape)
 "AG" = (
 /obj/machinery/door/airlock/security/glass{
@@ -844,8 +849,8 @@ aP
 aU
 aY
 ba
-aT
-bo
+ab
+vK
 bo
 bI
 bP
@@ -1000,8 +1005,8 @@ Mh
 au
 au
 aL
-aT
-av
+ab
+fO
 au
 aL
 ab
@@ -1064,8 +1069,8 @@ ac
 av
 au
 aL
-aT
-av
+ab
+fO
 au
 aL
 bm
@@ -1116,7 +1121,7 @@ ac
 av
 au
 aL
-aT
+ab
 bz
 bp
 bp

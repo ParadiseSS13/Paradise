@@ -274,25 +274,25 @@ GLOBAL_DATUM_INIT(welding_sparks, /mutable_appearance, mutable_appearance('icons
 
 	. = ..(user, "", "It is a [size] item.")
 
-	if(user.research_scanner) //Mob has a research scanner active.
-		var/msg = "*--------* <BR>"
+	if(user.research_scanner) // Mob has a research scanner active.
+		var/message = "*--------*<br>"
 
 		if(origin_tech)
-			msg += "[SPAN_NOTICE("Testing potentials:")]<BR>"
-			var/list/techlvls = params2list(origin_tech)
-			for(var/T in techlvls) //This needs to use the better names.
-				msg += "Tech: [GLOB.rnd_tech_id_to_name[T]] | Magnitude: [techlvls[T]] <br>"
+			message += "[SPAN_NOTICE("Testing potentials:")]<br>"
+			var/list/tech_levels = params2list(origin_tech)
+			for(var/T in tech_levels)
+				message += "Tech: [GLOB.rnd_tech_id_to_name[T]] | Magnitude: [tech_levels[T]]<br>"
 		else
-			msg += "[SPAN_DANGER("No tech origins detected.")]<BR>"
+			message += "[SPAN_DANGER("No tech origins detected.")]<br>"
 
 		if(length(materials))
-			msg += "<span class='notice'>Extractable materials:<BR>"
-			for(var/mat in materials)
-				msg += "[CallMaterialName(mat)]<BR>" //Capitize first word, remove the "$"
+			message += "[SPAN_NOTICE("Extractable materials:")]<br>"
+			for(var/material_id in materials)
+				message += "Material: [CallMaterialName(material_id)] | Quantity: [materials[material_id]] cm<sup>3</sup><br>" // Capitize first word, remove the "$".
 		else
-			msg += "[SPAN_DANGER("No extractable materials detected.")]<BR>"
-		msg += "*--------*"
-		. += msg
+			message += "[SPAN_DANGER("No extractable materials detected.")]<br>"
+		message += "*--------*"
+		. += message
 
 	if(length(attached_bits))
 		. += SPAN_NOTICE("Has [length(attached_bits)] bits attached.")
@@ -714,12 +714,14 @@ GLOBAL_DATUM_INIT(welding_sparks, /mutable_appearance, mutable_appearance('icons
 	M.AdjustEyeBlurry(rand(6 SECONDS, 8 SECONDS))
 	return
 
-/obj/item/singularity_pull(S, current_size)
-	..()
-	if(current_size >= STAGE_FOUR)
-		throw_at(S, 14, 3, spin = 0)
-	else
+/obj/item/singularity_pull(obj/singularity/S, current_size)
+	if(current_size < STAGE_FOUR)
+		return ..()
+	SEND_SIGNAL(src, COMSIG_ATOM_SING_PULL, S, current_size)
+	// Already flying at it, throwing it again just costs time
+	if(throwing?.initial_target_uid == S.UID())
 		return
+	throw_at(S, 14, 3, spin = 0)
 
 /obj/item/proc/should_play_hitsound(damage)
 	return damage > 0

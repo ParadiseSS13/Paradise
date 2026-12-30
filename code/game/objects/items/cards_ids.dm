@@ -441,11 +441,10 @@
 // MARK: Security
 /obj/item/card/id/prisoner
 	name = "prisoner ID card"
-	desc = "You are a number, you are not a free man."
+	desc = "You are not free. You are not a person. You are just a number."
 	icon_state = "prisoner"
 	assignment = "Prisoner"
 	registered_name = "Scum"
-	access = list(ACCESS_LIBRARY)
 	/// How many mining points you need to be released from the labour camp.
 	var/goal = 0
 
@@ -521,6 +520,18 @@
 	registered_name = "Internal Affairs Agent"
 	icon_state = "internalaffairsagent"
 	access = list(ACCESS_INTERNAL_AFFAIRS, ACCESS_COURT, ACCESS_SEC_DOORS, ACCESS_MAINT_TUNNELS, ACCESS_RESEARCH, ACCESS_MEDICAL, ACCESS_ENGINEERING_GENERAL, ACCESS_MAILSORTING)
+
+/obj/item/card/id/brig_pilot
+	name = "Brig Pilot ID"
+	registered_name = "Brig Pilot"
+	icon_state = "brig_pilot"
+	access = list(
+		ACCESS_BRIG_PILOT,
+		ACCESS_MAINT_TUNNELS,
+		ACCESS_SEC_DOORS,
+		ACCESS_SECURITY,
+		ACCESS_WEAPONS,
+	)
 
 // MARK: Medical
 /obj/item/card/id/medical
@@ -640,6 +651,19 @@
 	access = list(ACCESS_EVA, ACCESS_ENGINE, ACCESS_ENGINE_EQUIP, ACCESS_TECH_STORAGE, ACCESS_MAINT_TUNNELS, ACCESS_EXTERNAL_AIRLOCKS, ACCESS_ENGINEERING_GENERAL, ACCESS_ATMOSPHERICS)
 	skeleton_access = list(ACCESS_STATION_ENGINEER, ACCESS_ENGINE_EQUIP)
 
+/obj/item/card/id/shipwright
+	name = "Shipwright ID"
+	registered_name = "Shipwright"
+	icon_state = "shipwright"
+	access = list(
+		ACCESS_ENGINEERING_GENERAL,
+		ACCESS_EVA,
+		ACCESS_MAINT_TUNNELS,
+		ACCESS_MINERAL_STOREROOM,
+		ACCESS_SHIPWRIGHT,
+		ACCESS_TECH_STORAGE,
+	)
+
 // MARK: Command
 /obj/item/card/id/captains_spare/assigned
 	name = "Captain ID"
@@ -754,7 +778,8 @@
 	name = "Botanist ID"
 	registered_name = "Botanist"
 	icon_state = "botanist"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
+	access = list(ACCESS_HYDROPONICS, ACCESS_MAINT_TUNNELS, ACCESS_MORGUE)
+	skeleton_access = list(ACCESS_KITCHEN, ACCESS_BAR, ACCESS_MINERAL_STOREROOM)
 
 /obj/item/card/id/librarian
 	name = "Librarian ID"
@@ -772,13 +797,15 @@
 	name = "Bartender ID"
 	registered_name = "Bartender"
 	icon_state = "bartender"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
+	access = list(ACCESS_BAR, ACCESS_MAINT_TUNNELS, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
+	skeleton_access = list(ACCESS_KITCHEN, ACCESS_HYDROPONICS, ACCESS_MORGUE)
 
 /obj/item/card/id/chef
 	name = "Chef ID"
 	registered_name = "Chef"
 	icon_state = "chef"
-	access = list(ACCESS_HYDROPONICS, ACCESS_BAR, ACCESS_KITCHEN, ACCESS_MORGUE)
+	access = list(ACCESS_KITCHEN, ACCESS_MAINT_TUNNELS)
+	skeleton_access = list(ACCESS_BAR, ACCESS_MORGUE, ACCESS_HYDROPONICS, ACCESS_MINERAL_STOREROOM)
 
 /obj/item/card/id/janitor
 	name = "Janitor ID"
@@ -966,7 +993,7 @@
 	name = "prisoner ID card decal"
 	icon_state = "id_decal_prisoner"
 	desc = "All the cool kids have an ID that's this color. Applies to any ID."
-	decal_desc = "You are a number, you are not a free man."
+	decal_desc = "You are not free. You are not a person. You are just a number."
 	decal_icon_state = "prisoner"
 
 /obj/item/id_decal/centcom

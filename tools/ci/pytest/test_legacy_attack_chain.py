@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from collections import defaultdict
 
-from avulto import DME, Path as p, ProcDecl, SourceLoc, TypeDecl
-from avulto.ast import Node, Expression
+from avulto import DME, TypePath as p, ProcDef, SourceLoc, TypeDef
+from avulto.ast import Node
 import pytest
 
 from conftest import Lint
@@ -10,7 +10,7 @@ from conftest import Lint
 
 @dataclass(frozen=True)
 class AttackChainCall:
-    proc_decl: ProcDecl
+    proc_decl: ProcDef
     var_name: str
     var_type: p | None
     call_name: str
@@ -31,7 +31,7 @@ CALLS: dict[p, set[AttackChainCall]] = defaultdict(set)
 # that variable's matching type. If the type matches, then the call site is
 # calling a legacy proc on that type.
 class AttackChainCallWalker:
-    def __init__(self, type_decl: TypeDecl, proc_decl: ProcDecl):
+    def __init__(self, type_decl: TypeDef, proc_decl: ProcDef):
         self.type_decl = type_decl
         self.proc_decl = proc_decl
         self.local_vars: dict[str, p | None] = dict()
@@ -46,7 +46,7 @@ class AttackChainCallWalker:
                 return arg.arg_type
 
         try:
-            vd = self.type_decl.var_decl(name, parents=True)
+            vd = self.type_decl.vars[name]
             if vd.declared_type:
                 return vd.declared_type
         except:
@@ -68,28 +68,27 @@ class AttackChainCallWalker:
                 )
             )
 
-    def visit_Var(self, node: Node.Var, source_loc: SourceLoc):
+    def visit_Var(self, node: Node.Var):
         self.local_vars[str(node.name)] = node.declared_type
-        if node.value:
-            self.visit_Expr(node.value, source_loc)
+        if isinstance(node.value, Node.Call):
+            self.visit_Call(node.value)
 
-    def visit_Expr(self, node: Expression, source_loc: SourceLoc):
-        if isinstance(node, Expression.Call):
-            legacy = False
-            record = False
-            if isinstance(node.name, Expression.Identifier):
-                if "__legacy__attackchain" in node.name.name:
-                    legacy = True
-                    record = True
-                elif node.name.name in NEW_PROCS:
-                    legacy = False
-                    record = True
-                if record and node.expr:
-                    if isinstance(node.expr, Expression.Identifier):
-                        self.add_attack_call(str(node.expr), node.name.name, source_loc, legacy)
-                    elif isinstance(node.expr, Expression.Constant):
-                        if not node.expr.constant.val:
-                            self.add_attack_call("src", node.name.name, source_loc, legacy)
+    def visit_Call(self, node: Node.Call):
+        legacy = False
+        record = False
+        if isinstance(node.name, Node.Identifier):
+            if "__legacy__attackchain" in node.name.name:
+                legacy = True
+                record = True
+            elif node.name.name in NEW_PROCS:
+                legacy = False
+                record = True
+            if record and node.expr:
+                if isinstance(node.expr, Node.Identifier):
+                    self.add_attack_call(str(node.expr), node.name.name, node.source_loc, legacy)
+                elif isinstance(node.expr, Node.Constant):
+                    if not node.expr.constant.val:
+                        self.add_attack_call("src", node.name.name, node.source_loc, legacy)
 
 
 # Ignored types will never be part of the attack chain.
@@ -133,8 +132,8 @@ NEW_PROCS = [
 
 @pytest.mark.lint("Legacy Attack Chain")
 def test_legacy_attack_chain(dme: DME, lint: Lint):
-    legacy_procs: dict[p, list[ProcDecl]] = defaultdict(list)
-    modern_procs: dict[p, list[ProcDecl]] = defaultdict(list)
+    legacy_procs: dict[p, list[ProcDef]] = defaultdict(list)
+    modern_procs: dict[p, list[ProcDef]] = defaultdict(list)
     setting_cache: dict[p, bool] = dict()
 
     for pth in dme.subtypesof("/"):
@@ -144,7 +143,7 @@ def test_legacy_attack_chain(dme: DME, lint: Lint):
         td = dme.types[pth]
         if any([pth.child_of(assisted_type, strict=True) for assisted_type in ASSISTED_TYPES]):
             try:
-                setting_cache[pth] = bool(td.var_decl("new_attack_chain", parents=True).const_val)
+                setting_cache[pth] = bool(td.vars["new_attack_chain"].const_val)
             except:
                 setting_cache[pth] = False
         for proc_name in td.proc_names(modified=True):

@@ -36,7 +36,7 @@
 	var/mob/living/basic/bot/secbot/my_bot = living_mob
 	if((human_target.handcuffed && !(my_bot.bot_access_flags & BOT_COVER_EMAGGED)) || human_target.stat != CONSCIOUS)
 		return FALSE
-	if(locate(human_target) in my_controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST])
+	if(human_target in my_controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST])
 		return TRUE
 	if(human_target.IsWeakened() && !(my_bot.security_mode_flags & SECBOT_HANDCUFF_TARGET))
 		return FALSE

@@ -795,6 +795,17 @@
 	for(var/i in 1 to 5)
 		new /obj/item/flashlight/flare(src)
 
+/obj/item/storage/box/large/rod_chamber_boards
+	name = "rod housing board pack"
+	desc = "A large box with NGCR rod housing circuits inside."
+
+/obj/item/storage/box/large/rod_chamber_boards/populate_contents()
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/circuitboard/machine/reactor_chamber(src)
+	new /obj/item/stack/sheet/metal(src, 20)
+	new /obj/item/stack/cable_coil(src)
 
 //////////////////
 /* Monkey Boxes */
@@ -2078,6 +2089,15 @@
 /obj/item/storage/box/tacticool_envirosuit/populate_contents()
 	new /obj/item/clothing/under/plasmaman/tacticool(src)
 	new /obj/item/clothing/head/helmet/space/plasmaman/tacticool(src)
+
+/obj/item/storage/box/enviroslacks
+	name = "enviroslacks box"
+	desc = "A box with a special envirosuit for more formal occasions."
+	icon_state = "plasma_box"
+
+/obj/item/storage/box/enviroslacks/populate_contents()
+	new /obj/item/clothing/head/helmet/space/plasmaman/white(src)
+	new /obj/item/clothing/under/plasmaman/enviroslacks(src)
 
 /obj/item/storage/box/chapbw_envirosuit
 	name = "chaplain suit box, black and white"
