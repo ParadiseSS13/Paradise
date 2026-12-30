@@ -42869,10 +42869,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/secure_storage)
-"dtE" = (
-/obj/structure/lattice,
-/turf/simulated/wall,
-/area/station/public/hangar)
 "dtH" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
@@ -144911,7 +144907,7 @@ mzO
 rIE
 car
 nKM
-dtE
+vjw
 aab
 cgs
 cgs
@@ -146967,7 +146963,7 @@ vjw
 mtW
 mtW
 gUU
-dtE
+vjw
 aab
 aab
 aab
