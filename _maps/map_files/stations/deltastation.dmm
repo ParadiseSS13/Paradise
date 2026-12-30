@@ -66225,23 +66225,10 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint)
 "lkV" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
 /obj/machinery/economy/vending/cigarette,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
 /obj/item/radio/intercom/directional/west,
 /obj/machinery/newscaster/directional/south,
 /obj/machinery/economy/vending/cigarette,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/exit)
 "llc" = (
@@ -76409,11 +76396,8 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
 /obj/effect/spawner/random/dirt/maybe,
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "pkg" = (
@@ -79010,19 +78994,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
-"qkS" = (
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: <<<"
-	},
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: ---"
-	},
-/obj/item/radio/intercom/directional/south,
-/obj/merge_conflict_marker{
-	name = "Merge Conflict Marker: >>>"
-	},
-/turf/simulated/floor/plasteel,
-/area/station/hallway/secondary/exit)
 "qlz" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -81953,20 +81924,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
-"roO" = (
-/obj/effect/turf_decal/stripes/corner{
-	dir = 4
-	},
-/obj/effect/turf_decal/stripes/corner,
-/obj/effect/turf_decal/loading_area{
-	dir = 4
-	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
-/turf/simulated/floor/plasteel,
-/area/station/hallway/secondary/exit)
 "roP" = (
 /obj/machinery/firealarm/directional/west,
 /turf/simulated/floor/plasteel/dark,
@@ -139170,7 +139127,7 @@ xdb
 dNO
 iEf
 dKo
-qkS
+dUT
 wCE
 hly
 gzS
@@ -140198,7 +140155,7 @@ dUT
 jDF
 dUZ
 tHX
-roO
+dUZ
 guv
 oNC
 fiD

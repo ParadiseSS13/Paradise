@@ -72487,10 +72487,6 @@
 /area/station/service/chapel)
 "pVB" = (
 /obj/machinery/atmospherics/portable/canister/air,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 4
@@ -72499,6 +72495,7 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "pVH" = (

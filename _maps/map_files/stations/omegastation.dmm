@@ -16351,11 +16351,8 @@
 	dir = 4
 	},
 /obj/item/kirbyplants/large,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
 /obj/effect/spawner/random/dirt/maybe,
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "cGC" = (
