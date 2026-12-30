@@ -725,6 +725,9 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "afd" = (
@@ -12852,6 +12855,13 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
+"bhX" = (
+/obj/effect/spawner/random/dirt/maybe,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/public/hangar)
 "bia" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -15394,6 +15404,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "ckk" = (
@@ -16099,6 +16112,9 @@
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/structure/disposalpipe/segment/corner{
 	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
@@ -19156,6 +19172,9 @@
 	dir = 4
 	},
 /obj/machinery/firealarm/directional/north,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "ecX" = (
@@ -27300,7 +27319,7 @@
 /obj/machinery/door/airlock/external/glass,
 /obj/effect/map_effect/dynamic_airlock/door/interior,
 /obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
+/turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "imV" = (
 /obj/effect/turf_decal/stripes/line{
@@ -27893,6 +27912,9 @@
 	pixel_x = 5
 	},
 /obj/machinery/light_switch/directional/east,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "iDv" = (
@@ -28144,6 +28166,9 @@
 /obj/effect/mapping_helpers/airlock/autoname,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "iKw" = (
@@ -30231,6 +30256,9 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
@@ -32510,6 +32538,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "lto" = (
@@ -34143,6 +34174,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "mgQ" = (
@@ -34946,6 +34980,9 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
@@ -43751,6 +43788,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "rxH" = (
@@ -45320,6 +45360,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "spV" = (
@@ -45335,7 +45378,7 @@
 /obj/machinery/access_button/offset/north,
 /obj/effect/map_effect/dynamic_airlock/door/interior,
 /obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
+/turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "sqG" = (
 /obj/machinery/atmospherics/trinary/tvalve/flipped{
@@ -47400,7 +47443,7 @@
 	},
 /obj/effect/map_effect/dynamic_airlock/door/interior,
 /obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
+/turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "sYB" = (
 /obj/structure/cable{
@@ -52899,6 +52942,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/spawner/random/dirt/maybe,
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "vVh" = (
@@ -53142,6 +53188,9 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
@@ -53514,6 +53563,9 @@
 /obj/effect/turf_decal/stripes/line,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "wnC" = (
@@ -56915,6 +56967,9 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
@@ -87162,7 +87217,7 @@ vty
 cBE
 gqt
 nIR
-hVo
+bhX
 eNp
 rxH
 rwU
