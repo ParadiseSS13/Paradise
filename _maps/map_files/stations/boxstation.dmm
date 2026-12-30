@@ -46346,6 +46346,7 @@
 	},
 /obj/effect/map_effect/dynamic_airlock/door/interior,
 /obj/effect/spawner/random/dirt/frequent,
+/obj/machinery/access_button/offset/south,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "eER" = (
@@ -51922,6 +51923,12 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/service/library)
+"gUU" = (
+/obj/machinery/door/airlock/external/glass,
+/obj/effect/map_effect/dynamic_airlock/door/exterior,
+/obj/machinery/access_button/offset/southeast,
+/turf/simulated/floor/plasteel/dark/full,
+/area/station/public/hangar)
 "gVl" = (
 /obj/structure/railing/pool_lining,
 /obj/effect/turf_decal/stripes/line,
@@ -67745,8 +67752,11 @@
 	dir = 4
 	},
 /obj/structure/closet/emcloset,
-/obj/machinery/light_switch/directional/south,
 /obj/effect/spawner/random/dirt/maybe,
+/obj/machinery/light_switch/directional/south,
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "nKO" = (
@@ -73052,6 +73062,13 @@
 	pixel_x = -28
 	},
 /obj/effect/spawner/random/dirt/maybe,
+/obj/machinery/atmospherics/unary/portables_connector{
+	dir = 4
+	},
+/obj/machinery/power/apc/directional/south,
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "pVH" = (
@@ -86665,10 +86682,10 @@
 	dir = 4
 	},
 /obj/structure/reagent_dispensers/fueltank,
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
 /obj/effect/spawner/random/dirt/maybe,
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "vWe" = (
@@ -90369,10 +90386,6 @@
 "xyA" = (
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
-	},
-/obj/machinery/power/apc/directional/south,
-/obj/structure/cable{
-	icon_state = "0-8"
 	},
 /obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
@@ -147612,7 +147625,7 @@ oPY
 vjw
 mtW
 mtW
-mtW
+gUU
 dtE
 aab
 aab
