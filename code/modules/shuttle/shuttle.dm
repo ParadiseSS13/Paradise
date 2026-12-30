@@ -433,7 +433,6 @@
 	highlight(highlight_colour)
 	#endif
 
-
 /obj/docking_port/mobile/register()
 	if(!SSshuttle)
 		CRASH("Docking port [src] could not initialize. SSshuttle doesnt exist!")

@@ -3,7 +3,7 @@
 //		Vendor		//
 //////////////////////
 
-/obj/item/food/chips // crisps you fucking americans
+/obj/item/food/chips
 	name = "chips"
 	desc = "Commander Riker's What-The-Crisps."
 	icon_state = "chips"
