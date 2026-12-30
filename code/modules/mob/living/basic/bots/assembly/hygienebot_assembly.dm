@@ -1,4 +1,5 @@
 /obj/item/bot_assembly/hygienebot
+	name = "incomplete hygienebot assembly"
 	desc = "Clean out the station, once and for all."
 	name = "incomplete hygienebot assembly"
 	icon_state = "hygienebot"

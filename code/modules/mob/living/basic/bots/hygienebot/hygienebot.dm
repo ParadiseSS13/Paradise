@@ -1,7 +1,7 @@
 #define WASH_PERIOD 3 SECONDS
 
 /mob/living/basic/bot/hygienebot
-	name = "\improper Hygienebot"
+	name = "\improper hygienebot"
 	desc = "A flying cleaning robot, he'll chase down people who can't shower properly!"
 	icon_state = "hygienebot"
 	base_icon_state = "hygienebot"
@@ -24,24 +24,24 @@
 	var/hygiene_mode_flags = HYGIENEBOT_SPEAK_MODE
 	/// Visual overlay of the bot spraying water.
 	var/static/mutable_appearance/water_overlay = mutable_appearance('icons/obj/aibots.dmi', "hygienebot-water")
-	/// Visual overlay of the bot commiting warcrimes.
+	/// Visual overlay of the bot committing war crimes.
 	var/static/mutable_appearance/fire_overlay = mutable_appearance('icons/obj/aibots.dmi', "hygienebot-fire")
-	/// announcements we say when we find a target
+	/// Announcements we say when we find a target.
 	var/static/list/found_announcements = list(
 		HYGIENEBOT_VOICED_STERILIZATION = 'sound/voice/hygienebot/hsterilization.ogg',
 	)
-	/// announcements we say when we find a target while emagged
+	/// Announcements we say when we find a target while emagged.
 	var/static/list/found_emagged_announcements = list(
 		HYGIENEBOT_VOICED_ENHANCED = 'sound/voice/hygienebot/henhanced.ogg',
 	)
-	/// announcements we say when the target keeps moving away
+	/// Announcements we say when the target keeps moving away.
 	var/static/list/threat_announcements = list(
 		HYGIENEBOT_VOICED_WHERE = 'sound/voice/hygienebot/hwhere.ogg',
 		HYGIENEBOT_VOICED_SECURITY = 'sound/voice/hygienebot/hsecurity.ogg',
 		HYGIENEBOT_VOICED_FINDME = 'sound/voice/hygienebot/hfindme.ogg',
 		HYGIENEBOT_VOICED_SPECIAL = 'sound/voice/hygienebot/hspecial.ogg',
 	)
-	/// announcements we say after we have cleaned our target
+	/// Announcements we say after we have cleaned our target.
 	var/static/list/cleaned_announcements = list(
 		HYGIENEBOT_VOICED_SCRUBADUB = 'sound/voice/hygienebot/hscrubadub.ogg',
 		HYGIENEBOT_VOICED_CLEAN = 'sound/voice/hygienebot/hclean.ogg',
@@ -50,19 +50,19 @@
 		HYGIENEBOT_VOICED_BALD = 'sound/voice/hygienebot/hbald.ogg',
 		HYGIENEBOT_VOICED_MISTAKES = 'sound/voice/hygienebot/hmistakes.ogg',
 	)
-	/// announcements when we are idle
+	/// Announcements when we are idle.
 	var/static/list/idle_lines = list(
 		HYGIENEBOT_VOICED_IDLESING = 'sound/voice/hygienebot/hidlesing.ogg',
 		HYGIENEBOT_VOICED_DIRTY = 'sound/voice/hygienebot/hidledirty.ogg',
 		HYGIENEBOT_VOICED_BEST = 'sound/voice/hygienebot/hidlebest.ogg',
 		HYGIENEBOT_VOICED_REFRAIN = 'sound/voice/hygienebot/hidlerefrain.ogg',
 	)
-	/// announcements when we are emagged
+	/// Announcements when we are emagged.
 	var/static/list/emagged_announcements = list(
 		HYGIENEBOT_VOICED_TRIAL = 'sound/voice/hygienebot/htrial.ogg',
 		HYGIENEBOT_VOICED_GERMS = 'sound/voice/hygienebot/hgerms.ogg',
 	)
-	/// announcements when we are emagged and the target keeps fleeing
+	/// Announcements when we are emagged and the target keeps fleeing.
 	var/static/list/emagged_threat_announcements = list(
 		HYGIENEBOT_VOICED_FLAMES = 'sound/voice/hygienebot/hflames.ogg',
 		HYGIENEBOT_VOICED_PROP = 'sound/voice/hygienebot/hprop.ogg',
@@ -139,7 +139,7 @@
 	for(var/mob/living/carbon/human in loc)
 		commence_wash(human)
 
-// Variables sent to TGUI
+// Variables sent to TGUI.
 /mob/living/basic/bot/hygienebot/ui_data(mob/user)
 	var/list/data = ..()
 	if(!(bot_access_flags & BOT_COVER_LOCKED) || issilicon(user))
@@ -147,7 +147,7 @@
 		data["custom_controls"]["stationary_mode"] = hygiene_mode_flags & HYGIENEBOT_STATIONARY_MODE
 	return data
 
-// Actions received from TGUI
+// Actions received from TGUI.
 /mob/living/basic/bot/hygienebot/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	var/mob/user = ui.user
