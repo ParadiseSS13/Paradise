@@ -101,8 +101,9 @@
 	name = "Syntiflesh"
 	id = "syntiflesh"
 	result = null
-	required_reagents = list("blood" = 5, "cryoxadone" = 1)
+	required_reagents = list("blood" = 3, "cryoxadone" = 5)
 	result_amount = 1
+	max_temp = TCRYO // 215
 
 /datum/chemical_reaction/syntiflesh/on_reaction(datum/reagents/holder, created_volume)
 	var/location = get_turf(holder.my_atom)
