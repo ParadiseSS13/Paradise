@@ -121,20 +121,6 @@ GLOBAL_LIST_EMPTY(damage_icon_parts)
 //DAMAGE OVERLAYS
 //constructs damage icon for each organ from mask * damage field and saves it in our overlays_ lists
 /mob/living/carbon/human/UpdateDamageIcon()
-	// first check whether something actually changed about damage appearance
-	var/list/damage_appearance = list()
-
-	for(var/obj/item/organ/external/O in bodyparts)
-		damage_appearance += O.damage_state
-
-	var/list_string_damage_appearance = damage_appearance.Join("")
-
-	if(damage_appearance == list_string_damage_appearance)
-		// nothing to do here
-		return
-
-	previous_damage_appearance = list_string_damage_appearance
-
 	remove_overlay(H_DAMAGE_LAYER)
 	var/mutable_appearance/damage_overlay = mutable_appearance(dna.species.damage_overlays, "00", layer = -H_DAMAGE_LAYER)
 	overlays_standing[H_DAMAGE_LAYER] = damage_overlay

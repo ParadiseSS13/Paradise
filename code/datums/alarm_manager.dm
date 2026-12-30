@@ -10,6 +10,15 @@ GLOBAL_DATUM_INIT(alarm_manager, /datum/alarm_manager, new())
 		"Tracking" = list()
 	)
 
+/**
+ *Adds an alarm to the alarm managers list
+ *
+ * - Arguments:
+ * * class - what class should this alert go to, eg. Power, Fire, ...
+ * * A - area where this alert is happening
+ * * O - a list of cameras at the area of the alarm
+ * * alarmsource - source of the alarm, eg. APC, air alarm, ...
+ */
 /datum/alarm_manager/proc/trigger_alarm(class, area/A, list/O, obj/alarmsource)
 	var/list/L = alarms[class]
 	for(var/I in L)

@@ -2090,6 +2090,15 @@
 	new /obj/item/clothing/under/plasmaman/tacticool(src)
 	new /obj/item/clothing/head/helmet/space/plasmaman/tacticool(src)
 
+/obj/item/storage/box/enviroslacks
+	name = "enviroslacks box"
+	desc = "A box with a special envirosuit for more formal occasions."
+	icon_state = "plasma_box"
+
+/obj/item/storage/box/enviroslacks/populate_contents()
+	new /obj/item/clothing/head/helmet/space/plasmaman/white(src)
+	new /obj/item/clothing/under/plasmaman/enviroslacks(src)
+
 /obj/item/storage/box/chapbw_envirosuit
 	name = "chaplain suit box, black and white"
 	desc = "A box with a special envirosuit for pious plasmamen."
