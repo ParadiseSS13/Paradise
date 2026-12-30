@@ -26691,21 +26691,6 @@
 "cZY" = (
 /turf/simulated/floor/mech_bay_recharge_floor,
 /area/station/maintenance/starboard2)
-"dac" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
-/obj/structure/chair{
-	dir = 8
-	},
-/obj/effect/turf_decal/tiles/department/security/side{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/hallway/secondary/exit)
 "dad" = (
 /obj/effect/turf_decal/tiles/department/virology/side{
 	dir = 5
@@ -121836,7 +121821,7 @@ cOp
 nVd
 cnT
 czR
-dac
+wsn
 wsn
 oiD
 oFR
