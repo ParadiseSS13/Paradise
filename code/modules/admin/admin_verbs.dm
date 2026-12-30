@@ -873,7 +873,7 @@ USER_VERB(alter_dynamic_rulesets, R_ADMIN, "Alter Rulesets", "Add or remove Dyna
 				if("Cancel")
 					to_chat(client, SPAN_WARNING("Attempt cancelled."), MESSAGE_TYPE_SYSTEM)
 		else
-			alert("The game mode isn't Dynamic!")
+			alert(client, "The game mode isn't Dynamic!")
 	else
-		alert("The game hasn't started yet! Use the Game Panel to force or ban rulesets instead.")
+		alert(client, "The game hasn't started yet! Use the Game Panel to force or ban rulesets instead.")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Alter Rulesets") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
