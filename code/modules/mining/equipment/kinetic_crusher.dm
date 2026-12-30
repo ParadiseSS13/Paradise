@@ -380,10 +380,10 @@
 				H.ranged_cooldown += bonus_value
 			else
 				H.ranged_cooldown = bonus_value + world.time
-	else if(isminingmob(target))
-		var/mob/living/basic/mining/M = target
-		if(M.is_ranged)
-			var/datum/component/ranged_attacks/R = M.GetComponent(/datum/component/ranged_attacks)
+	else if(isbasicmob(target))
+		var/mob/living/basic/mining/B = target
+		if(B.is_ranged)
+			var/datum/component/ranged_attacks/R = B.GetComponent(/datum/component/ranged_attacks)
 			if(!R)
 				return
 			R.additional_cooldown += bonus_value
