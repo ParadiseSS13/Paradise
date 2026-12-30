@@ -5,7 +5,7 @@
 	anchored = FALSE
 	movable = TRUE
 	buildstackamount = 15
-
+	can_spin = TRUE
 	var/move_delay = null
 
 /obj/structure/chair/wheelchair/handle_rotation()
