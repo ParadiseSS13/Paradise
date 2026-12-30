@@ -121,7 +121,7 @@
 	new /obj/item/crowbar(src)
 	new /obj/item/wirecutters(src)
 	new /obj/item/t_scanner(src)
-	new /obj/item/extinguisher/mini(src)
+	new /obj/item/extinguisher/mini/foam(src)
 	update_icon()
 
 /obj/item/storage/belt/utility/brass/populate_contents()
@@ -145,7 +145,7 @@
 	new /obj/item/weldingtool/experimental(src)//This can be changed if this is too much
 	new /obj/item/multitool(src)
 	new /obj/item/stack/cable_coil/rcl(src)
-	new /obj/item/extinguisher/mini(src)
+	new /obj/item/extinguisher/mini/foam(src)
 	new /obj/item/analyzer(src)
 	update_icon()
 	//much roomier now that we've managed to remove two tools
