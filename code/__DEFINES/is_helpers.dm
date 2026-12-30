@@ -51,7 +51,7 @@
 
 #define isanimal(A) (istype(A, /mob/living/simple_animal))
 
-#define ismegafauna(A) istype(A, /mob/living/simple_animal/hostile/megafauna)
+#define ismegafauna(A) istype(A, /mob/living/simple_animal/hostile/megafauna) || istype(A, /mob/living/basic/megafauna)
 
 #define isshade(A) (istype(A, /mob/living/simple_animal/shade))
 
@@ -66,6 +66,8 @@
 // Basic mobs
 
 #define isbasicmob(A) (istype(A, /mob/living/basic))
+
+#define isminingmob(A) (istype(A, /mob/living/basic/mining))
 
 // Simple animal -> basic mob migration helpers
 
