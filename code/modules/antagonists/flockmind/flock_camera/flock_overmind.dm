@@ -76,7 +76,7 @@
 	for(var/mob/M as anything in GLOB.player_list)
 		if(!M.mind)
 			continue
-		if(isflockmob(M) || isobserver(M))
+		if(isflockmob(M) || isobserver(M) || issilicon(M))
 			M.playsound_local(M, 'sound/goonstation/flockmind/flockmind_deathcry.ogg', 30, FALSE)
 			continue
 		if(!ishuman(M))
