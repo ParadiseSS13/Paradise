@@ -16417,6 +16417,7 @@
 	name = "south bump";
 	pixel_y = -28
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "cGC" = (
@@ -20574,6 +20575,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "eNA" = (
@@ -26675,6 +26677,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/teleporter)
 "hVo" = (
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "hVq" = (
@@ -39457,6 +39460,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "pdy" = (
@@ -44471,6 +44475,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "rRC" = (
@@ -52890,6 +52895,7 @@
 "vUJ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "vVh" = (
@@ -56605,6 +56611,7 @@
 /area/shuttle/arrival/station)
 "xOD" = (
 /obj/structure/reagent_dispensers/fueltank,
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "xPc" = (
