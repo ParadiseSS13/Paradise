@@ -38,7 +38,22 @@
 	return default_deconstruction_screwdriver(user, "crystallizer-open", "crystallizer-off", tool)
 
 /obj/machinery/atmospherics/binary/crystallizer/wrench_act(mob/user, obj/item/tool)
-	return default_change_direction_wrench(user, tool)
+	if(panel_open)
+		to_chat(user, SPAN_WARNING("Close the panel before wrenching [src]!"))
+		return FALSE
+	return default_unfasten_wrench(user, tool, time = 4 SECONDS)
+
+/obj/machinery/atmospherics/binary/crystallizer/multitool_act(mob/user, obj/item/tool)
+	if(!tool.use_tool(src, user, 0, volume = 0))
+		return
+	var/old_dir = dir
+	dir = turn(dir, -90)
+	var/msg = "You rotate [src]. It now faces [dir2text(dir)]."
+	if(node2)
+		msg += " Gas input/output is now [dir2text(get_dir(src, node2))] side."
+	to_chat(user, SPAN_NOTICE(msg))
+	tool.play_tool_sound(user, tool.tool_volume)
+	return TRUE
 
 /obj/machinery/atmospherics/binary/crystallizer/crowbar_act(mob/user, obj/item/tool)
 	if(panel_open)
@@ -124,7 +139,7 @@
 		var/required = selected_recipe.requirements[gas_type]
 		if(get_gas_moles(internal, gas_type) >= required * 2)
 			continue
-		transfer_gas(air2, internal, gas_type, get_gas_moles(air2, gas_type) * gas_input)
+		transfer_gas(air2, internal, gas_type, gas_input)
 
 /obj/machinery/atmospherics/binary/crystallizer/proc/internal_check()
 	for(var/gas_type in selected_recipe.requirements)
@@ -133,7 +148,10 @@
 	return TRUE
 
 /obj/machinery/atmospherics/binary/crystallizer/proc/heat_calculations()
-	var/progress_amount_to_quality = CRYSTALLIZER_MIN_PROGRESS * 4.5 / round(log(10, total_recipe_moles * 0.1), 0.01)
+	var/divisor = round(log(10, total_recipe_moles * 0.1), 0.01)
+	if(divisor <= 0)
+		divisor = 1
+	var/progress_amount_to_quality = CRYSTALLIZER_MIN_PROGRESS * 4.5 / divisor
 	if((internal.temperature() >= selected_recipe.min_temp * CRYSTALLIZER_MIN_DEVIATION && internal.temperature() <= selected_recipe.min_temp) || (internal.temperature() >= selected_recipe.max_temp && internal.temperature() <= selected_recipe.max_temp * CRYSTALLIZER_MAX_DEVIATION))
 		quality_loss = min(quality_loss + progress_amount_to_quality, 100)
 	var/median_temperature = (selected_recipe.max_temp + selected_recipe.min_temp) / 2
@@ -173,7 +191,10 @@
 	if(internal_check())
 		if(check_temp_requirements())
 			heat_calculations()
-			progress_bar = min(progress_bar + CRYSTALLIZER_MIN_PROGRESS * 5 / round(log(10, total_recipe_moles * 0.1), 0.01), 100)
+			var/divisor = round(log(10, total_recipe_moles * 0.1), 0.01)
+			if(divisor <= 0)
+				divisor = 1
+			progress_bar = min(progress_bar + CRYSTALLIZER_MIN_PROGRESS * 5 / divisor, 100)
 		else
 			quality_loss = min(quality_loss + 0.5, 100)
 			progress_bar = max(progress_bar - 1, 0)
@@ -184,13 +205,11 @@
 	for(var/gas_type in selected_recipe.requirements)
 		var/required_gas_moles = selected_recipe.requirements[gas_type]
 		var/amount_consumed = required_gas_moles + required_gas_moles * (quality_loss * 0.01)
-		if(get_gas_moles(internal, gas_type) < amount_consumed)
-			quality_loss = min(quality_loss + 10, 100)
 		transfer_gas(internal, air2, gas_type, amount_consumed)
 
 	for(var/path in selected_recipe.products)
 		for(var/i in 1 to selected_recipe.products[path])
-			var/obj/creation = new path(get_step(src, SOUTH))
+			var/obj/creation = new path(get_step(src, dir))
 			if(selected_recipe.dangerous)
 				investigate_log("has been created in the crystallizer.", INVESTIGATE_ATMOS)
 				message_admins("[src] has been created in the crystallizer [ADMIN_JMP(src)].")
