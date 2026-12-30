@@ -149,7 +149,7 @@
 	var/mob/living/living_target = target
 	var/datum/status_effect/crusher_mark/crusher_mark = living_target.has_status_effect(STATUS_EFFECT_CRUSHERMARK)
 	if(!crusher_mark || crusher_mark.hammer_synced != src || !living_target.remove_status_effect(STATUS_EFFECT_CRUSHERMARK))
-		return ITEM_INTERACT_COMPLETE
+		return ..()
 
 	var/datum/status_effect/crusher_damage/damage_effect = living_target.has_status_effect(STATUS_EFFECT_CRUSHERDAMAGETRACKING)
 	if(!damage_effect)
@@ -175,7 +175,7 @@
 		if(!QDELETED(damage_effect))
 			damage_effect.total_damage += detonation_damage
 		living_target.apply_damage(detonation_damage, BRUTE, blocked = def_check)
-	return ITEM_INTERACT_COMPLETE
+	return ..()
 
 /obj/item/kinetic_crusher/ranged_interact_with_atom(atom/target, mob/living/user, list/modifiers)
 	if(!HAS_TRAIT(src, TRAIT_WIELDED))
@@ -350,9 +350,7 @@
 	return "mark detonation to do <b>[bonus_value]</b> more damage for every <b>[missing_health_desc]</b> health you are missing"
 
 /obj/item/crusher_trophy/goliath_tentacle/on_mark_detonation(mob/living/target, mob/living/user)
-	var/missing_health = user.health - user.maxHealth
-	missing_health *= missing_health_ratio //bonus is active at all times, even if you're above 90 health
-	missing_health *= bonus_value //multiply the remaining amount by bonus_value
+	var/missing_health = (user.maxHealth - user.health) * missing_health_ratio * bonus_value
 	if(missing_health > 0)
 		target.adjustBruteLoss(missing_health) //and do that much damage
 
@@ -382,6 +380,13 @@
 				H.ranged_cooldown += bonus_value
 			else
 				H.ranged_cooldown = bonus_value + world.time
+	else if(isminingmob(target))
+		var/mob/living/basic/mining/M = target
+		if(M.is_ranged)
+			var/datum/component/ranged_attacks/R = M.GetComponent(/datum/component/ranged_attacks)
+			if(!R)
+				return
+			R.additional_cooldown += bonus_value
 
 //magmawing watcher
 /obj/item/crusher_trophy/blaster_tubes/magma_wing
