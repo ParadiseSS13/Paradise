@@ -11,7 +11,8 @@
 
 	handle_addiction(M, total_depletion_rate)
 	sate_addiction(M)
-	holder.remove_reagent(id, total_depletion_rate) //medicine reagents stay longer if you have a better metabolism
+	// Draining a reagent won't start a reaction. Pass safety = TRUE to skip handle_reactions().
+	holder.remove_reagent(id, total_depletion_rate, safety = TRUE) //medicine reagents stay longer if you have a better metabolism
 	return STATUS_UPDATE_NONE
 
 /datum/reagent/medicine/hydrocodone
@@ -460,7 +461,7 @@
 	if(prob(50))
 		for(var/datum/reagent/R in M.reagents.reagent_list)
 			if(R != src)
-				M.reagents.remove_reagent(R.id,1)
+				M.reagents.remove_reagent(R.id, 1, safety = TRUE)
 	return ..() | update_flags
 
 /datum/reagent/medicine/omnizine
@@ -563,7 +564,7 @@
 	var/update_flags = STATUS_UPDATE_NONE
 	for(var/datum/reagent/R in M.reagents.reagent_list)
 		if(R != src)
-			M.reagents.remove_reagent(R.id,5)
+			M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 	if(M.health > 20)
 		update_flags |= M.adjustToxLoss(5*REAGENTS_EFFECT_MULTIPLIER, FALSE)
 	if(prob(6))
@@ -597,7 +598,7 @@
 	var/update_flags = STATUS_UPDATE_NONE
 	for(var/datum/reagent/R in M.reagents.reagent_list)
 		if(R != src)
-			M.reagents.remove_reagent(R.id,4)
+			M.reagents.remove_reagent(R.id, 4, safety = TRUE)
 	M.radiation = max(0, M.radiation-70)
 	if(prob(75))
 		update_flags |= M.adjustToxLoss(-4*REAGENTS_EFFECT_MULTIPLIER, FALSE)
@@ -1474,7 +1475,7 @@
 	for(var/I in M.reagents.reagent_list)
 		var/datum/reagent/R = I
 		if(drug_list.Find(R.id))
-			M.reagents.remove_reagent(R.id, 5)
+			M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 	M.AdjustDruggy(-10 SECONDS)
 	M.AdjustHallucinate(-5 SECONDS)
 	M.AdjustJitter(-10 SECONDS)
@@ -1589,9 +1590,9 @@
 		if(R != src)
 			if(R.id == "ultralube" || R.id == "lube")
 				// Flushes lube and ultra-lube even faster than other chems
-				M.reagents.remove_reagent(R.id, 5)
+				M.reagents.remove_reagent(R.id, 5, safety = TRUE)
 			else
-				M.reagents.remove_reagent(R.id, 1)
+				M.reagents.remove_reagent(R.id, 1, safety = TRUE)
 	return ..() | update_flags
 
 /datum/reagent/medicine/degreaser/reaction_turf(turf/simulated/T, volume)
@@ -1745,7 +1746,7 @@
 				update_flags |= M.adjustFireLoss(1 * REAGENTS_EFFECT_MULTIPLIER, FALSE)
 			for(var/datum/reagent/R in M.reagents.reagent_list)
 				if(stimulant_list.Find(R.id))
-					M.reagents.remove_reagent(R.id, 0.5) //We will be generous (for nukies really) and purge out the chemicals during this phase, so they don't fucking die during the next phase. Of course, if they try to use adrenals in the next phase, well...
+					M.reagents.remove_reagent(R.id, 0.5, safety = TRUE) //We will be generous (for nukies really) and purge out the chemicals during this phase, so they don't fucking die during the next phase. Of course, if they try to use adrenals in the next phase, well...
 		if(20 to 43)
 			//If they have stimulants or stimulant drugs then just apply toxin damage instead.
 			if(has_stimulant)

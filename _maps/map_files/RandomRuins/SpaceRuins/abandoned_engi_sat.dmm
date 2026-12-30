@@ -551,9 +551,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/abandoned_engi_sat)
 "ps" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 28
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/structure/salvageable/autolathe,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/abandoned_engi_sat)

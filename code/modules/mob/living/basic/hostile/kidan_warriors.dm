@@ -79,7 +79,6 @@
 		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic/kidan_warrior,
 		BB_AGGRO_RANGE = 9,
 		BB_SEARCH_RANGE = 10,
-		BB_TARGET_MINIMUM_STAT = UNCONSCIOUS,
 	)
 	planning_subtrees = list(
 		/datum/ai_planning_subtree/simple_find_target,

@@ -125,6 +125,7 @@ GLOBAL_LIST_EMPTY(world_topic_handlers)
 			message_admins("[key_name_admin(usr)] has requested an immediate world restart via client side debugging tools")
 			log_admin("[key_name(usr)] has requested an immediate world restart via client side debugging tools")
 			to_chat(world, SPAN_BOLDANNOUNCEOOC("Rebooting world immediately due to host request"))
+		SSair.stop_milla() // No MC shutdown on this path. Lets MILLA finish its atmos tick first.
 		rustlibs_log_close_all() // Past this point, no logging procs can be used, at risk of data loss.
 		// Now handle a reboot
 		if(GLOB.configuration.system.shutdown_on_reboot)
@@ -300,6 +301,8 @@ GLOBAL_LIST_EMPTY(world_topic_handlers)
 
 	if(SSredis.connected)
 		rustlibs_redis_disconnect() // Disconnects the redis connection. See above.
+
+	SSair.stop_milla() // Lets MILLA's atmos threads finish their tick. See above.
 
 	#ifdef ENABLE_BYOND_TRACY
 	CALL_EXT("prof.dll", "destroy")() // Setup Tracy integration

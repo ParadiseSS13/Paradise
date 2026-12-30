@@ -338,10 +338,7 @@
 /turf/simulated/floor/plating,
 /area/ruin/space/powered/casino/docked_ships)
 "ja" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},

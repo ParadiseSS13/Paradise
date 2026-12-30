@@ -320,6 +320,11 @@
 	path = /obj/item/toy/plushie/shark
 	sort_category = "Plushies"
 
+/datum/gear/spacewhaleplushie
+	display_name = "Space whale plushie"
+	path = /obj/item/toy/plushie/spacewhale
+	sort_category = "Plushies"
+
 /datum/gear/cryaonbox
 	display_name = "Box of crayons"
 	path = /obj/item/storage/fancy/crayons

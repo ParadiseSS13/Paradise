@@ -3127,7 +3127,6 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "TL" = (
-/obj/machinery/power/reactor_power,
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},

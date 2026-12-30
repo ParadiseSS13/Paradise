@@ -1829,12 +1829,21 @@
 
 /obj/item/clothing/neck/necklace/reward/ptbf25
 	name = "suspicious amulet"
-	desc = "A suspicious red and black amulet attached to a golden chain. It has 'Paratoberfest 25' engraved on the back."
+	desc = "A suspicious red and black amulet attached to a golden chain."
 	icon = 'icons/obj/custom_items.dmi'
 	icon_state = "necklace_ptbf25"
 	sprite_sheets = list("Grey" = 'icons/mob/clothing/species/grey/neck.dmi',
 		"Kidan" = 'icons/mob/clothing/species/kidan/neck.dmi',
 		"Vox" = 'icons/mob/clothing/species/vox/neck.dmi')
+
+/obj/item/clothing/neck/necklace/reward/ptbf25/examine_more(mob/user)
+	. = ..()
+	. += "A lot of things got done during Paratoberfest 2025, thanks to the creative minds of the Paradise community."
+	. += "Unfortunately, I can't list them all. I respect your chat box too much."
+	. += "So, here's what I'll ask you: go on the Paradise GitHub, search (is:pr PTBF) in the pull requests section, and scroll."
+	. += "Best of all? You - yes, YOU, the one reading this - got a free Great Wave shirt from it."
+	. += "And this necklace that you might not want. That's okay. Your work was still appreciated."
+	. += SPAN_NOTICE("<i>This is a Paratoberfest 2025 item!</i>")
 
 /obj/item/clothing/neck/necklace/reward/brass_watch
 	name = "brass pocketwatch"
