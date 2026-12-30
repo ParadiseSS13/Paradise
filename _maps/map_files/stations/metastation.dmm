@@ -78819,6 +78819,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
+/obj/machinery/fuel_pump{
+	pixel_x = -32
+	},
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "tPv" = (
