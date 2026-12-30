@@ -271,7 +271,9 @@
 /turf/template_noop,
 /area/space/nearstation)
 "aR" = (
-/obj/item/radio/intercom/pirate,
+/obj/item/radio/intercom/pirate/directional/north{
+	pixel_y = 0
+	},
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/tiles/department/command/side,
 /turf/simulated/floor/plasteel/dark,
@@ -329,7 +331,7 @@
 	pixel_y = 10
 	},
 /obj/item/reagent_containers/drinks/drinkingglass/shotglass{
-	pixel_x = 28;
+	pixel_x = 19;
 	pixel_y = 3
 	},
 /obj/item/reagent_containers/drinks/drinkingglass/shotglass,
@@ -567,7 +569,9 @@
 /turf/simulated/floor/carpet/grimey,
 /area/ruin/space/djstation)
 "bB" = (
-/obj/item/radio/intercom/pirate,
+/obj/item/radio/intercom/pirate/directional/north{
+	pixel_y = 0
+	},
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 8
@@ -735,7 +739,9 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/djstation)
 "gx" = (
-/obj/item/radio/intercom/pirate,
+/obj/item/radio/intercom/pirate/directional/north{
+	pixel_y = 0
+	},
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 4

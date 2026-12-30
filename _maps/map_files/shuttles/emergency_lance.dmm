@@ -442,10 +442,7 @@
 /area/shuttle/escape)
 "tW" = (
 /obj/structure/chair/comfy/shuttle,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
 "uc" = (
@@ -666,10 +663,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
 "CL" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/command,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
@@ -697,10 +691,7 @@
 /obj/structure/chair/comfy/shuttle{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/shuttle/escape)
 "EV" = (
@@ -896,10 +887,7 @@
 "Nt" = (
 /obj/structure/table/reinforced,
 /obj/machinery/recharger,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 8
 	},
