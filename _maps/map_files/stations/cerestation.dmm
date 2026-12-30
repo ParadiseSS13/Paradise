@@ -33049,7 +33049,7 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor,
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/electrical/fore_port)
 "fSx" = (
@@ -41670,7 +41670,7 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor,
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/command/starboard)
 "hOY" = (
@@ -49219,12 +49219,12 @@
 /turf/simulated/floor/plasteel,
 /area/station/public/locker)
 "jrv" = (
-/obj/machinery/computer/monitor{
-	dir = 1
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 6
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)
@@ -52894,7 +52894,7 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor{
+/obj/machinery/computer/monitor/named/supergrid{
 	dir = 4
 	},
 /turf/simulated/floor/transparent/glass/reinforced,
@@ -54581,7 +54581,7 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/machinery/computer/monitor{
+/obj/machinery/computer/monitor/named/localgrid{
 	dir = 4
 	},
 /turf/simulated/floor/transparent/glass/reinforced,
@@ -57207,17 +57207,17 @@
 	},
 /area/station/hallway/primary/starboard/south)
 "lbw" = (
-/obj/machinery/computer/monitor,
 /obj/structure/cable{
 	icon_state = "2-4"
 	},
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/starboard)
 "lbU" = (
-/obj/machinery/computer/monitor,
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/electrical/fore_starboard)
 "lbW" = (
@@ -60721,10 +60721,10 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/machinery/computer/monitor,
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/command/starboard)
 "lKN" = (
@@ -96831,7 +96831,7 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-8"
 	},
-/obj/machinery/computer/monitor{
+/obj/machinery/computer/monitor/named/supergrid{
 	dir = 8
 	},
 /turf/simulated/floor/transparent/glass/reinforced,
@@ -99428,7 +99428,7 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/machinery/computer/monitor,
+/obj/machinery/computer/monitor/named/localgrid,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/electrical/fore_starboard)
 "uoM" = (
@@ -101164,7 +101164,7 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor{
+/obj/machinery/computer/monitor/named/localgrid{
 	dir = 1
 	},
 /turf/simulated/floor/transparent/glass/reinforced,
@@ -101218,7 +101218,7 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/machinery/computer/monitor{
+/obj/machinery/computer/monitor/named/localgrid{
 	dir = 8
 	},
 /turf/simulated/floor/transparent/glass/reinforced,
@@ -104750,6 +104750,12 @@
 	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-8"
+	},
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 8
+	},
+/obj/structure/cable/extra_insulated{
+	icon_state = "0-8"
 	},
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/electrical/fore_port)
@@ -109905,10 +109911,10 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/hallway/spacebridge/scidock)
 "wBr" = (
-/obj/machinery/computer/monitor{
+/obj/structure/cable/extra_insulated,
+/obj/machinery/computer/monitor/named/supergrid{
 	dir = 1
 	},
-/obj/structure/cable/extra_insulated,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/science/starboard)
 "wBt" = (
@@ -112431,10 +112437,10 @@
 	},
 /area/station/medical/cryo)
 "xau" = (
-/obj/machinery/computer/monitor,
 /obj/structure/cable/extra_insulated{
 	icon_state = "0-2"
 	},
+/obj/machinery/computer/monitor/named/supergrid,
 /turf/simulated/floor/transparent/glass/reinforced,
 /area/station/maintenance/starboard)
 "xax" = (
@@ -114824,13 +114830,13 @@
 /area/station/maintenance/disposal/northeast)
 "xDh" = (
 /obj/machinery/light,
-/obj/machinery/computer/monitor{
-	dir = 1
-	},
 /obj/structure/cable,
 /obj/effect/turf_decal/tiles/department/engineering/side,
 /obj/structure/cable{
 	icon_state = "1-4"
+	},
+/obj/machinery/computer/monitor/named/localgrid{
+	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/smes)

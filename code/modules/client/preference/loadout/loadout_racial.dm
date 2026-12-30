@@ -133,6 +133,11 @@
 	description = "Plasmaman envirosuit supplied by black markets. Forged on Boron. Does not have suit sensors."
 	path = /obj/item/storage/box/tacticool_envirosuit
 
+/datum/gear/racial/enviroslacks
+	display_name = "Enviroslacks"
+	description = "A fancy plasmaman envirosuit for formal occasions."
+	path = /obj/item/storage/box/enviroslacks
+
 /datum/gear/racial/plasmamansuit_chapbw
 	display_name = "Chaplain suit, black and white"
 	description = "Envirosuit for pious plasmamen in black and white."

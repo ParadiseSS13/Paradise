@@ -24,6 +24,13 @@
 	/// The history list itself of the power
 	var/list/history = list()
 
+// Named ones to assist mapping
+/obj/machinery/computer/monitor/named/localgrid
+	name = "power monitoring console (local grid)"
+
+/obj/machinery/computer/monitor/named/supergrid
+	name = "power monitoring console (supergrid)"
+
 /// Hides the power monitor (such as ones on ruins & CentCom) from PDA's to prevent metagaming.
 /obj/machinery/computer/monitor/secret
 	name = "outdated power monitoring console"
