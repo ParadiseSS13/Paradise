@@ -817,7 +817,7 @@ USER_VERB(alter_dynamic_rulesets, R_ADMIN, "Alter Rulesets", "Add or remove Dyna
 		if(istype(SSticker.mode, /datum/game_mode/dynamic))
 			var/datum/game_mode/dynamic/dynamic = SSticker.mode
 			var/list/rulesets = dynamic.rulesets
-			var/input = tgui_alert(usr, "Do you want to add or remove a ruleset?", "Pick Ruleset", list("Add", "Remove", "Cancel"))
+			var/input = tgui_alert(client, "Do you want to add or remove a ruleset?", "Pick Ruleset", list("Add", "Remove", "Cancel"))
 			switch(input)
 				if("Add")
 					var/list/unused_rulesets = list()
@@ -828,7 +828,7 @@ USER_VERB(alter_dynamic_rulesets, R_ADMIN, "Alter Rulesets", "Add or remove Dyna
 					for(var/datum/ruleset/ruleset as anything in unused_rulesets)
 						if(locate(ruleset) in rulesets)
 							unused_rulesets -= ruleset
-					var/datum/ruleset/ruleset = tgui_input_list(usr, "Please select a ruleset to add.", "Pick Ruleset", unused_rulesets)
+					var/datum/ruleset/ruleset = tgui_input_list(client, "Please select a ruleset to add.", "Pick Ruleset", unused_rulesets)
 					if(!isnull(ruleset))
 						dynamic.rulesets += new ruleset
 						log_admin("[key_name(client)] has added the ruleset [ruleset] to the gamemode.")
@@ -850,7 +850,7 @@ USER_VERB(alter_dynamic_rulesets, R_ADMIN, "Alter Rulesets", "Add or remove Dyna
 							dynamic.min_latespawn_budget = ruleset.antag_cost
 							log_dynamic("Latespawn threshold updated to [dynamic.min_latespawn_budget].")
 				if("Remove")
-					var/datum/ruleset/ruleset = tgui_input_list(usr, "Please select a ruleset to remove.", "Pick Ruleset", rulesets)
+					var/datum/ruleset/ruleset = tgui_input_list(client, "Please select a ruleset to remove.", "Pick Ruleset", rulesets)
 					if(!isnull(ruleset))
 						dynamic.rulesets -= ruleset
 						log_admin("[key_name(client)] has removed the ruleset [ruleset] from the gamemode.")
@@ -871,7 +871,7 @@ USER_VERB(alter_dynamic_rulesets, R_ADMIN, "Alter Rulesets", "Add or remove Dyna
 							dynamic.antag_budget = 0
 							log_dynamic("All rulesets removed. Disabling latespawns.")
 				if("Cancel")
-					to_chat(usr, SPAN_WARNING("Attempt cancelled."), MESSAGE_TYPE_SYSTEM)
+					to_chat(client, SPAN_WARNING("Attempt cancelled."), MESSAGE_TYPE_SYSTEM)
 		else
 			alert("The game mode isn't Dynamic!")
 	else
