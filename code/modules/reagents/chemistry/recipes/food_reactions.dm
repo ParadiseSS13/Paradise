@@ -101,7 +101,7 @@
 	name = "Syntiflesh"
 	id = "syntiflesh"
 	result = null
-	required_reagents = list("blood" = 3, "cryoxadone" = 5)
+	required_reagents = list("blood" = 2, "cryoxadone" = 5)
 	result_amount = 1
 	max_temp = TCRYO // 215
 
