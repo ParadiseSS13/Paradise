@@ -811,3 +811,69 @@ USER_VERB(list_ssds_afks, R_ADMIN, "List SSDs and AFKs", "List SSDs and AFK play
 		msg += "</TR>"
 	msg += "</TABLE></BODY></HTML>"
 	client << browse(msg, "window=Player_ssd_afk_check;size=600x300")
+
+USER_VERB(alter_dynamic_rulesets, R_ADMIN, "Alter Rulesets", "Add or remove Dynamic rulesets. Only works if Dynamic is the selected gamemode!", VERB_CATEGORY_ADMIN)
+	if(SSticker && SSticker.current_state >= GAME_STATE_PLAYING)
+		if(istype(SSticker.mode, /datum/game_mode/dynamic))
+			var/datum/game_mode/dynamic/dynamic = SSticker.mode
+			var/list/rulesets = dynamic.rulesets
+			var/input = tgui_alert(usr, "Do you want to add or remove a ruleset?", "Pick Ruleset", list("Add", "Remove", "Cancel"))
+			switch(input)
+				if("Add")
+					var/list/unused_rulesets = list()
+					for(var/datum/ruleset/ruleset as anything in subtypesof(/datum/ruleset))
+						if(ruleset.ruleset_weight <= 0)
+							continue
+						unused_rulesets += ruleset
+					for(var/datum/ruleset/ruleset as anything in unused_rulesets)
+						if(locate(ruleset) in rulesets)
+							unused_rulesets -= ruleset
+					var/datum/ruleset/ruleset = tgui_input_list(usr, "Please select a ruleset to add.", "Pick Ruleset", unused_rulesets)
+					if(!isnull(ruleset))
+						dynamic.rulesets += new ruleset
+						log_admin("[key_name(client)] has added the ruleset [ruleset] to the gamemode.")
+						message_admins("[key_name(client)] has added the ruleset [ruleset] to the gamemode.")
+						log_dynamic("[key_name(client)] has added the ruleset [ruleset] to the gamemode.")
+						if(!isnull(ruleset.implied_ruleset_type) && !locate(ruleset.implied_ruleset_type) in dynamic.rulesets)
+							dynamic.rulesets += new ruleset.implied_ruleset_type
+							message_admins("[ruleset.implied_ruleset_type] automatically added due to being an implied ruleset of [ruleset].")
+							log_dynamic("[ruleset.implied_ruleset_type] automatically added due to being an implied ruleset of [ruleset].")
+						if(dynamic.min_latespawn_budget == 0)
+							dynamic.min_latespawn_budget = ruleset.antag_cost
+							log_dynamic("Latespawn threshold set to [dynamic.min_latespawn_budget].")
+							var/player_count = 0
+							for(var/mob/living/carbon/human/player in GLOB.player_list)
+								player_count += 1
+							dynamic.antag_budget = dynamic.calculate_budget(player_count)
+							log_dynamic("Current budget set to [dynamic.antag_budget].")
+						else if(dynamic.min_latespawn_budget < ruleset.antag_cost)
+							dynamic.min_latespawn_budget = ruleset.antag_cost
+							log_dynamic("Latespawn threshold updated to [dynamic.min_latespawn_budget].")
+				if("Remove")
+					var/datum/ruleset/ruleset = tgui_input_list(usr, "Please select a ruleset to remove.", "Pick Ruleset", rulesets)
+					if(!isnull(ruleset))
+						dynamic.rulesets -= ruleset
+						log_admin("[key_name(client)] has removed the ruleset [ruleset] from the gamemode.")
+						message_admins("[key_name(client)] has removed the ruleset [ruleset] from the gamemode.")
+						log_dynamic("[key_name(client)] has removed the ruleset [ruleset] from the gamemode.")
+						if(istype(ruleset, /datum/ruleset/implied))
+							for(var/datum/ruleset/temp as anything in dynamic.rulesets)
+								if(!isnull(temp.implied_ruleset_type) && istype(temp.implied_ruleset_type, ruleset))
+									dynamic.rulesets -= temp
+									message_admins("[temp] automatically removed due to having [ruleset] as an implied ruleset.")
+									log_dynamic("[temp] automatically removed due to having [ruleset] as an implied ruleset.")
+						else if(!isnull(ruleset.implied_ruleset_type) && !locate(ruleset.implied_ruleset_type) in dynamic.rulesets)
+							dynamic.rulesets -= ruleset.implied_ruleset_type
+							message_admins("[ruleset.implied_ruleset_type] automatically removed due to being an implied ruleset of [ruleset].")
+							log_dynamic("[ruleset.implied_ruleset_type] automatically removed due to being an implied ruleset of [ruleset].")
+						if(!length(dynamic.rulesets))
+							dynamic.min_latespawn_budget = 0
+							dynamic.antag_budget = 0
+							log_dynamic("All rulesets removed. Disabling latespawns.")
+				if("Cancel")
+					to_chat(usr, SPAN_WARNING("Attempt cancelled."), MESSAGE_TYPE_SYSTEM)
+		else
+			alert("The game mode isn't Dynamic!")
+	else
+		alert("The game hasn't started yet! Use the Game Panel to force or ban rulesets instead.")
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Alter Rulesets") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
