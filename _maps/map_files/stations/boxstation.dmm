@@ -26720,6 +26720,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "cat" = (
@@ -30173,6 +30174,8 @@
 	dir = 6
 	},
 /obj/effect/map_effect/dynamic_airlock,
+/obj/effect/spawner/random/oil/often,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "cpv" = (
@@ -42608,6 +42611,7 @@
 "dpY" = (
 /obj/machinery/atmospherics/pipe/manifold4w/hidden,
 /obj/effect/map_effect/dynamic_airlock,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "dpZ" = (
@@ -46094,6 +46098,7 @@
 /obj/machinery/airlock_controller/air_cycler/directional/north,
 /obj/effect/map_effect/dynamic_airlock,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/external,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "ezf" = (
@@ -46340,6 +46345,7 @@
 	dir = 4
 	},
 /obj/effect/map_effect/dynamic_airlock/door/interior,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "eER" = (
@@ -57289,6 +57295,7 @@
 	dir = 9
 	},
 /obj/effect/map_effect/dynamic_airlock,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "jlS" = (
@@ -59060,6 +59067,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "jXj" = (
@@ -61383,6 +61391,7 @@
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/map_effect/dynamic_airlock,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "kVF" = (
@@ -66603,6 +66612,7 @@
 "nlY" = (
 /obj/machinery/door/airlock/external/glass,
 /obj/effect/map_effect/dynamic_airlock/door/interior,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "nmC" = (
@@ -67211,6 +67221,7 @@
 /area/station/science/robotics)
 "nzO" = (
 /obj/effect/map_effect/dynamic_airlock,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "nAi" = (
@@ -67735,6 +67746,7 @@
 	},
 /obj/structure/closet/emcloset,
 /obj/machinery/light_switch/directional/south,
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "nKO" = (
@@ -73039,6 +73051,7 @@
 	name = "west bump";
 	pixel_x = -28
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "pVH" = (
@@ -74030,9 +74043,10 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore)
 "qrr" = (
-/obj/machinery/light/floor,
 /obj/effect/map_effect/dynamic_airlock,
 /obj/structure/sign/poster/official/soul/directional/north,
+/obj/machinery/light/floor,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "qrs" = (
@@ -76354,6 +76368,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/asmaint)
 "rnK" = (
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "rog" = (
@@ -77160,6 +77175,8 @@
 /obj/structure/rack,
 /obj/item/storage/toolbox/mechanical,
 /obj/machinery/alarm/directional/west,
+/obj/item/clothing/head/welding,
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "rFW" = (
@@ -77324,6 +77341,7 @@
 "rIE" = (
 /obj/item/kirbyplants/large,
 /obj/machinery/firealarm/directional/west,
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "rIH" = (
@@ -78780,6 +78798,8 @@
 	dir = 4
 	},
 /obj/effect/map_effect/dynamic_airlock,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "suh" = (
@@ -80553,6 +80573,7 @@
 /obj/structure/sign/vacuum/external{
 	pixel_y = 32
 	},
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "tjG" = (
@@ -83488,6 +83509,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "uxB" = (
@@ -85266,6 +85288,8 @@
 /obj/structure/sign/vacuum/external{
 	pixel_y = -32
 	},
+/obj/effect/spawner/random/oil/often,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "vqH" = (
@@ -86393,6 +86417,7 @@
 	dir = 1
 	},
 /obj/effect/map_effect/dynamic_airlock,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "vPe" = (
@@ -86643,6 +86668,7 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "vWe" = (
@@ -90348,6 +90374,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "xyI" = (
@@ -91080,6 +91107,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "xMk" = (
