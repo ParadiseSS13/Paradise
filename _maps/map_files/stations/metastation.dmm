@@ -30144,6 +30144,9 @@
 "dYq" = (
 /turf/simulated/floor/plating,
 /area/station/maintenance/theatre)
+"dYH" = (
+/turf/simulated/wall/r_wall,
+/area/station/public/hangar)
 "dYJ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 10
@@ -53599,6 +53602,20 @@
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel,
 /area/station/medical/break_room)
+"lrK" = (
+/obj/machinery/door/airlock/public/glass{
+	dir = 4
+	},
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plasteel,
+/area/station/maintenance/aft2)
 "lrP" = (
 /obj/structure/table/reinforced,
 /obj/item/beach_ball{
@@ -53838,6 +53855,12 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/medbay)
+"lvW" = (
+/obj/machinery/door/airlock/external/glass{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/dark/full,
+/area/station/public/hangar)
 "lvY" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -53928,6 +53951,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft/south)
+"lyO" = (
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating,
+/area/station/maintenance/aft2)
 "lyQ" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -69504,12 +69531,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore2)
-"qML" = (
-/obj/structure/chair{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/aft2)
 "qMO" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -70874,12 +70895,6 @@
 	icon_state = "cult"
 	},
 /area/station/maintenance/starboard)
-"rjb" = (
-/obj/structure/table,
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small,
-/turf/simulated/floor/plasteel,
-/area/station/maintenance/aft2)
 "rjA" = (
 /obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -72315,6 +72330,11 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/lounge)
+"rFo" = (
+/obj/effect/map_effect/dynamic_airlock,
+/obj/effect/spawner/random/dirt/frequent,
+/turf/simulated/floor/plasteel/dark/full,
+/area/station/public/hangar)
 "rFt" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -74599,6 +74619,9 @@
 /obj/effect/turf_decal/stripes/line,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore2)
+"ssV" = (
+/turf/simulated/floor/plasteel,
+/area/station/public/hangar)
 "stc" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/stripes/line{
@@ -78929,6 +78952,10 @@
 /obj/item/reagent_containers/spray/cleaner,
 /turf/simulated/floor/plasteel/white,
 /area/station/maintenance/medmaint)
+"tOJ" = (
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating,
+/area/station/public/hangar)
 "tOS" = (
 /obj/machinery/camera{
 	c_tag = "Chapel Office";
@@ -80806,6 +80833,7 @@
 /area/station/security/permabrig)
 "uuG" = (
 /obj/structure/table,
+/obj/machinery/light/small,
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft2)
 "uuP" = (
@@ -90674,6 +90702,13 @@
 /obj/effect/turf_decal/tiles/department/medical,
 /turf/simulated/floor/plasteel/white,
 /area/station/command/office/cmo)
+"xyg" = (
+/obj/effect/spawner/random/dirt/frequent,
+/obj/machinery/door/airlock/external/glass{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/dark/full,
+/area/station/public/hangar)
 "xyi" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -122750,15 +122785,15 @@ lYB
 rDg
 uuG
 coG
-abq
-aef
-abq
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+dYH
+tOJ
+tOJ
+dYH
+dYH
+dYH
+dYH
+dYH
+dYH
 aaa
 aaa
 aaa
@@ -123004,18 +123039,18 @@ coG
 nhi
 bIe
 vZo
-rDg
-rjb
-coG
-abq
-aef
-abq
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+vZo
+vZo
+lyO
+ssV
+ssV
+ssV
+xyg
+rFo
+rFo
+rFo
+rFo
+lvW
 aaa
 aaa
 aaa
@@ -123261,18 +123296,18 @@ tmz
 coG
 tmz
 vZo
-qML
-qML
-coG
-bcb
-arA
-bqS
-abq
-iju
-aaa
-aaa
-aaa
-aaa
+vZo
+vZo
+lrK
+ssV
+ssV
+ssV
+xyg
+rFo
+rFo
+rFo
+rFo
+lvW
 aaa
 aaa
 aaa
@@ -123521,15 +123556,15 @@ coG
 coG
 coG
 coG
-abq
-aef
-abq
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+ssV
+ssV
+ssV
+xyg
+rFo
+rFo
+rFo
+rFo
+lvW
 aaa
 aaa
 aaa
@@ -123778,15 +123813,15 @@ coG
 wIt
 waF
 coG
-abq
-aef
-abq
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+dYH
+tOJ
+tOJ
+dYH
+dYH
+dYH
+dYH
+dYH
+dYH
 aaa
 aaa
 aaa
