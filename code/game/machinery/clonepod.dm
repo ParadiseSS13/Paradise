@@ -365,7 +365,8 @@
 
 		organ.damage = desired_data.organs[candidate_for_insertion][1]
 		organ.status = desired_data.organs[candidate_for_insertion][2]
-	for(var/datum/quirk/quirk as anything in patient_data.quirks)
+	for(var/quirk_type in patient_data.quirks)
+		var/datum/quirk/quirk = new quirk_type
 		quirk.apply_quirk_effects(clone)
 
 	clone.updatehealth("droplimb")
