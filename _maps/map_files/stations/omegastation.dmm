@@ -27299,6 +27299,7 @@
 "imD" = (
 /obj/machinery/door/airlock/external/glass,
 /obj/effect/map_effect/dynamic_airlock/door/interior,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "imV" = (
@@ -45333,6 +45334,7 @@
 /obj/machinery/door/airlock/external/glass,
 /obj/machinery/access_button/offset/north,
 /obj/effect/map_effect/dynamic_airlock/door/interior,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "sqG" = (
@@ -47397,6 +47399,7 @@
 	dir = 4
 	},
 /obj/effect/map_effect/dynamic_airlock/door/interior,
+/obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "sYB" = (
