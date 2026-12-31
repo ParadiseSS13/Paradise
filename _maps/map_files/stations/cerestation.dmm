@@ -55994,6 +55994,7 @@
 /area/station/hallway/secondary/garden)
 "kMw" = (
 /obj/effect/spawner/random/dirt/maybe,
+/obj/machinery/hologram/holopad,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "kMC" = (

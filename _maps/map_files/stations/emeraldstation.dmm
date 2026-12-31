@@ -48103,6 +48103,7 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
+/obj/machinery/hologram/holopad,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "jGa" = (
@@ -68793,17 +68794,17 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/security/aft_starboard)
 "nPf" = (
-/obj/effect/spawner/random/dirt/maybe,
-/obj/structure/rack,
 /obj/item/clothing/head/welding,
 /obj/item/storage/toolbox/mechanical,
 /obj/item/radio{
 	pixel_x = 5
 	},
+/obj/machinery/alarm/directional/north,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 2
 	},
-/obj/machinery/alarm/directional/north,
+/obj/structure/rack,
+/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "nPr" = (
@@ -80630,12 +80631,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
-"qdQ" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 2
-	},
-/turf/simulated/wall/r_wall,
-/area/station/public/hangar)
 "qdU" = (
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/plasteel/dark,
@@ -157548,7 +157543,7 @@ fXr
 cUD
 jFW
 rEJ
-qdQ
+fXr
 scu
 lPk
 oGN

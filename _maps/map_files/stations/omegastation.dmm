@@ -44332,6 +44332,7 @@
 	dir = 5
 	},
 /obj/effect/spawner/random/dirt/maybe,
+/obj/machinery/hologram/holopad,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/hangar)
 "rRC" = (
