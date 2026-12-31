@@ -58759,10 +58759,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/lobby)
-"lPk" = (
-/obj/effect/spawner/window/reinforced/grilled,
-/turf/simulated/floor/plating,
-/area/space)
 "lPt" = (
 /obj/machinery/hydroponics/soil,
 /turf/simulated/floor/grass,
@@ -85769,7 +85765,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
 "rgH" = (
-/obj/structure/sign/poster/official/random/directional/east,
 /obj/machinery/atmospherics/portable/canister/air{
 	filled = 0.05
 	},
@@ -90670,9 +90665,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint)
-"scu" = (
-/turf/simulated/floor/plating,
-/area/space)
 "scA" = (
 /obj/machinery/computer/security/engineering{
 	dir = 4
@@ -97087,10 +97079,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
-"tqF" = (
-/obj/structure/lattice,
-/turf/space,
-/area/space)
 "tqI" = (
 /obj/structure/sign/security/labor_camp,
 /turf/simulated/wall,
@@ -107542,9 +107530,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
-"vxG" = (
-/turf/space,
-/area/station/hallway/secondary/entry/east)
 "vxO" = (
 /obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor/plating,
@@ -157290,8 +157275,8 @@ fXr
 coA
 wIB
 rgH
-fZK
 hqz
+vEk
 gzS
 vVe
 qag
@@ -157536,17 +157521,17 @@ lRd
 ygs
 dSJ
 aIj
-uSX
-vxG
-vxG
+jnP
+jnP
+jnP
 fXr
 cUD
 jFW
 rEJ
 fXr
-scu
-lPk
-oGN
+coA
+fZK
+fZK
 fZK
 fZK
 fZK
@@ -157793,16 +157778,16 @@ lRd
 ecx
 xkG
 aIj
-uSX
-vxG
-vxG
+jnP
+jnP
+jnP
 xDt
 nPf
 kFj
 ack
 fXr
-scu
-lPk
+coA
+fZK
 jnP
 jnP
 jnP
@@ -158050,8 +158035,8 @@ pod
 kGX
 aIj
 aIj
-uSX
-uSX
+jnP
+jnP
 jnP
 fXr
 jUu
@@ -158306,10 +158291,10 @@ mpT
 uFA
 bpV
 aIj
-tqF
-tqF
-tqF
-tqF
+aZS
+aZS
+aZS
+aZS
 fXr
 oZC
 oZC
@@ -159080,7 +159065,7 @@ aIj
 aIj
 aIj
 aIj
-tqF
+aZS
 fXr
 lyG
 dNT
@@ -159337,7 +159322,7 @@ apl
 mGO
 lsC
 aIj
-tqF
+aZS
 fXr
 sGy
 rin
@@ -159594,7 +159579,7 @@ oaV
 bHh
 kZc
 aIj
-tqF
+aZS
 fXr
 chF
 chF
