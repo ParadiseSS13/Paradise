@@ -17081,7 +17081,7 @@
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 6
 	},
-/turf/simulated/floor/plasteel/dark/telecomms,
+/turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "dbM" = (
 /obj/structure/cable{
@@ -25359,7 +25359,7 @@
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 4
 	},
-/turf/simulated/floor/plasteel/dark/telecomms,
+/turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "htk" = (
 /obj/effect/turf_decal/stripes/end,
@@ -26206,7 +26206,7 @@
 "hPP" = (
 /obj/effect/spawner/window/reinforced/plasma,
 /turf/simulated/floor/plating,
-/area/station/science/server)
+/area/station/science/server/coldroom)
 "hQa" = (
 /obj/effect/turf_decal/tiles/department/security/side,
 /turf/simulated/floor/plasteel,
@@ -32777,7 +32777,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/science/server)
+/area/station/science/server/coldroom)
 "lEC" = (
 /obj/effect/turf_decal/delivery,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -98947,7 +98947,7 @@ amk
 sJp
 eMe
 eMe
-bZG
+eMe
 bZG
 aWS
 wML

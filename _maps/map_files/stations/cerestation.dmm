@@ -35,9 +35,7 @@
 	},
 /obj/machinery/ai_node/network_node,
 /obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "aas" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -962,9 +960,7 @@
 	dir = 9
 	},
 /obj/machinery/light,
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "agD" = (
 /obj/structure/railing{
@@ -25773,9 +25769,7 @@
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 6
 	},
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "equ" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -32225,7 +32219,7 @@
 "fIu" = (
 /obj/machinery/alarm/server/directional/west,
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging,
-/turf/simulated/floor/plasteel/dark/telecomms,
+/turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "fID" = (
 /turf/simulated/wall,
@@ -34699,7 +34693,7 @@
 "got" = (
 /obj/effect/landmark/spawner/nukedisc_respawn,
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging,
-/turf/simulated/floor/plasteel/dark/telecomms,
+/turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "gou" = (
 /obj/structure/disposalpipe/segment{
@@ -40739,9 +40733,7 @@
 "hEz" = (
 /obj/machinery/power/apc/directional/south,
 /obj/structure/cable,
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "hEC" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -58179,9 +58171,7 @@
 	dir = 10
 	},
 /obj/machinery/firealarm/directional/north,
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "llQ" = (
 /obj/structure/closet/lasertag/red,
@@ -66726,9 +66716,7 @@
 	},
 /obj/machinery/ai_node/processing_node,
 /obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/plasteel/dark/telecomms{
-	icon_state = "bcircuit"
-	},
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "nfv" = (
 /obj/structure/disposalpipe/segment{
@@ -108940,7 +108928,7 @@
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 5
 	},
-/turf/simulated/floor/plasteel/dark/telecomms,
+/turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "wrL" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{

@@ -20628,7 +20628,7 @@
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /obj/effect/turf_decal/tiles/department/command,
-/turf/simulated/floor/plasteel/dark,
+/turf/space,
 /area/station/science/server/coldroom)
 "eiF" = (
 /obj/effect/decal/cleanable/dirt,
