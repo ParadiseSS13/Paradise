@@ -20311,6 +20311,9 @@
 /obj/machinery/atmospherics/portable/canister/air,
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/firealarm/directional/west,
+/obj/machinery/camera{
+	c_tag = "Public Hangar"
+	},
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "dgD" = (

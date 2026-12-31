@@ -29536,6 +29536,10 @@
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
 	},
+/obj/machinery/camera{
+	c_tag = "Public Hangar";
+	dir = 8
+	},
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "dQT" = (
