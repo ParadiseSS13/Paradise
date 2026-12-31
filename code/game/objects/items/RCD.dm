@@ -229,7 +229,6 @@
 	materials = list(MAT_METAL = 30000)
 	origin_tech = "engineering=4;materials=2"
 	flags_2 = NO_MAT_REDEMPTION_2
-	req_access = list(ACCESS_ENGINE)
 	armor = list(MELEE = 0, BULLET = 0, LASER = 0, ENERGY = 0, BOMB = 0, RAD = 0, FIRE = 100, ACID = 50)
 	resistance_flags = FIRE_PROOF
 	new_attack_chain = TRUE
@@ -245,8 +244,6 @@
 	var/mode = MODE_TURF
 	/// If the RCD can deconstruct reinforced walls.
 	var/can_rwall = FALSE
-	/// Is the RCD's airlock access selection menu locked?
-	var/locked = TRUE
 	/// The current airlock type that will be build.
 	var/door_type = /obj/machinery/door/airlock
 	/// The name that newly build airlocks will receive.
@@ -495,7 +492,6 @@
 	var/list/data = list(
 		"tab" = ui_tab,
 		"mode" = mode,
-		"locked" = locked,
 		"matter" = matter,
 		"door_type" = door_type,
 		"door_name" = door_name,
@@ -551,12 +547,6 @@
 
 		if("electrochromic")
 			electrochromic = !electrochromic
-
-		if("set_lock")
-			if(!allowed(usr))
-				to_chat(usr, SPAN_WARNING("Access denied."))
-				return FALSE
-			locked = params["new_lock"] == "lock" ? TRUE : FALSE
 
 		if("set_one_access")
 			one_access = params["access"] == "one" ? TRUE : FALSE

@@ -197,7 +197,6 @@
 	name = "AVD-CNED RCD"
 	max_matter = INFINITY
 	matter = INFINITY
-	locked = FALSE
 
 /obj/item/stack/spacecash/debug
 	amount = 50000
