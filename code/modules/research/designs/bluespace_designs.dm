@@ -62,7 +62,7 @@
 	category = list("Bluespace")
 
 /datum/design/telepad_beacon
-	name = "Telepad Beacon"
+	name = "Cargo Telepad Beacon"
 	desc = "Use to warp in a cargo telepad."
 	id = "telepad_beacon"
 	req_tech = list("programming" = 5, "bluespace" = 4, "engineering" = 4, "plasmatech" = 4)
