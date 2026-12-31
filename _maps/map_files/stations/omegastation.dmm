@@ -200,6 +200,7 @@
 	pixel_y = -2
 	},
 /obj/item/stamp,
+/obj/item/ashtray/glass,
 /turf/simulated/floor/plasteel,
 /area/station/supply/qm)
 "abm" = (
@@ -3747,6 +3748,7 @@
 	pixel_x = 6;
 	pixel_y = -11
 	},
+/obj/item/ashtray/plastic,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/permabrig)
 "aqm" = (
@@ -5397,6 +5399,9 @@
 	pixel_x = 4;
 	pixel_y = 11
 	},
+/obj/item/ashtray/glass{
+	pixel_y = 6
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/bar)
 "axK" = (
@@ -5608,6 +5613,7 @@
 /obj/structure/table/wood,
 /obj/item/clothing/head/fedora,
 /obj/item/clothing/mask/cigarette/pipe,
+/obj/item/ashtray/glass,
 /turf/simulated/floor/plasteel/dark,
 /area/station/hallway/primary/fore)
 "ayQ" = (
@@ -13901,6 +13907,9 @@
 	pixel_y = -3
 	},
 /obj/item/lighter/random,
+/obj/item/ashtray/plastic{
+	pixel_y = 7
+	},
 /turf/simulated/floor/carpet/grimey,
 /area/station/hallway/primary/aft)
 "bwq" = (
@@ -22423,6 +22432,7 @@
 	id_tag = "dormshop2";
 	dir = 2
 	},
+/obj/item/ashtray/plastic,
 /turf/simulated/floor/plasteel,
 /area/station/public/shops)
 "fPu" = (
@@ -22968,6 +22978,9 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/department/security/checker,
+/obj/item/ashtray/plastic{
+	pixel_y = 8
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore)
 "gfb" = (
@@ -23027,6 +23040,7 @@
 	pixel_x = 3;
 	pixel_y = 5
 	},
+/obj/item/ashtray/glass,
 /turf/simulated/floor/carpet,
 /area/station/hallway/secondary/entry/lounge)
 "ghm" = (
@@ -23112,6 +23126,7 @@
 /area/station/hallway/primary/fore)
 "gjJ" = (
 /obj/structure/table/wood/poker,
+/obj/item/ashtray/plastic,
 /turf/simulated/floor/plating/ironsand,
 /area/station/maintenance/aft)
 "gka" = (
@@ -31035,6 +31050,10 @@
 "kDU" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/drinks/bottle/vodka/badminka,
+/obj/item/ashtray/glass{
+	pixel_y = 4;
+	pixel_x = -7
+	},
 /turf/simulated/floor/wood,
 /area/station/maintenance/abandonedbar)
 "kDY" = (
@@ -45288,6 +45307,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
+/obj/item/ashtray/bronze{
+	pixel_y = 7
+	},
 /turf/simulated/floor/wood,
 /area/station/maintenance/gambling_den)
 "sBx" = (
@@ -49002,6 +49024,9 @@
 /obj/effect/spawner/random/maintenance,
 /obj/item/reagent_containers/drinks/drinkingglass/shotglass,
 /obj/item/reagent_containers/drinks/drinkingglass/shotglass,
+/obj/item/ashtray/glass{
+	pixel_y = 8
+	},
 /turf/simulated/floor/carpet/green,
 /area/station/maintenance/abandonedbar)
 "ubv" = (
@@ -50894,6 +50919,9 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/department/security/checker,
+/obj/item/ashtray/plastic{
+	pixel_y = 8
+	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore)
 "vgK" = (
@@ -54574,6 +54602,11 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/service/hydroponics)
+"wZD" = (
+/obj/structure/table/wood,
+/obj/item/ashtray/glass,
+/turf/simulated/floor/carpet,
+/area/station/hallway/secondary/entry/lounge)
 "wZW" = (
 /turf/simulated/wall,
 /area/station/maintenance/disposal)
@@ -56791,6 +56824,15 @@
 /obj/machinery/camera/autoname,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/evidence)
+"yia" = (
+/obj/structure/table/wood/poker,
+/obj/effect/turf_decal/tiles/department/engineering/checker{
+	dir = 1
+	},
+/obj/effect/turf_decal/tiles/department/security/checker,
+/obj/item/ashtray/glass,
+/turf/simulated/floor/plasteel,
+/area/station/hallway/primary/fore)
 "yig" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -89231,7 +89273,7 @@ aJh
 tyA
 nnN
 lLn
-qUs
+wZD
 vIt
 jlO
 nyY
@@ -93010,7 +93052,7 @@ nJs
 nJs
 ajc
 poV
-avV
+yia
 avV
 nJs
 nJs
