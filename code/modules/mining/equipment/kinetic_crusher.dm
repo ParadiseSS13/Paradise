@@ -81,10 +81,7 @@
 	if(..())
 		return FINISH_ATTACK
 
-	if(!ismob(target))
-		return CONTINUE_ATTACK
-
-	if(!HAS_TRAIT(src, TRAIT_WIELDED))
+	if(!HAS_TRAIT(src, TRAIT_WIELDED) && (ismob(target) || (!ismob(target) && user.a_intent == INTENT_HARM)) && !isturf(target))
 		to_chat(user, SPAN_WARNING("[src] is too heavy to use with one hand. You fumble and drop everything."))
 		user.drop_r_hand()
 		user.drop_l_hand()
