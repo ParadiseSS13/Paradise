@@ -17,3 +17,7 @@
 /obj/item/organ/internal/kidneys/plasmaman
 	name = "plasmaman kidneys"
 	icon = 'icons/obj/species_organs/plasmaman.dmi'
+
+/obj/item/organ/external/groin/plasmaman
+	name = "plasmaman lower body"
+	gendered_icon = FALSE

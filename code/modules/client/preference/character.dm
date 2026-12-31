@@ -773,12 +773,22 @@
 					head = H.icon_state
 			if(current_species.sprite_sheet_name == "Machine")
 				monitor_head = TRUE
-			preview_icon.Blend(new /icon(icobase, "[head]_[g]"), ICON_OVERLAY)
+			var/list/head_spec = current_species.has_limbs["head"]
+			var/obj/item/organ/external/head/head_type = head_spec["path"]
+			if(head_type::gendered_icon)
+				preview_icon.Blend(new /icon(icobase, "[head]_[g]"), ICON_OVERLAY)
+			else
+				preview_icon.Blend(new /icon(icobase, head), ICON_OVERLAY)
 			continue
 		if(name == "chest")
 			name = "torso"
 		if(name == "torso" || name == "groin")
-			preview_icon.Blend(new /icon(icobase, "[name]_[g]"), ICON_OVERLAY)
+			var/list/limb_spec = current_species.has_limbs[name == "torso" ? "chest" : name]
+			var/obj/item/organ/external/limb_type = limb_spec["path"]
+			if(limb_type::gendered_icon)
+				preview_icon.Blend(new /icon(icobase, "[name]_[g]"), ICON_OVERLAY)
+			else
+				preview_icon.Blend(new /icon(icobase, name), ICON_OVERLAY)
 			continue
 		if(name == "r_hand" || name == "l_hand")
 			preview_hands.Blend(new /icon(icobase, "[name]"), ICON_OVERLAY) // Save these for later.
