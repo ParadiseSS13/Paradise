@@ -103,3 +103,7 @@
 /datum/gear/shoes/purpleshoes
 	display_name = "Purple shoes"
 	path = /obj/item/clothing/shoes/purple
+
+/datum/gear/shoes/bunnyslippers
+	display_name = "Bunny Slippers"
+	path = /obj/item.clothing/shoes/slippers

@@ -415,6 +415,10 @@
 			return "Theta Station"
 		if(ACCESS_DEEPSTORAGE)
 			return "Deepstorage"
+		if(ACCESS_BRIG_PILOT)
+			return "Brig Pilot"
+		if(ACCESS_SHIPWRIGHT)
+			return "Shipwright"
 
 /proc/get_all_jobs()
 	var/list/all_jobs = list()

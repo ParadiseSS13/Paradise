@@ -217,6 +217,24 @@
 	. = ..()
 	AddComponent(/datum/component/event_tracker, EVENT_BLOB)
 	apply_status_effect(STATUS_EFFECT_BLOB_BURST, 120 SECONDS, CALLBACK(src, PROC_REF(burst), FALSE))
+	RegisterSignal(src, COMSIG_GHOST_DROP, PROC_REF(on_gain_mind))
+
+/mob/living/basic/mouse/blobinfected/proc/on_gain_mind()
+	SIGNAL_HANDLER // COMSIG_GHOST_DROP
+
+	if(!mind) // Come on now.
+		return
+
+	// Mark it on antag HUD
+	var/datum/atom_hud/antag/antaghud = GLOB.huds[ANTAG_HUD_BLOB]
+	antaghud.join_hud(src)
+	set_antag_hud(src, "hudblob")
+
+/mob/living/basic/mouse/blobinfected/Destroy()
+	var/datum/atom_hud/antag/antaghud = GLOB.huds[ANTAG_HUD_BLOB]
+	antaghud.leave_hud(src)
+	UnregisterSignal(src, COMSIG_GHOST_DROP)
+	return ..()
 
 /mob/living/basic/mouse/blobinfected/Life()
 	if(ismob(loc)) // if someone ate it, burst immediately

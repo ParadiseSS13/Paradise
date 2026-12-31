@@ -1,0 +1,85 @@
+/obj/item/radio/intercom/command{pixel_y=-32} : /obj/item/radio/intercom/command/directional/south
+/obj/item/radio/intercom/custom{pixel_x=-28;pixel_y=-10} : /obj/item/radio/intercom/custom/directional/west
+/obj/item/radio/intercom/custom{pixel_x=-4;pixel_y=25} : /obj/item/radio/intercom/custom/directional/north
+/obj/item/radio/intercom/custom{pixel_x=4;pixel_y=25} : /obj/item/radio/intercom/custom/directional/north
+/obj/item/radio/intercom/custom{pixel_y=25} : /obj/item/radio/intercom/custom/directional/north
+/obj/item/radio/intercom/custom{pixel_y=28} : /obj/item/radio/intercom/custom/directional/north
+/obj/item/radio/intercom/department/medbay{pixel_x=28} : /obj/item/radio/intercom/department/medbay/directional/east
+/obj/item/radio/intercom/department/medbay{pixel_y=-32} : /obj/item/radio/intercom/department/medbay/directional/south
+/obj/item/radio/intercom/department/security{pixel_x=-28;pixel_y=-10} : /obj/item/radio/intercom/department/security/directional/west
+/obj/item/radio/intercom/department/security{pixel_x=-28;pixel_y=-11} : /obj/item/radio/intercom/department/security/directional/south
+/obj/item/radio/intercom/department/security{pixel_x=-28;pixel_y=-7} : /obj/item/radio/intercom/department/security/directional/west
+/obj/item/radio/intercom/department/security{pixel_x=-28} : /obj/item/radio/intercom/department/security/directional/west
+/obj/item/radio/intercom/department/security{pixel_x=25} : /obj/item/radio/intercom/department/security/directional/east
+/obj/item/radio/intercom/department/security{pixel_x=28;pixel_y=-28} : /obj/item/radio/intercom/department/security/directional/south
+/obj/item/radio/intercom/department/security{pixel_x=28;pixel_y=-7} : /obj/item/radio/intercom/department/security/directional/east
+/obj/item/radio/intercom/department/security{pixel_x=28} : /obj/item/radio/intercom/department/security/directional/east
+/obj/item/radio/intercom/department/security{pixel_y=-28} : /obj/item/radio/intercom/department/security/directional/south
+/obj/item/radio/intercom/department/security{pixel_y=-32} : /obj/item/radio/intercom/department/security/directional/south
+/obj/item/radio/intercom/department/security{pixel_y=25} : /obj/item/radio/intercom/department/security/directional/north
+/obj/item/radio/intercom/department/security{pixel_y=28} : /obj/item/radio/intercom/department/security/directional/north
+/obj/item/radio/intercom/interrogation{pixel_y=-26} : /obj/item/radio/intercom/interrogation/directional/south
+/obj/item/radio/intercom/locked/ai_private{broadcasting=1;pixel_x=-29;pixel_y=-29} : /obj/item/radio/intercom/locked/ai_private/directional/south{broadcasting=1}
+/obj/item/radio/intercom/locked/ai_private{pixel_x=-29} : /obj/item/radio/intercom/locked/ai_private/directional/west
+/obj/item/radio/intercom/locked/confessional{pixel_x=-28} : /obj/item/radio/intercom/locked/confessional/directional/west
+/obj/item/radio/intercom/locked/confessional{pixel_x=28} : /obj/item/radio/intercom/locked/confessional/directional/east
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_x=-25} : /obj/item/radio/intercom/locked/prison/directional/west{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_x=-28} : /obj/item/radio/intercom/locked/prison/directional/west{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_x=28} : /obj/item/radio/intercom/locked/prison/directional/east{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_y=-25} : /obj/item/radio/intercom/locked/prison/directional/south{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_y=-28} : /obj/item/radio/intercom/locked/prison/directional/south{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_y=21} : /obj/item/radio/intercom/locked/prison/directional/north{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_y=25} : /obj/item/radio/intercom/locked/prison/directional/north{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{name="Prison Intercom (General)";pixel_y=28} : /obj/item/radio/intercom/locked/prison/directional/north{name="Prison Intercom (General)"}
+/obj/item/radio/intercom/locked/prison{pixel_y=-28} : /obj/item/radio/intercom/locked/prison/directional/south
+/obj/item/radio/intercom/locked/prison{pixel_y=-32} : /obj/item/radio/intercom/locked/prison/directional/south
+/obj/item/radio/intercom/locked/prison{pixel_y=24} : /obj/item/radio/intercom/locked/prison/directional/north
+/obj/item/radio/intercom/pirate{name="syndicate radio intercom";pixel_y=-32} : /obj/item/radio/intercom/pirate/directional/south{name="syndicate radio intercom"}
+/obj/item/radio/intercom/private{pixel_x=-28;pixel_y=-10} : /obj/item/radio/intercom/private/directional/west
+/obj/item/radio/intercom/private{pixel_x=-28} : /obj/item/radio/intercom/private/directional/west
+/obj/item/radio/intercom/private{pixel_x=28;pixel_y=-10} : /obj/item/radio/intercom/private/directional/east
+/obj/item/radio/intercom/private{pixel_x=28;pixel_y=5} : /obj/item/radio/intercom/private/directional/east
+/obj/item/radio/intercom/private{pixel_x=28} : /obj/item/radio/intercom/private/directional/east
+/obj/item/radio/intercom/private{pixel_y=-28} : /obj/item/radio/intercom/private/directional/south
+/obj/item/radio/intercom/private{pixel_y=28} : /obj/item/radio/intercom/private/directional/north
+/obj/item/radio/intercom/specops{pixel_y=-28} : /obj/item/radio/intercom/specops/directional/south
+/obj/item/radio/intercom/syndicate{pixel_x=-28} : /obj/item/radio/intercom/syndicate/directional/west
+/obj/item/radio/intercom/syndicate{pixel_x=-32} : /obj/item/radio/intercom/syndicate/directional/west
+/obj/item/radio/intercom/syndicate{pixel_x=28} : /obj/item/radio/intercom/syndicate/directional/east
+/obj/item/radio/intercom/syndicate{pixel_x=32} : /obj/item/radio/intercom/syndicate/directional/east
+/obj/item/radio/intercom/syndicate{pixel_y=-28} : /obj/item/radio/intercom/syndicate/directional/south
+/obj/item/radio/intercom/syndicate{pixel_y=25} : /obj/item/radio/intercom/syndicate/directional/north
+/obj/item/radio/intercom{broadcasting=1;pixel_x=-28} : /obj/item/radio/intercom/directional/west{broadcasting=1}
+/obj/item/radio/intercom{broadcasting=1;pixel_x=29} : /obj/item/radio/intercom/directional/east{broadcasting=1}
+/obj/item/radio/intercom{broadcasting=1;pixel_y=25} : /obj/item/radio/intercom/directional/north{broadcasting=1}
+/obj/item/radio/intercom{name="Station Intercom (General)";pixel_x=29;pixel_y=-30} : /obj/item/radio/intercom/directional/south{name="Station Intercom (General)"}
+/obj/item/radio/intercom{name="Station Intercom (General)";pixel_x=29;pixel_y=-32} : /obj/item/radio/intercom/directional/south{name="Station Intercom (General)"}
+/obj/item/radio/intercom{name="Station Intercom (General)";pixel_x=29;pixel_y=-60} : /obj/item/radio/intercom/directional/east{name="Station Intercom (General)"}
+/obj/item/radio/intercom{name="Station Intercom (General)";pixel_y=-27} : /obj/item/radio/intercom/directional/south{name="Station Intercom (General)"}
+/obj/item/radio/intercom{name="Station Intercom (General)";pixel_y=-28} : /obj/item/radio/intercom/directional/south{name="Station Intercom (General)"}
+/obj/item/radio/intercom{name="Station Intercom (General)";pixel_y=27} : /obj/item/radio/intercom/directional/north{name="Station Intercom (General)"}
+/obj/item/radio/intercom{pixel_x=-11;pixel_y=5} : /obj/item/radio/intercom/directional/west
+/obj/item/radio/intercom{pixel_x=-27;pixel_y=-28} : /obj/item/radio/intercom/directional/south
+/obj/item/radio/intercom{pixel_x=-27;pixel_y=17} : /obj/item/radio/intercom/directional/north
+/obj/item/radio/intercom{pixel_x=-27;pixel_y=28} : /obj/item/radio/intercom/directional/north
+/obj/item/radio/intercom{pixel_x=-27;pixel_y=6} : /obj/item/radio/intercom/directional/west
+/obj/item/radio/intercom{pixel_x=-28;pixel_y=-28} : /obj/item/radio/intercom/directional/south
+/obj/item/radio/intercom{pixel_x=-28;pixel_y=-4} : /obj/item/radio/intercom/directional/west
+/obj/item/radio/intercom{pixel_x=-28;pixel_y=-8} : /obj/item/radio/intercom/directional/west
+/obj/item/radio/intercom{pixel_x=-28;pixel_y=5} : /obj/item/radio/intercom/directional/west
+/obj/item/radio/intercom{pixel_x=-28} : /obj/item/radio/intercom/directional/west
+/obj/item/radio/intercom{pixel_x=28;pixel_y=-8} : /obj/item/radio/intercom/directional/east
+/obj/item/radio/intercom{pixel_x=28;pixel_y=28} : /obj/item/radio/intercom/directional/north
+/obj/item/radio/intercom{pixel_x=28} : /obj/item/radio/intercom/directional/east
+/obj/item/radio/intercom{pixel_x=29} : /obj/item/radio/intercom/directional/east
+/obj/item/radio/intercom{pixel_y=-28} : /obj/item/radio/intercom/directional/south
+/obj/item/radio/intercom{pixel_y=-32} : /obj/item/radio/intercom/directional/south
+/obj/item/radio/intercom{pixel_y=25} : /obj/item/radio/intercom/directional/north
+/obj/item/radio/intercom{pixel_y=28} : /obj/item/radio/intercom/directional/north
+/obj/item/radio/intercom{pixel_y=35} : /obj/item/radio/intercom/directional/north
+/obj/item/radio/intercom : /obj/item/radio/intercom/directional/north{pixel_y=0}
+/obj/item/radio/intercom/command : /obj/item/radio/intercom/command/directional/north{pixel_y=0}
+/obj/item/radio/intercom/department/security : /obj/item/radio/intercom/department/security/directional/north{pixel_y=0}
+/obj/item/radio/intercom/pirate : /obj/item/radio/intercom/pirate/directional/north{pixel_y=0}
+/obj/item/radio/intercom/private : /obj/item/radio/intercom/private/directional/north{pixel_y=0}
+/obj/item/radio/intercom/syndicate : /obj/item/radio/intercom/syndicate/directional/north{pixel_y=0}

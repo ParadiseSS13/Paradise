@@ -100,10 +100,7 @@
 /turf/simulated/floor/plating,
 /area/shuttle/abandoned)
 "uA" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/abandoned)
 "vz" = (

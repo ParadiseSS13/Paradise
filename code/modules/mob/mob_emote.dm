@@ -185,6 +185,11 @@
 	if(!.)
 		return FALSE
 
+	if(istype(user.buckled, /obj/structure/chair))
+		var/obj/structure/chair/spinny_chair = user.buckled
+		spinny_chair.spin(user, 16, 2)
+		return TRUE
+
 	if(prob(95) || isobserver(user) || !ishuman(user) || HAS_TRAIT(user, TRAIT_COOL))
 		user.spin(20, 1)
 		return TRUE
