@@ -250,8 +250,7 @@
 	pixel_x = -4;
 	pixel_y = 1
 	},
-/obj/item/radio/intercom/pirate{
-	pixel_y = -32;
+/obj/item/radio/intercom/pirate/directional/south{
 	name = "syndicate radio intercom"
 	},
 /turf/simulated/floor/plasteel/dark,
@@ -519,10 +518,7 @@
 /turf/simulated/floor/wood,
 /area/ruin/space/syndicate_listening_station)
 "Mv" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/ruin/space/syndicate_listening_station)
 "MF" = (
@@ -591,8 +587,7 @@
 /obj/structure/table/glass/reinforced/plastitanium,
 /obj/item/paper_bin,
 /obj/item/pen/multi/syndicate,
-/obj/item/radio/intercom/pirate{
-	pixel_y = -32;
+/obj/item/radio/intercom/pirate/directional/south{
 	name = "syndicate radio intercom"
 	},
 /turf/simulated/floor/plasteel/dark,
@@ -624,8 +619,7 @@
 /obj/machinery/computer/message_monitor{
 	dir = 1
 	},
-/obj/item/radio/intercom/pirate{
-	pixel_y = -32;
+/obj/item/radio/intercom/pirate/directional/south{
 	name = "syndicate radio intercom"
 	},
 /turf/simulated/floor/plasteel/dark,
