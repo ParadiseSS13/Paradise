@@ -48276,7 +48276,6 @@
 /obj/item/radio{
 	pixel_x = 5
 	},
-/obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "ema" = (
