@@ -117942,10 +117942,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
-"xDt" = (
-/obj/structure/lattice,
-/turf/simulated/wall/r_wall,
-/area/station/public/hangar)
 "xDu" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
@@ -157802,7 +157798,7 @@ aIj
 jnP
 jnP
 jnP
-xDt
+fXr
 nPf
 kFj
 ack
