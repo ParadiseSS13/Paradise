@@ -50837,6 +50837,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/external,
 /turf/simulated/floor/plasteel/dark/full,
 /area/station/public/hangar)
 "kEh" = (
@@ -68184,6 +68185,7 @@
 "qsZ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/spawner/random/dirt/often,
+/obj/machinery/light/floor,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "qta" = (
@@ -74432,6 +74434,7 @@
 "ssV" = (
 /obj/effect/spawner/random/dirt/often,
 /obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/machinery/firealarm/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/public/hangar)
 "stc" = (
