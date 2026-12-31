@@ -140,6 +140,9 @@
 			found_target = wash_potential
 			break
 
+		if(isgrey(wash_potential))
+			continue
+
 		if(wash_potential.blood_DNA)
 			found_target = wash_potential
 			break
