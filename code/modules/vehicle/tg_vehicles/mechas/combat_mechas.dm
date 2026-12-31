@@ -1,6 +1,7 @@
 /obj/tgvehicle/sealed/mecha/combat
 	force = 30
-	var/maxsize = 2
+	throwforce = 40
+	move_resist = MOVE_FORCE_EXTREMELY_STRONG
 	maint_access = 0
 	armor = list(MELEE = 30, BULLET = 30, LASER = 15, ENERGY = 20, BOMB = 20, RAD = 0, FIRE = 100)
 	destruction_sleep_duration = 4 SECONDS

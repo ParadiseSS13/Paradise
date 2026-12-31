@@ -4,10 +4,9 @@
 	icon_state = "earth" // So we know something is up.
 	layer = MOB_LAYER
 	move_resist = MOVE_FORCE_VERY_STRONG
-	move_force = MOVE_FORCE_VERY_STRONG // This is additionally used inplace of throw force, though modified for specific cases.
+	move_force = MOVE_FORCE_STRONG
 	pass_flags = 0
 
-	dump_ais = FALSE // AIs controlling mecha get trapped and die if mecha is destroyed.
 	enter_delay = 1 // MIXTODO - Value 1 for testing, change back to 4 SECONDS
 
 	/// Have we been activated before?
@@ -37,6 +36,7 @@
 	var/mecha_melee_cooldown = FALSE
 	// Used for Melee Damage
 	force = 5
+	throwforce = 20
 
 	/// How long between each step
 	var/step_delay = 0.5 SECONDS
@@ -280,6 +280,26 @@
 /obj/tgvehicle/sealed/mecha/after_remove_occupant(mob/M)
 	remove_alerts(M)
 	update_icon()
+
+/obj/tgvehicle/sealed/mecha/dump_mobs(randomstep = TRUE)
+	for(var/i in occupants)
+		if(is_ai(i))
+			continue
+		mob_exit(i, randomstep = randomstep)
+		if(iscarbon(i))
+			var/mob/living/carbon/Carbon = i
+			Carbon.Stun(4 SECONDS)
+
+/obj/tgvehicle/sealed/mecha/dump_specific_mobs(flag, randomstep = TRUE)
+	for(var/i in occupants)
+		if(!(occupants[i] & flag))
+			continue
+		if(is_ai(i))
+			continue
+		mob_exit(i, randomstep = randomstep)
+		if(iscarbon(i))
+			var/mob/living/carbon/C = i
+			C.Stun(4 SECONDS)
 
 /obj/tgvehicle/sealed/mecha/give_alerts(mob/M)
 	if(state)
@@ -640,8 +660,8 @@
 		var/breakthrough = FALSE
 		if(istype(obstacle, /obj/structure/window))
 			var/obj/structure/window/W = obstacle
-			if(W.obj_integrity <= W.take_damage((move_force / 10))) // ~300/900 for normal and combat mechs respectively
-				breakthrough = TRUE
+			W.deconstruct(FALSE)
+			breakthrough = TRUE
 
 		else if(istype(obstacle, /obj/structure/grille))
 			var/obj/structure/grille/G = obstacle
@@ -656,8 +676,6 @@
 			var/hit_sound = list('sound/weapons/genhit1.ogg','sound/weapons/genhit2.ogg','sound/weapons/genhit3.ogg')
 			if(L.flags & GODMODE)
 				return
-			var/temp_damage = (move_force / 150) // ~20/60 for normal and combat mechs respectively.
-			L.take_overall_damage(temp_damage, 0) // For something that used to qdel any type of window, 5 damage is a *tad* small.
 			if(L.buckled)
 				L.buckled = 0
 			L.Weaken(5 SECONDS)
