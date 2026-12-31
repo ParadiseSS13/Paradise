@@ -247,10 +247,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/public/storage/emergency/port)
 "ado" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/command/corner{
 	dir = 8
 	},
@@ -280,10 +277,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 8
 	},
@@ -564,10 +558,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/chapel)
 "afa" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/chair/comfy/shuttle{
 	dir = 4
 	},
@@ -643,10 +634,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/east)
 "afn" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/cable/extra_insulated{
 	icon_state = "2-4"
 	},
@@ -890,10 +878,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/hallway/secondary/entry/south)
 "agC" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 4
 	},
@@ -3236,10 +3221,7 @@
 	c_tag = "Journalist Office";
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/carpet/grimey,
 /area/station/public/vacant_office)
 "ary" = (
@@ -3405,10 +3387,7 @@
 /obj/machinery/computer/security{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/security,
 /turf/simulated/floor/plasteel,
 /area/station/security/checkpoint/secondary)
@@ -3886,10 +3865,7 @@
 /obj/structure/closet/secure_closet,
 /obj/item/storage/secure/briefcase,
 /obj/machinery/alarm/directional/south,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 10
 	},
@@ -3925,10 +3901,7 @@
 /obj/structure/chair/comfy/brown{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/carpet/grimey,
 /area/station/hallway/secondary/entry/lounge)
 "atF" = (
@@ -5333,10 +5306,7 @@
 /area/station/security/prison)
 "axZ" = (
 /obj/structure/table/wood,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/item/clothing/shoes/jackboots/noisy,
 /obj/item/clothing/suit/suspenders,
 /obj/item/clothing/head/collectable/rabbitears,
@@ -5641,10 +5611,7 @@
 /turf/simulated/floor/plating,
 /area/station/supply/warehouse)
 "azD" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -5726,10 +5693,7 @@
 "azN" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/box/lights/mixed,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/cargo/side{
 	dir = 1
 	},
@@ -7502,10 +7466,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
 	},
@@ -7697,10 +7658,7 @@
 /area/station/service/bar)
 "aGF" = (
 /obj/structure/table/wood,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/item/storage/fancy/cigarettes/cigpack_random{
 	pixel_x = 5;
 	pixel_y = 5
@@ -8092,10 +8050,7 @@
 /area/station/supply/break_room)
 "aIb" = (
 /obj/structure/chair/sofa,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 1
 	},
@@ -8211,10 +8166,7 @@
 	c_tag = "Port Fore Solars";
 	network = list("SS13","Engineering")
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
 	},
@@ -8227,10 +8179,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/dark/corner{
 	dir = 1
 	},
@@ -8830,10 +8779,7 @@
 /obj/structure/disposalpipe/segment/corner{
 	dir = 2
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel,
 /area/station/supply/sorting)
 "aKw" = (
@@ -9493,10 +9439,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/incinerator)
 "aML" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/shower/directional/west,
 /obj/structure/sign/engineering/power{
 	pixel_x = -32
@@ -10140,10 +10083,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison/cell_block/a)
 "aPz" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
 "aPB" = (
@@ -10363,10 +10303,7 @@
 /area/station/service/bar)
 "aQu" = (
 /obj/structure/disposalpipe/segment,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
@@ -12074,10 +12011,7 @@
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/cargo/side{
 	dir = 5
 	},
@@ -13082,10 +13016,7 @@
 	pixel_x = -4;
 	pixel_y = 4
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/cargo/side{
 	dir = 6
 	},
@@ -13199,10 +13130,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/security/prisonershuttle)
 "bbJ" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/chair/comfy/shuttle{
 	dir = 4
 	},
@@ -13694,10 +13622,7 @@
 /area/space/nearstation)
 "beO" = (
 /obj/item/rpd,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/table/reinforced,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/controlroom)
@@ -14565,10 +14490,7 @@
 /obj/item/folder/yellow,
 /obj/item/gps/mining,
 /obj/machinery/newscaster/directional/south,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 4
 	},
@@ -15765,10 +15687,7 @@
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 5
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos)
 "bmN" = (
@@ -18684,10 +18603,7 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/gravitygenerator)
 "bzI" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
@@ -19645,17 +19561,11 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison/cell_block/a)
 "bCT" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
 	},
-/obj/item/radio/intercom/private{
-	pixel_x = -28;
-	pixel_y = -10
-	},
-/obj/item/radio/intercom/custom{
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/private/directional/west,
+/obj/item/radio/intercom/custom/directional/north,
 /obj/effect/landmark{
 	icon = 'icons/effects/spawner_icons.dmi';
 	icon_state = "AI";
@@ -19687,18 +19597,13 @@
 /area/station/turret_protected/ai)
 "bCX" = (
 /obj/effect/landmark/start/ai,
-/obj/item/radio/intercom{
-	name = "custom placement";
-	pixel_x = -28;
-	pixel_y = 5
+/obj/item/radio/intercom/directional/west{
+	pixel_y = 10
 	},
-/obj/item/radio/intercom/private{
-	pixel_x = 28;
-	pixel_y = 5
+/obj/item/radio/intercom/private/directional/east{
+	pixel_y = 10
 	},
-/obj/item/radio/intercom/custom{
-	pixel_y = 25
-	},
+/obj/item/radio/intercom/custom/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/ai)
 "bCY" = (
@@ -19723,17 +19628,11 @@
 /turf/simulated/floor/greengrid,
 /area/station/turret_protected/ai)
 "bDa" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
+/obj/item/radio/intercom/directional/south{
+	pixel_y = -34
 	},
-/obj/item/radio/intercom/private{
-	pixel_x = 28;
-	pixel_y = -10
-	},
-/obj/item/radio/intercom/custom{
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/private/directional/east,
+/obj/item/radio/intercom/custom/directional/north,
 /obj/effect/landmark{
 	icon = 'icons/effects/spawner_icons.dmi';
 	icon_state = "AI";
@@ -20674,10 +20573,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/engineering/side,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/equipmentstorage)
@@ -20889,10 +20785,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/tech_storage)
 "bGY" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/table/reinforced,
 /obj/item/stock_parts/cell/high/plus,
 /turf/simulated/floor/plasteel/dark,
@@ -21136,10 +21029,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/security/corner{
 	dir = 4
 	},
@@ -21756,10 +21646,7 @@
 /area/station/engineering/ai_transit_tube)
 "bKd" = (
 /obj/item/kirbyplants/large,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/office/ce)
 "bKe" = (
@@ -21812,10 +21699,7 @@
 "bKo" = (
 /obj/structure/closet/secure_closet/brig,
 /obj/effect/turf_decal/delivery/red/hollow,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/security/side,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison)
@@ -22317,10 +22201,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/cell_charger,
 /obj/item/stock_parts/cell/high,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/engineering/side,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
@@ -22355,10 +22236,7 @@
 /area/station/engineering/break_room)
 "bMA" = (
 /obj/structure/sign/poster/official/random/directional/north,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/item/kirbyplants/large,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 5
@@ -22612,10 +22490,7 @@
 /obj/machinery/computer/secure_data{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/security/corner{
 	dir = 1
 	},
@@ -22997,10 +22872,7 @@
 /turf/simulated/floor/wood,
 /area/station/command/office/captain)
 "bOV" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
@@ -23716,10 +23588,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/aisat)
 "bRS" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/firealarm/directional/north,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 5
@@ -23886,10 +23755,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/misc_lab)
 "bSk" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/cargo/side,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/east)
@@ -24124,10 +23990,7 @@
 /turf/simulated/floor/plating,
 /area/station/turret_protected/aisat)
 "bTd" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/camera{
 	c_tag = "Auxiliary Tool Storage";
 	dir = 8
@@ -24233,10 +24096,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/security/corner{
 	dir = 4
 	},
@@ -24688,10 +24548,7 @@
 /turf/simulated/floor/carpet/black,
 /area/station/command/office/captain)
 "bUY" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/carpet/black,
 /area/station/command/office/captain)
 "bUZ" = (
@@ -25302,10 +25159,7 @@
 /area/station/engineering/break_room)
 "bXH" = (
 /obj/item/kirbyplants/large,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/aisat)
 "bXI" = (
@@ -25642,10 +25496,7 @@
 /area/station/engineering/engine/reactor)
 "bZo" = (
 /obj/structure/closet/secure_closet/engineering_personal,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -25741,10 +25592,7 @@
 "bZP" = (
 /obj/structure/table/wood,
 /obj/item/flashlight/lamp,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_x = -32
 	},
@@ -25758,10 +25606,7 @@
 "bZS" = (
 /obj/structure/table/wood,
 /obj/item/flashlight/lamp,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_x = -32
 	},
@@ -25769,10 +25614,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/library)
 "bZT" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
 	},
@@ -25850,20 +25692,14 @@
 "cal" = (
 /obj/structure/closet/secure_closet/blueshield,
 /obj/machinery/requests_console/directional/north,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/wood,
 /area/station/command/office/blueshield)
 "cam" = (
 /obj/structure/table/wood,
 /obj/item/pinpointer,
 /obj/item/disk/nuclear,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/carpet/black,
 /area/station/command/office/captain/bedroom)
 "can" = (
@@ -27169,10 +27005,7 @@
 /area/station/service/library)
 "cfz" = (
 /obj/structure/chair/comfy/red,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/wood,
 /area/station/service/library)
 "cfB" = (
@@ -27288,9 +27121,7 @@
 /area/station/legal/lawoffice)
 "cgh" = (
 /obj/structure/closet/secure_closet/detective,
-/obj/item/radio/intercom/department/security{
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/department/security/directional/south,
 /turf/simulated/floor/carpet/black,
 /area/station/security/detective)
 "cgm" = (
@@ -27501,10 +27332,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/wood,
 /area/station/command/office/ntrep)
 "chp" = (
@@ -27694,10 +27522,7 @@
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine/reactor)
 "cig" = (
@@ -28637,10 +28462,7 @@
 /obj/structure/table/wood,
 /obj/item/clipboard,
 /obj/item/toy/figure/crew/ian,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/wood,
 /area/station/command/office/hop)
 "clQ" = (
@@ -28735,10 +28557,7 @@
 /obj/item/storage/toolbox/emergency,
 /obj/item/crowbar,
 /obj/item/wrench,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/command/teleporter)
 "clX" = (
@@ -28944,10 +28763,7 @@
 /obj/structure/table/reinforced,
 /obj/item/storage/toolbox/mechanical,
 /obj/item/flashlight,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 4
@@ -29071,10 +28887,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/secure_storage)
 "cne" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/shieldwallgen,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/secure_storage)
@@ -29122,10 +28935,7 @@
 "cno" = (
 /obj/structure/table/wood,
 /obj/item/flashlight/lamp/green,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/carpet,
 /area/station/command/office/hop)
 "cnp" = (
@@ -29617,10 +29427,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/sign/radiation/rad_area{
 	pixel_x = -32
 	},
@@ -31283,10 +31090,7 @@
 /area/station/engineering/hardsuitstorage)
 "cva" = (
 /obj/machinery/suit_storage_unit/industrial/engine/secure,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 1
 	},
@@ -31786,16 +31590,6 @@
 /obj/machinery/status_display{
 	pixel_y = -32
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/service/library)
-"cwO" = (
-/obj/structure/table/wood,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
-/obj/item/folder,
-/obj/item/toner,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/library)
 "cwP" = (
@@ -32347,10 +32141,7 @@
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/se)
 "cyA" = (
@@ -32530,10 +32321,7 @@
 /area/station/public/sleep)
 "cza" = (
 /obj/machinery/cryopod,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -32598,10 +32386,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/port)
 "czo" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/decal/cleanable/cobweb2,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/port)
@@ -33110,10 +32895,7 @@
 /area/station/service/library)
 "cAU" = (
 /obj/item/kirbyplants/large,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/library)
 "cAV" = (
@@ -33603,10 +33385,7 @@
 /turf/simulated/floor/carpet/black,
 /area/station/science/robotics/showroom)
 "cCT" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/item/folder/red,
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -33697,10 +33476,7 @@
 /obj/item/paper_bin,
 /obj/structure/table,
 /obj/item/pen,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/public/locker)
 "cDn" = (
@@ -35904,10 +35680,7 @@
 "cKX" = (
 /obj/structure/table/glass,
 /obj/item/storage/firstaid/regular,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/medical/corner{
 	dir = 4
 	},
@@ -35945,10 +35718,7 @@
 /area/station/maintenance/starboard)
 "cLo" = (
 /obj/item/flag/clown,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/wood,
 /area/station/service/clown)
 "cLp" = (
@@ -35963,18 +35733,12 @@
 /turf/simulated/floor/mineral/tranquillite,
 /area/station/service/mime)
 "cLq" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/item/flag/mime,
 /turf/simulated/floor/mineral/tranquillite,
 /area/station/service/mime)
 "cLr" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
@@ -36779,10 +36543,7 @@
 /obj/structure/table,
 /obj/item/paper_bin,
 /obj/item/pen,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/machinery/status_display{
 	pixel_y = 32
@@ -37543,10 +37304,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/xenobiology)
 "cSm" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/science/corner{
 	dir = 8
 	},
@@ -37842,9 +37600,8 @@
 "cTC" = (
 /obj/structure/bed,
 /obj/structure/bed,
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_y = 21
+/obj/item/radio/intercom/locked/prison/directional/north{
+	name = "Prison Intercom (General)"
 	},
 /obj/effect/turf_decal/tiles/department/security,
 /obj/item/bedsheet/orange,
@@ -38405,10 +38162,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/xenobiology)
 "cVL" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/catwalk,
 /area/station/maintenance/solar_maintenance/aft_starboard)
 "cWa" = (
@@ -38574,10 +38328,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/rnd)
 "cWS" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 4
 	},
@@ -38622,10 +38373,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/xenobiology)
 "cXa" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/delivery,
 /obj/item/storage/belt/medical/surgery,
 /obj/item/reagent_containers/glass/bottle/reagent/morphine,
@@ -38634,10 +38382,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/xenobiology)
 "cXb" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/closet/emcloset,
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/plasteel/white,
@@ -40843,10 +40588,7 @@
 /area/station/maintenance/abandonedbar)
 "dhy" = (
 /obj/structure/table/reinforced,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/item/stack/cable_coil,
 /obj/item/stack/cable_coil,
 /obj/item/stock_parts/scanning_module,
@@ -41817,10 +41559,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/hydroponics)
 "dmf" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 8
 	},
@@ -41834,10 +41573,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/robotics/chargebay)
 "dmh" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft/north)
@@ -42443,11 +42179,7 @@
 /area/station/science/xenobiology)
 "dpQ" = (
 /obj/structure/table/reinforced,
-/obj/item/radio/intercom{
-	name = "custom placement";
-	pixel_x = -28;
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/photocopier/faxmachine{
 	department = "Research Director's Office"
 	},
@@ -43024,10 +42756,7 @@
 /turf/simulated/floor/wood,
 /area/station/maintenance/abandonedbar)
 "dtM" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/table/reinforced,
 /obj/item/paper_bin,
 /obj/item/pen,
@@ -43103,10 +42832,7 @@
 /area/station/command/office/rd)
 "dub" = (
 /obj/structure/table/wood,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/item/flashlight/lamp,
 /obj/machinery/newscaster/directional/south,
 /obj/effect/turf_decal/tiles/department/science/corner,
@@ -43278,10 +43004,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/command/office/rd)
 "dvh" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/science/corner{
 	dir = 8
 	},
@@ -44818,10 +44541,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/carpet/grimey,
 /area/station/hallway/primary/aft/south)
 "dEU" = (
@@ -45087,10 +44807,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/cryo)
 "dGn" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/closet/secure_closet/roboticist,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/machinery/power/apc/directional/west,
@@ -45509,10 +45226,7 @@
 /obj/machinery/ai_status_display{
 	pixel_x = 32
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 5
 	},
@@ -46185,10 +45899,7 @@
 /area/station/hallway/secondary/exit)
 "dPe" = (
 /obj/structure/table,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/item/reagent_containers/drinks/drinkingglass,
 /obj/item/reagent_containers/drinks/cans/cola{
 	pixel_x = -7;
@@ -46250,9 +45961,7 @@
 /obj/structure/chair/wood{
 	dir = 4
 	},
-/obj/item/radio/intercom/locked/confessional{
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/locked/confessional/directional/west,
 /obj/machinery/light/small{
 	dir = 1
 	},
@@ -46315,10 +46024,7 @@
 /area/station/maintenance/apmaint)
 "dQd" = (
 /obj/machinery/chem_heater,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/engine,
 /area/station/science/misc_lab)
 "dQg" = (
@@ -46562,10 +46268,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
 "dRl" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/table,
 /obj/item/paper_bin,
 /obj/item/pen,
@@ -46586,10 +46289,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/chapel)
 "dRA" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/carpet/black,
 /area/station/service/chapel)
 "dRD" = (
@@ -46696,10 +46396,7 @@
 /turf/simulated/floor/carpet/black,
 /area/station/service/chapel/office)
 "dSf" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/carpet/black,
 /area/station/service/chapel/office)
 "dSi" = (
@@ -48057,10 +47754,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/storage)
 "ebW" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/aisat)
@@ -49101,10 +48795,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/execution)
 "euv" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/chair/comfy/shuttle{
 	dir = 8
 	},
@@ -49940,10 +49631,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/security/range)
 "eMu" = (
@@ -50078,11 +49766,7 @@
 /obj/effect/turf_decal/tiles/department/cargo/corner{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28;
-	dir = 5
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/east)
 "eOa" = (
@@ -50911,10 +50595,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/north)
 "ffJ" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
@@ -51705,10 +51386,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/maintenance/apmaint)
 "fuY" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/atmospherics/pipe/simple/visible/purple{
 	dir = 10
 	},
@@ -52047,10 +51725,7 @@
 /turf/simulated/wall,
 /area/station/hallway/secondary/entry/north)
 "fCB" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/evidence)
 "fCJ" = (
@@ -52068,10 +51743,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/storage)
 "fDa" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1
 	},
@@ -52823,10 +52495,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore)
 "fOy" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/dark/corner,
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
@@ -53590,10 +53259,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/surgery/primary)
 "gaZ" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 1
 	},
@@ -54054,10 +53720,7 @@
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/public/fitness)
 "gkk" = (
@@ -54149,9 +53812,8 @@
 /obj/item/trash/snack_bowl,
 /obj/item/trash/snack_bowl,
 /obj/effect/turf_decal/tiles/dark/checker,
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_y = -25
+/obj/item/radio/intercom/locked/prison/directional/south{
+	name = "Prison Intercom (General)"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
@@ -54386,10 +54048,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/cable{
 	icon_state = "1-8"
 	},
@@ -54891,9 +54550,7 @@
 	c_tag = "Brig Warden's Office";
 	dir = 8
 	},
-/obj/item/radio/intercom/department/security{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/department/security/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/warden)
 "gCn" = (
@@ -55470,10 +55127,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
 "gNx" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/sign/poster/official/random/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/interrogation)
@@ -55516,10 +55170,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
 "gNO" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/computer/arcade/lawyer{
 	dir = 8
 	},
@@ -55786,10 +55437,7 @@
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "gVr" = (
@@ -56981,9 +56629,8 @@
 /area/station/maintenance/port2)
 "hvW" = (
 /obj/machinery/light/small,
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_y = 25
+/obj/item/radio/intercom/locked/prison/directional/north{
+	name = "Prison Intercom (General)"
 	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
@@ -57211,10 +56858,7 @@
 /area/station/security/permabrig)
 "hAL" = (
 /obj/structure/closet/secure_closet/security,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/security/side,
 /turf/simulated/floor/plasteel,
 /area/station/security/storage)
@@ -57297,9 +56941,8 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/legal/courtroom)
 "hBU" = (
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_y = 25
+/obj/item/radio/intercom/locked/prison/directional/north{
+	name = "Prison Intercom (General)"
 	},
 /obj/machinery/light/small,
 /obj/item/toy/plushie/ipcplushie,
@@ -57882,10 +57525,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/engine)
 "hQe" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/command/corner,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central)
@@ -58552,10 +58192,7 @@
 /area/station/engineering/controlroom)
 "ici" = (
 /obj/machinery/economy/vending/tool,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/plasteel,
 /area/station/public/storage/tools)
@@ -58803,10 +58440,7 @@
 "iiX" = (
 /obj/structure/table,
 /obj/item/restraints/handcuffs,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/ai_status_display{
 	pixel_y = 32
 	},
@@ -59055,10 +58689,7 @@
 /obj/structure/table/glass,
 /obj/item/wrench,
 /obj/item/clothing/suit/apron,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/virology/side{
 	dir = 4
 	},
@@ -61219,10 +60850,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore)
 "jfy" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/plasteel/dark,
 /area/station/aisat)
@@ -61516,9 +61144,7 @@
 /area/station/supply/warehouse)
 "jkN" = (
 /obj/structure/table/wood,
-/obj/item/radio/intercom/department/security{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/department/security/directional/east,
 /obj/machinery/newscaster/security_unit/directional/south,
 /obj/machinery/recharger{
 	pixel_x = 6;
@@ -62621,10 +62247,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/break_room)
 "jLh" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -62768,10 +62391,7 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/tiles/department/medical/corner,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "jPa" = (
@@ -62836,10 +62456,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/aft_port)
 "jPY" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/table/tray,
 /obj/item/storage/surgical_tray,
 /obj/effect/turf_decal/tiles/department/medical/side,
@@ -63535,10 +63152,7 @@
 /area/station/hallway/primary/central)
 "kdu" = (
 /obj/structure/table/wood,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/bottler{
 	pixel_y = 7
 	},
@@ -63604,10 +63218,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/tiles/department/security,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plasteel/dark,
@@ -64009,10 +63620,7 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 4
 	},
@@ -64840,10 +64448,7 @@
 "kDh" = (
 /obj/machinery/hydroponics/constructable,
 /obj/effect/turf_decal/delivery/hollow,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/virology,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/hydroponics)
@@ -65095,10 +64700,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fore)
 "kIs" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
@@ -65135,10 +64737,7 @@
 /area/station/maintenance/abandonedbar)
 "kJg" = (
 /obj/item/kirbyplants/large,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/telecomms/chamber)
 "kJj" = (
@@ -65445,10 +65044,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/tiles/department/medical/corner,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/east)
 "kPN" = (
@@ -65545,6 +65141,13 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fore)
+"kRJ" = (
+/obj/structure/table/wood,
+/obj/item/radio/intercom/directional/south,
+/obj/item/folder,
+/obj/item/toner,
+/turf/simulated/floor/plasteel/dark,
+/area/station/service/library)
 "kRT" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -66424,10 +66027,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/storage/secondary)
 "lkC" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/chair/sofa/pew/right{
 	dir = 8
 	},
@@ -66620,10 +66220,7 @@
 /turf/simulated/wall/r_wall,
 /area/station/science/robotics/chargebay)
 "lpo" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/table,
 /obj/item/storage/firstaid/adv{
 	pixel_x = 3;
@@ -66926,10 +66523,7 @@
 /area/station/maintenance/abandonedservers)
 "lvD" = (
 /obj/structure/table,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/warden)
 "lvG" = (
@@ -66972,10 +66566,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
 "lwx" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/virology/side{
 	dir = 9
 	},
@@ -68285,9 +67876,8 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore)
 "lYC" = (
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_x = 28
+/obj/item/radio/intercom/locked/prison/directional/east{
+	name = "Prison Intercom (General)"
 	},
 /obj/structure/bed,
 /obj/item/bedsheet/orange,
@@ -68406,10 +67996,7 @@
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 9
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
 "mbY" = (
@@ -68715,10 +68302,7 @@
 /turf/simulated/floor/plating,
 /area/station/medical/coldroom)
 "mhU" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -68894,9 +68478,8 @@
 	network = list("Prison","SS13");
 	dir = 8
 	},
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_x = 28
+/obj/item/radio/intercom/locked/prison/directional/east{
+	name = "Prison Intercom (General)"
 	},
 /obj/effect/turf_decal/tiles/department/security/corner{
 	dir = 4
@@ -69120,10 +68703,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
 "moB" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 8
 	},
@@ -69748,10 +69328,7 @@
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/atmospherics/unary/thermomachine/heater{
 	dir = 8
 	},
@@ -70103,10 +69680,7 @@
 "mKM" = (
 /obj/structure/closet/radiation,
 /obj/effect/turf_decal/delivery/hollow,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/engineering,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/controlroom)
@@ -70119,10 +69693,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/warden)
 "mLD" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/carpet/red,
 /area/station/command/office/hos)
 "mLQ" = (
@@ -70343,10 +69914,7 @@
 /turf/simulated/floor/plating,
 /area/station/public/storage/emergency/port)
 "mQc" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
@@ -70631,10 +70199,7 @@
 /turf/simulated/floor/plating,
 /area/station/command/bridge)
 "mTB" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel{
 	icon_state = "cult"
 	},
@@ -71688,10 +71253,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard/south)
 "nmw" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/computer/account_database{
 	dir = 1
 	},
@@ -72226,10 +71788,7 @@
 	pixel_x = -24;
 	pixel_y = 8
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/office/hop)
 "nxA" = (
@@ -72252,10 +71811,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/abandonedservers)
 "nys" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/chair/office/dark{
 	dir = 8
 	},
@@ -72435,10 +71991,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/south)
 "nDu" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -72579,10 +72132,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/port/north)
 "nFx" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/aisat)
 "nFz" = (
@@ -73199,10 +72749,7 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel,
 /area/station/security/prison/cell_block/a)
@@ -74057,10 +73604,7 @@
 /turf/simulated/floor/plating,
 /area/station/command/bridge)
 "omA" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/science/corner{
 	dir = 8
 	},
@@ -74224,10 +73768,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
@@ -74315,10 +73856,7 @@
 "oqt" = (
 /obj/structure/railing/corner/pool_corner,
 /obj/structure/closet/emcloset,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/stripes/line,
 /turf/simulated/floor/engine,
@@ -74350,10 +73888,7 @@
 /turf/simulated/wall,
 /area/station/maintenance/theatre)
 "orw" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/table/tray,
 /obj/item/storage/surgical_tray,
 /obj/effect/turf_decal/tiles/department/medical/side{
@@ -75066,10 +74601,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/virology)
 "oCK" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
@@ -76341,10 +75873,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
@@ -76441,10 +75970,7 @@
 /area/station/security/permabrig)
 "pfO" = (
 /obj/structure/closet/emcloset,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/entry/south)
 "pgi" = (
@@ -76740,10 +76266,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room/secondary)
 "pmx" = (
@@ -76834,10 +76357,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos/distribution)
 "pnr" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
@@ -77201,10 +76721,7 @@
 /area/station/engineering/engine)
 "puH" = (
 /obj/item/kirbyplants/large,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/public/toilet/lockerroom)
 "puO" = (
@@ -78313,10 +77830,7 @@
 /area/station/maintenance/apmaint)
 "pPN" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/sink/directional/west,
 /obj/machinery/light_switch/directional/north,
 /obj/structure/cable/extra_insulated{
@@ -78567,10 +78081,7 @@
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/pod_1)
 "pUJ" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/wood,
 /area/station/service/bar)
 "pUL" = (
@@ -79054,10 +78565,7 @@
 	amount = 30
 	},
 /obj/structure/shelf/service,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/item/storage/fancy/matches,
 /obj/item/storage/fancy/cigarettes/cigpack_robust,
 /obj/effect/turf_decal/tiles/dark/checker,
@@ -79228,10 +78736,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
@@ -79292,10 +78797,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/department/security/side,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/security/prisonershuttle)
 "qmi" = (
@@ -79392,10 +78894,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "qoB" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
@@ -79771,7 +79270,9 @@
 /area/station/command/office/captain)
 "qwZ" = (
 /obj/structure/table/reinforced,
-/obj/item/radio/intercom/department/security,
+/obj/item/radio/intercom/department/security/directional/north{
+	pixel_y = 0
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/main)
 "qxa" = (
@@ -79860,10 +79361,7 @@
 	pixel_y = 4
 	},
 /obj/item/storage/box/syringes,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/structure/shelf/medbay,
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 4
@@ -80294,10 +79792,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard/south)
 "qIr" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/table/wood,
 /obj/item/paper_bin,
 /obj/item/pen,
@@ -80401,10 +79896,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 9
 	},
@@ -80887,10 +80379,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/ai_upload)
 "qTi" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/freezer,
 /area/station/public/toilet/lockerroom)
 "qTj" = (
@@ -81928,10 +81417,7 @@
 /area/station/maintenance/starboard)
 "rjL" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/item/kirbyplants/large,
 /obj/machinery/light/small{
 	dir = 4
@@ -82116,10 +81602,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/north)
 "rnd" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/exit)
 "rnn" = (
@@ -83877,10 +83360,7 @@
 	code = 6;
 	frequency = 1445
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/execution)
 "rWL" = (
@@ -84438,10 +83918,7 @@
 /obj/structure/chair/comfy/shuttle{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/pod_1)
 "sha" = (
@@ -85244,10 +84721,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fore)
 "stv" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 1
 	},
@@ -85255,10 +84729,7 @@
 /area/station/hallway/primary/port/west)
 "sty" = (
 /obj/structure/closet/crate/freezer/iv_storage,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/sleeper)
 "stH" = (
@@ -86363,10 +85834,7 @@
 	pixel_y = 3
 	},
 /obj/item/scalpel,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 1
 	},
@@ -86581,10 +86049,7 @@
 /area/station/maintenance/apmaint)
 "sSZ" = (
 /obj/effect/mapping_helpers/turfs/damage,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/wood,
 /area/station/maintenance/library)
 "sTc" = (
@@ -86609,10 +86074,7 @@
 /area/station/maintenance/fsmaint)
 "sTm" = (
 /obj/item/kirbyplants/large,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/ai_monitored/storage/eva)
 "sTq" = (
@@ -87382,10 +86844,7 @@
 	dir = 4
 	},
 /mob/living/basic/goat/chef,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -87437,10 +86896,7 @@
 /obj/effect/turf_decal/tiles/department/cargo/side{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/station/supply/lobby)
 "tjM" = (
@@ -87454,10 +86910,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
 "tjT" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/newscaster/directional/south,
 /obj/machinery/economy/vending/cigarette,
 /turf/simulated/floor/plasteel,
@@ -87660,9 +87113,7 @@
 /obj/structure/chair/wood{
 	dir = 8
 	},
-/obj/item/radio/intercom/locked/confessional{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/locked/confessional/directional/east,
 /obj/machinery/light/small,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/chapel)
@@ -87815,10 +87266,7 @@
 "tse" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
@@ -87877,10 +87325,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/execution)
 "ttb" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/atmospherics/refill_station/oxygen,
 /turf/simulated/floor/plasteel/white,
 /area/station/hallway/primary/port/north)
@@ -88127,10 +87572,7 @@
 /obj/effect/turf_decal/tiles/department/cargo/side{
 	dir = 10
 	},
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/station/supply/miningdock)
 "txW" = (
@@ -88476,10 +87918,7 @@
 "tEJ" = (
 /obj/structure/bed,
 /obj/item/bedsheet/green,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/virology/side{
 	dir = 10
 	},
@@ -89456,10 +88895,7 @@
 /area/station/hallway/primary/central/nw)
 "tVq" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/engine,
 /area/station/engineering/controlroom)
 "tVz" = (
@@ -91369,10 +90805,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/virology/corner{
 	dir = 8
 	},
@@ -93325,10 +92758,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/solar_maintenance/fore_starboard)
 "vtq" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -93739,10 +93169,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 8
 	},
@@ -94426,9 +93853,7 @@
 "vNB" = (
 /obj/structure/table,
 /obj/item/storage/box/evidence,
-/obj/item/radio/intercom/department/security{
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/department/security/directional/west,
 /obj/effect/turf_decal/tiles/department/security,
 /turf/simulated/floor/plasteel,
 /area/station/security/processing)
@@ -94649,10 +94074,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/security/corner{
 	dir = 4
 	},
@@ -94756,10 +94178,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/hallway/secondary/entry/south)
 "vTx" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/neutral/corner{
 	dir = 1
 	},
@@ -95381,9 +94800,7 @@
 /turf/simulated/floor/grass/jungle/no_creep,
 /area/station/command/bridge)
 "wgL" = (
-/obj/item/radio/intercom/private{
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/private/directional/south,
 /obj/structure/table/glass,
 /obj/item/ai_module/corp,
 /turf/simulated/floor/bluegrid,
@@ -95956,10 +95373,7 @@
 /obj/machinery/status_display{
 	pixel_y = 32
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/tiles/department/science/side{
 	dir = 9
 	},
@@ -96091,10 +95505,7 @@
 /obj/effect/turf_decal/tiles/department/command/side{
 	dir = 5
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/item/flag/nt{
 	layer = 3.4
 	},
@@ -96547,10 +95958,7 @@
 /turf/simulated/floor/plating,
 /area/station/public/pet_store)
 "wBR" = (
-/obj/item/radio/intercom{
-	name = "south bump";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/tiles/department/virology/side{
 	dir = 10
 	},
@@ -97390,10 +96798,7 @@
 /area/station/service/chapel/office)
 "wRc" = (
 /obj/machinery/chem_heater,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/engine,
 /area/station/science/misc_lab)
 "wRf" = (
@@ -98517,10 +97922,7 @@
 /obj/machinery/camera{
 	c_tag = "Port Aft Solars"
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/cable/extra_insulated{
 	icon_state = "2-8"
 	},
@@ -98657,10 +98059,7 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/fore)
 "xpZ" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/suit_storage_unit/expedition,
 /obj/effect/spawner/random/dirt/often,
 /turf/simulated/floor/plasteel,
@@ -98911,9 +98310,8 @@
 /area/station/security/permabrig)
 "xvY" = (
 /obj/structure/bed,
-/obj/item/radio/intercom/locked/prison{
-	name = "Prison Intercom (General)";
-	pixel_y = -25
+/obj/item/radio/intercom/locked/prison/directional/south{
+	name = "Prison Intercom (General)"
 	},
 /obj/effect/turf_decal/tiles/department/security,
 /obj/item/bedsheet/orange,
@@ -99299,10 +98697,7 @@
 	},
 /area/station/science/xenobiology)
 "xEF" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
@@ -100850,10 +100245,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tiles/department/virology/corner{
 	dir = 1
 	},
@@ -134709,7 +134101,7 @@ bso
 csI
 bwT
 cvq
-cwO
+kRJ
 bYj
 sxE
 cBb

@@ -68,6 +68,7 @@
 		return FALSE
 
 	gib.basecolor = mob_dna.species.blood_color
+	gib.fleshcolor = mob_dna.species.flesh_color
 	gib.update_icon()
 	gib.blood_DNA[mob_dna.unique_enzymes] = mob_dna.blood_type
 	return TRUE

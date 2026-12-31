@@ -2081,10 +2081,7 @@
 /area/station/engineering/control)
 "vN" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow,
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "vO" = (
@@ -2664,10 +2661,7 @@
 /area/station/engineering/control)
 "Bt" = (
 /obj/machinery/atmospherics/unary/portables_connector,
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "Bw" = (
@@ -3744,10 +3738,7 @@
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 4
 	},
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
@@ -4483,10 +4474,7 @@
 /turf/simulated/floor/carpet/arcade,
 /area/station/maintenance/fsmaint2)
 "Si" = (
-/obj/item/radio/intercom{
-	name = "north bump";
-	pixel_y = 28
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -4924,10 +4912,7 @@
 	pixel_y = -7
 	},
 /obj/item/stack/cable_coil,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/table/reinforced,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
@@ -5380,9 +5365,7 @@
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/control)
 "Zj" = (
-/obj/item/radio/intercom{
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "Zk" = (

@@ -91,7 +91,7 @@
 
 ///TELEPAD CALLER///
 /obj/item/telepad_beacon
-	name = "telepad beacon"
+	name = "cargo telepad beacon"
 	desc = "Use to warp in a cargo telepad."
 	icon = 'icons/obj/radio.dmi'
 	icon_state = "beacon"

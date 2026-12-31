@@ -5,6 +5,7 @@
 	buildstacktype = /obj/item/stack/sheet/gnesis
 	max_integrity = 50
 	armor = list(MELEE = -20, BULLET = -20, LASER = 80, ENERGY = 80, BOMB = 0, RAD = 100, FIRE = 80, ACID = 100)
+	can_spin = TRUE
 
 /obj/structure/chair/comfy/flock/Initialize(mapload, datum/flock/join_flock)
 	. = ..()
