@@ -252,7 +252,6 @@
 /datum/rcd_act/remove_machine_frame/act(atom/A, obj/item/rcd/rcd, mob/user)
 	qdel(A)
 
-
 /obj/item/rcd
 	name = "rapid-construction-device (RCD)"
 	desc = "A device used to rapidly build and deconstruct walls, floors and airlocks."
