@@ -86,6 +86,7 @@
 	},
 /obj/structure/table/glass,
 /obj/item/storage/firstaid/ancient,
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost/teleporter)
 "cu" = (
@@ -98,6 +99,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
 	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "cA" = (
@@ -142,6 +144,7 @@
 "cX" = (
 /obj/effect/turf_decal/tiles/department/cargo/corner,
 /obj/effect/spawner/random/dirt/maybe,
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "dc" = (
@@ -353,6 +356,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/space_outpost/life_support)
 "jr" = (
@@ -437,6 +441,7 @@
 /obj/effect/turf_decal/tiles/white/corner,
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/condiment/pack/hotsauce,
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "lG" = (
@@ -455,6 +460,13 @@
 /obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark/full,
 /area/mine/space_outpost/hangar)
+"mB" = (
+/obj/effect/turf_decal/tiles/department/cargo/corner{
+	dir = 1
+	},
+/obj/item/radio/intercom/directional/west,
+/turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
 "mD" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -1066,6 +1078,7 @@
 	network = list("Mining Outpost")
 	},
 /obj/machinery/suit_storage_unit/standard_unit,
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/space_outpost/hangar)
 "CC" = (
@@ -1247,6 +1260,7 @@
 "Id" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "Iq" = (
@@ -1360,6 +1374,10 @@
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/space_outpost/hangar)
+"Ln" = (
+/obj/item/radio/intercom/directional/west,
+/turf/simulated/floor/plasteel,
+/area/mine/space_outpost/teleporter)
 "Lp" = (
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/light/small{
@@ -9199,7 +9217,7 @@ tx
 tx
 lN
 Ty
-mY
+Ln
 mY
 ju
 lN
@@ -10626,7 +10644,7 @@ aq
 aq
 aq
 aq
-aq
+mB
 aq
 SZ
 yM
