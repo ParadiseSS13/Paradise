@@ -36,6 +36,9 @@
 	dir = 4
 	},
 /obj/machinery/access_button/offset/south,
+/obj/structure/sign/vacuum{
+	pixel_y = 32
+	},
 /turf/simulated/floor/plating,
 /area/mine/space_outpost)
 "bf" = (
@@ -256,7 +259,9 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
 	},
-/obj/machinery/requests_console/directional/north,
+/obj/structure/sign/engineering/comms{
+	pixel_y = 32
+	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "gn" = (
@@ -415,6 +420,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/tiles/white/corner,
+/obj/item/ashtray/plastic,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "kQ" = (
@@ -633,6 +639,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
 	},
+/obj/machinery/firealarm/directional/south,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "rm" = (
@@ -1123,7 +1130,6 @@
 /turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost/teleporter)
 "DZ" = (
-/obj/machinery/light,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -1172,6 +1178,14 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
+"EO" = (
+/obj/effect/map_effect/dynamic_airlock/door,
+/obj/effect/spawner/random/dirt/frequent,
+/obj/structure/sign/vacuum{
+	pixel_y = 32
+	},
+/turf/simulated/floor/plasteel/dark/full,
+/area/mine/space_outpost/hangar)
 "ES" = (
 /turf/simulated/wall,
 /area/mine/space_outpost)
@@ -1218,6 +1232,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
+	},
+/obj/structure/sign/medical{
+	pixel_x = -32
 	},
 /turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost/teleporter)
@@ -1731,6 +1748,9 @@
 /area/mine/space_outpost)
 "Th" = (
 /obj/machinery/teleport/station,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/teleporter)
 "Tm" = (
@@ -1947,14 +1967,14 @@
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "YT" = (
-/obj/machinery/atmospherics/meter,
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
 	},
-/obj/machinery/firealarm/directional/south,
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
 	},
+/obj/machinery/requests_console/directional/south,
+/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "Zg" = (
@@ -11243,7 +11263,7 @@ so
 so
 so
 cG
-mo
+EO
 JX
 mo
 JX
