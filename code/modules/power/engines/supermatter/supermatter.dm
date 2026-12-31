@@ -725,7 +725,7 @@
 				continue
 			if(!istype(ninja_obj, /datum/objective/ninja/steal_supermatter))
 				continue
-			begin_theft()
+			begin_theft(user)
 			return FALSE
 	if(proj.flag != BULLET)
 		if(power_changes) //This needs to be here I swear
@@ -739,8 +739,9 @@
 /obj/machinery/atmospherics/supermatter_crystal/proc/begin_theft(mob/living/carbon/thief)
 	if(being_stolen)
 		return
+	visible_message(SPAN_WARNING("[src] is surrounded by a bright green energy net! It's starting to flicker and fade away! It is bound to disappear in a few minutes!"))
 	message_admins("Ninja [thief] is beginning to steal the Supermatter Crystal.")
-	addtimer(src, CALLBACK(PROC_REF(complete_theft), thief), 3 MINUTES)
+	addtimer(CALLBACK(src, PROC_REF(complete_theft), thief), 3 MINUTES)
 	being_stolen = TRUE
 	update_icon()
 
