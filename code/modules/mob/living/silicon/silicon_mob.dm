@@ -76,6 +76,7 @@
 	var/datum/ui_module/crew_monitor/crew_monitor
 	var/datum/ui_module/law_manager/law_manager
 	var/datum/ui_module/power_monitor/digital/power_monitor
+	var/datum/ui_module/silicon_alerts/silicon_alerts
 	var/list/silicon_subsystems = list(/mob/living/silicon/proc/subsystem_law_manager)
 	var/datum/ai_laws/laws = null
 	var/list/additional_law_channels = list("State" = "")
@@ -672,7 +673,7 @@
 	// So this doesn't override borg plushify.
 	if(!isrobot(src))
 		. = ..(/obj/item/toy/plushie/borgplushie, curse_time)
-	
+
 	return ..(plushie_override, curse_time)
 
 /mob/living/silicon/rust_heretic_act()

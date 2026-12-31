@@ -57,6 +57,7 @@
 	var/list/final_hunt_list = list()
 
 	final_hunt_list += controller.blackboard[BB_CLEANABLE_DECALS]
+	final_hunt_list += controller.blackboard[BB_CLEANABLE_BLOOD]
 	var/list/flag_list = controller.clean_flags
 	var/mob/living/basic/bot/cleanbot/bot_pawn = controller.pawn
 	for(var/list_key in flag_list)

@@ -13,6 +13,7 @@ GLOBAL_DATUM_INIT(powermonitor_repository, /datum/repository/powermonitor, new()
 
 	for(var/obj/machinery/computer/monitor/pMon in GLOB.power_monitors)
 		if(!(pMon.stat & (NOPOWER|BROKEN)) && !pMon.is_secret_monitor)
+			// TODO - Make this show names too
 			pMonData[++pMonData.len] = list ("Area" = get_area_name(pMon), "uid" = "[pMon.UID()]")
 
 	cache_entry.timestamp = world.time //+ 30 SECONDS

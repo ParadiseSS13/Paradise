@@ -66,10 +66,7 @@
 /turf/simulated/wall/r_wall,
 /area/station/maintenance/storage)
 "aM" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/atmospherics/pipe/simple/visible/purple{
 	dir = 10
 	},
@@ -125,10 +122,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "bf" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/camera{
 	c_tag = "Engineering SMES";
 	dir = 8
@@ -238,10 +232,7 @@
 /turf/simulated/floor/catwalk/black,
 /area/station/engineering/control)
 "cC" = (
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/control)
 "cD" = (
@@ -319,9 +310,8 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-4"
 	},
-/obj/machinery/computer/monitor{
-	dir = 4;
-	name = "Supermatter Power Monitoring Computer"
+/obj/machinery/computer/monitor/named/supergrid{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
@@ -543,10 +533,7 @@
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/camera{
 	c_tag = "Engine East";
 	dir = 9;
@@ -856,10 +843,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "iE" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "iI" = (
@@ -906,10 +890,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "jp" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/structure/grille,
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/control)
@@ -1734,10 +1715,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "qC" = (
@@ -2085,10 +2063,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "tL" = (
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -2460,10 +2435,6 @@
 "xV" = (
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 8
-	},
-/obj/item/radio/intercom{
-	name = "east bump";
-	pixel_x = 28
 	},
 /obj/machinery/camera{
 	c_tag = "Engine East";
@@ -3264,10 +3235,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "EQ" = (
-/obj/structure/extinguisher_cabinet{
-	name = "east bump";
-	pixel_x = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/atmospherics/pipe/simple/visible/purple{
 	dir = 10
 	},
@@ -3858,10 +3826,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "LR" = (
@@ -4100,10 +4065,7 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/engine/reactor)
 "Ob" = (
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/computer/sm_monitor{
 	dir = 4
 	},
@@ -4773,10 +4735,7 @@
 "Um" = (
 /obj/structure/table/reinforced,
 /obj/item/screwdriver,
-/obj/item/radio/intercom{
-	name = "west bump";
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/camera{
 	c_tag = "Engine Fabrication";
 	dir = 6;
@@ -5001,6 +4960,7 @@
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 8
 	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "VJ" = (
