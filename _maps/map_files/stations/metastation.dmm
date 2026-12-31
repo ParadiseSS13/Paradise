@@ -53416,7 +53416,8 @@
 /area/station/medical/break_room)
 "lrK" = (
 /obj/machinery/door/airlock/public/glass{
-	dir = 4
+	dir = 4;
+	name = "Public Hangar"
 	},
 /obj/machinery/door/firedoor{
 	dir = 4
