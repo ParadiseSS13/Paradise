@@ -1507,6 +1507,7 @@
 	icon_state = "0-8"
 	},
 /obj/machinery/power/apc/directional/south,
+/obj/item/clothing/head/welding,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/space_outpost/hangar)
 "OW" = (
