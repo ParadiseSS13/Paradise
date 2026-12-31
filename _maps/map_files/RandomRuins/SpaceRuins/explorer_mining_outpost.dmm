@@ -548,6 +548,9 @@
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "0-2"
+	},
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "ol" = (
