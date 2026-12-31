@@ -41,6 +41,10 @@
 	/// Detective Work, firing a ballistic weapon will add a signature to this var
 	var/gunshot_residue
 
+/obj/item/clothing/Initialize(mapload)
+	. = ..()
+	on_changed_z_level(new_turf = loc) // So any clothing that changes on z-level change are properly updated on creation.
+
 /obj/item/clothing/update_icon_state()
 	if(!can_toggle)
 		return
