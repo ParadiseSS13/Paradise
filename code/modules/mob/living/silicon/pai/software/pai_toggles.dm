@@ -1,6 +1,6 @@
-// Security Hud //
+// MARK: Skills HUD
 /datum/pai_software/sec_hud
-	name = "Security HUD"
+	name = "Skills HUD"
 	ram_cost = 20
 	id = "sec_hud"
 	ui_icon = "exclamation-triangle"
@@ -17,7 +17,7 @@
 /datum/pai_software/sec_hud/is_active(mob/living/silicon/pai/user)
 	return user.secHUD
 
-// Medical Hud //
+// MARK: Medical HUD
 /datum/pai_software/med_hud
 	name = "Medical HUD"
 	ram_cost = 20
@@ -36,6 +36,7 @@
 /datum/pai_software/med_hud/is_active(mob/living/silicon/pai/user)
 	return user.medHUD
 
+// MARK: Diagnostic HUD
 /datum/pai_software/d_hud
 	name = "Diagnostic HUD"
 	ram_cost = 20
@@ -54,7 +55,7 @@
 /datum/pai_software/d_hud/is_active(mob/living/silicon/pai/user)
 	return user.dHUD
 
-// Universal Translator //
+// MARK: Translator
 /datum/pai_software/translator
 	name = "Universal Translator"
 	ram_cost = 35
@@ -99,25 +100,7 @@
 /datum/pai_software/translator/is_active(mob/living/silicon/pai/user)
 	return user.translator_on
 
-// FLashlight //
-/datum/pai_software/flashlight
-	name = "Flashlight"
-	ram_cost = 5
-	id = "flashlight"
-	ui_icon = "lightbulb"
-	toggle_software = TRUE
-
-/datum/pai_software/flashlight/toggle(mob/living/silicon/pai/user)
-	var/atom/movable/actual_location = istype(user.loc, /obj/item/paicard) ? user.loc : user
-	if(!user.flashlight_on)
-		actual_location.set_light(2)
-		user.card.set_light(2)
-	else
-		actual_location.set_light(0)
-		user.card.set_light(0)
-
-	user.flashlight_on = !user.flashlight_on
-
-/datum/pai_software/flashlight/is_active(mob/living/silicon/pai/user)
-	return user.flashlight_on
-
+/datum/pai_software/translator/Destroy(force, ...)
+	if(is_active(pai_holder))
+		toggle(pai_holder)
+	..()
