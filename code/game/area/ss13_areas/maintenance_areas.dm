@@ -150,6 +150,12 @@
 	area_icon_text = "CLOSED\nOFFICE"
 	apc_starts_off = TRUE
 
+/area/station/maintenance/ruined_office
+	name = "\improper Ruined Office"
+	icon_state = "ruined_office"
+	area_icon_text = "CLOSED\nOFFICE"
+	apc_starts_off = TRUE
+
 /area/station/maintenance/electrical_shop
 	name = "\improper Electronics Den"
 	icon_state = "elect"

@@ -933,30 +933,18 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
 "agr" = (
-/obj/machinery/door/airlock/command/glass{
-	name = "Trainer's Office";
-	id_tag = "nct";
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/structure/barricade/wooden,
+/obj/machinery/door/airlock/public/glass{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/polarized{
-	id = "NCT"
-	},
-/obj/effect/mapping_helpers/airlock/access/all/procedure/trainer,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/cable{
-	icon_state = "2-8"
-	},
-/obj/effect/mapping_helpers/airlock/autoname,
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/disposalpipe/segment,
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "agA" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 9
@@ -11173,14 +11161,9 @@
 /area/station/maintenance/asmaint)
 "bMm" = (
 /obj/structure/filingcabinet,
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 8
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/obj/machinery/alarm/directional/west,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "bMt" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -13698,16 +13681,12 @@
 /turf/simulated/floor/plating,
 /area/station/hallway/primary/central/east)
 "cdZ" = (
-/obj/structure/chair/comfy/brown{
-	dir = 4
-	},
-/obj/effect/landmark/start/nanotrasen_career_trainer,
-/obj/machinery/light_switch/directional/north,
-/obj/effect/turf_decal/tiles/department/virology/side{
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/small{
 	dir = 1
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "ceb" = (
 /obj/machinery/cryopod/robot,
 /obj/machinery/camera{
@@ -28381,7 +28360,7 @@
 /area/station/maintenance/asmaint2)
 "eQg" = (
 /turf/simulated/wall/r_wall,
-/area/station/procedure/trainer_office)
+/area/station/maintenance/abandoned_office)
 "eQq" = (
 /obj/structure/bed/dogbed{
 	name = "Brain's bed"
@@ -29478,14 +29457,11 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/machinery/alarm/directional/east,
-/obj/structure/disposalpipe/segment,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 4
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "feG" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -30570,17 +30546,14 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/science/toxins/mixing)
 "fqD" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/item/chair/wood,
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
 /obj/machinery/power/apc/directional/north,
-/obj/machinery/disposal,
-/obj/structure/disposalpipe/trunk,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 5
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "fqI" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
@@ -35105,23 +35078,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry)
 "gsu" = (
-/obj/structure/table/wood,
-/obj/item/paper_bin{
-	pixel_y = 4;
-	pixel_x = -5
+/obj/machinery/door/window/reinforced/normal{
+	dir = 4
 	},
-/obj/item/pen{
-	pixel_x = 8;
-	pixel_y = 8
-	},
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "gsB" = (
 /obj/structure/disposalpipe/segment/corner,
 /obj/effect/spawner/random/dirt/often,
@@ -37818,11 +37779,15 @@
 /area/station/command/office/blueshield)
 "gZM" = (
 /obj/structure/table/wood,
-/obj/item/flashlight/lamp/green{
-	pixel_y = 8
+/obj/structure/window/reinforced{
+	dir = 4
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/item/flashlight/lamp/green,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "gZS" = (
 /obj/effect/turf_decal/tiles/dark/checker,
 /obj/machinery/hologram/holopad,
@@ -46476,16 +46441,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/command/fore)
 "iNX" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/obj/machinery/camera{
-	c_tag = "Blueshield's Office";
-	dir = 1
-	},
-/obj/effect/turf_decal/tiles/department/virology/side,
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/obj/item/chair/wood/wings,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "iOd" = (
 /obj/structure/railing{
 	dir = 6
@@ -47931,22 +47889,19 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/solar_maintenance/fore_port)
 "jdL" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/small{
+	dir = 4
+	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/obj/structure/disposalpipe/segment,
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 6
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "jdN" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -54830,7 +54785,7 @@
 /area/station/hallway/primary/aft/west)
 "kAZ" = (
 /turf/simulated/wall,
-/area/station/procedure/trainer_office)
+/area/station/maintenance/abandoned_office)
 "kBa" = (
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 4
@@ -58282,14 +58237,10 @@
 /turf/simulated/floor/plating,
 /area/station/security/prison/cell_block/a)
 "lmd" = (
-/obj/effect/spawner/window/reinforced/polarized/grilled{
-	id = "bs"
-	},
-/obj/structure/cable{
-	icon_state = "0-4"
-	},
+/obj/effect/spawner/window/reinforced/grilled,
+/obj/structure/barricade/wooden,
 /turf/simulated/floor/plating,
-/area/station/procedure/trainer_office)
+/area/station/maintenance/abandoned_office)
 "lme" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -72205,12 +72156,12 @@
 /obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/structure/disposalpipe/junction{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/effect/turf_decal/tiles/department/medical/corner{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /turf/simulated/floor/plasteel,
@@ -74008,12 +73959,11 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal/north)
 "oIe" = (
-/obj/machinery/economy/vending/traindrobe,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 9
+/obj/machinery/photocopier{
+	toner = 0
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "oIp" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/glass/rag,
@@ -77338,19 +77288,12 @@
 /turf/space,
 /area/station/engineering/solar/aft_starboard)
 "ptU" = (
-/obj/machinery/door/window/classic/normal{
-	name = "Glass Door";
-	dir = 8
-	},
-/obj/effect/mapping_helpers/airlock/windoor/access/all/procedure/trainer{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/structure/table/wood,
+/obj/machinery/door/window/reinforced/normal{
 	dir = 4
 	},
-/obj/effect/turf_decal/tiles/department/virology/side,
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "ptZ" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -80514,12 +80457,12 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
 "qgi" = (
-/obj/structure/chair/comfy/brown{
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/effect/landmark/start/nanotrasen_career_trainer,
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "qgv" = (
 /obj/structure/chair/comfy/black{
 	dir = 8
@@ -82761,11 +82704,13 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/north)
 "qGr" = (
-/obj/structure/chair/comfy/black{
-	dir = 8
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/spawner/random/trash/spread_tiles,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "qGB" = (
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/stripes/corner{
@@ -85397,6 +85342,12 @@
 	},
 /turf/space,
 /area/space)
+"rkh" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/command/starboard)
 "rki" = (
 /obj/structure/rack,
 /obj/item/storage/belt/medical,
@@ -89963,23 +89914,8 @@
 	},
 /area/station/service/clown/secret)
 "slY" = (
-/obj/structure/chair/comfy/black{
-	dir = 8
-	},
-/obj/machinery/door_control{
-	id = "nct";
-	name = "Office Door";
-	normaldoorcontrol = 1;
-	pixel_x = -25;
-	req_access = list(80);
-	pixel_y = -1
-	},
-/obj/machinery/firealarm/directional/north,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "slZ" = (
 /obj/machinery/economy/vending/cigarette,
 /obj/machinery/camera{
@@ -92135,12 +92071,10 @@
 /turf/simulated/floor/catwalk,
 /area/station/maintenance/disposal/east)
 "sJW" = (
-/obj/structure/closet,
-/obj/effect/turf_decal/tiles/department/virology/side{
-	dir = 10
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/papershredder,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "sJX" = (
 /obj/effect/spawner/window/reinforced/polarized/grilled{
 	id = "rd"
@@ -111329,12 +111263,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft/west)
 "wNY" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+/obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/effect/turf_decal/tiles/department/virology/side,
-/turf/simulated/floor/plasteel/dark,
-/area/station/procedure/trainer_office)
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "wOc" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
@@ -154074,7 +154007,7 @@ abW
 cMz
 sqW
 vHG
-cRT
+rkh
 bIl
 eQg
 slY

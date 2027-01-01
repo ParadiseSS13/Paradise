@@ -145,6 +145,15 @@
 	requires_power = FALSE
 	hide_attacklogs = TRUE
 
+/area/nct_sat
+	name = "Nanotrasen Career Trainer Satellite"
+	icon_state = "nct_sat"
+	area_icon_text = "NCTSAT."
+	area_icon_color = AREA_COLOR_AWAY1
+	requires_power = FALSE
+	hide_attacklogs = TRUE
+	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
+
 /area/backrooms
 	name = "Backrooms"
 	icon_state = "yellow"

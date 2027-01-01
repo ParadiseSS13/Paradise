@@ -596,6 +596,10 @@
 /obj/effect/turf_decal/tiles/department/virology/side,
 /turf/simulated/floor/holofloor,
 /area/holodeck/source_emptycourt)
+"bY" = (
+/obj/item/kirbyplants/large,
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "bZ" = (
 /obj/structure/chair/sofa/right,
 /turf/simulated/floor/carpet/black,
@@ -903,6 +907,19 @@
 /obj/structure/sink/kitchen/directional/north,
 /turf/simulated/floor/plasteel/white,
 /area/ghost_bar)
+"di" = (
+/obj/structure/shelf/medbay,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/organ/internal/cyberimp/arm/surgery,
+/obj/item/organ/internal/cyberimp/arm/surgery,
+/obj/item/organ/internal/cyberimp/arm/surgery,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "dj" = (
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 8
@@ -1370,6 +1387,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/admin)
+"fl" = (
+/obj/effect/landmark/start/nanotrasen_career_trainer,
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "fm" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plasteel,
@@ -1818,6 +1839,13 @@
 	},
 /turf/simulated/floor/plating/abductor,
 /area/abductor_ship)
+"gO" = (
+/mob/living/basic/pet/penguin/eldrich{
+	name = "Thoth";
+	desc = "Teacher of all she surveys."
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "gP" = (
 /obj/structure/flora/tree/pine,
 /turf/simulated/floor/plating/asteroid/snow,
@@ -4535,6 +4563,12 @@
 /obj/item/clothing/mask/gas,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
+"pd" = (
+/obj/machinery/door/airlock/hatch/syndicate{
+	name = "CentCom Access"
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "pe" = (
 /obj/structure/table/wood,
 /obj/item/storage/fancy/cigarettes/cigpack_robustgold{
@@ -5299,6 +5333,12 @@
 /obj/item/grenade/chem_grenade/large,
 /turf/simulated/floor/plasteel/freezer,
 /area/admin)
+"rv" = (
+/obj/machinery/door/window/classic/normal{
+	dir = 1
+	},
+/turf/simulated/floor/carpet/royalblack,
+/area/nct_sat)
 "rw" = (
 /turf/simulated/floor/carpet/arcade,
 /area/syndicate_mothership)
@@ -6008,6 +6048,22 @@
 	},
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
+"uc" = (
+/obj/machinery/teleport/station/upgraded,
+/obj/machinery/light/small,
+/turf/simulated/floor/wood,
+/area/nct_sat)
+"ud" = (
+/obj/structure/shelf/engineering,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/organ/internal/cyberimp/arm/toolset,
+/obj/item/organ/internal/cyberimp/arm/toolset,
+/obj/item/organ/internal/cyberimp/arm/toolset,
+/obj/machinery/light/small,
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "ue" = (
 /obj/machinery/door/window{
 	dir = 8;
@@ -6653,6 +6709,19 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
+"vZ" = (
+/obj/machinery/teleport/hub/upgraded{
+	admin_usage = 1
+	},
+/obj/effect/mapping_helpers/airlock/windoor/access/all/procedure/trainer{
+	dir = 1
+	},
+/obj/machinery/door/window/classic/normal{
+	dir = 1;
+	name = "Anti-Penguin Windoor"
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "wa" = (
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 1
@@ -6899,6 +6968,12 @@
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel/white,
 /area/ghost_bar)
+"wQ" = (
+/obj/machinery/computer/teleporter{
+	dir = 1
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "wS" = (
 /obj/structure/gunrack,
 /obj/item/gun/energy/kinetic_accelerator/shockwave{
@@ -7170,6 +7245,12 @@
 "xI" = (
 /turf/simulated/wall/indestructible/fakeglass,
 /area/centcom/suppy)
+"xJ" = (
+/obj/machinery/computer/crew/advanced{
+	dir = 4
+	},
+/turf/simulated/floor/carpet/royalblack,
+/area/nct_sat)
 "xK" = (
 /obj/item/gun/magic/wand/resurrection/debug,
 /obj/structure/table/wood/fancy/purple,
@@ -8002,6 +8083,12 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/admin)
+"AJ" = (
+/obj/structure/table/wood,
+/obj/item/paper_bin,
+/obj/item/pen,
+/turf/simulated/floor/carpet/royalblack,
+/area/nct_sat)
 "AN" = (
 /obj/structure/railing/corner{
 	dir = 1
@@ -8319,6 +8406,18 @@
 	},
 /turf/simulated/floor/backrooms_carpet,
 /area/backrooms)
+"BW" = (
+/obj/structure/table/wood,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -2;
+	pixel_y = 1
+	},
+/obj/item/storage/toolbox/electrical{
+	pixel_x = 5;
+	pixel_y = 10
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "BX" = (
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/wizard_station)
@@ -9166,6 +9265,13 @@
 /obj/machinery/light/floor,
 /turf/simulated/floor/plasteel/freezer,
 /area/ghost_bar)
+"ES" = (
+/obj/effect/mob_spawn/human/alive/nct,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "ET" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
@@ -9486,6 +9592,10 @@
 /obj/structure/flora/ausbushes/palebush,
 /turf/simulated/floor/grass,
 /area/tdome/tdomeobserve)
+"FT" = (
+/obj/effect/landmark/start/nanotrasen_career_trainer,
+/turf/simulated/floor/carpet/royalblack,
+/area/nct_sat)
 "FU" = (
 /obj/machinery/computer/arcade{
 	dir = 8
@@ -10757,6 +10867,12 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
+"Ke" = (
+/obj/structure/mirror{
+	pixel_x = -32
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "Kg" = (
 /obj/machinery/light/spot{
 	dir = 8
@@ -10882,6 +10998,9 @@
 /obj/machinery/optable,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/administration)
+"KB" = (
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "KC" = (
 /obj/machinery/button/windowtint/directional/north,
 /turf/simulated/floor/wood,
@@ -11012,6 +11131,12 @@
 "KX" = (
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
+"KY" = (
+/obj/structure/sign/directions/bridge{
+	dir = 8
+	},
+/turf/simulated/wall/indestructible/riveted,
+/area/nct_sat)
 "KZ" = (
 /obj/machinery/computer/communications{
 	dir = 1
@@ -11900,6 +12025,14 @@
 /obj/machinery/computer/security/telescreen/entertainment,
 /turf/simulated/wall/indestructible/riveted,
 /area/centcom/specops)
+"Oa" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/effect/landmark/start/nanotrasen_career_trainer,
+/obj/structure/chair/office/dark,
+/turf/simulated/floor/carpet/royalblack,
+/area/nct_sat)
 "Ob" = (
 /obj/item/deck/cards,
 /obj/item/bikehorn/golden,
@@ -12235,6 +12368,11 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/tdome/arena)
+"OX" = (
+/obj/structure/table/wood,
+/obj/item/flashlight/lamp,
+/turf/simulated/floor/carpet/royalblack,
+/area/nct_sat)
 "OY" = (
 /obj/structure/table/wood,
 /obj/item/melee/chainofcommand,
@@ -12664,6 +12802,16 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/control)
+"Ql" = (
+/obj/structure/shelf/engineering,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/organ/internal/cyberimp/arm/toolset,
+/obj/item/organ/internal/cyberimp/arm/toolset,
+/obj/item/organ/internal/cyberimp/arm/toolset,
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "Qm" = (
 /obj/structure/rack,
 /obj/item/clothing/suit/space/hardsuit/syndi,
@@ -12895,6 +13043,9 @@
 /obj/machinery/economy/vending/cigarette/syndicate/free,
 /turf/simulated/floor/carpet/black,
 /area/ghost_bar)
+"QZ" = (
+/turf/simulated/floor/carpet/royalblack,
+/area/nct_sat)
 "Ra" = (
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
@@ -13238,6 +13389,9 @@
 /obj/item/storage/bag/dice,
 /turf/simulated/floor/wood,
 /area/ghost_bar)
+"Si" = (
+/turf/simulated/wall/indestructible/riveted,
+/area/nct_sat)
 "Sk" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/flora/ausbushes/brflowers,
@@ -14091,6 +14245,16 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/centcom/evac)
+"Vh" = (
+/obj/structure/shelf/medbay,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/autosurgeon/organ/one_use,
+/obj/item/organ/internal/cyberimp/arm/surgery,
+/obj/item/organ/internal/cyberimp/arm/surgery,
+/obj/item/organ/internal/cyberimp/arm/surgery,
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "Vi" = (
 /obj/structure/table/wood,
 /obj/item/taperecorder,
@@ -15152,6 +15316,10 @@
 /obj/structure/flora/ausbushes/pointybush,
 /turf/simulated/floor/grass,
 /area/tdome/tdomeobserve)
+"YG" = (
+/obj/machinery/economy/vending/traindrobe,
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "YH" = (
 /obj/effect/turf_decal/tiles/department/command/side,
 /obj/structure/table/reinforced,
@@ -15241,6 +15409,12 @@
 /obj/item/ammo_box/huntsman32,
 /turf/simulated/floor/plasteel,
 /area/admin)
+"YV" = (
+/obj/structure/mirror{
+	pixel_x = 32
+	},
+/turf/simulated/floor/wood,
+/area/nct_sat)
 "YX" = (
 /obj/structure/sign/public/restroom,
 /turf/simulated/wall/indestructible/riveted,
@@ -53934,11 +54108,11 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
+Si
+KY
+pd
+Si
+Si
 aN
 aN
 aN
@@ -54191,11 +54365,11 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
+Si
+di
+KB
+ud
+Si
 aN
 aN
 aN
@@ -54446,15 +54620,15 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+Si
+Si
+Vh
+KB
+Ql
+Si
+Si
+Si
 aN
 aN
 aN
@@ -54703,15 +54877,15 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+bY
+Ke
+fl
+KB
+fl
+KB
+wQ
+Si
 aN
 aN
 aN
@@ -54960,15 +55134,15 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+ES
+KB
+KB
+gO
+KB
+KB
+uc
+Si
 aN
 aN
 aN
@@ -55217,15 +55391,15 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+bY
+YV
+FT
+QZ
+FT
+KB
+vZ
+Si
 aN
 aN
 aN
@@ -55474,15 +55648,15 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+Si
+Si
+xJ
+OX
+QZ
+BW
+Si
+Si
 aN
 aN
 aN
@@ -55733,12 +55907,12 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+Oa
+AJ
+QZ
+YG
+Si
 aN
 aN
 aN
@@ -55990,12 +56164,12 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+QZ
+rv
+QZ
+bY
+Si
 aN
 aN
 aN
@@ -56247,12 +56421,12 @@ aN
 aN
 aN
 aN
-aN
-aN
-aN
-aN
-aN
-aN
+Si
+Si
+Si
+Si
+Si
+Si
 aN
 aN
 aN
