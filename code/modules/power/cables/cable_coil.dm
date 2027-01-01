@@ -163,7 +163,7 @@ GLOBAL_LIST_INIT(cable_coil_recipes, list (new/datum/stack_recipe/cable_restrain
 
 	if(istype(used, /obj/item/toy/crayon))
 		var/obj/item/toy/crayon/C = used
-		cable_color(C.dye_color)
+		cable_color(C.crayon_color)
 		return ITEM_INTERACT_COMPLETE
 
 	return ..()
