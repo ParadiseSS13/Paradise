@@ -339,6 +339,7 @@ FIRE ALARM
 /obj/machinery/firealarm/Destroy()
 	LAZYREMOVE(GLOB.firealarm_soundloop.output_atoms, src)
 	var/area/our_area = get_area(src)
+	GLOB.alarm_manager.cancel_alarm("Fire", our_area, src) // This does not cancel the entire alarm, just this one atom
 	LAZYREMOVE(our_area.firealarms, src)
 	return ..()
 
