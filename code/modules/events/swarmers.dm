@@ -3,11 +3,19 @@
 	nominal_severity = EVENT_LEVEL_MODERATE
 	role_weights = list(ASSIGNMENT_ENGINEERING = 5, ASSIGNMENT_SECURITY = 3, ASSIGNMENT_CREW = 0.8)
 	role_requirements = list(ASSIGNMENT_ENGINEERING = 1, ASSIGNMENT_SECURITY = 1, ASSIGNMENT_CREW = 20)
+	announceWhen = 180
+	var/successSpawn = FALSE
 	/// The name of the notification for dchat
 	var/notify_title = "swarmer portal"
 
 /datum/event/swarmers/setup()
 	impact_area = findMaintananceEventArea()
+
+/datum/event/swarmers/announce(false_alarm)
+	if(successSpawn || false_alarm)
+		GLOB.major_announcement.Announce("Swarmer infestation detected aboard [station_name()]. All personnel must contain the outbreak.", "Biohazard Alert", 'sound/effects/siren-spooky.ogg', new_sound2 = 'sound/AI/outbreak_swarmers.ogg')
+	else
+		log_and_message_admins("Warning: Could not spawn any mobs for event Swarmer Infestation")
 
 /datum/event/swarmers/start()
 	if(isnull(impact_area))
@@ -27,6 +35,7 @@
 		var/image/alert_overlay = image('icons/mob/swarmer.dmi', "ui_replicate")
 		notify_ghosts("\A [src] is about to spawn in [get_area(T)].", title = notify_title, source = T, alert_overlay = alert_overlay, flashwindow = FALSE, action = NOTIFY_FOLLOW)
 		addtimer(CALLBACK(src, PROC_REF(spawn_portal), T), 5 SECONDS)
+		successSpawn = TRUE
 		return
 
 	log_debug("swarmers failed to find a valid turf in [impact_area]")
