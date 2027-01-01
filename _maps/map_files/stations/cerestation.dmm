@@ -46688,7 +46688,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
 "iQE" = (
-/obj/machinery/power/compressor{
+/obj/machinery/turbine_compressor{
 	comp_id = "incineratorturbine";
 	dir = 8
 	},

@@ -21492,7 +21492,7 @@
 	},
 /area/station/service/chapel)
 "cwB" = (
-/obj/machinery/power/compressor{
+/obj/machinery/turbine_compressor{
 	comp_id = "incineratorturbine";
 	dir = 1
 	},

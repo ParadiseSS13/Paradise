@@ -53859,7 +53859,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/asmaint)
 "wGv" = (
-/obj/machinery/power/compressor{
+/obj/machinery/turbine_compressor{
 	comp_id = "incineratorturbine";
 	dir = 4;
 	luminosity = 2
