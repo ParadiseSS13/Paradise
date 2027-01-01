@@ -1000,6 +1000,38 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		if(target)
 			open_nearest_door(target)
 
+/mob/living/silicon/ai/proc/attempt_mech_control(obj/tgvehicle/sealed/mecha/M)
+	if(!M)
+		return
+
+	var/mech_has_controlbeacon = FALSE
+	if(M.tracker && istype(M.tracker, /obj/item/mecha_parts/mecha_tracking/ai_control))
+		mech_has_controlbeacon = TRUE
+	if(!can_dominate_mechs && !mech_has_controlbeacon)
+		message_admins("Warning: possible href exploit by [key_name(usr)] - attempted control of a mecha without can_dominate_mechs or a control beacon in the mech.")
+		log_debug("Warning: possible href exploit by [key_name(usr)] - attempted control of a mecha without can_dominate_mechs or a control beacon in the mech.")
+		return
+
+	if(controlled_mech)
+		to_chat(src, SPAN_WARNING("You are already loaded into an onboard computer!"))
+		return
+	if(!GLOB.cameranet.check_camera_vis(M))
+		to_chat(src, SPAN_WARNING("Exosuit is no longer near active cameras."))
+		return
+	if(lacks_power())
+		to_chat(src, SPAN_WARNING("You're depowered!"))
+		return
+	if(!isturf(loc))
+		to_chat(src, SPAN_WARNING("You aren't in your core!"))
+		return
+	if(M.driver_amount() && !can_dominate_mechs)
+		to_chat(src, SPAN_WARNING("This exosuit has a pilot and cannot be controlled."))
+		return
+	if(M)
+		deploy_action.Remove(src)
+		redeploy_action.Remove(src)
+		M.transfer_ai(AI_MECH_HACK, src, usr) // Called on the mech itself.
+
 /mob/living/silicon/ai/bullet_act(obj/projectile/Proj)
 	..(Proj)
 	return 2

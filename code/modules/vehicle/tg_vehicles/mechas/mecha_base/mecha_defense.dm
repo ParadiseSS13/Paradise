@@ -168,17 +168,15 @@
 	for(var/X in equipment)
 		var/obj/item/mecha_parts/mecha_equipment/ME = X
 		ME.ex_act(severity)
-	for(var/Y in trackers)
-		var/obj/item/mecha_parts/mecha_tracking/MT = Y
-		MT.ex_act(severity)
+	if(tracker)
+		tracker.ex_act(severity)
 	var/list/people_having_a_bad_day = return_occupants()
 	for(var/mob/living/L in people_having_a_bad_day)
 		L.ex_act(severity)
 
 /obj/tgvehicle/sealed/mecha/handle_atom_del(atom/A)
 	update_icon()
-	if(A in trackers)
-		trackers -= A
+	tracker = null
 
 /obj/tgvehicle/sealed/mecha/Destroy()
 	var/list/eepers = return_occupants()
@@ -207,7 +205,7 @@
 	connected_port = null
 	QDEL_NULL(spark_system)
 	QDEL_NULL(smoke_system)
-	QDEL_LIST_CONTENTS(trackers)
+	tracker = null
 	remove_from_all_data_huds()
 	GLOB.mechas_list -= src
 	. = ..()

@@ -111,7 +111,7 @@
 	var/obj/machinery/atmospherics/unary/portables_connector/connected_port = null
 
 	var/obj/item/radio/radio = null
-	var/list/trackers = list()
+	var/obj/item/mecha_parts/mecha_tracking/tracker = null
 
 	/// Voice kit we start with
 	var/default_voice_kit = /obj/item/mecha_modkit/voice
@@ -271,6 +271,28 @@
 		ME.give_targeted_action()
 	update_actions()
 	give_alerts(M)
+
+/obj/tgvehicle/sealed/mecha/mob_exit(mob/M, silent, randomstep)
+	if(!is_ai(M))
+		return ..()
+	var/mob/living/silicon/ai/AI = M
+	if(!AI.linked_core || QDELETED(AI.linked_core))
+		to_chat(AI, SPAN_USERDANGER("Inactive core destroyed. Unable to return."))
+		AI.linked_core = null
+		return
+	AI.deploy_action.Grant(AI)
+	AI.redeploy_action.Grant(AI)
+	to_chat(AI, SPAN_NOTICE("Returning to core..."))
+	AI.controlled_mech = null
+	if(istype(AI.eyeobj))
+		AI.remote_control = AI.eyeobj
+		AI.reset_perspective(AI.eyeobj)
+	else
+		AI.eyeobj = new /mob/camera/eye/ai(loc, AI.name, AI, AI)
+	remove_occupant(AI)
+	AI.eyeobj?.set_loc(AI.linked_core.loc)
+	AI.forceMove(get_turf(AI.linked_core))
+	qdel(AI.linked_core)
 
 /obj/tgvehicle/sealed/mecha/remove_occupant(mob/M)
 	for(var/obj/item/mecha_parts/mecha_equipment/ME in equipment)
@@ -712,6 +734,115 @@
 		phasing = !phasing
 	. = phasing
 
+// MARK: Ai Control
+/obj/tgvehicle/sealed/mecha/attack_ai(mob/living/silicon/ai/user)
+	if(!is_ai(user))
+		return
+	//Allows the Malf to scan a mech's status and loadout, helping it to decide if it is a worthy chariot.
+	if(user.can_dominate_mechs)
+		examine(user) //Get diagnostic information!
+		if(tracker && tracker.ai_beacon)
+			to_chat(user, SPAN_DANGER("Warning: Tracking Beacon detected. Enter at your own risk. Beacon Data:"))
+			to_chat(user, "[tracker.get_mecha_info_text()]")
+		//Nothing like a big, red link to make the player feel powerful!
+		var/result = tgui_alert(user, "ASSUME DIRECT CONTROL?", "AI Exosuit Override", list("Assume Control", "Abort"))
+		if(result == "Assume Control")
+			user.attempt_mech_control(src)
+	else
+		examine(user)
+		if(driver_amount())
+			to_chat(user, SPAN_WARNING("This exosuit has a pilot and cannot be controlled."))
+			return
+		var/can_control_mech = FALSE
+		if(tracker && tracker.ai_beacon)
+			can_control_mech = TRUE
+			to_chat(user, "[SPAN_NOTICE("[bicon(src)] Status of [name]:")]\n\
+				[tracker.get_mecha_info_text()]")
+		if(!can_control_mech)
+			to_chat(user, SPAN_WARNING("You cannot control exosuits without AI control beacons installed."))
+			return
+		var/result = tgui_alert(user, "test", SPAN_USERDANGER("ASSUME DIRECT CONTROL?"), list("Assume Control", "Abort"))
+		if(result == "Assume Control")
+			user.attempt_mech_control(src)
+
+/obj/tgvehicle/sealed/mecha/transfer_ai(interaction, mob/user, mob/living/silicon/ai/AI, obj/item/aicard/card)
+	if(!..())
+		return
+ // Transfer from core or card to mech. Proc is called by mech.
+	switch(interaction)
+		if(AI_TRANS_TO_CARD) // Upload AI from mech to AI card.
+			if(!maint_access) // Mech must be in maint mode to allow carding.
+				to_chat(user, SPAN_WARNING("[name] must have maintenance protocols active in order to allow a transfer."))
+				return
+			AI = return_ai()
+			if(!AI) // Mech does not have an AI for a pilot
+				to_chat(user, SPAN_WARNING("No AI detected in the [name] onboard computer."))
+				return
+			if(AI.mind.special_role) // Malf AIs cannot leave mechs. Except through death.
+				to_chat(user, SPAN_BOLDANNOUNCEIC("ACCESS DENIED."))
+				return
+			AI.aiRestorePowerRoutine = 0// So the AI initially has power.
+			AI.control_disabled = TRUE
+			AI.aiRadio.disabledAi = TRUE
+			remove_occupant(AI)
+			AI.forceMove(card)
+			AI.controlled_mech = null
+			AI.remote_control = null
+			to_chat(AI, SPAN_WARNING("You have been downloaded to a mobile storage device. Wireless connection offline."))
+			to_chat(user, "[SPAN_BOLDNOTICE("Transfer successful")]: [AI.name] ([rand(1000,9999)].exe) removed from [name] and stored within local memory.")
+			card.held_ai = AI
+
+		if(AI_MECH_HACK) // Called by AIs on the mech
+			AI.linked_core = new /obj/structure/ai_core/deactivated(AI.loc)
+			if(AI.can_dominate_mechs)
+				for(var/mob/living/silicon/ai/A in occupants)
+					to_chat(A, SPAN_WARNING("CRITICAL ERROR: Hostile Artificial Intelligence Invasion Detected!"))
+					A.gib() // If one Malf decides to steal a mech from another AI (even other Malfs!), they are destroyed, as they have nowhere to go when replaced.
+				if(driver_amount()) // Oh, I am sorry, were you using that?
+					to_chat(AI, SPAN_WARNING("Pilot detected! Forced ejection initiated!"))
+				pilot_message(SPAN_DANGER("You have been forcibly ejected!"))
+				dump_mobs()
+			ai_enter_mech(AI, interaction)
+
+		if(AI_TRANS_FROM_CARD) // Using an AI card to upload to a mech.
+			AI = card.held_ai
+			if(!AI)
+				to_chat(user, SPAN_WARNING("There is no AI currently installed on this device."))
+				return
+			else if(AI.stat || !AI.client)
+				to_chat(user, SPAN_WARNING("[AI.name] is currently unresponsive, and cannot be uploaded."))
+				return
+			else if(driver_amount() || dna) // Normal AIs cannot steal mechs!
+				to_chat(user, SPAN_WARNING("Access denied. [name] is [driver_amount() ? "currently occupied" : "secured with a DNA lock"]."))
+				return
+			AI.control_disabled = FALSE
+			AI.aiRadio.disabledAi = FALSE
+			to_chat(user, "[SPAN_BOLDNOTICE("Transfer successful")]: [AI.name] ([rand(1000,9999)].exe) installed and executed successfully. Local copy has been removed.")
+			ai_enter_mech(AI, interaction)
+			card.held_ai = null
+
+//Hack and From Card interactions share some code, so leave that here for both to use.
+/obj/tgvehicle/sealed/mecha/proc/ai_enter_mech(mob/living/silicon/ai/AI, interaction)
+	var/mob/camera/eye/hologram/hologram_eye = AI.remote_control
+	if(istype(hologram_eye))
+		hologram_eye.release_control()
+		qdel(hologram_eye)
+	AI.aiRestorePowerRoutine = 0
+	mob_enter(AI)
+	AI.cancel_camera()
+	AI.controlled_mech = src
+	AI.remote_control = src
+	AI.reset_perspective(src)
+	AI.can_shunt = FALSE // ONE AI ENTERS. NO AI LEAVES.
+	to_chat(AI, "[AI.can_dominate_mechs ? SPAN_BOLDNOTICE("Takeover of [name] complete! You are now permanently loaded onto the onboard computer. Do not attempt to leave the station sector!") \
+	: SPAN_NOTICE("You have been uploaded to a mech's onboard computer.")]")
+	to_chat(AI, SPAN_BOLDNOTICE("Use Middle-Mouse to activate mech functions and equipment. Click normally for AI interactions."))
+
+/obj/tgvehicle/sealed/mecha/proc/return_ai()
+	for(var/mob/M in occupants)
+		if(is_ai(M))
+			return M
+
 // MARK: Internal Damage
 /obj/tgvehicle/sealed/mecha/proc/try_internal_damage(list/possible_int_damage, ignore_threshold = FALSE)
 	if(!islist(possible_int_damage) || !length(possible_int_damage))
@@ -968,6 +1099,27 @@
 			SPAN_NOTICE("[user] attaches [E] to [src]."),
 			SPAN_NOTICE("You attach [E] to [src].")
 		)
+		add_fingerprint(user)
+		return ITEM_INTERACT_COMPLETE
+
+	if(istype(used, /obj/item/mecha_parts/mecha_tracking))
+		var/obj/item/mecha_parts/mecha_tracking/T = used
+		if(tracker && tracker.type == T.type && tracker.charges_left == initial(tracker.charges_left))
+			to_chat(user, SPAN_WARNING("[src] already has a [tracker.name]."))
+			return ITEM_INTERACT_COMPLETE
+		if(!user.drop_item())
+			to_chat(user, SPAN_WARNING("[T] is stuck to your hand!"))
+			return ITEM_INTERACT_COMPLETE
+		if(tracker)
+			to_chat(user, SPAN_NOTICE("You remove [src]'s tracking device"))
+			user.put_in_hands(tracker)
+		tracker = T
+		T.forceMove(src)
+		user.visible_message(
+			SPAN_NOTICE("[user] attaches [T] to [src]."),
+			SPAN_NOTICE("You attach [T] to [src].")
+		)
+		diag_hud_set_mechtracking()
 		add_fingerprint(user)
 		return ITEM_INTERACT_COMPLETE
 
