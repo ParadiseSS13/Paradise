@@ -118,6 +118,7 @@ GLOBAL_LIST_INIT(false_alarm_types, list(
 	/datum/event/apc_overload, \
 	/datum/event/apc_short, \
 	/datum/event/blob, \
+	/datum/event/swarmers, \
 	/datum/event/brand_intelligence, \
 	/datum/event/bureaucratic_error, \
 	/datum/event/communications_blackout, \
