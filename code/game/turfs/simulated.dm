@@ -32,10 +32,6 @@
 	var/fuel_burnt = 0
 	/// When do we last remember having wind?
 	var/wind_tick = null
-	/// Wind's X component
-	var/wind_x = null
-	/// Wind's Y component
-	var/wind_y = null
 	/// How many moles of gas the tile had when MILLA reported the wind
 	var/wind_moles = 0
 	/// Wind effect
