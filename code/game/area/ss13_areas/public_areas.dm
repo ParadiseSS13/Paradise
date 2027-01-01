@@ -259,6 +259,11 @@
 	icon_state = "vacantoffice"
 	area_icon_text = "VACANT\nOFFICE"
 
+/area/station/public/hangar
+	name = "Public Hangar"
+	icon_state = "public_hangar"
+	area_icon_text = "PUBLIC\nHANGAR"
+
 //Storage
 /area/station/public/storage
 	sound_environment = SOUND_AREA_STANDARD_STATION
