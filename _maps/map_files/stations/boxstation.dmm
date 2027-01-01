@@ -66920,6 +66920,10 @@
 	dir = 4
 	},
 /obj/structure/barricade/wooden,
+/obj/effect/mapping_helpers/airlock/autoname,
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/abandoned_office)
 "nuq" = (
@@ -70636,6 +70640,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/asmaint2)
+"oVR" = (
+/obj/structure/table/wood,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/item/toner,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "oVU" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -83377,6 +83389,10 @@
 /obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plasteel,
 /area/station/security/prisonershuttle)
+"uyh" = (
+/obj/item/chair/wood/wings,
+/turf/simulated/floor/plasteel,
+/area/station/maintenance/abandoned_office)
 "uyk" = (
 /obj/structure/closet/radiation,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -119380,7 +119396,7 @@ cYN
 cGV
 blf
 bhH
-iCC
+oVR
 bhG
 gHr
 gHr
@@ -120152,7 +120168,7 @@ uGq
 lnH
 gNX
 cvH
-emK
+uyh
 mUR
 gHr
 cvA
