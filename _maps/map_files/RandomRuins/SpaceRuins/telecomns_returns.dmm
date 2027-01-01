@@ -1786,7 +1786,7 @@
 /turf/simulated/floor/catwalk/airless,
 /area/space/nearstation/no_teleport)
 "CG" = (
-/obj/machinery/power/grounding_rod{
+/obj/machinery/grounding_rod{
 	anchored = 1
 	},
 /turf/simulated/floor/plasteel/dark{

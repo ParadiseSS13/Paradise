@@ -3131,7 +3131,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "DU" = (
-/obj/machinery/power/grounding_rod{
+/obj/machinery/grounding_rod{
 	anchored = 1
 	},
 /turf/simulated/floor/plating/airless,

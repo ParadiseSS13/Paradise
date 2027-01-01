@@ -185,8 +185,8 @@
 
 /datum/supply_packs/engineering/engine/grounding
 	name = "Grounding Rod Crate"
-	contains = list(/obj/machinery/power/grounding_rod,
-					/obj/machinery/power/grounding_rod)
+	contains = list(/obj/machinery/grounding_rod,
+					/obj/machinery/grounding_rod)
 	containername = "grounding rod crate"
 	containertype = /obj/structure/closet/crate/secure/electrical
 

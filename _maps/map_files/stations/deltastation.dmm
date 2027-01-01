@@ -28057,7 +28057,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "cjV" = (
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /turf/simulated/floor/plating,
 /area/station/maintenance/port)
 "cjY" = (
@@ -98318,7 +98318,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/permabrig)
 "xwD" = (
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/port)
 "xwL" = (

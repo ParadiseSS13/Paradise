@@ -2102,7 +2102,7 @@
 /area/ruin/ancientstation/rnd)
 "gz" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /obj/machinery/light/small{
 	dir = 4
 	},
@@ -2110,7 +2110,7 @@
 /area/ruin/ancientstation/thetacorridor)
 "gA" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /turf/simulated/floor/plating,
 /area/ruin/ancientstation/thetacorridor)
 "gB" = (

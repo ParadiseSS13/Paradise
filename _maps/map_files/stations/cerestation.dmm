@@ -7894,7 +7894,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal/northwest)
 "bnb" = (
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/tiles/department/engineering/side{
@@ -20651,7 +20651,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/service/barber)
 "dkG" = (
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /obj/structure/sign/poster/contraband/random/directional/north,
 /turf/simulated/floor/plating,
 /area/station/maintenance/maintcentral)
@@ -44085,7 +44085,7 @@
 /turf/simulated/floor/plating/asteroid/ancient,
 /area/station/maintenance/service/aft_port)
 "inY" = (
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/delivery/hollow,
 /obj/effect/turf_decal/tiles/department/engineering/side{

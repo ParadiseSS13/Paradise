@@ -322,7 +322,7 @@
 	var/mob/living/L = A
 	if(L.incorporeal_move || L.status_flags & GODMODE)
 		return
-	for(var/obj/machinery/power/grounding_rod/GR in orange(src, 2))
+	for(var/obj/machinery/grounding_rod/GR in orange(src, 2))
 		if(GR.anchored)
 			return
 	L.dust()
@@ -388,7 +388,7 @@
 		else if(closest_type >= ROD)
 			continue
 
-		else if(istype(A, /obj/machinery/power/grounding_rod))
+		else if(istype(A, /obj/machinery/grounding_rod))
 			closest_type = ROD
 			closest_atom = A
 
