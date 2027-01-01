@@ -130,6 +130,10 @@
 	xenobiology_compatible = TRUE
 	parallax_move_direction = WEST
 
+/area/shuttle/patient
+	name = "Patient Transport"
+	icon_state = "shuttle"
+	parallax_move_direction = EAST
 
 /area/shuttle/constructionsite
 	name = "\improper Construction Site Shuttle"
