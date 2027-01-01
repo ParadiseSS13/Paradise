@@ -10,7 +10,6 @@
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "aw" = (
-/obj/machinery/door/airlock/multi_tile/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -21,6 +20,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/multi_tile/glass,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/teleporter)
 "aD" = (
@@ -439,6 +439,7 @@
 	dir = 8
 	},
 /obj/machinery/airlock_controller/air_cycler/directional/south,
+/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
 /turf/simulated/floor/plating,
 /area/mine/space_outpost)
 "lt" = (
@@ -488,7 +489,6 @@
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/teleporter)
 "nj" = (
-/obj/effect/mapping_helpers/airlock/access/any/supply/mining_station,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
@@ -505,6 +505,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost/life_support)
 "nv" = (
@@ -737,6 +738,7 @@
 /obj/effect/map_effect/dynamic_airlock/door,
 /obj/effect/spawner/random/dirt/frequent,
 /obj/machinery/airlock_controller/air_cycler/directional/west,
+/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
 /turf/simulated/floor/plasteel/dark/full,
 /area/mine/space_outpost/hangar)
 "tv" = (
@@ -967,6 +969,17 @@
 "zn" = (
 /turf/simulated/floor/plating/asteroid/airless,
 /area/mine/unexplored/space_asteroid)
+"zr" = (
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
+/obj/machinery/door/airlock/multi_tile/glass{
+	name = "Main Airlock";
+	dir = 4
+	},
+/turf/simulated/floor/plasteel,
+/area/mine/space_outpost)
 "zB" = (
 /obj/effect/map_effect/dynamic_airlock/door,
 /obj/effect/spawner/random/dirt/frequent,
@@ -1280,6 +1293,7 @@
 /obj/effect/spawner/random/dirt/maybe,
 /obj/machinery/airlock_controller/air_cycler/directional/west,
 /obj/effect/map_effect/dynamic_airlock/door,
+/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
 /turf/simulated/floor/plating,
 /area/mine/space_outpost)
 "Id" = (
@@ -1964,6 +1978,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/space_outpost/hangar)
 "YS" = (
@@ -10665,7 +10680,7 @@ Dl
 Dl
 Dl
 Dl
-bf
+zr
 Dl
 aq
 aq
