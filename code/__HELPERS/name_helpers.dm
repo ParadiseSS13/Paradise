@@ -171,6 +171,8 @@ GLOBAL_DATUM(syndicate_code_response_regex, /regex)
 				. += ", "
 
 /proc/GenerateKey()
+	if(prob(1))
+		return "4"
 	var/newKey
 	newKey += pick("the", "if", "of", "as", "in", "a", "you", "from", "to", "an", "too", "little", "snow", "dead", "drunk", "rosebud", "duck", "al", "le")
 	newKey += pick("diamond", "beer", "mushroom", "assistant", "clown", "captain", "twinkie", "security", "nuke", "small", "big", "escape", "yellow", "gloves", "monkey", "engine", "nuclear", "ai")
