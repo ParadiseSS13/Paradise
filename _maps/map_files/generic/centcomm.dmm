@@ -4564,7 +4564,10 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "pd" = (
-/turf/simulated/wall/indestructible/fakedoor,
+/obj/machinery/door/airlock/hatch/syndicate{
+	name = "CentCom Access"
+	},
+/turf/simulated/floor/wood,
 /area/nct_sat)
 "pe" = (
 /obj/structure/table/wood,
@@ -11128,6 +11131,12 @@
 "KX" = (
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
+"KY" = (
+/obj/structure/sign/directions/bridge{
+	dir = 8
+	},
+/turf/simulated/wall/indestructible/riveted,
+/area/nct_sat)
 "KZ" = (
 /obj/machinery/computer/communications{
 	dir = 1
@@ -12361,10 +12370,7 @@
 /area/tdome/arena)
 "OX" = (
 /obj/structure/table/wood,
-/obj/item/flashlight/lamp{
-	pixel_x = -7;
-	pixel_y = 6
-	},
+/obj/item/flashlight/lamp,
 /turf/simulated/floor/carpet/royalblack,
 /area/nct_sat)
 "OY" = (
@@ -54103,7 +54109,7 @@ aN
 aN
 aN
 Si
-Si
+KY
 pd
 Si
 Si
