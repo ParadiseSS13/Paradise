@@ -1535,7 +1535,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/machinery/power/grounding_rod{
+/obj/machinery/grounding_rod{
 	anchored = 1
 	},
 /turf/simulated/floor/plating/airless,
@@ -2649,7 +2649,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/power/grounding_rod{
+/obj/machinery/grounding_rod{
 	anchored = 1
 	},
 /turf/simulated/floor/plating/airless,
@@ -3883,7 +3883,7 @@
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/control)
 "MK" = (
-/obj/machinery/power/grounding_rod{
+/obj/machinery/grounding_rod{
 	anchored = 1
 	},
 /turf/simulated/floor/plating/airless,

@@ -43856,7 +43856,7 @@
 /turf/simulated/floor/plasteel/white,
 /area/station/service/break_room)
 "iAS" = (
-/obj/machinery/power/grounding_rod{
+/obj/machinery/grounding_rod{
 	anchored = 1
 	},
 /obj/effect/turf_decal/delivery/hollow,

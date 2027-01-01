@@ -629,7 +629,7 @@ to destroy them and players will be able to make replacements.
 /obj/item/circuitboard/grounding_rod
 	board_name = "Grounding Rod"
 	icon_state = "engineering"
-	build_path = /obj/machinery/power/grounding_rod
+	build_path = /obj/machinery/grounding_rod
 	board_type = "machine"
 	origin_tech = "programming=3;powerstorage=3;magnets=3;plasmatech=2"
 	req_components = list(

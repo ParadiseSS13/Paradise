@@ -38515,7 +38515,7 @@
 /turf/simulated/floor/catwalk,
 /area/station/engineering/secure_storage)
 "cZI" = (
-/obj/machinery/power/grounding_rod,
+/obj/machinery/grounding_rod,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
 "cZL" = (

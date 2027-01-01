@@ -1171,8 +1171,8 @@
 		if(target_type > ROD)
 			continue
 
-		if(istype(test, /obj/machinery/power/grounding_rod))
-			var/obj/machinery/power/grounding_rod/rod = test
+		if(istype(test, /obj/machinery/grounding_rod))
+			var/obj/machinery/grounding_rod/rod = test
 			//We're adding machine damaging effects, rods need to be surefire
 			if(rod.anchored && !rod.panel_open)
 				if(target_type != ROD)
