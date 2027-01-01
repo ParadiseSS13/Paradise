@@ -155,6 +155,14 @@
 		ACCESS_SECURITY,
 		ACCESS_WEAPONS,
 	)
+	blacklisted_disabilities = list(
+		DISABILITY_FLAG_BLIND,
+		DISABILITY_FLAG_DEAF,
+		DISABILITY_FLAG_MUTE,
+		DISABILITY_FLAG_DIZZY,
+		DISABILITY_FLAG_PARAPLEGIC,
+	)
+	missing_limbs_allowed = FALSE
 	exp_map = list(EXP_TYPE_CREW = 600)
 	outfit = /datum/outfit/job/brig_pilot
 	difficulty = MEDIUM_DIFFICULTY
