@@ -113,7 +113,7 @@
 		)
 
 /obj/item/clothing/suit/apron/overalls
-	name = "coveralls"
+	name = "overalls"
 	desc = "A set of denim overalls."
 	icon_state = "overalls"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS
@@ -851,8 +851,10 @@
 	clothing_traits = list(TRAIT_RESTRAINED)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS|HANDS
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
-	strip_delay = 60
-	breakouttime = 3000
+	put_on_delay = 6 SECONDS // So we can't just table someone into a straightjacket.
+	strip_delay = 6 SECONDS
+	breakouttime = 5 MINUTES
+	resist_alert = /atom/movable/screen/alert/restrained/straightjacketed
 	insert_max = 0
 
 /obj/item/clothing/suit/ianshirt

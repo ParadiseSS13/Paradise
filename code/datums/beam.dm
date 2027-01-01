@@ -31,6 +31,8 @@
 	var/beam_color
 	///Should we use a turf for origin/target's x and y values instead
 	var/use_get_turf
+	/// ID of the timer that deletes the beam
+	var/delete_timer
 
 /datum/beam/New(
 	origin,
@@ -52,7 +54,7 @@
 	src.beam_color = beam_color
 	src.use_get_turf = use_get_turf
 	if(time < INFINITY)
-		QDEL_IN(src, time)
+		delete_timer = QDEL_IN(src, time)
 
 /**
  * Proc called by the atom Beam() proc. Sets up signals, and draws the beam for the first time.
@@ -91,6 +93,7 @@
 	INVOKE_ASYNC(src, PROC_REF(Draw))
 
 /datum/beam/Destroy()
+	deltimer(delete_timer)
 	QDEL_LIST_CONTENTS(elements)
 	QDEL_NULL(visuals)
 	UnregisterSignal(origin, list(COMSIG_MOVABLE_MOVED, COMSIG_PARENT_QDELETING))

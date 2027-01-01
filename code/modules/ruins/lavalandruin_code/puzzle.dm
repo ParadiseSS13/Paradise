@@ -310,7 +310,7 @@
 
 	var/mob/living/carbon/carbon_victim = target
 	//Handcuffed or unconcious
-	if(!(istype(carbon_victim) && carbon_victim.handcuffed || carbon_victim.stat != CONSCIOUS))
+	if(!(istype(carbon_victim) && HAS_TRAIT(carbon_victim, TRAIT_RESTRAINED) || carbon_victim.stat != CONSCIOUS))
 		to_chat(user,SPAN_NOTICE("[src] only accepts restrained or unconscious prisoners."))
 		return ITEM_INTERACT_COMPLETE
 

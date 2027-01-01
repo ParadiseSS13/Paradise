@@ -45,3 +45,5 @@ misc/announce_dig_reverb.ogg is a modification of misc/announce_dig.ogg introduc
 "hallucination.ogg" was produced by CRUNCH-Borg. Licenced under CC 3.0 BY-NC-SA.
 
 "cargo_pod_impact.ogg" was produced by CRUNCH-Borg. Licenced under CC 3.0 BY-NC-SA.
+
+"aac.ogg" was converted from Character Dialog Audio by Andalusio -- https://freesound.org/s/524736/ -- License: Creative Commons 0

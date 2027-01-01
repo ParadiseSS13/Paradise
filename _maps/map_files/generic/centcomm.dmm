@@ -1187,9 +1187,7 @@
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/bed/roller/holo,
 /turf/simulated/floor/plasteel/white,
 /area/centcom/control)
@@ -1990,15 +1988,7 @@
 	pixel_y = -23;
 	req_access = list(150)
 	},
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 3;
-	height = 5;
-	id = "sit_away";
-	name = "Syndicate Base";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 11
-	},
+/obj/docking_port/stationary/syndicate/sit_away,
 /turf/simulated/floor/plating,
 /area/shuttle/syndicate_sit)
 "hm" = (
@@ -2121,15 +2111,7 @@
 	},
 /obj/docking_port/mobile/sst,
 /obj/structure/fans/tiny,
-/obj/docking_port/stationary{
-	dir = 4;
-	dwidth = 7;
-	height = 5;
-	id = "sst_away";
-	name = "Syndicate Base";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 11
-	},
+/obj/docking_port/stationary/syndicate/sst_away,
 /turf/simulated/floor/plating,
 /area/shuttle/syndicate_elite)
 "hC" = (
@@ -2301,15 +2283,11 @@
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "id" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 32
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "ie" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -32
-	},
+/obj/item/radio/intercom/syndicate/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "if" = (
@@ -2683,7 +2661,9 @@
 /area/syndicate_mothership)
 "jm" = (
 /obj/structure/table/wood,
-/obj/item/radio/intercom/syndicate,
+/obj/item/radio/intercom/syndicate/directional/north{
+	pixel_y = 0
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "jn" = (
@@ -3017,10 +2997,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/syndicate_mothership)
 "kl" = (
-/obj/structure/extinguisher_cabinet{
-	name = "west bump";
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/wood,
 /area/centcom/evac)
 "km" = (
@@ -3121,14 +3098,7 @@
 /turf/simulated/floor/plating/asteroid/snow,
 /area/syndicate_mothership)
 "kC" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod2_away";
-	name = "recovery ship bay 2";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_two,
 /turf/space,
 /area/space/centcomm)
 "kD" = (
@@ -3832,9 +3802,7 @@
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "mH" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/syndicate/directional/south,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "mI" = (
@@ -3852,9 +3820,7 @@
 /turf/simulated/floor/carpet/arcade,
 /area/ghost_bar)
 "mM" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_y = 25
-	},
+/obj/item/radio/intercom/syndicate/directional/north,
 /obj/item/kirbyplants/large,
 /obj/effect/turf_decal/tiles/jobs/bar/checker,
 /turf/simulated/floor/plasteel,
@@ -4113,14 +4079,7 @@
 	id_tag = "s_docking_airlock"
 	},
 /obj/docking_port/mobile/ferry,
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 2;
-	height = 12;
-	id = "ferry_away";
-	name = "centcom bay 2";
-	width = 5
-	},
+/obj/docking_port/stationary/centcom/port_two,
 /turf/simulated/floor/plating,
 /area/shuttle/transport)
 "nx" = (
@@ -4289,15 +4248,7 @@
 /turf/simulated/floor/plasteel/freezer,
 /area/admin)
 "nV" = (
-/obj/docking_port/stationary{
-	area_type = /area/syndicate_mothership;
-	dwidth = 16;
-	height = 21;
-	id = "emergency_syndicate";
-	name = "404 Not Found";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 41
-	},
+/obj/docking_port/stationary/syndicate/evac,
 /turf/simulated/floor/plating/asteroid/snow,
 /area/syndicate_mothership)
 "nW" = (
@@ -5538,9 +5489,6 @@
 /obj/machinery/light/spot{
 	dir = 8
 	},
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -28
-	},
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate)
 "rQ" = (
@@ -5572,9 +5520,7 @@
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/transport)
 "rZ" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/syndicate/directional/west,
 /obj/machinery/economy/vending/boozeomat,
 /turf/simulated/floor/wood,
 /area/syndicate_mothership)
@@ -5813,9 +5759,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/tdome/tdomeadmin)
 "sX" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/carpet/red,
 /area/wizard_station)
 "sY" = (
@@ -6656,14 +6600,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/admin)
 "vL" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod1_away";
-	name = "recovery ship bay 1";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_one,
 /turf/space,
 /area/space/centcomm)
 "vM" = (
@@ -7327,14 +7264,7 @@
 /turf/simulated/floor/wood,
 /area/ghost_bar)
 "xR" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod4_away";
-	name = "recovery ship bay 4";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_four,
 /turf/space,
 /area/space/centcomm)
 "xS" = (
@@ -7466,9 +7396,7 @@
 /turf/simulated/floor/plasteel,
 /area/admin)
 "yp" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/carpet/black,
 /area/wizard_station)
 "yq" = (
@@ -8685,15 +8613,8 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/supply/general,
 /obj/docking_port/mobile/supply,
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 5;
-	height = 7;
-	id = "supply_away";
-	name = "supply centcom";
-	width = 12
-	},
 /obj/structure/fans/tiny,
+/obj/docking_port/stationary/centcom/supply,
 /turf/simulated/floor/plating,
 /area/shuttle/supply)
 "CF" = (
@@ -9027,9 +8948,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/admin)
 "DL" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 4
 	},
@@ -9066,9 +8985,7 @@
 /turf/simulated/floor/engine,
 /area/admin)
 "DS" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
@@ -9546,14 +9463,7 @@
 /turf/simulated/floor/wood,
 /area/ninja/outpost)
 "FC" = (
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 1;
-	height = 4;
-	id = "pod3_away";
-	name = "recovery ship bay 3";
-	width = 3
-	},
+/obj/docking_port/stationary/centcom/pod_three,
 /turf/space,
 /area/space/centcomm)
 "FD" = (
@@ -9830,9 +9740,7 @@
 /turf/simulated/floor/wood,
 /area/centcom/control)
 "Gv" = (
-/obj/item/radio/intercom/syndicate{
-	pixel_x = 28
-	},
+/obj/item/radio/intercom/syndicate/directional/east,
 /turf/simulated/floor/carpet/purple,
 /area/wizard_station)
 "Gx" = (
@@ -9889,9 +9797,7 @@
 /area/centcom/specops)
 "GG" = (
 /obj/structure/rack,
-/obj/item/radio/intercom/syndicate{
-	pixel_x = -28
-	},
+/obj/item/radio/intercom/syndicate/directional/west,
 /obj/item/kitchen/knife/shiv/carrot,
 /turf/simulated/floor/wood,
 /area/wizard_station)
@@ -10115,10 +10021,7 @@
 /obj/effect/turf_decal/tiles/white/corner{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	name = "north bump";
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel,
 /area/centcom/evac)
 "HB" = (
@@ -10138,22 +10041,12 @@
 	req_access = list(150)
 	},
 /obj/docking_port/mobile/nuke_ops,
-/obj/docking_port/stationary{
-	area_type = /area/syndicate_mothership;
-	dheight = 9;
-	dir = 2;
-	dwidth = 5;
-	height = 22;
-	id = "syndicate_away";
-	name = "syndicate base";
-	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless;
-	width = 18
-	},
 /obj/machinery/door/airlock/external/glass{
 	id_tag = "syndishuttle_door_ext";
 	name = "Ship External Airlock";
 	dir = 4
 	},
+/obj/docking_port/stationary/syndicate/nukie_away,
 /turf/simulated/floor/plating,
 /area/shuttle/syndicate)
 "HC" = (
@@ -11207,9 +11100,7 @@
 /obj/machinery/computer/communications{
 	dir = 1
 	},
-/obj/item/radio/intercom/specops{
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/specops/directional/south,
 /turf/simulated/floor/mineral/plastitanium/red,
 /area/shuttle/specops)
 "La" = (
@@ -11464,6 +11355,13 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/admin)
+"LO" = (
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
+	},
+/obj/item/radio/intercom/syndicate/directional/west,
+/turf/simulated/floor/mineral/plastitanium/red,
+/area/shuttle/syndicate)
 "LQ" = (
 /obj/machinery/door/poddoor/impassable{
 	name = "Heavy Supply";
@@ -13008,14 +12906,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/tdome/tdomeobserve)
 "QH" = (
-/obj/docking_port/stationary{
-	dir = 4;
-	dwidth = 16;
-	height = 21;
-	id = "emergency_away";
-	name = "emergency centcom";
-	width = 41
-	},
+/obj/docking_port/stationary/centcom/evac,
 /turf/space,
 /area/space/centcomm)
 "QK" = (
@@ -14226,15 +14117,7 @@
 	dir = 4
 	},
 /obj/docking_port/mobile/admin,
-/obj/docking_port/stationary{
-	dir = 2;
-	dwidth = 9;
-	height = 18;
-	id = "admin_away";
-	name = "centcom bay 1";
-	timid = 1;
-	width = 19
-	},
+/obj/docking_port/stationary/centcom/port_one,
 /turf/simulated/floor/plating,
 /area/shuttle/administration)
 "UU" = (
@@ -14736,14 +14619,7 @@
 	},
 /obj/docking_port/mobile/specops,
 /obj/structure/fans/tiny,
-/obj/docking_port/stationary{
-	dir = 8;
-	dwidth = 2;
-	height = 11;
-	id = "specops_away";
-	name = "centcom bay 3";
-	width = 5
-	},
+/obj/docking_port/stationary/centcom/port_three,
 /turf/simulated/floor/plating,
 /area/shuttle/specops)
 "WE" = (
@@ -15198,9 +15074,7 @@
 /obj/structure/chair{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/simulated/floor/plasteel/dark,
 /area/centcom/specops)
 "Ya" = (
@@ -15507,7 +15381,9 @@
 /turf/simulated/floor/carpet/black,
 /area/ghost_bar)
 "Za" = (
-/obj/item/radio/intercom/private,
+/obj/item/radio/intercom/private/directional/north{
+	pixel_y = 0
+	},
 /turf/simulated/wall,
 /area/centcom/control)
 "Zb" = (
@@ -61893,7 +61769,7 @@ nx
 gx
 gx
 gx
-gx
+LO
 rP
 KX
 KX

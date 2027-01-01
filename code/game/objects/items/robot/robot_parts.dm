@@ -261,6 +261,10 @@
 			if(!M.brainmob.key)
 				var/mob/dead/observer/G = M.brainmob.get_ghost()
 				if(G)
+					if(jobban_isbanned(G, "Cyborg") || jobban_isbanned(G, "nonhumandept"))
+						to_chat(user, SPAN_WARNING("This [used] is not fit to serve as a cyborg!"))
+						return ITEM_INTERACT_COMPLETE
+
 					if(M.next_possible_ghost_ping < world.time)
 						G.notify_cloning("Somebody is trying to borg you! Re-enter your corpse if you want to be borged!", 'sound/voice/liveagain.ogg', src)
 						M.next_possible_ghost_ping = world.time + 30 SECONDS // Avoid spam
