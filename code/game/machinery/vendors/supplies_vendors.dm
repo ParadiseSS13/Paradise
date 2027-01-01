@@ -64,34 +64,48 @@
 	category = VENDOR_TYPE_SUPPLIES
 	products = list(
 		/obj/item/stack/cable_coil/random = 10,
-		/obj/item/toner = 4,
-		/obj/item/camera = 4,
-		/obj/item/camera_film = 6,
-		/obj/item/storage/photo_album = 2,
-		/obj/item/stack/wrapping_paper = 4,
-		/obj/item/stack/package_wrap = 4,
+		/obj/item/toner = 10,
+		/obj/item/camera = 5,
+		/obj/item/camera_film = 10,
+		/obj/item/storage/photo_album = 5,
+		/obj/item/stack/wrapping_paper = 10,
+		/obj/item/stack/package_wrap = 10,
 		/obj/item/c_tube = 10,
-		/obj/item/hand_labeler = 4,
-		/obj/item/stack/tape_roll = 5,
+		/obj/item/hand_labeler = 5,
+		/obj/item/stack/tape_roll = 10,
 		/obj/item/paper = 10,
-		/obj/item/storage/fancy/crayons = 4,
+		/obj/item/storage/fancy/crayons = 5,
 		/obj/item/pen = 5,
 		/obj/item/pen/blue = 5,
 		/obj/item/pen/red = 5,
-		/obj/item/pen/fancy = 2,
+		/obj/item/pen/gray = 5,
+		/obj/item/pen/fancy = 5,
+		/obj/item/pen/multi = 5,
+		/obj/item/pen/multi/fountain = 5,
+		/obj/item/reagent_containers/glass/paint/red = 5,
+		/obj/item/reagent_containers/glass/paint/green = 5,
+		/obj/item/reagent_containers/glass/paint/blue = 5,
+		/obj/item/reagent_containers/glass/paint/yellow = 5,
+		/obj/item/reagent_containers/glass/paint/violet = 5,
+		/obj/item/reagent_containers/glass/paint/black = 5,
+		/obj/item/reagent_containers/glass/paint/white = 5,
+		/obj/item/reagent_containers/glass/paint/remover = 5,
 	)
 
 	contraband = list(
 		/obj/item/storage/toolbox/artistic = 1,
 		/obj/item/toy/crayon/mime = 1,
 		/obj/item/toy/crayon/rainbow = 1,
-		/obj/item/poster/random_contraband = 5,
+		/obj/item/pen/invisible = 1,
+		/obj/item/poster/random_contraband = 10,
 	)
 
 	prices = list(
 		/obj/item/stack/cable_coil/random = 20,
 		/obj/item/toner = 40,
 		/obj/item/pen/fancy = 40,
+		/obj/item/pen/multi = 100,
+		/obj/item/pen/multi/fountain = 150,
 	)
 
 /obj/machinery/economy/vending/artvend/free

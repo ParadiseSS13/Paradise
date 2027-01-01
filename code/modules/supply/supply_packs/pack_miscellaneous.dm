@@ -211,30 +211,6 @@
 	cost = 250
 	containername = "religious supplies crate"
 
-/datum/supply_packs/misc/artscrafts
-	name = "Arts and Crafts Supplies Crate"
-	contains = list(/obj/item/storage/fancy/crayons,
-	/obj/item/camera,
-	/obj/item/camera_film,
-	/obj/item/camera_film,
-	/obj/item/storage/photo_album,
-	/obj/item/stack/package_wrap,
-	/obj/item/reagent_containers/glass/paint/red,
-	/obj/item/reagent_containers/glass/paint/green,
-	/obj/item/reagent_containers/glass/paint/blue,
-	/obj/item/reagent_containers/glass/paint/yellow,
-	/obj/item/reagent_containers/glass/paint/violet,
-	/obj/item/reagent_containers/glass/paint/black,
-	/obj/item/reagent_containers/glass/paint/white,
-	/obj/item/reagent_containers/glass/paint/remover,
-	/obj/item/poster/random_official,
-	/obj/item/stack/wrapping_paper,
-	/obj/item/stack/wrapping_paper,
-	/obj/item/stack/wrapping_paper,
-	/obj/item/storage/toolbox/artistic)
-	cost = 100
-	containername = "arts and crafts crate"
-
 /datum/supply_packs/misc/cookware_crate
 	name = "Kitchen Cookware Crate"
 	cost = 100
