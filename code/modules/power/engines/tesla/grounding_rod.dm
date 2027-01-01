@@ -3,7 +3,6 @@
 	desc = "Keeps an area from being fried by Edison's Bane."
 	icon = 'icons/obj/tesla_engine/tesla_coil.dmi'
 	icon_state = "grounding_rod0"
-	anchored = FALSE
 	density = TRUE
 	can_buckle = TRUE
 	buckle_lying = FALSE
