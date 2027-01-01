@@ -76,7 +76,7 @@
 	if(..())
 		return
 	var/mob/living/silicon/ai/AI = usr
-	AI.ai_alerts()
+	AI.silicon_alerts(AI)
 
 /atom/movable/screen/ai/announcement
 	name = "Make Announcement"
