@@ -45,6 +45,7 @@
 	colour = "gray"
 
 /obj/item/pen/invisible
+	name = "invisible-ink pen"
 	desc = "It's an invisible pen marker."
 	colour = "white"
 
