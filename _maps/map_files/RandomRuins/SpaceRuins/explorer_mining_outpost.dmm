@@ -1950,7 +1950,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/space,
+/turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost)
 "YJ" = (
 /obj/machinery/door/airlock/public,
