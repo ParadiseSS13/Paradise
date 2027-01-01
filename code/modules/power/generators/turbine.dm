@@ -69,12 +69,13 @@
 #define ENERGY_PORTION_CURVE 10000
 #define ENERGY_PORTION_CURVE_POWER 1.2
 
-/obj/machinery/power/compressor
+/obj/machinery/turbine_compressor
 	name = "gas turbine compressor"
 	desc = "The compressor stage of a gas turbine generator. A data panel for linking with a to a computer can be accessed with a screwdriver."
 	icon = 'icons/obj/pipes.dmi'
 	icon_state = "compressor"
 	density = TRUE
+	anchored = TRUE
 	resistance_flags = FIRE_PROOF
 	var/obj/machinery/power/turbine/turbine
 	var/datum/gas_mixture/gas_contained
@@ -123,7 +124,7 @@
 	density = TRUE
 	resistance_flags = FIRE_PROOF
 	var/opened = FALSE
-	var/obj/machinery/power/compressor/compressor
+	var/obj/machinery/turbine_compressor/compressor
 	var/turf/simulated/outturf
 	var/lastgen
 	/// If the turbine is outputing enough to visibly affect its sprite
@@ -136,12 +137,12 @@
 	icon_screen = "turbinecomp"
 	icon_keyboard = "tech_key"
 	circuit = /obj/item/circuitboard/turbine_computer
-	var/obj/machinery/power/compressor/compressor
+	var/obj/machinery/turbine_compressor/compressor
 	var/id = 0
 
 // the inlet stage of the gas turbine electricity generator
 
-/obj/machinery/power/compressor/Initialize(mapload)
+/obj/machinery/turbine_compressor/Initialize(mapload)
 	. = ..()
 	component_parts = list()
 	component_parts += new /obj/item/circuitboard/power_compressor(null)
@@ -171,7 +172,7 @@
 	RegisterSignal(inturf, COMSIG_ATOM_ENTERED, PROC_REF(enter_inlet_turf))
 	RegisterSignal(inturf, COMSIG_ATOM_EXIT, PROC_REF(leave_inlet_turf))
 
-/obj/machinery/power/compressor/Destroy()
+/obj/machinery/turbine_compressor/Destroy()
 	if(turbine)
 		turbine.compressor = null
 		turbine.stat |= BROKEN
@@ -180,13 +181,13 @@
 	recalculate_atmos_connectivity()
 	return ..()
 
-/obj/machinery/power/compressor/proc/check_broken()
+/obj/machinery/turbine_compressor/proc/check_broken()
 	if(turbine && bearing_damage < BEARING_DAMAGE_MAX)
 		stat &= ~BROKEN
 	else
 		stat |= BROKEN
 
-/obj/machinery/power/compressor/locate_machinery()
+/obj/machinery/turbine_compressor/locate_machinery()
 	if(turbine)
 		return
 	turbine = locate() in get_step(src, get_dir(inturf, src))
@@ -194,13 +195,13 @@
 		turbine.locate_machinery()
 	check_broken()
 
-/obj/machinery/power/compressor/RefreshParts()
+/obj/machinery/turbine_compressor/RefreshParts()
 	var/E = 0
 	for(var/obj/item/stock_parts/manipulator/M in component_parts)
 		E += M.rating
 	efficiency = E / 6
 
-/obj/machinery/power/compressor/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+/obj/machinery/turbine_compressor/item_interaction(mob/living/user, obj/item/used, list/modifiers)
 	if(default_change_direction_wrench(user, used))
 		turbine = null
 		inturf = get_step(src, dir)
@@ -215,15 +216,15 @@
 
 	return ..()
 
-/obj/machinery/power/compressor/crowbar_act(mob/user, obj/item/I)
+/obj/machinery/turbine_compressor/crowbar_act(mob/user, obj/item/I)
 	if(default_deconstruction_crowbar(user, I))
 		return TRUE
 
-/obj/machinery/power/compressor/screwdriver_act(mob/user, obj/item/I)
+/obj/machinery/turbine_compressor/screwdriver_act(mob/user, obj/item/I)
 	if(default_deconstruction_screwdriver(user, initial(icon_state), initial(icon_state), I))
 		return TRUE
 
-/obj/machinery/power/compressor/welder_act(mob/user, obj/item/I)
+/obj/machinery/turbine_compressor/welder_act(mob/user, obj/item/I)
 	if(panel_open)
 		if(!I.use_tool(src, user, 5 SECONDS, volume = I.tool_volume))
 			return FALSE
@@ -235,7 +236,7 @@
 		to_chat(user,SPAN_WARNING("You need to open the panel first"))
 		return TRUE
 
-/obj/machinery/power/compressor/multitool_act(mob/living/user, obj/item/I)
+/obj/machinery/turbine_compressor/multitool_act(mob/living/user, obj/item/I)
 	if(!I.use_tool(src, user, 0, volume = I.tool_volume))
 		return
 	if(!I.multitool_check_buffer(user))
@@ -245,14 +246,14 @@
 		M.set_multitool_buffer(user, src)
 
 
-/obj/machinery/power/compressor/CanAtmosPass(direction)
+/obj/machinery/turbine_compressor/CanAtmosPass(direction)
 	return !density
 
 /// Prevents heat leakage through the compressor
-/obj/machinery/power/compressor/get_superconductivity(direction)
+/obj/machinery/turbine_compressor/get_superconductivity(direction)
 	return ZERO_HEAT_TRANSFER_COEFFICIENT
 
-/obj/machinery/power/compressor/proc/catastrophic_failure()
+/obj/machinery/turbine_compressor/proc/catastrophic_failure()
 	var/rpm_delta = rpm - FAIILRE_RPM_EXPLOSION_THRESHOLD
 	if(rpm_delta > 0)
 		explosion(src, rpm_delta / 5000, rpm_delta / 3000, rpm_delta / 1000)
@@ -264,11 +265,11 @@
 		check_broken()
 		starter = FALSE
 
-/obj/machinery/power/compressor/proc/time_until_overheat_done()
+/obj/machinery/turbine_compressor/proc/time_until_overheat_done()
 	return max(a_thing + OVERHEAT_TIME - world.time, 0)
 
 
-/obj/machinery/power/compressor/proc/enter_inlet_turf(turf/source, atom/movable/entered)
+/obj/machinery/turbine_compressor/proc/enter_inlet_turf(turf/source, atom/movable/entered)
 	SIGNAL_HANDLER // COMSIG_ATOM_ENTERED
 
 	var/static/list/compressor_ignored_things = typecacheof(list(
@@ -283,7 +284,7 @@
 	if(rpm > 1000)
 		suck_in()
 
-/obj/machinery/power/compressor/proc/leave_inlet_turf(turf/source, atom/movable/entered)
+/obj/machinery/turbine_compressor/proc/leave_inlet_turf(turf/source, atom/movable/entered)
 	SIGNAL_HANDLER  //COMSIG_ATOM_EXIT
 
 	var/list/things = list(entered)
@@ -293,7 +294,7 @@
 		to_suck_in -= thing
 		things += thing.contents
 
-/obj/machinery/power/compressor/proc/suck_in()
+/obj/machinery/turbine_compressor/proc/suck_in()
 	var/static/list/compressor_ignored_things = typecacheof(list(
 	/mob/dead,
 	/mob/camera,
@@ -323,13 +324,13 @@
 	if(bearing_damage > BEARING_DAMAGE_MAX)
 		catastrophic_failure()
 
-/obj/machinery/power/compressor/process()
+/obj/machinery/turbine_compressor/process()
 	var/datum/milla_safe/compressor_process/milla = new()
 	milla.invoke_async(src)
 
 /datum/milla_safe/compressor_process
 
-/datum/milla_safe/compressor_process/on_run(obj/machinery/power/compressor/compressor)
+/datum/milla_safe/compressor_process/on_run(obj/machinery/turbine_compressor/compressor)
 	// The things at the start should happen regardless of whether the compressor works.
 	// Lose heat to conduction.
 	compressor.temperature = compressor.temperature * 0.997
@@ -497,7 +498,7 @@
 		compressor.rpm_threshold = new_rpm_threshold
 		compressor.update_icon(UPDATE_OVERLAYS)
 
-/obj/machinery/power/compressor/update_overlays()
+/obj/machinery/turbine_compressor/update_overlays()
 	. = ..()
 	if(!rpm_threshold)
 		return
@@ -683,7 +684,7 @@
 /obj/machinery/computer/turbine_computer/multitool_act(mob/living/user, obj/item/I)
 	. = ..()
 	var/obj/item/multitool/M = I
-	if(!istype(M.buffer, /obj/machinery/power/compressor))
+	if(!istype(M.buffer, /obj/machinery/turbine_compressor))
 		to_chat(user, SPAN_WARNING("There's no turbine compressor in [I]'s buffer."))
 		return
 	disconnect()

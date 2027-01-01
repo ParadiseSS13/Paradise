@@ -108554,7 +108554,7 @@
 /turf/simulated/floor/carpet,
 /area/station/service/library)
 "vKu" = (
-/obj/machinery/power/compressor{
+/obj/machinery/turbine_compressor{
 	comp_id = "incineratorturbine";
 	dir = 1
 	},
