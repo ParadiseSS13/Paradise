@@ -12155,6 +12155,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/effect/spawner/random/trash/spread_tiles,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/abandoned_office)
 "aUG" = (
@@ -86398,6 +86399,11 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/exit)
+"vUm" = (
+/obj/item/chair/wood,
+/obj/machinery/alarm/directional/east,
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "vUK" = (
 /obj/structure/rack,
 /obj/item/storage/toolbox/emergency{
@@ -89297,6 +89303,13 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/command/office/blueshield)
+"xcX" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/abandoned_office)
 "xde" = (
 /obj/machinery/mech_bay_recharge_port{
 	dir = 1
@@ -119620,7 +119633,7 @@ cdY
 qVN
 eMc
 gHr
-rmK
+xcX
 eRS
 voZ
 bhI
@@ -120392,7 +120405,7 @@ cgh
 bsr
 eDU
 qZX
-eRS
+vUm
 emK
 bhP
 oKG
