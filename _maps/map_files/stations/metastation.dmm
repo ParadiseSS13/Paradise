@@ -3873,7 +3873,7 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
-/turf/simulated/floor/plating/airless,
+/turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
 "aIh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -6554,6 +6554,16 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/east)
+"aXx" = (
+/obj/machinery/door/airlock/engineering{
+	name = "Engineering Shuttle Access"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "aXy" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
@@ -10939,7 +10949,7 @@
 	icon_state = "4-8"
 	},
 /obj/effect/turf_decal/tiles/department/cargo,
-/obj/machinery/computer/shuttle/mining,
+/obj/machinery/computer/shuttle/bridge,
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
 "bun" = (
@@ -31026,10 +31036,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
-"eoO" = (
-/obj/effect/spawner/airlock/w_to_e/long/square,
-/turf/simulated/wall/r_wall,
-/area/station/maintenance/fsmaint2)
 "epa" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -33439,6 +33445,12 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/toxins/mixing)
+"fbP" = (
+/obj/machinery/computer/shuttle/engineering{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "fbQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 4
@@ -33718,6 +33730,10 @@
 /obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
+"fgg" = (
+/obj/structure/closet/secure_closet/engineering_personal,
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "fgn" = (
 /obj/machinery/alarm/directional/north,
 /turf/simulated/floor/engine,
@@ -33773,6 +33789,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/science/xenobiology)
+"fgU" = (
+/obj/item/kirbyplants/large/dead,
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "fho" = (
 /obj/structure/closet/secure_closet/roboticist,
 /turf/simulated/floor/plasteel/dark,
@@ -34022,7 +34042,9 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "fkH" = (
-/obj/effect/mapping_helpers/airlock/access/all/engineering/external,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
 "fkN" = (
@@ -37638,6 +37660,11 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
+"gvM" = (
+/obj/structure/marker_beacon/dock_marker,
+/obj/structure/lattice/catwalk,
+/turf/space,
+/area/space/nearstation)
 "gvN" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -41475,6 +41502,10 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/server)
+"hHk" = (
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "hHl" = (
 /obj/effect/turf_decal/tiles/department/security/side,
 /obj/machinery/economy/vending/sovietsoda,
@@ -41591,6 +41622,18 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore2)
+"hJq" = (
+/obj/structure/table,
+/obj/item/gps/engineering{
+	pixel_x = 5;
+	pixel_y = 0
+	},
+/obj/item/radio{
+	pixel_x = -9;
+	pixel_y = 10
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "hJJ" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -43421,6 +43464,11 @@
 /obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
+"isY" = (
+/obj/structure/table,
+/obj/item/fan,
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "itj" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -46290,6 +46338,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint)
+"jls" = (
+/obj/machinery/door/airlock/external/glass{
+	id_tag = "engineering_home";
+	name = "Construction Site Dock";
+	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/locked,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "jlx" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -49549,6 +49607,23 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/asmaint)
+"kgD" = (
+/obj/structure/shelf/engineering,
+/obj/item/stack/sheet/metal/fifty{
+	pixel_x = -9;
+	pixel_y = 8
+	},
+/obj/item/stack/sheet/glass/fifty{
+	pixel_x = 0;
+	pixel_y = 8
+	},
+/obj/item/stack/sheet/plasteel/fifteen{
+	pixel_x = 11;
+	pixel_y = 8
+	},
+/obj/effect/spawner/random/cobweb/left,
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "kgG" = (
 /obj/structure/chair/sofa/left{
 	dir = 8
@@ -57630,6 +57705,10 @@
 "mQs" = (
 /turf/simulated/wall,
 /area/station/security/range)
+"mQw" = (
+/obj/structure/grille,
+/turf/simulated/floor/plating/airless,
+/area/station/maintenance/fsmaint2)
 "mQL" = (
 /obj/machinery/light,
 /turf/simulated/floor/wood,
@@ -58805,6 +58884,12 @@
 /obj/structure/disposalpipe/junction,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/west)
+"nhF" = (
+/obj/docking_port/stationary/engineering_outpost{
+	dir = 4
+	},
+/turf/space,
+/area/space)
 "nhP" = (
 /obj/structure/table,
 /obj/item/book/manual/wiki/sop_service{
@@ -67324,9 +67409,6 @@
 /obj/structure/chair/sofa/bench/left,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
-"qcr" = (
-/turf/simulated/floor/plating/airless,
-/area/station/maintenance/fsmaint2)
 "qcw" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	id_tag = "roboticsprivacy2";
@@ -70062,6 +70144,9 @@
 /obj/effect/spawner/random/dirt/maybe,
 /turf/simulated/floor/carpet/royalblack,
 /area/station/command/office/ntrep)
+"qXx" = (
+/turf/space,
+/area/station/maintenance/fsmaint2)
 "qXB" = (
 /obj/effect/spawner/random/trash,
 /turf/simulated/floor/plating,
@@ -72198,6 +72283,12 @@
 /obj/structure/rack,
 /turf/simulated/floor/wood,
 /area/station/command/office/blueshield)
+"rFO" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/fsmaint2)
 "rGd" = (
 /obj/structure/weightmachine/weightlifter,
 /turf/simulated/floor/plasteel,
@@ -77240,16 +77331,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison/cell_block/a)
-"tnc" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/visible{
-	dir = 6;
-	level = 1
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/fsmaint2)
 "tnd" = (
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating,
@@ -82407,15 +82488,13 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/fore)
 "uZx" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-8"
 	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/simulated/floor/catwalk,
 /area/station/maintenance/fsmaint2)
 "uZy" = (
@@ -85319,12 +85398,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/surgery/observation)
-"vVE" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/fsmaint2)
 "vVR" = (
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 8
@@ -91638,20 +91711,6 @@
 /obj/machinery/light/small,
 /turf/simulated/floor/plating,
 /area/station/maintenance/xenobio_north)
-"xQV" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 4
-	},
-/obj/machinery/atmospherics/unary/portables_connector{
-	dir = 1
-	},
-/obj/machinery/atmospherics/portable/canister/air,
-/obj/structure/sign/vacuum/external{
-	pixel_y = -32
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/fsmaint2)
 "xRg" = (
 /obj/effect/spawner/random/dirt/frequent,
 /turf/simulated/floor/plasteel/dark,
@@ -139716,9 +139775,9 @@ oVV
 xPV
 rPn
 toc
-vVE
-tnc
-xQV
+mhE
+fkH
+mhE
 enp
 aaa
 aaa
@@ -139973,9 +140032,9 @@ uxg
 woM
 eaC
 enp
-mhE
-mhE
-eoO
+cFE
+aXx
+cFE
 enp
 abq
 abq
@@ -140230,11 +140289,11 @@ rzV
 owM
 wyk
 enp
-qcr
+mhE
 fkH
+fgg
 enp
-aaa
-aaa
+qXx
 abq
 aaa
 aaa
@@ -140488,10 +140547,10 @@ kgN
 vum
 enp
 aId
-mhE
+rFO
+hJq
 enp
-aaa
-abq
+qXx
 abq
 abq
 aaa
@@ -140743,12 +140802,12 @@ uHr
 uOd
 vum
 vum
+kgD
+mhE
+mhE
+fbP
 enp
-qcr
-qcr
-enp
-mZb
-bre
+qXx
 bre
 abq
 abq
@@ -140999,13 +141058,13 @@ aaa
 aaa
 aaa
 abq
-abq
-aef
-aef
-aef
-aef
-mZb
-mZb
+enp
+fgU
+mhE
+mhE
+isY
+enp
+mQw
 bre
 abq
 aaa
@@ -141255,14 +141314,14 @@ aaa
 aaa
 aaa
 aaa
-aaa
-abq
-abq
-abq
-abq
-abq
-abq
-mZb
+gvM
+enp
+hHk
+hHk
+jls
+hHk
+enp
+mQw
 mZb
 aaa
 aaa
@@ -141512,14 +141571,14 @@ aaa
 aaa
 aaa
 aaa
+abq
 aaa
 aaa
 aaa
-aaa
-aaa
+nhF
 aaa
 srg
-aaa
+bwM
 abq
 aaa
 aaa
@@ -141769,7 +141828,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+abq
 aaa
 aaa
 aaa
@@ -142026,7 +142085,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+abq
 aaa
 aaa
 aaa
@@ -142283,7 +142342,7 @@ aaa
 aaa
 aaa
 aaa
-aaa
+abq
 aaa
 aaa
 aaa
@@ -142540,14 +142599,14 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
 abq
+aaa
+aaa
+aaa
+aaa
+aaa
+aaa
+aaa
 mZb
 bre
 bre
@@ -142797,14 +142856,14 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+gvM
 abq
 abq
+abq
+abq
+abq
+abq
+gvM
 mZb
 mZb
 mZb

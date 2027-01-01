@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Icon, ProgressBar, Section, Stack, Tabs } from 'tgui-core/components';
+import { Button, ProgressBar, Section, Stack, Tabs } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -24,7 +24,7 @@ interface RCDData {
 
 export const RCD: React.FC = () => {
   return (
-    <Window width={480} height={670}>
+    <Window width={490} height={670}>
       <ComplexModal />
       <Window.Content>
         <Stack fill vertical>
@@ -71,6 +71,7 @@ const ConstructionType: React.FC = () => {
           <ConstructionTypeCheckbox mode_type="Floors and Walls" />
           <ConstructionTypeCheckbox mode_type="Airlocks" />
           <ConstructionTypeCheckbox mode_type="Windows" />
+          <ConstructionTypeCheckbox mode_type="Machine frames" />
           <ConstructionTypeCheckbox mode_type="Deconstruction" />
         </Stack>
       </Section>
@@ -165,43 +166,8 @@ const TypesAndAccess: React.FC = () => {
               </Stack.Item>
             </Stack>
           </Section>
-        ) : tab === 2 && locked ? (
-          <Section
-            fill
-            title="Access"
-            buttons={
-              <Button
-                icon="lock-open"
-                content="Unlock"
-                onClick={() =>
-                  act('set_lock', {
-                    new_lock: 'unlock',
-                  })
-                }
-              />
-            }
-          >
-            <Stack fill>
-              <Stack.Item grow textAlign="center" align="center" color="label">
-                <Icon name="lock" size={5} mb={3} />
-                <br />
-                Airlock access selection is currently locked.
-              </Stack.Item>
-            </Stack>
-          </Section>
         ) : (
           <AccessList
-            sectionButtons={
-              <Button
-                icon="lock"
-                content="Lock"
-                onClick={() =>
-                  act('set_lock', {
-                    new_lock: 'lock',
-                  })
-                }
-              />
-            }
             usedByRcd={1}
             rcdButtons={
               <>

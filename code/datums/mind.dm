@@ -777,8 +777,6 @@
 					def_value = "kill pet"
 				if("escape_with_identity")
 					def_value = "identity theft"
-				if("infiltrate_sec")
-					def_value = "infiltrate security"
 				if("hack_rnd", "hack_tcomms", "hack_pda", "hack_rnd")
 					def_value = "plant malware"
 				if("implant")
@@ -792,7 +790,7 @@
 
 
 		var/list/obj_types = list("assassinate", "assassinateonce", "blood", "debrain", "protect", "prevent", "hijack", "escape", "survive", "steal", "kill pet",
-			"nuke", "nuclear operations", "absorb", "destroy", "maroon", "identity theft", "download", "incriminate", "infiltrate security",
+			"nuke", "nuclear operations", "absorb", "destroy", "maroon", "identity theft", "download", "incriminate",
 			"free ai", "plant malware", "test implant", "test chem", "kidnap pet", "sabotage power", "custom")
 
 		if(has_antag_datum(/datum/antagonist/space_ninja))
@@ -1065,9 +1063,6 @@
 
 				if("incriminate")
 					new_objective = /datum/objective/incriminate
-
-				if("infiltrate security")
-					new_objective = /datum/objective/infiltrate_sec
 
 				if("plant malware")
 					var/list/possible_targets = list("RND", "Telecomms", "PDAs", "CC Comms")
