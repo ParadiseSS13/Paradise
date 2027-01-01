@@ -973,7 +973,6 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
 /obj/machinery/door/airlock/multi_tile/glass{
 	name = "Main Airlock";
 	dir = 4
@@ -1518,6 +1517,7 @@
 	dir = 4
 	},
 /obj/effect/mapping_helpers/airlock/locked,
+/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "OA" = (
@@ -1967,7 +1967,9 @@
 /turf/simulated/floor/plasteel/white,
 /area/mine/space_outpost)
 "YJ" = (
-/obj/machinery/door/airlock/public,
+/obj/machinery/door/airlock/public{
+	name = "Hangar"
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -1978,7 +1980,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/mapping_helpers/airlock/access/any/supply/expedition,
 /turf/simulated/floor/plasteel/dark,
 /area/mine/space_outpost/hangar)
 "YS" = (
