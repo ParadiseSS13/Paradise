@@ -132,7 +132,6 @@
 	pda.ownjob = "Personal Assistant"
 	pda.owner = "[src]"
 	pda.name = "[pda.owner] ([pda.ownjob])"
-	var/datum/data/pda/app/messenger/M = pda.find_program(/datum/data/pda/app/messenger)
 
 	if(has_ahudded())
 		message_admins("[key_name(src)] has joined as a pAI, having previously enabled antag hud.")
@@ -646,7 +645,7 @@
 		return port.host
 
 /mob/living/silicon/pai/get_access()
-	return access
+	return accesses
 
 /mob/living/silicon/pai/reset_perspective(atom/A)
 	// Running a machine, we look out from it
