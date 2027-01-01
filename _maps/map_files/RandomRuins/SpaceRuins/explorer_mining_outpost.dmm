@@ -448,7 +448,6 @@
 /obj/effect/turf_decal/tiles/white/corner,
 /obj/structure/table/reinforced,
 /obj/item/reagent_containers/condiment/pack/hotsauce,
-/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "lG" = (
@@ -849,6 +848,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/mine/space_outpost)
 "wS" = (
@@ -1950,7 +1950,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/wall/r_wall,
+/turf/space,
 /area/mine/space_outpost)
 "YJ" = (
 /obj/machinery/door/airlock/public,
