@@ -133,7 +133,6 @@
 	pda.owner = "[src]"
 	pda.name = "[pda.owner] ([pda.ownjob])"
 	var/datum/data/pda/app/messenger/M = pda.find_program(/datum/data/pda/app/messenger)
-	M.toff = TRUE
 
 	if(has_ahudded())
 		message_admins("[key_name(src)] has joined as a pAI, having previously enabled antag hud.")
@@ -157,7 +156,10 @@
 		if(UNCONSCIOUS)
 			. += SPAN_WARNING("It doesn't seem to be responding.")
 		if(DEAD)
-			. += SPAN_DEADSAY("It looks completely unsalvageable.")
+			if(!suiciding)
+				. += SPAN_DEADSAY("It is broken, and requires an emergency reboot module to repair.")
+			else
+				. += SPAN_DEADSAY("It is broken, its systems are corrupted, and it looks completely unsalvageable.")
 
 	if(radio.keyslot)
 		. += SPAN_NOTICE("It contains a radio encryption key. Use a screwdriver to remove it.")
@@ -208,18 +210,39 @@
 	return
 
 /mob/living/silicon/pai/item_interaction(mob/living/user, obj/item/used, list/modifiers)
+	if(istype(used, /obj/item/card/id))
+		copy_id_access(user, used)
+		return ITEM_INTERACT_COMPLETE
+
 	if(istype(used, /obj/item/encryptionkey))
 		radio.item_interaction(user, used, modifiers)
 		return ITEM_INTERACT_COMPLETE
 
-	if(istype(used, /obj/item/card/id))
-		copy_id_access(user, used)
+	if(istype(used, /obj/item/borg/upgrade/restart))
+		if(stat != DEAD)
+			to_chat(user, SPAN_WARNING("[src] does not require [used]!"))
+			return ITEM_INTERACT_COMPLETE
+
+		if(suiciding)
+			to_chat(user, SPAN_DEADSAY("[src] is completely destroyed, [used] can't repair the damage."))
+			return ITEM_INTERACT_COMPLETE
+			
+		if(!user.drop_item_to_ground(used))
+			to_chat(user, SPAN_WARNING("[src] is stuck to your hand!"))
+			return ITEM_INTERACT_COMPLETE
+
+		visible_message(
+			SPAN_NOTICE("[user] reactivates [src] with [used]."),
+			SPAN_USERDANGER("A shock reverberates through your neural pathways as you're suddenly forced back online!")
+		)
+		qdel(used)
+		rejuvenate()
 		return ITEM_INTERACT_COMPLETE
 
 	if(istype(used, /obj/item/stack/nanopaste))
 		var/obj/item/stack/nanopaste/N = used
 		if(stat == DEAD)
-			to_chat(user, SPAN_DANGER("[src] is beyond help, at this point."))
+			to_chat(user, SPAN_DANGER("[used] won't be enough to fix [src]! They require an emergency reboot module."))
 			return ITEM_INTERACT_COMPLETE
 
 		if(getBruteLoss() || getFireLoss())
@@ -622,11 +645,8 @@
 	if(istype(port))
 		return port.host
 
-/// pAIs don't get silicon access to the machine they're running
 /mob/living/silicon/pai/get_access()
-	if(get_host_machine())
-		return list()
-	return ..()
+	return access
 
 /mob/living/silicon/pai/reset_perspective(atom/A)
 	// Running a machine, we look out from it
