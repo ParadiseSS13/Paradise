@@ -248,6 +248,7 @@
 	job = list("Station Engineer", "Chief Engineer")
 	hijack_only = TRUE
 	excludefrom = list(UPLINK_TYPE_NUCLEAR)
+	surplus = 0
 
 //RD
 
