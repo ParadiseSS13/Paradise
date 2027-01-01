@@ -264,11 +264,11 @@
 
 /obj/item/stack/cable_coil/rcl/robot/CtrlClick(mob/user, modifiers)
 	if(!heavy_mode)
-		var/new_cable_color = tgui_input_list(user, "Pick a cable color.", "Cable Color", list("pink","red","orange","yellow","green","blue","cyan","white"))
-		if(!new_cable_color)
+		var/new_cable_color = tgui_input_color(user, "Please select a cable color.", "Cable Color", color)
+		if(!new_cable_color) // This happens if we press cancel in the color input, or if something breaks horribly somehow.
 			return
 
-		to_chat(user, SPAN_NOTICE("[src] is now dispensing [new_cable_color] cable."))
+		to_chat(user, SPAN_NOTICE("[src] is now dispensing colored cables!"))
 		cable_color(new_cable_color)
 	else
 		if(cable_type == /obj/structure/cable/extra_insulated/pre_connect)
