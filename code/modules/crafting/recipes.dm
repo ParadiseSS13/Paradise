@@ -401,6 +401,18 @@
 	time = 40
 	category = CAT_ROBOT
 
+/datum/crafting_recipe/hygienebot
+	name = "Hygienebot"
+	result = list(/mob/living/basic/bot/hygienebot)
+	reqs = list(
+		/obj/item/stack/sheet/metal = 4,
+		/obj/item/pipe = 1,
+		/obj/item/assembly/prox_sensor = 1,
+	)
+	tools = list(TOOL_WELDER)
+	time = 5 SECONDS
+	category = CAT_ROBOT
+
 /datum/crafting_recipe/flamethrower
 	name = "Flamethrower"
 	result = list(/obj/item/flamethrower)
