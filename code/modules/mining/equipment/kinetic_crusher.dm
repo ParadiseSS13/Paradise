@@ -81,10 +81,7 @@
 	if(..())
 		return FINISH_ATTACK
 
-	if(!ismob(target))
-		return CONTINUE_ATTACK
-
-	if(!HAS_TRAIT(src, TRAIT_WIELDED))
+	if(!HAS_TRAIT(src, TRAIT_WIELDED) && (ismob(target) || (!ismob(target) && user.a_intent == INTENT_HARM)) && !isturf(target))
 		to_chat(user, SPAN_WARNING("[src] is too heavy to use with one hand. You fumble and drop everything."))
 		user.drop_r_hand()
 		user.drop_l_hand()
@@ -149,7 +146,7 @@
 	var/mob/living/living_target = target
 	var/datum/status_effect/crusher_mark/crusher_mark = living_target.has_status_effect(STATUS_EFFECT_CRUSHERMARK)
 	if(!crusher_mark || crusher_mark.hammer_synced != src || !living_target.remove_status_effect(STATUS_EFFECT_CRUSHERMARK))
-		return ITEM_INTERACT_COMPLETE
+		return ..()
 
 	var/datum/status_effect/crusher_damage/damage_effect = living_target.has_status_effect(STATUS_EFFECT_CRUSHERDAMAGETRACKING)
 	if(!damage_effect)
@@ -175,7 +172,7 @@
 		if(!QDELETED(damage_effect))
 			damage_effect.total_damage += detonation_damage
 		living_target.apply_damage(detonation_damage, BRUTE, blocked = def_check)
-	return ITEM_INTERACT_COMPLETE
+	return ..()
 
 /obj/item/kinetic_crusher/ranged_interact_with_atom(atom/target, mob/living/user, list/modifiers)
 	if(!HAS_TRAIT(src, TRAIT_WIELDED))
@@ -350,9 +347,7 @@
 	return "mark detonation to do <b>[bonus_value]</b> more damage for every <b>[missing_health_desc]</b> health you are missing"
 
 /obj/item/crusher_trophy/goliath_tentacle/on_mark_detonation(mob/living/target, mob/living/user)
-	var/missing_health = user.health - user.maxHealth
-	missing_health *= missing_health_ratio //bonus is active at all times, even if you're above 90 health
-	missing_health *= bonus_value //multiply the remaining amount by bonus_value
+	var/missing_health = (user.maxHealth - user.health) * missing_health_ratio * bonus_value
 	if(missing_health > 0)
 		target.adjustBruteLoss(missing_health) //and do that much damage
 
@@ -372,7 +367,7 @@
 	bonus_value = 5
 
 /obj/item/crusher_trophy/watcher_wing/effect_desc()
-	return "mark detonation to prevent certain creatures from using certain attacks for <b>[bonus_value*0.1]</b> second\s"
+	return "mark detonation to prevent creatures from using ranged attacks for <b>[bonus_value*0.1]</b> second\s"
 
 /obj/item/crusher_trophy/watcher_wing/on_mark_detonation(mob/living/target, mob/living/user)
 	if(ishostile(target))
@@ -382,6 +377,13 @@
 				H.ranged_cooldown += bonus_value
 			else
 				H.ranged_cooldown = bonus_value + world.time
+	else if(isbasicmob(target))
+		var/mob/living/basic/mining/B = target
+		if(B.is_ranged)
+			var/datum/component/ranged_attacks/R = B.GetComponent(/datum/component/ranged_attacks)
+			if(!R)
+				return
+			R.additional_cooldown += bonus_value
 
 //magmawing watcher
 /obj/item/crusher_trophy/blaster_tubes/magma_wing

@@ -191,7 +191,7 @@ RESTRICT_TYPE(/mob/living/basic)
 		var/datum/action/innate/hide/hide = new()
 		hide.Grant(src)
 	if(is_ranged)
-		AddComponent(/datum/component/ranged_attacks, casing_type = casing_type, projectile_type = projectile_type, projectile_sound = projectile_sound, burst_shots = ranged_burst_count, burst_intervals = ranged_burst_interval, cooldown_time = ranged_cooldown)
+		apply_ranged_component()
 
 /mob/living/basic/Destroy()
 	if(nest)
@@ -214,6 +214,9 @@ RESTRICT_TYPE(/mob/living/basic)
 
 /mob/living/basic/proc/apply_temperature_requirements()
 	AddElement(/datum/element/body_temperature, minimum_survivable_temperature, maximum_survivable_temperature, unsuitable_cold_damage, unsuitable_heat_damage)
+
+/mob/living/basic/proc/apply_ranged_component()
+	AddComponent(/datum/component/ranged_attacks, casing_type = casing_type, projectile_type = projectile_type, projectile_sound = projectile_sound, burst_shots = ranged_burst_count, burst_intervals = ranged_burst_interval, cooldown_time = ranged_cooldown)
 
 /mob/living/basic/handle_fire()
 	if(!can_be_on_fire)

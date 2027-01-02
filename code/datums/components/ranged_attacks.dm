@@ -16,6 +16,8 @@
 	var/cooldown_time
 	/// Tracks time between shots
 	COOLDOWN_DECLARE(fire_cooldown)
+	/// Temporary cooldown addition, 0'd after firing.
+	var/additional_cooldown
 
 /datum/component/ranged_attacks/Initialize(
 	casing_type,
@@ -24,6 +26,7 @@
 	burst_shots,
 	burst_intervals = 0.2 SECONDS,
 	cooldown_time = 3 SECONDS,
+	additional_cooldown = 0,
 )
 	. = ..()
 	if(!isbasicmob(parent))
@@ -33,6 +36,7 @@
 	src.projectile_sound = projectile_sound
 	src.projectile_type = projectile_type
 	src.cooldown_time = cooldown_time
+	src.additional_cooldown = additional_cooldown
 
 	if(casing_type && projectile_type)
 		CRASH("Set both casing type and projectile type in [parent]'s ranged attacks component! uhoh! stinky!")
@@ -59,7 +63,8 @@
 		return
 	if(SEND_SIGNAL(firer, COMSIG_BASICMOB_PRE_ATTACK_RANGED, target, modifiers) & COMPONENT_CANCEL_RANGED_ATTACK)
 		return
-	COOLDOWN_START(src, fire_cooldown, cooldown_time)
+	COOLDOWN_START(src, fire_cooldown, cooldown_time + additional_cooldown)
+	additional_cooldown = 0
 	INVOKE_ASYNC(src, PROC_REF(async_fire_ranged_attack), firer, target, modifiers)
 	if(isnull(burst_shots))
 		return
