@@ -148,6 +148,7 @@
 	if(terminal)
 		disconnect_terminal()
 	machine_powernet.powernet_apc = null
+	GLOB.alarm_manager.cancel_alarm("Power", apc_area, src) // This does not cancel the entire alarm, just this one atom
 	apc_area.apc -= src
 	return ..()
 

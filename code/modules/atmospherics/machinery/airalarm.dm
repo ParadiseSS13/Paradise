@@ -256,6 +256,7 @@ GLOBAL_LIST_INIT(aalarm_modes, list(
 	SStgui.close_uis(wires)
 	GLOB.air_alarms -= src
 	alarm_area.air_alarms -= src
+	GLOB.alarm_manager.cancel_alarm("Atmosphere", alarm_area, src) // This does not cancel the entire alarm, just this one atom
 	GLOB.air_alarm_repository.update_cache(src)
 	QDEL_NULL(wires)
 	alarm_area = null
