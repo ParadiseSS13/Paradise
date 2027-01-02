@@ -10,6 +10,8 @@
 	anchored = FALSE
 	density = TRUE
 	req_access = list(ACCESS_ENGINE_EQUIP)
+	powermon_cat = POWERMON_DEVICE_CAT_LOAD
+	powermon_class = POWERMON_DEVICE_CLASS_OTHR
 
 	idle_power_consumption = 10
 	active_power_consumption = 300
@@ -36,6 +38,12 @@
 	var/projectile_type = /obj/projectile/beam/emitter/hitscan
 	var/projectile_sound = 'sound/weapons/emitter.ogg'
 	var/datum/effect_system/spark_spread/sparks
+
+/obj/machinery/power/emitter/powermon_status()
+	if(!active)
+		return "Inactive"
+
+	return "Drawing [active_power_consumption]W"
 
 /obj/machinery/power/emitter/Initialize(mapload)
 	. = ..()

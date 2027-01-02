@@ -5,7 +5,9 @@
 	icon_state = "coil0"
 	anchored = FALSE
 	density = TRUE
-
+	// Yes these *can* use power when you hack them open, but I have never seen anyone do that in 10 years here
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_GENS
 	// Executing a traitor caught releasing tesla was never this fun!
 	can_buckle = TRUE
 	buckle_lying = 0
@@ -15,7 +17,20 @@
 	var/input_power_multiplier = 1
 	var/zap_cooldown = 100
 	var/last_zap = 0
+	var/last_gen = 0
+	var/last_generation_zap = 0
 	var/datum/wires/tesla_coil/wires = null
+
+/obj/machinery/power/tesla_coil/powermon_status()
+	if(last_gen == 0)
+		return "Inactive"
+
+	return "Generating [last_gen]W"
+
+/obj/machinery/power/tesla_coil/process()
+	// Clear out last_gen if we havnt been zapped in 10 seconds
+	if(last_generation_zap + 10 SECONDS < world.time)
+		last_gen = 0
 
 /obj/machinery/power/tesla_coil/Initialize(mapload)
 	. = ..()
@@ -94,6 +109,8 @@
 		if(zap_flags & ZAP_GENERATES_POWER) //I don't want no tesla revolver making 8GW you hear
 			return power / 2
 		var/power_produced = powernet ? power * input_power_multiplier : power
+		last_gen = power_produced
+		last_generation_zap = world.time // Track time on this
 		produce_direct_power(power_produced)
 		flick("coilhit", src)
 		return power - power_produced //You get back the amount we didn't use

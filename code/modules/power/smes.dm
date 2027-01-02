@@ -8,6 +8,10 @@
 	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit."
 	icon_state = "smes"
 	density = TRUE
+	// These are classed as loads not supply, because this is checked from the terminal's connected device.
+	// Terminals on the SMES are the input, the SMES itself is the output
+	powermon_cat = POWERMON_DEVICE_CAT_LOAD
+	powermon_class = POWERMON_DEVICE_CLASS_STOR
 
 	/// Maximum amount of energy the SMES can store (kilojoules)
 	var/capacity = 0.2e6

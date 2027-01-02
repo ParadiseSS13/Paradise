@@ -4,6 +4,8 @@
 	icon_state = "teg"
 	anchored = FALSE
 	density = TRUE
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_GENS
 
 	var/obj/machinery/atmospherics/binary/circulator/cold_circ
 	var/obj/machinery/atmospherics/binary/circulator/hot_circ
@@ -17,6 +19,12 @@
 
 	var/light_range_on = 1
 	var/light_power_on = 0.1 //just dont want it to be culled by byond.
+
+/obj/machinery/power/teg/powermon_status()
+	if(lastgen == 0)
+		return "Inactive"
+
+	return "Generating [lastgen]W"
 
 /obj/machinery/power/teg/Initialize(mapload)
 	. = ..()

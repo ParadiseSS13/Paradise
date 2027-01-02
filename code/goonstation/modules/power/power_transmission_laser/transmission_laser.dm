@@ -17,6 +17,9 @@
 
 	pixel_y = -64
 
+	powermon_cat = POWERMON_DEVICE_CAT_LOAD
+	powermon_class = POWERMON_DEVICE_CLASS_OTHR
+
 	// Variables go below here
 	/// How far we shoot the beam. If it isn't blocked it should go to the end of the z level.
 	var/range = 0
@@ -73,6 +76,14 @@
 		)
 	/// PTL target
 	var/atom/target
+
+
+/obj/machinery/power/transmission_laser/powermon_status()
+	if(input_number == 0 || power_format_multi == 0)
+		return "Inactive"
+
+	return "Drawing [input_number * power_format_multi]W"
+
 
 /obj/machinery/power/transmission_laser/north
 	pixel_x = -64

@@ -11,6 +11,9 @@
 	density = TRUE
 	max_integrity = 250
 	integrity_failure = 50
+	// Needs net connection to work with the panels, but doesnt actually draw anything
+	powermon_cat = POWERMON_DEVICE_CAT_HLOD
+	powermon_class = POWERMON_DEVICE_CLASS_HDDN
 
 	var/id = 0
 	var/sun_angle = 0		// sun angle as set by sun datum

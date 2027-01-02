@@ -6,8 +6,11 @@
 	density = TRUE
 	max_integrity = 150
 	integrity_failure = 50
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_GENS
 
 	var/obscured = FALSE
+	var/lastgen = 0
 	var/sunfrac = 0
 	var/adir = SOUTH // actual dir
 	var/ndir = SOUTH // target dir
@@ -16,6 +19,13 @@
 	var/solar_type = SOLAR_TYPE_GLASS
 
 	var/default_glass = /obj/item/stack/sheet/glass
+
+/obj/machinery/power/solar/powermon_status()
+	if(lastgen == 0)
+		return "Inactive"
+
+	return "Generating [lastgen]W"
+
 
 /obj/machinery/power/solar/Initialize(mapload, obj/item/solar_assembly/S)
 	. = ..()
@@ -164,6 +174,7 @@
 	//isn't the power received from the incoming light proportionnal to cos(p_angle) (Lambert's cosine law) rather than cos(p_angle)^2 ?
 
 /obj/machinery/power/solar/process()//TODO: remove/add this from machines to save on processing as needed ~Carn PRIORITY
+	lastgen = 0
 	if(stat & BROKEN)
 		return
 	if(!control) //if there's no sun or the panel is not linked to a solar control computer, no need to proceed
@@ -174,6 +185,7 @@
 			if(obscured) //get no light from the sun, so don't generate power
 				return
 			var/sgen = SSsun.solar_gen_rate * sunfrac * obj_integrity
+			lastgen = sgen
 			produce_direct_power(sgen)
 			control.gen += sgen
 		else //if we're no longer on the same powernet, remove from control computer
@@ -336,6 +348,9 @@
 	power_state = IDLE_POWER_USE
 	idle_power_consumption = 250
 	integrity_failure = 100
+	// Not hidden for any balance reason, this just needs the powernet for reading the solars, and doesnt manage power itself
+	powermon_cat = POWERMON_DEVICE_CAT_HLOD
+	powermon_class = POWERMON_DEVICE_CLASS_HDDN
 	var/icon_screen = "solar"
 	var/icon_keyboard = "power_key"
 	var/cdir = 0

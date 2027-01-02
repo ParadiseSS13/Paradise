@@ -8,6 +8,9 @@ GLOBAL_LIST_EMPTY(laser_terminals)
 	base_icon_state = "ptl_terminal_0"
 	pixel_y = 10
 	density = TRUE
+	// This is the terminal that GETS power from the laser, not the laser itself
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_OTHR
 	/// How much of the received energy we end up outputting to the grid
 	var/conversion_efficiency = 0.5
 	/// List of lasers targetting us
@@ -16,6 +19,14 @@ GLOBAL_LIST_EMPTY(laser_terminals)
 	var/total_input
 	/// id of the terminal so you know which one you're targetting
 	var/id = 0
+	/// Last generation
+	var/lastgen = 0
+
+/obj/machinery/power/laser_terminal/powermon_status()
+	if(lastgen == 0)
+		return "Inactive"
+
+	return "Importing [lastgen]W"
 
 /obj/item/circuitboard/machine/laser_terminal
 	board_name = "Laser Terminal"
@@ -83,7 +94,9 @@ GLOBAL_LIST_EMPTY(laser_terminals)
 			tick_input += ptl.output_level
 	// We use another var so we don't zero total input since it's also used for other things that could potentially happen mid-process
 	total_input = tick_input
-	produce_direct_power(total_input * conversion_efficiency)
+	var/target = total_input * conversion_efficiency
+	lastgen = target
+	produce_direct_power(target)
 	update_icon(UPDATE_OVERLAYS)
 
 /obj/machinery/power/laser_terminal/screwdriver_act(mob/living/user, obj/item/I)

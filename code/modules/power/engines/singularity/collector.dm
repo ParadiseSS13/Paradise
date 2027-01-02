@@ -16,11 +16,14 @@
 	integrity_failure = 80
 	rad_insulation_beta = RAD_BETA_COLLECTOR
 	rad_insulation_gamma = RAD_LIGHT_INSULATION
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_GENS
 	var/obj/item/tank/internals/plasma/loaded_tank = null
 	var/stored_energy = 0
 	var/active = FALSE
 	var/locked = FALSE
 	var/drainratio = 1
+	var/lastgen = 0
 	var/powerproduction_drain = 0.001
 	var/power_threshold = RAD_COLLECTOR_THRESHOLD
 	var/power_coefficient = RAD_COLLECTOR_COEFFICIENT
@@ -33,6 +36,13 @@
 	/// The current time count for clearing old data from the lists
 	var/rad_time_counter = 0
 
+/obj/machinery/power/rad_collector/powermon_status()
+	if(lastgen == 0)
+		return "Inactive"
+
+	return "Generating [lastgen]W"
+
+
 /obj/machinery/power/rad_collector/pre_activated
 	anchored = TRUE
 
@@ -42,6 +52,7 @@
 	toggle_power()
 
 /obj/machinery/power/rad_collector/process()
+	lastgen = 0
 	if(!loaded_tank)
 		return
 	if(!loaded_tank.air_contents.toxins())
@@ -53,6 +64,7 @@
 		loaded_tank.air_contents.set_toxins(loaded_tank.air_contents.toxins() - gasdrained)
 
 		var/power_produced = RAD_COLLECTOR_OUTPUT
+		lastgen = power_produced
 		produce_direct_power(power_produced)
 		stored_energy -= power_produced
 	if(world.time > rad_time_counter)

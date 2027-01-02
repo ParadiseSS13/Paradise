@@ -10,9 +10,15 @@
 
 	var/datum/regional_powernet/powernet = null
 
+	/// Whether this device is a supply or a load
+	var/powermon_cat = POWERMON_DEVICE_CAT_NONE
+	/// Class of device (APC, storage, generation, other)
+	var/powermon_class = POWERMON_DEVICE_CLASS_NONE
+
 /obj/machinery/power/Destroy()
 	disconnect_from_network()
 	return ..()
+
 /// Adds available power to the next powernet process (Watts)
 /obj/machinery/power/proc/produce_direct_power(amount)
 	if(powernet)
@@ -73,6 +79,11 @@
 		return FALSE
 	powernet.remove_machine(src)
 	return TRUE
+
+
+// Base one - just report basic text
+/obj/machinery/power/proc/powermon_status()
+	return "Connected"
 
 // attach a wire to a power machine - leads from the turf you are standing on
 //almost never called, overwritten by all power machines but terminal and generator

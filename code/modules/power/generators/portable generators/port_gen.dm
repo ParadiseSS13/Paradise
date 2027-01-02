@@ -7,11 +7,21 @@
 	icon_state = "portgen0_0"
 	density = TRUE
 	anchored = FALSE
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_GENS
 
 	var/active = FALSE
 	var/power_gen = 5000
 	var/power_output = 1
 	var/base_icon = "portgen0"
+	/// Last amount of power generated
+	var/last_generated = 0
+
+/obj/machinery/power/port_gen/powermon_status()
+	if(active)
+		return "Generating [last_generated]W"
+
+	return "Inactive"
 
 /obj/machinery/power/port_gen/examine(mob/user)
 	. = ..()
@@ -22,8 +32,11 @@
 			. += SPAN_NOTICE("The generator is off.")
 
 /obj/machinery/power/port_gen/process()
+	last_generated = 0
 	if(anchored && powernet && active && has_fuel() && !is_broken())
-		produce_direct_power(power_gen * power_output)
+		var/power_amt = power_gen * power_output
+		last_generated = power_amt
+		produce_direct_power(power_amt)
 		use_fuel()
 		return
 	active = FALSE

@@ -41,6 +41,7 @@
 #include "test_map_templates.dm"
 #include "test_missing_icons.dm"
 #include "test_origin_tech.dm"
+#include "test_power_machinery_overrides.dm"
 #include "test_purchase_reference_test.dm"
 #include "test_reagent_id_typos.dm"
 #include "test_spawn_humans.dm"

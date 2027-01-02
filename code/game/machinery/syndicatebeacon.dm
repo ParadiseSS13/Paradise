@@ -6,10 +6,11 @@
 	desc = "This looks suspicious..."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "beacon0"
-
 	anchored = FALSE
 	density = TRUE
 	layer = MOB_LAYER - 0.2 //so people can't hide it and it's REALLY OBVIOUS
+	powermon_cat = POWERMON_DEVICE_CAT_HLOD
+	powermon_class = POWERMON_DEVICE_CLASS_HDDN
 
 	var/active = FALSE
 	var/icontype = "beacon"

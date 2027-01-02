@@ -8,11 +8,23 @@
 	plane = FLOOR_PLANE
 	layer = WIRE_TERMINAL_LAYER // A bit above wires
 	resistance_flags = INDESTRUCTIBLE
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_GENS
 	var/obj/machinery/atmospherics/fission_reactor/linked_reactor
+	var/lastgen = 0
+
+/obj/machinery/power/reactor_power/powermon_status()
+	if(lastgen == 0)
+		return "Inactive"
+
+	return "Generating [lastgen]W"
 
 /obj/machinery/power/reactor_power/process()
+	lastgen = 0
 	if(linked_reactor && linked_reactor.can_create_power)
-		produce_direct_power(linked_reactor.final_power)
+		var/power_target = linked_reactor.final_power
+		lastgen = power_target
+		produce_direct_power(power_target)
 
 // MARK: Monitor
 
