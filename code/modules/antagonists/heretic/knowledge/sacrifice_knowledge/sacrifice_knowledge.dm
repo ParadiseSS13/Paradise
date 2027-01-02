@@ -508,6 +508,9 @@
 	// About how long should the helgrasp last? (1 metab a tick = helgrasp_time / 2 ticks (so, 1 minute = 60 seconds = 30 ticks))
 	var/helgrasp_time = 1 MINUTES
 
+	// In this game, you start at your best. Don't die.
+	sac_target.rejuvenate()
+
 	sac_target.reagents?.add_reagent("mansusgrasp", helgrasp_time / 40)
 	sac_target.apply_status_effect(/datum/status_effect/necropolis_curse)
 
@@ -568,6 +571,40 @@
 	// Wherever we end up, we sure as hell won't be able to explain
 	sac_target.HereticSlur(40 SECONDS)
 	sac_target.AdjustStuttering(40 SECONDS)
+	// Same effects as if they got contracted
+	var/obj/item/organ/external/injury_target
+	if(prob(20))
+		injury_target = sac_target.get_organ(pick(BODY_ZONE_PRECISE_R_HAND, BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_FOOT, BODY_ZONE_PRECISE_L_FOOT))
+		if(!injury_target)
+			return
+		sac_target.adjustBruteLoss(40)
+		sac_target.adjustBrainLoss(25)
+		injury_target.droplimb()
+		return
+	// Species specific punishments first
+	if(ismachineperson(sac_target))
+		sac_target.emp_act(EMP_HEAVY)
+		sac_target.adjustBrainLoss(30)
+		return
+	sac_target.adjustBruteLoss(40)
+	sac_target.adjustBrainLoss(25)
+	if(isslimeperson(sac_target))
+		injury_target = sac_target.get_organ(pick(BODY_ZONE_PRECISE_R_HAND, BODY_ZONE_PRECISE_L_HAND, BODY_ZONE_PRECISE_R_FOOT, BODY_ZONE_PRECISE_L_FOOT))
+		if(!injury_target)
+			return
+		injury_target.cause_internal_bleeding()
+		injury_target = sac_target.get_organ(BODY_ZONE_CHEST)
+		injury_target.cause_internal_bleeding()
+		return
+	if(prob(25))
+		injury_target = sac_target.get_organ(BODY_ZONE_CHEST)
+		injury_target.fracture()
+	else
+		injury_target = sac_target.get_organ(pick(BODY_ZONE_R_ARM, BODY_ZONE_L_ARM, BODY_ZONE_R_LEG, BODY_ZONE_R_LEG))
+		if(!injury_target)
+			return
+		injury_target.fracture()
+		injury_target.cause_internal_bleeding()
 
 	// They're already back on the station for some reason, don't bother teleporting
 	var/turf/below_target = get_turf(sac_target)
