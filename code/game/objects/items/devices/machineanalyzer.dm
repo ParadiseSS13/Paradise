@@ -124,6 +124,10 @@
 					msgs += "[capitalize(O.name)]: <font color='red'>[O.status & ORGAN_DEAD ? "CRITICAL FAILURE" : O.damage]</font>"
 			if(!organ_found)
 				msgs += SPAN_WARNING("No prosthetics located.")
+			if(ismachineperson(H))
+				to_chat(user, "<span class='notice'>Internal Fluid Level:[H.blood_volume]/[H.max_blood]</span>")
+				if(H.bleed_rate)
+					to_chat(user, "<span class='warning'>Warning:External component leak detected!</span>")
 			msgs += "<hr>"
 			msgs += SPAN_NOTICE("Cybernetic implants:")
 			organ_found = null

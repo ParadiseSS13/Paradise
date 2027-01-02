@@ -13,10 +13,19 @@
 	update_icon(UPDATE_ICON_STATE)
 
 /obj/item/stack/tape_roll/interact_with_atom(atom/target, mob/living/user, list/modifiers)
+	var/mob/living/carbon/human/H = target
+	if(ismachineperson(target)) // prioritize bleed suppression. because bleeding is important...
+		if(!H.bleedsuppress) // ...and stacking bleed suppression is for nerds.
+			H.suppress_bloodloss
+			visible_message("[user] patches [H] up with [src].")
+			H.UpdateDamageIcon()
+			use(1)
+			return ITEM_INTERACT_COMPLETE
+
 	if(!ishuman(target)) // What good is a duct tape mask if you are unable to speak?
 		return ..()
 
-	var/mob/living/carbon/human/H = target
+
 	if(H.wear_mask)
 		to_chat(user, SPAN_WARNING("Remove [H.p_their()] mask first!"))
 		return ITEM_INTERACT_COMPLETE
