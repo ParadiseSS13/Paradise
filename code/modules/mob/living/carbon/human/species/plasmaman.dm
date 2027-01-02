@@ -24,8 +24,8 @@
 
 	breathid = "tox"
 
-	burn_mod = 1.5
-	heatmod = 1.5
+	burn_mod = 1.25
+	heatmod = 1.25
 
 	//Has default darksight of 2.
 
