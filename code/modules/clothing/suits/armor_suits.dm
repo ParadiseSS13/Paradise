@@ -811,9 +811,9 @@
 /obj/item/clothing/suit/hooded/drake/on_changed_z_level(turf/old_turf, turf/new_turf, notify_contents)
 	. = ..()
 	if(!is_mining_level(new_turf.z))
-		armor = list(MELEE = 45, BULLET = 35, LASER = 25, ENERGY = 25, BOMB = 150, RAD = INFINITY, FIRE = INFINITY, ACID = INFINITY) // Still good. Not OP.
+		armor = armor.setRating(melee_value = 45, bullet_value = 15) // Necropolis cant save you from harm baton no more
 		return
-	armor = list(MELEE = 115, BULLET = 35, LASER = 25, ENERGY = 25, BOMB = 150, RAD = INFINITY, FIRE = INFINITY, ACID = INFINITY)
+	armor = armor.setRating(melee_value = 115, bullet_value = 25)
 
 /obj/item/clothing/head/hooded/drake
 	name = "drake helmet"
@@ -829,9 +829,9 @@
 /obj/item/clothing/head/hooded/drake/on_changed_z_level(turf/old_turf, turf/new_turf, notify_contents)
 	. = ..()
 	if(!is_mining_level(new_turf.z))
-		armor = list(MELEE = 45, BULLET = 35, LASER = 25, ENERGY = 25, BOMB = 150, RAD = INFINITY, FIRE = INFINITY, ACID = INFINITY) // Still good. Not OP.
+		armor = armor.setRating(melee_value = 45, bullet_value = 15) // Necropolis cant save you from harm baton no more
 		return
-	armor = list(MELEE = 115, BULLET = 35, LASER = 25, ENERGY = 25, BOMB = 150, RAD = INFINITY, FIRE = INFINITY, ACID = INFINITY)
+	armor = armor.setRating(melee_value = 115, bullet_value = 25)
 
 /obj/item/clothing/suit/hooded/goliath
 	name = "goliath cloak"
