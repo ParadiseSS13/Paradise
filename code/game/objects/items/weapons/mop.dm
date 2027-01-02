@@ -47,7 +47,7 @@
 				janicart.put_in_cart(user, src)
 			return
 
-	O.reagents.trans_to(src, 6)
+	O.reagents.trans_to(src, mopcap)
 	to_chat(user, SPAN_NOTICE("You wet [src] in [O]."))
 	playsound(loc, 'sound/effects/slosh.ogg', 25, TRUE)
 
@@ -91,7 +91,7 @@
 	reagents.remove_any(1)			//reaction() doesn't use up the reagents
 
 /obj/item/mop/wash(mob/user, atom/source)
-	reagents.add_reagent("water", 5)
+	reagents.add_reagent("water", mopcap)
 	to_chat(user, SPAN_NOTICE("You wet [src] in [source]."))
 	playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
 	return TRUE
