@@ -84,7 +84,7 @@
 	area_icon_text = "MINING\nLIVING"
 
 /area/mine/space_outpost
-	name = "Asteroid Outpost"
+	name = "Asteroid Outpost East Wing"
 	sound_environment = SOUND_AREA_STANDARD_STATION
 	request_console_name = "Mining Outpost"
 	request_console_flags = RC_SUPPLY
@@ -95,8 +95,13 @@
 	icon_state = "mining_eva"
 	area_icon_text = "MINING\nEVA"
 
+/area/mine/space_outpost/hangar
+	name = "Asteroid Outpost Hangar"
+	icon_state = "mining_hangar"
+	area_icon_text = "MINING\nHANGAR"
+
 /area/mine/space_outpost/teleporter
-	name = "Asteroid Outpost Teleporter"
+	name = "Asteroid Outpost West Wing"
 	icon_state = "mining_living"
 	area_icon_text = "MINING\nLIVING"
 
