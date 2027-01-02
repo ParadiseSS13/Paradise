@@ -3936,6 +3936,7 @@
 /obj/docking_port/stationary/engineering_outpost/away{
 	dir = 2
 	},
+/obj/structure/fans/tiny,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/engineering)
 "Nc" = (
