@@ -194,6 +194,9 @@
 						req_components[I]--
 						update_appearance(UPDATE_DESC)
 						return ITEM_INTERACT_COMPLETE
+				if(istype(P, /obj/item/rcd)) // protect against deleting possibly expensive circuitboards
+					to_chat(user, SPAN_WARNING("You feel like you should remove the circuitboard first!"))
+					return ITEM_INTERACT_COMPLETE
 				if(!success)
 					to_chat(user, SPAN_DANGER("You cannot add that to the machine!"))
 					return ITEM_INTERACT_COMPLETE
