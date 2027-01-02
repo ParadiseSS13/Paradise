@@ -4,10 +4,10 @@
 	click_to_activate = TRUE
 
 /datum/action/cooldown/flock/cage_mob/is_valid_target(atom/cast_on)
-	return isliving(cast_on) && !isflockmob(cast_on) && isturf(cast_on.loc)
+	return isliving(cast_on) && !isflockmob(cast_on) && isturf(cast_on.loc) && cast_on.Adjacent(owner)
 
 /datum/action/cooldown/flock/cage_mob/Activate(atom/target)
-	if(DOING_INTERACTION(owner, "flock_cage"))
+	if(DOING_INTERACTION(owner, "flock_cage") || HAS_TRAIT(target, TRAIT_FLOCK_BEING_CAGED))
 		return FALSE
 
 	var/mob/living/basic/flock/drone/bird = owner
@@ -19,9 +19,9 @@
 		blind_message = SPAN_HEAR("You hear a strange synthetic whirring."),
 	)
 
-	var/obj/effect/temp_visual/flock_effect
-	if(iswallturf(T))
-		flock_effect = new /obj/effect/temp_visual/flock/wall_convert(T)
+	ADD_TRAIT(target, TRAIT_FLOCK_BEING_CAGED, owner)
+
+	var/obj/effect/temp_visual/flock/wall_convert/flock_effect = new(T)
 
 	log_attack(owner, target, "attempted to cage")
 
@@ -32,6 +32,7 @@
 
 	qdel(flock_effect)
 	if(!.)
+		REMOVE_TRAIT(target, TRAIT_FLOCK_BEING_CAGED, owner)
 		return
 
 	log_attack(owner, target, "caged")
@@ -39,4 +40,5 @@
 	playsound(owner, 'sound/goonstation/flockmind/flockdrone_build_complete.ogg', 70, TRUE)
 	var/obj/structure/flock/cage/cage = new(T, bird.flock)
 	cage.cage_mob(target)
+	REMOVE_TRAIT(target, TRAIT_FLOCK_BEING_CAGED, owner)
 	..()

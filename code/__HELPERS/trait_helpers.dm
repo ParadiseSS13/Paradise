@@ -230,6 +230,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define SM_HALLUCINATION_IMMUNE "supermatter_hallucination_immune"
 #define TRAIT_NOSELFIGNITION_HEAD_ONLY "no_selfignition_head_only"
 #define TRAIT_CONTORTED_BODY	"contorted_body"
+/// Is this mob being caged by a flockdrone?
+#define TRAIT_FLOCK_BEING_CAGED		"flock_being_caged"
 /// Can this mob wear a pet collar?
 #define TRAIT_WEARS_COLLAR		"wears_collar"
 #define TRAIT_DEFLECTS_PROJECTILES "trait_deflects_projectiles"

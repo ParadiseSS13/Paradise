@@ -139,6 +139,14 @@
 			return
 		return
 
+/mob/living/basic/flock/drone/CanPass(atom/movable/mover, border_dir)
+	if(!isflockmob(mover))
+		return ..()
+
+	if(!HAS_TRAIT(mover, TRAIT_FLOCKPHASE))
+		animate_flockpass(mover)
+	return TRUE
+
 /mob/living/basic/flock/drone/get_status_tab_items()
 	var/list/status_tab_data = ..()
 	. = status_tab_data

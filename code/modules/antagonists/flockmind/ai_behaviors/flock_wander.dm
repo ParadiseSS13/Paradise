@@ -70,3 +70,7 @@
 	controller.clear_blackboard_key(BB_FLOCK_WANDER_FRUSTRATION)
 	controller.clear_blackboard_key(BB_PATH_TO_USE)
 	controller.clear_blackboard_key(BB_PATH_MAX_LENGTH)
+
+/datum/idle_behavior/flock_wander/perform_idle_behavior(seconds_per_tick, datum/ai_controller/controller)
+	. = ..()
+	controller.queue_behavior(/datum/ai_behavior/flock/wander)

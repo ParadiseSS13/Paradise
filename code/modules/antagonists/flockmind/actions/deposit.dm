@@ -4,7 +4,7 @@
 	check_flags = AB_CHECK_CONSCIOUS
 
 /datum/action/cooldown/flock/deposit/is_valid_target(atom/cast_on)
-	return istype(cast_on, /obj/structure/flock/tealprint)
+	return istype(cast_on, /obj/structure/flock/tealprint) && cast_on.Adjacent(owner)
 
 /datum/action/cooldown/flock/deposit/Activate(atom/target)
 	. = ..()

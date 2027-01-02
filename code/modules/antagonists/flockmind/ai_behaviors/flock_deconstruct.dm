@@ -72,13 +72,9 @@
 		controller.clear_blackboard_key(BB_PATH_MAX_LENGTH)
 		controller.clear_blackboard_key(BB_FLOCK_OVERMIND_CONTROL)
 
-/datum/ai_behavior/flock/find_deconstruct_target/next_behavior(datum/ai_controller/controller, success)
-	if(success)
-		controller.queue_behavior(/datum/ai_behavior/flock/perform_deconstruct)
-
 /datum/ai_behavior/flock/perform_deconstruct
 	name = "deconstructing"
-	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT
+	behavior_flags = AI_BEHAVIOR_REQUIRE_MOVEMENT | AI_BEHAVIOR_REQUIRE_REACH
 
 /datum/ai_behavior/flock/perform_deconstruct/setup(datum/ai_controller/controller, ...)
 	var/turf/target_turf = controller.blackboard[BB_FLOCK_DECON_TARGET]
