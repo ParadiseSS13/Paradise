@@ -192,10 +192,6 @@
 	name = "Syndicate Interdiction Platform Solars"
 	icon_state = "general_solars"
 
-/area/ruin/space/abandoned_engi_sat
-	name = "Abandoned NT Engineering Satellite"
-	apc_starts_off = TRUE
-
 /area/ruin/space/sieged_lab
 	name = "Laboratory X-18"
 	apc_starts_off = TRUE
