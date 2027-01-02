@@ -3,6 +3,27 @@ import { Box, Button, Divider, Icon, LabeledList, Section, Stack } from 'tgui-co
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
+const QUIRK_CATEGORIES = [
+  {
+    cost: -1,
+    label: 'Negative Quirks (Add Points)',
+    color: 'green',
+    icon: 'minus-circle',
+  },
+  {
+    cost: 0,
+    label: 'Neutral Quirks (Points N/A)',
+    color: 'light-gray',
+    icon: 'circle',
+  },
+  {
+    cost: 1,
+    label: 'Positive Quirks (Cost Points)',
+    color: 'bad',
+    icon: 'plus-circle',
+  },
+] as const;
+
 type Quirk = { name: string; cost: number; desc: string; path: string; conflicts: string[] };
 type Data = { selected_quirks: string[]; all_quirks: Quirk[] };
 
