@@ -343,6 +343,8 @@
 	new /obj/item/radio/headset/headset_iaa(src)
 	new /obj/item/radio/headset/headset_iaa(src)
 	new /obj/item/clothing/accessory/legal_badge/iaa(src)
+	new /obj/item/clipboard(src)
+	new /obj/item/clipboard(src)
 
 /obj/structure/closet/secure_closet/brig_pilot
 	name = "brig pilot's locker"

@@ -203,6 +203,11 @@
 			else
 				AM.forceMove(get_turf(target))
 
+			// Don't ask me why. This sandwich is fucking cursed because of its rays or some shit that breaks rendering if and only if it's coming off a cutting board.
+			if(istype(AM, /obj/item/food/supermatter_sandwich))
+				new /obj/item/food/supermatter_sandwich(get_turf(AM))
+				qdel(AM)
+
 		if(ismob(user))
 			to_chat(user, SPAN_NOTICE("You remove everything from [src]."))
 

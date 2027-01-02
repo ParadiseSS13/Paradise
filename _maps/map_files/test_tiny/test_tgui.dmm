@@ -105,9 +105,7 @@
 	pixel_x = 4;
 	pixel_y = 4
 	},
-/obj/item/radio/intercom{
-	pixel_y = -32
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/carpet,
 /area/shuttle/arrival/station)
 "fy" = (
@@ -370,9 +368,7 @@
 "sS" = (
 /obj/item/electropack,
 /obj/structure/table/glass/reinforced/plastitanium,
-/obj/item/radio/intercom/department/medbay{
-	pixel_y = -32
-	},
+/obj/item/radio/intercom/department/medbay/directional/south,
 /turf/simulated/floor/carpet,
 /area/shuttle/arrival/station)
 "sW" = (
@@ -487,9 +483,7 @@
 /obj/item/radio/headset/headset_cargo/mining,
 /obj/item/radio/headset/headset_medsci,
 /obj/item/radio/headset/syndicate/alt,
-/obj/item/radio/intercom/command{
-	pixel_y = -32
-	},
+/obj/item/radio/intercom/command/directional/south,
 /turf/simulated/floor/carpet,
 /area/shuttle/arrival/station)
 "yW" = (
@@ -592,9 +586,7 @@
 "Ee" = (
 /obj/item/painter,
 /obj/structure/table/glass/reinforced/plastitanium,
-/obj/item/radio/intercom/department/security{
-	pixel_y = -32
-	},
+/obj/item/radio/intercom/department/security/directional/south,
 /turf/simulated/floor/carpet,
 /area/shuttle/arrival/station)
 "Ef" = (

@@ -1104,7 +1104,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 		fail_msg = "[p_they(TRUE)] [p_are()] missing that limb."
 	else if(affecting.is_robotic())
 		. = FALSE
-		fail_msg = "That limb is robotic."
+		fail_msg = "That body part feels cold and hard; you can't inject there."
 
 	// If there is flesh, inject.
 	if(penetrate_everything)

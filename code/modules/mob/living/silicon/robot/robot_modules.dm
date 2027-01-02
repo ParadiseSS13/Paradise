@@ -464,6 +464,7 @@
 		/obj/item/matter_decompiler,
 		/obj/item/painter,
 		/obj/item/areaeditor/blueprints/cyborg,
+		/obj/item/storage/bag/construction,
 		/obj/item/stack/sheet/metal/cyborg,
 		/obj/item/stack/rods/cyborg,
 		/obj/item/stack/sheet/wood/cyborg,
@@ -486,6 +487,10 @@
 	var/obj/item/storage/part_replacer/P = locate(/obj/item/storage/part_replacer) in modules
 	if(istype(P))
 		P.drop_inventory(R)
+	var/obj/item/storage/bag/construction/B = locate(/obj/item/storage/bag/construction) in modules
+	if(istype(B))
+		B.drop_inventory(R)
+
 
 // Security
 /obj/item/robot_module/security

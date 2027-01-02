@@ -322,9 +322,7 @@
 /turf/template_noop,
 /area/space/nearstation/no_teleport)
 "gi" = (
-/obj/item/radio/intercom{
-	pixel_y = 25
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/simulated/floor/bluegrid{
 	name = "Mainframe Base";
 	nitrogen = 400;
@@ -639,9 +637,7 @@
 "mN" = (
 /obj/structure/table,
 /obj/effect/spawner/random/maintenance,
-/obj/item/radio/intercom{
-	pixel_x = 29
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms)
 "mO" = (
@@ -1107,8 +1103,7 @@
 /turf/simulated/floor/plating/airless,
 /area/ruin/space/telecomms)
 "tx" = (
-/obj/item/radio/intercom{
-	pixel_x = 29;
+/obj/item/radio/intercom/directional/east{
 	broadcasting = 1
 	},
 /obj/machinery/bluespace_beacon,
@@ -1152,9 +1147,7 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms/computer)
 "tF" = (
-/obj/item/radio/intercom{
-	pixel_x = 29
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/telecomms/computer)
 "tH" = (
@@ -1422,9 +1415,7 @@
 /turf/simulated/floor/catwalk,
 /area/ruin/space/telecomms)
 "xv" = (
-/obj/item/radio/intercom{
-	pixel_y = 25
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/trimline/organization/syndicate/filled/warning{
 	dir = 1
 	},
@@ -1526,8 +1517,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/hatch/syndicate/command/trapped,
-/obj/item/radio/intercom{
-	pixel_y = 25;
+/obj/item/radio/intercom/directional/north{
 	broadcasting = 1
 	},
 /obj/effect/decal/cleanable/blood/old,
@@ -3005,9 +2995,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/radio/intercom{
-	pixel_y = 25
-	},
+/obj/item/radio/intercom/directional/north,
 /mob/living/basic/bot/secbot/buzzsky/telecomms,
 /turf/simulated/floor/catwalk,
 /area/ruin/space/telecomms)
