@@ -81,13 +81,6 @@
 	if(moving)
 		return 0
 
-	if(pixel_shifting)
-		mob.pixel_shift(direct)
-		return // Interupt other movement.
-
-	if(mob.pixel_shift_x || mob.pixel_shift_y) // Reset pixel shift values on movement.
-		mob.reset_pixel_shift()
-
 	var/mob/living/living_mob = null
 	if(isliving(mob))
 		living_mob = mob
@@ -141,6 +134,10 @@
 					return 0
 				else
 					M.stop_pulling()
+
+	if(pixel_shifting)
+		mob.pixel_shift(direct)
+		return // Interupt other movement.
 
 	// We are now going to move
 	var/add_delay = mob.movement_delay()
