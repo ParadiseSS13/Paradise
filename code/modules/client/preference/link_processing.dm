@@ -78,6 +78,13 @@
 			active_character.sec_record = secmsg
 			active_character.SetRecords(user)
 
+		if(href_list["task"] == "exp_record")
+			var/expmsg = tgui_input_text(usr, "Set your exploitable notes here.", "Exploitable Records", active_character.exp_record, max_length = MAX_PAPER_MESSAGE_LEN, multiline = TRUE)
+			if(isnull(expmsg))
+				return
+			active_character.exp_record = expmsg
+			active_character.SetRecords(user)
+
 		if(href_list["task"] == "gen_record")
 			var/genmsg = tgui_input_text(usr, "Set your employment notes here.", "Employment Records", active_character.gen_record, max_length = MAX_PAPER_MESSAGE_LEN, multiline = TRUE)
 			if(isnull(genmsg))
