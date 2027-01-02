@@ -912,22 +912,6 @@
 		PCWJ_USE_STOVE(J_MED, 10 SECONDS),
 	)
 
-/// By Hexi
-/datum/cooking/recipe/macacosoup
-	container_type = /obj/item/reagent_containers/cooking/pot
-	product_type = /obj/item/food/soup/macacosoup
-	catalog_category = COOKBOOK_CATEGORY_SOUPS
-	steps = list(
-		PCWJ_ADD_REAGENT("water", 10),
-		PCWJ_ADD_REAGENT("sodiumchloride", 1),
-		PCWJ_ADD_REAGENT("blackpepper", 1),
-		PCWJ_ADD_PRODUCE(/obj/item/food/grown/banana),
-		PCWJ_ADD_PRODUCE(/obj/item/food/grown/potato),
-		PCWJ_ADD_PRODUCE(/obj/item/food/grown/carrot),
-		PCWJ_ADD_ITEM(/obj/item/food/monkeycube),
-		PCWJ_USE_STOVE(J_MED, 20 SECONDS),
-	)
-
 /datum/cooking/recipe/furamingosoup
 	container_type = /obj/item/reagent_containers/cooking/pot
 	product_type = /obj/item/food/soup/furamingosoup

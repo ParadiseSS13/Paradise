@@ -11,7 +11,7 @@
 	slice_path = /obj/item/food/sliced/meat_bread
 	slices_num = 5
 	filling_color = "#FF7575"
-	list_reagents = list("protein" = 20, "nutriment" = 10, "vitamin" = 5)
+	list_reagents = list("protein" = 20, "bread" = 10, "vitamin" = 5)
 	tastes = list("bread" = 10, "meat" = 10)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -21,7 +21,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "meatbreadslice"
 	filling_color = "#FF7575"
-	list_reagents = list("protein" = 4, "nutriment" = 2, "vitamin" = 1)
+	list_reagents = list("protein" = 4, "bread" = 2, "vitamin" = 1)
 	tastes = list("bread" = 10, "meat" = 10)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -33,7 +33,7 @@
 	slice_path = /obj/item/food/sliced/xeno_meat_bread
 	slices_num = 5
 	filling_color = "#8AFF75"
-	list_reagents = list("protein" = 20, "nutriment" = 10, "vitamin" = 5)
+	list_reagents = list("protein" = 20, "bread" = 10, "vitamin" = 5)
 	tastes = list("bread" = 10, "acid" = 10)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -43,7 +43,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "xenobreadslice"
 	filling_color = "#8AFF75"
-	list_reagents = list("protein" = 4, "nutriment" = 2, "vitamin" = 1)
+	list_reagents = list("protein" = 4, "bread" = 2, "vitamin" = 1)
 	tastes = list("bread" = 10, "acid" = 10)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -54,7 +54,7 @@
 	icon_state = "spidermeatbread"
 	slice_path = /obj/item/food/sliced/spider_meat_bread
 	slices_num = 5
-	list_reagents = list("protein" = 20, "nutriment" = 10, "toxin" = 15, "vitamin" = 5)
+	list_reagents = list("protein" = 20, "bread" = 10, "toxin" = 15, "vitamin" = 5)
 	tastes = list("bread" = 10, "cobwebs" = 5)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -63,7 +63,7 @@
 	desc = "A slice of meatloaf made from an animal that most likely still wants you dead."
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "spidermeatslice"
-	list_reagents = list("protein" = 4, "nutriment" = 2, "toxin" = 3, "vitamin" = 1)
+	list_reagents = list("protein" = 4, "bread" = 2, "toxin" = 3, "vitamin" = 1)
 	tastes = list("bread" = 10, "cobwebs" = 5)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -75,7 +75,7 @@
 	slice_path = /obj/item/food/sliced/banana_bread
 	slices_num = 5
 	filling_color = "#EDE5AD"
-	list_reagents = list("banana" = 20, "nutriment" = 20)
+	list_reagents = list("banana" = 20, "bread" = 10, "plantmatter" = 10)
 	tastes = list("bread" = 10, "banana" = 5)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -85,7 +85,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "bananabreadslice"
 	filling_color = "#EDE5AD"
-	list_reagents = list("banana" = 4, "nutriment" = 4)
+	list_reagents = list("banana" = 4, "bread" = 2, "plantmatter" = 2)
 	tastes = list("bread" = 10, "banana" = 5)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -97,7 +97,7 @@
 	slice_path = /obj/item/food/sliced/tofu_bread
 	slices_num = 5
 	filling_color = "#F7FFE0"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("plantmatter" = 20, "vitamin" = 5)
 	tastes = list("bread" = 10, "tofu" = 10)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -107,7 +107,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "tofubreadslice"
 	filling_color = "#F7FFE0"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("plantmatter" = 4, "vitamin" = 1)
 	tastes = list("bread" = 10, "tofu" = 10)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -119,7 +119,7 @@
 	slice_path = /obj/item/food/sliced/bread
 	slices_num = 6
 	filling_color = "#FFE396"
-	list_reagents = list("nutriment" = 10)
+	list_reagents = list("bread" = 12)
 	tastes = list("bread" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -129,7 +129,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "breadslice"
 	filling_color = "#D27332"
-	list_reagents = list("nutriment" = 2, "bread" = 5) // TODO Why bread?
+	list_reagents = list("bread" = 2)
 	tastes = list("bread" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -141,7 +141,7 @@
 	slice_path = /obj/item/food/sliced/cream_cheese_bread
 	slices_num = 5
 	filling_color = "#FFF896"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("bread" = 10, "cream_cheese" = 10, "vitamin" = 5)
 	tastes = list("bread" = 10, "cheese" = 10)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -151,7 +151,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "creamcheesebreadslice"
 	filling_color = "#FFF896"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "cream_cheese" = 2, "vitamin" = 1)
 	tastes = list("bread" = 10, "cheese" = 10)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -163,7 +163,7 @@
 	slice_path = /obj/item/food/sliced/banarnarbread
 	slices_num = 5
 	filling_color = "#6F0000"
-	list_reagents = list("nutriment" = 20, "vitamin" = 5)
+	list_reagents = list("bread" = 10, "banana" = 10, "vitamin" = 5, "blood" = 5)
 	tastes = list("heresy" = 10, "banana" = 10)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -173,7 +173,7 @@
 	icon = 'icons/obj/food/burgerbread.dmi'
 	icon_state = "banarnarbreadslice"
 	filling_color = "#6F0000"
-	list_reagents = list("nutriment" = 4, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "banana" = 2, "vitamin" = 1, "blood" = 1)
 	tastes = list("heresy" = 10, "banana" = 10)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -187,7 +187,7 @@
 	desc = "The base for any self-respecting burger."
 	icon = 'icons/obj/food/food_ingredients.dmi'
 	icon_state = "bun"
-	list_reagents = list("nutriment" = 1)
+	list_reagents = list("bread" = 1)
 	tastes = list("bun" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -197,7 +197,7 @@
 	desc = "Bland but filling."
 	icon = 'icons/obj/food/food_ingredients.dmi'
 	icon_state = "flatbread"
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 1, "vitamin" = 1)
 	tastes = list("bread" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 

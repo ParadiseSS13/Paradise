@@ -4,7 +4,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "fried_vox"
 	trash = /obj/item/trash/fried_vox
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("nutriment" = 10) // It is the final duty of every vox to become one with the people. Engineered flesh with pure utilitaian design.
 	tastes = list("quills" = 1, "the shoal" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -14,7 +14,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "fried_nian"
 	trash = /obj/item/trash/fried_nian
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6, "bread" = 1)
 	tastes = list("fluff" = 1, "debt" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -24,7 +24,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "fried_nian_bbq"
 	trash = /obj/item/trash/fried_nian
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6, "bread" = 1, "bbqsauce" = 1)
 	tastes = list("fluff" = 1, "debt" = 1, "bbq sauce" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -33,7 +33,7 @@
 	desc = "A bar made of what seems to be made of ground exoskeleton and meat. The wrapper is already open and crinkled, with a mealworm depicted on the wrapper."
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "bug_bar"
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6)
 	tastes = list("ink" = 1, "formic acid" = 1, "bitter" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -42,7 +42,7 @@
 	desc = "A burger made of what seems to be made of ground exoskeleton and meat for its patty."
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "bug_burger"
-	list_reagents = list("nutriment" = 4, "protein" = 5)
+	list_reagents = list("protein" = 6)
 	tastes = list("lemongrass" = 1, "pork" = 1, "peanuts" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -52,7 +52,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "calamari_1"
 	var/list/possible_iconstates = list("calamri_1", "calamari_2", "calamari_3", "calamari_4")
-	list_reagents = list("nutriment" = 1, "protein" = 1)
+	list_reagents = list("protein" = 1, "bread" = 1)
 	tastes = list("squid" = 1, "batter" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -66,7 +66,7 @@
 	desc = "A plate of rare steak. Is that fur?"
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "feline_mignon"
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6)
 	tastes = list("rare steak" = 1, "fur" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -75,7 +75,7 @@
 	desc = "A piece of mixed and cased meat. Is that fur?"
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "frankfurrter"
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6)
 	tastes = list("meat" = 1, "fur" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -84,7 +84,7 @@
 	desc = "A fried leg of a frog. Are frogs normally that color?"
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "frog_leg"
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6)
 	tastes = list("chicken" = 1, "fish" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -94,7 +94,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "grey_gruel"
 	trash = /obj/item/trash/snack_bowl
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("nutriment" = 10) // It is the final duty of every grey to become one with the people. Engineered flesh with pure utilitaian design.
 	tastes = list("synthetic meat" = 1, "blood" = 1, "acidic" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -104,7 +104,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "hiss_kebab"
 	trash = /obj/item/stack/bone_rods
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6)
 	tastes = list("meat" = 1, "scales" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -113,7 +113,7 @@
 	desc = "A leg of ham."
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "ham_leg"
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("protein" = 6)
 	tastes = list("long pork" = 1, "burnt hair" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -123,7 +123,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "plasmabone_broth"
 	trash = /obj/item/trash/snack_bowl
-	list_reagents = list("nutriment" = 3, "protein" = 5, "plasma" = 3)
+	list_reagents = list("protein" = 6, "plasma" = 6)
 	tastes = list("bitter" = 1, "corporate assets going to waste" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -157,7 +157,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "pork_rind_1" // Just in case
 	var/list/possible_iconstates = list("pork_rind_1", "pork_rind_2", "pork_rind_3", "pork_rind_4")
-	list_reagents = list("nutriment" = 1, "protein" = 1)
+	list_reagents = list("protein" = 2)
 	tastes = list("long pork" = 1, "salty" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -172,7 +172,7 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "tree_salad"
 	trash = /obj/item/trash/snack_bowl
-	list_reagents = list("nutriment" = 3, "plantmatter" = 5)
+	list_reagents = list("plantmatter" = 6)
 	tastes = list("tree bark" = 1, "leaves" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -181,7 +181,7 @@
 	desc = "Cubes of flavoured gelatin with sugar covering them."
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "turkish_delight"
-	list_reagents = list("nutriment" = 3, "protein" = 5)
+	list_reagents = list("sugar" = 3, "protein" = 5)
 	tastes = list("jelly" = 1, "sugar" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE
 
@@ -191,5 +191,5 @@
 	icon = 'icons/obj/food/cannibalism.dmi'
 	icon_state = "wafers"
 	list_reagents = list("lead" = 3, "iron" = 5, "gold" = 1)
-	tastes = list("sweet" = 1, "metallic" = 1)
+	tastes = list("sweetness" = 1, "metal" = 1)
 	goal_difficulty = FOOD_GOAL_EXCESSIVE

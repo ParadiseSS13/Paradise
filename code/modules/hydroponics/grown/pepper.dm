@@ -13,7 +13,7 @@
 	maturation = 3
 	weed_chance = 35
 	growing_icon = 'icons/obj/hydroponics/growing_fruits.dmi'
-	reagents_add = list("nutriment" = 0.14, "sugar" = 0.12)
+	reagents_add = list("plantmatter" = 0.14, "sugar" = 0.12)
 
 //Fruta
 /obj/item/food/grown/bell_pepper

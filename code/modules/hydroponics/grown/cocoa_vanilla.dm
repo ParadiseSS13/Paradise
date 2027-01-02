@@ -62,7 +62,7 @@
 	yield = 3
 	production = 7
 	mutatelist = null
-	reagents_add = list("enzyme"= 0.1, "nutriment" = 0.1, "bungojuice" = 0.1)
+	reagents_add = list("enzyme"= 0.1, "plantmatter" = 0.1, "bungojuice" = 0.1)
 	growthstages = 4
 	icon_grow = "bungotree-grow"
 	icon_dead = "bungotree-dead"

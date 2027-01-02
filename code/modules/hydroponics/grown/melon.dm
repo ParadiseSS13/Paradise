@@ -44,7 +44,7 @@
 	plantname = "Holy Melon Vines"
 	product = /obj/item/food/grown/holymelon
 	mutatelist = list()
-	reagents_add = list("holywater" = 0.2, "vitamin" = 0.04, "nutriment" = 0.1)
+	reagents_add = list("holywater" = 0.2, "vitamin" = 0.04, "plantmatter" = 0.1)
 	rarity = 20
 
 /obj/item/food/grown/holymelon

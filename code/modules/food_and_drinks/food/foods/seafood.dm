@@ -6,7 +6,7 @@
 	icon_state = "carpfillet" // Sprite created by https://github.com/binarysudoku for Goonstation, They have relicensed it for our use.
 	filling_color = "#FFDEFE"
 	bitesize = 6
-	list_reagents = list("protein" = 3, "carpotoxin" = 2, "vitamin" = 2)
+	list_reagents = list("protein" = 3, "carpotoxin" = 2)
 	tastes = list("white fish" = 1)
 	ingredient_name = "fillet of meat"
 	ingredient_name_plural = "fillets of meat"
@@ -18,7 +18,7 @@
 	icon_state = "salmonfillet" // Sprite created by https://github.com/binarysudoku for Goonstation, They have relicensed it for our use.
 	filling_color = "#FFDEFE"
 	bitesize = 6
-	list_reagents = list("protein" = 3, "vitamin" = 2)
+	list_reagents = list("protein" = 3)
 	tastes = list("raw salmon" = 1)
 
 /obj/item/food/salmonsteak
@@ -29,7 +29,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#7A3D11"
 	bitesize = 3
-	list_reagents = list("nutriment" = 4, "vitamin" = 2)
+	list_reagents = list("protein" = 4, "vitamin" = 2)
 	tastes = list("cooked salmon" = 1)
 
 /obj/item/food/catfishmeat
@@ -39,7 +39,7 @@
 	icon_state = "catfishfillet" // Sprite created by https://github.com/binarysudoku for Goonstation, They have relicensed it for our use.
 	filling_color = "#FFDEFE"
 	bitesize = 6
-	list_reagents = list("protein" = 3, "vitamin" = 2)
+	list_reagents = list("protein" = 3)
 	tastes = list("catfish" = 1)
 
 /obj/item/food/fishfingers
@@ -49,7 +49,7 @@
 	icon_state = "fishfingers"
 	filling_color = "#FFDEFE"
 	bitesize = 1
-	list_reagents = list("nutriment" = 4)
+	list_reagents = list("protein" = 4, "vitamin" = 2, "bread" = 2)
 	tastes = list("fish" = 1, "bread" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -60,7 +60,7 @@
 	icon_state = "fishburger"
 	filling_color = "#FFDEFE"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "vitamin" = 1)
+	list_reagents = list("bread" = 2, "protein" = 3) // It's RAAAAAWWWWWWW!
 	tastes = list("bun" = 4, "fish" = 4)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -72,7 +72,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#E9ADFF"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "capsaicin" = 1)
+	list_reagents = list("protein" = 4, "bread" = 2, "plantmatter" = 2, "capsaicin" = 1)
 	tastes = list("fish" = 4, "batter" = 1, "hot peppers" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -83,7 +83,7 @@
 	icon_state = "fishandchips"
 	filling_color = "#E3D796"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("protein" = 3, "plantmatter" = 2, "bread" = 2)
 	tastes = list("fish" = 1, "chips" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -93,7 +93,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sashimi"
 	bitesize = 3
-	list_reagents = list("nutriment" = 6, "capsaicin" = 5)
+	list_reagents = list("protein" = 6, "capsaicin" = 5)
 	tastes = list("raw carp" = 1, "hot peppers" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -103,7 +103,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "shrimp_fried"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 2, "bread" = 2)
 	tastes = list("shrimp" = 1, "bread crumbs" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -113,7 +113,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "shrimp_cooked"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 2)
 	tastes = list("shrimp" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -124,7 +124,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "shrimpskewer"
 	bitesize = 3
-	list_reagents = list("nutriment" = 8)
+	list_reagents = list("protein" = 8)
 	tastes = list("shrimp" = 4)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -139,7 +139,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "fishskewer"
 	bitesize = 3
-	list_reagents = list("protein" = 6, "vitamin" = 4)
+	list_reagents = list("protein" = 6, "bread" = 2, "vitamin" = 2)
 	tastes = list("shrimp" = 1, "batter" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -155,7 +155,7 @@
 	slice_path = /obj/item/food/sliced/sushi_ebi
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8)
+	list_reagents = list("protein" = 12, "rice" = 4, "plantmatter" = 4)
 	tastes = list("shrimp" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -165,7 +165,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Ebi"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 3, "rice" = 1, "plantmatter" = 1)
 	tastes = list("shrimp" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -177,7 +177,7 @@
 	slice_path = /obj/item/food/sliced/sushi_ikura
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8, "protein" = 4)
+	list_reagents = list("egg" = 12, "rice" = 4, "plantmatter" = 4)
 	tastes = list("salmon roe" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -187,7 +187,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Ikura"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2, "protein" = 1)
+	list_reagents = list("egg" = 3, "rice" = 1, "plantmatter" = 1)
 	tastes = list("salmon roe" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -199,7 +199,7 @@
 	slice_path = /obj/item/food/sliced/sushi_sake
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8)
+	list_reagents = list("protein" = 12, "rice" = 4, "plantmatter" = 4)
 	tastes = list("raw salmon" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -209,7 +209,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Sake"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 3, "rice" = 1, "plantmatter" = 1)
 	tastes = list("raw salmon" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -221,7 +221,7 @@
 	slice_path = /obj/item/food/sliced/sushi_smoked_salmon
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8)
+	list_reagents = list("protein" = 12, "rice" = 4, "plantmatter" = 4)
 	tastes = list("smoked salmon" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -231,7 +231,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_SmokedSalmon"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 3, "rice" = 1, "plantmatter" = 1)
 	tastes = list("smoked salmon" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -243,7 +243,7 @@
 	slice_path = /obj/item/food/sliced/sushi_tamago
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8)
+	list_reagents = list("egg" = 12, "rice" = 4, "plantmatter" = 4, "sake" = 4)
 	tastes = list("egg" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -253,7 +253,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Tamago"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("egg" = 3, "rice" = 1, "plantmatter" = 1, "sake" = 1)
 	tastes = list("egg" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -265,7 +265,7 @@
 	slice_path = /obj/item/food/sliced/sushi_inari
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8)
+	list_reagents = list("plantmatter" = 16, "rice" = 4)
 	tastes = list("fried tofu" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -275,7 +275,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Inari"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("plantmatter" = 4, "rice" = 1)
 	tastes = list("fried tofu" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -287,7 +287,7 @@
 	slice_path = /obj/item/food/sliced/sushi_masago
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8, "protein" = 4)
+	list_reagents = list("egg" = 12, "rice" = 4, "plantmatter" = 4)
 	tastes = list("goldfish roe" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -297,7 +297,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Masago"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2, "protein" = 1)
+	list_reagents = list("egg" = 3, "rice" = 1, "plantmatter" = 1)
 	tastes = list("goldfish roe" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -309,7 +309,7 @@
 	slice_path = /obj/item/food/sliced/sushi_tobiko
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8, "protein" = 4)
+	list_reagents = list("egg" = 12, "rice" = 4, "plantmatter" = 4)
 	tastes = list("shark roe" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -319,7 +319,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Masago"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2, "protein" = 1)
+	list_reagents = list("egg" = 3, "rice" = 1, "plantmatter" = 1)
 	tastes = list("shark roe" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -331,7 +331,7 @@
 	slice_path = /obj/item/food/sliced/sushi_tobiko_egg
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8, "protein" = 4)
+	list_reagents = list("egg" = 24, "rice" = 4, "plantmatter" = 4)
 	tastes = list("shark roe" = 1, "rice" = 1, "egg" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -341,7 +341,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_TobikoEgg"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2, "protein" = 1)
+	list_reagents = list("egg" = 6, "rice" = 1, "plantmatter" = 1)
 	tastes = list("shark roe" = 1, "rice" = 1, "egg" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -353,7 +353,7 @@
 	slice_path = /obj/item/food/sliced/sushi_tai
 	slices_num = 4
 	bitesize = 3
-	list_reagents = list("nutriment" = 8)
+	list_reagents = list("protein" = 12, "rice" = 4, "plantmatter" = 4)
 	tastes = list("catfish" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_DUPLICATE
 
@@ -363,7 +363,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Tai"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 3, "rice" = 1, "plantmatter" = 1)
 	tastes = list("catfish" = 1, "rice" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -373,7 +373,7 @@
 	icon = 'icons/obj/food/seafood.dmi'
 	icon_state = "sushi_Hokki"
 	bitesize = 3
-	list_reagents = list("nutriment" = 2)
+	list_reagents = list("protein" = 12, "rice" = 4, "plantmatter" = 4, "sake" = 4)
 	tastes = list("grilled eel" = 1, "seaweed" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -384,7 +384,7 @@
 	icon_state = "caviar"
 	bitesize = 1
 	trash = /obj/item/trash/caviar
-	list_reagents = list("protein" = 5)
+	list_reagents = list("protein" = 3, "rice" = 1, "plantmatter" = 1, "sake" = 1)
 	tastes = list("fish" = 2, "high society" = 1)
 	materials = list(MAT_METAL = 100)
 
@@ -399,7 +399,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#7A3D11"
 	bitesize = 4
-	list_reagents = list("nutriment" = 5, "vitamin" = 1, "sodiumchloride" = 1)
+	list_reagents = list("protein" = 4, "vitamin" = 2, "sodiumchloride" = 2)
 	tastes = list("smoked salmon" = 1)
 
 /obj/item/food/avocadosalmon
@@ -409,7 +409,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#7A3D11"
 	bitesize = 4
-	list_reagents = list("nutriment" = 3, "vitamin" = 3, "sodiumchloride" = 1, "protein" = 1)
+	list_reagents = list("protein" = 4, "plantmatter" = 2, "vitamin" = 2)
 	tastes = list("meat with vegetables" = 1)
 
 /obj/item/food/citrussalmon
@@ -419,7 +419,7 @@
 	trash = /obj/item/trash/plate
 	filling_color = "#7A3D11"
 	bitesize = 4
-	list_reagents = list("nutriment" = 3, "vitamin" = 3, "orangejuice" = 2, "lemonjuice" = 2)
+	list_reagents = list("protein" = 4, "plantmatter" = 2, "vitamin" = 2, "orangejuice" = 2, "lemonjuice" = 2)
 	tastes = list("salmon" = 1, "citrus" = 1)
 
 // ---------- END of imports from Hispania!

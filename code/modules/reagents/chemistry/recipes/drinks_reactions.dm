@@ -84,7 +84,7 @@
 	name = "Moonshine"
 	id = "moonshine"
 	result = "moonshine"
-	required_reagents = list("nutriment" = 10)
+	required_reagents = list("plantmatter" = 10)
 	required_catalysts = list("enzyme" = 5)
 	result_amount = 10
 	mix_sound = 'sound/goonstation/misc/drinkfizz.ogg'
@@ -1112,7 +1112,7 @@
 	name = "Islay Whiskey"
 	id = "islaywhiskey"
 	result = "islaywhiskey"
-	required_reagents = list("eznutrient" = 1, "whiskey" = 1, "nutriment" = 1)
+	required_reagents = list("eznutrient" = 1, "whiskey" = 1, "plantmatter" = 1)
 	result_amount = 3
 	mix_sound = 'sound/goonstation/misc/drinkfizz.ogg'
 
@@ -1120,7 +1120,7 @@
 	name = "Diona Smash"
 	id = "dionasmash"
 	result = "dionasmash"
-	required_reagents = list("nutriment" = 4, "sugar" = 1, "gin" = 1)
+	required_reagents = list("plantmatter" = 4, "sugar" = 1, "gin" = 1)
 	result_amount = 5
 	mix_sound = 'sound/goonstation/misc/drinkfizz.ogg'
 

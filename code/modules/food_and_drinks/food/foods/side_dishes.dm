@@ -22,7 +22,7 @@
 	icon_state = "fries"
 	trash = /obj/item/trash/plate
 	filling_color = "#EDDD00"
-	list_reagents = list("nutriment" = 4)
+	list_reagents = list("plantmatter" = 4)
 	tastes = list("fries" = 3, "salt" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -32,7 +32,7 @@
 	icon_state = "cheesyfries"
 	trash = /obj/item/trash/plate
 	filling_color = "#EDDD00"
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("plantmatter" = 4, "cheese" = 2)
 	tastes = list("fries" = 3, "cheese" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -40,7 +40,7 @@
 	name = "tator tot"
 	desc = "A large fried potato nugget that may or may not try to valid you."
 	icon_state = "tatortot"
-	list_reagents = list("nutriment" = 4)
+	list_reagents = list("plantmatter" = 4)
 	filling_color = "FFD700"
 	tastes = list("fried potato" = 3, "valids" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
@@ -49,7 +49,7 @@
 	name = "onion rings"
 	desc = "Onion slices coated in batter."
 	icon_state = "onionrings"
-	list_reagents = list("nutriment" = 3)
+	list_reagents = list("plantmatter" = 3, "bread" = 2)
 	filling_color = "#C0C9A0"
 	gender = PLURAL
 	tastes = list("onion" = 3, "batter" = 1)
@@ -74,7 +74,7 @@
 	name = "tin of beans"
 	desc = "Musical fruit in a slightly less musical container."
 	icon_state = "beans"
-	list_reagents = list("nutriment" = 10, "beans" = 10, "vitamin" = 3)
+	list_reagents = list("beans" = 20, "vitamin" = 3)
 	tastes = list("beans" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -85,7 +85,7 @@
 	icon_state = "mashedtaters"
 	trash = /obj/item/trash/plate
 	filling_color = "#D6D9C1"
-	list_reagents = list("nutriment" = 5, "gravy" = 5, "mashedpotatoes" = 10, "vitamin" = 2)
+	list_reagents = list("plantmatter" = 5, "gravy" = 5, "mashedpotatoes" = 10, "vitamin" = 2)
 	tastes = list("mashed potato" = 3, "gravy" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -94,7 +94,7 @@
 	desc = "Moist, peppery breadcrumbs for filling the body cavities of dead birds. Dig in!"
 	icon_state = "stuffing"
 	filling_color = "#C9AC83"
-	list_reagents = list("nutriment" = 3)
+	list_reagents = list("plantmatter" = 2, "bread" = 2)
 	tastes = list("bread crumbs" = 1, "herbs" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -103,7 +103,7 @@
 	desc = "Totally baked."
 	icon_state = "loadedbakedpotato"
 	filling_color = "#9C7A68"
-	list_reagents = list("nutriment" = 6)
+	list_reagents = list("plantmatter" = 4, "cheese" = 2)
 	tastes = list("potato" = 1, "cheese" = 1, "herbs" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -113,7 +113,7 @@
 	icon_state = "boiledrice"
 	trash = /obj/item/trash/snack_bowl
 	filling_color = "#FFFBDB"
-	list_reagents = list("nutriment" = 5, "vitamin" = 1)
+	list_reagents = list("rice" = 5, "vitamin" = 1)
 	tastes = list("rice" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -136,7 +136,7 @@
 	desc = "Sweet and crunchy."
 	icon_state = "roastparsnip"
 	trash = /obj/item/trash/plate
-	list_reagents = list("nutriment" = 3, "vitamin" = 4)
+	list_reagents = list("plantmatter" = 4, "vitamin" = 3)
 	filling_color = "#FF5500"
 	tastes = list("parsnip" = 1)
 	goal_difficulty = FOOD_GOAL_NORMAL
@@ -145,7 +145,7 @@
 	name = "onigiri"
 	desc = "Rice and seaweed."
 	icon_state = "onigiri"
-	list_reagents = list("nutriment" = 5, "vitamin" = 2)
+	list_reagents = list("rice" = 5, "plantmatter" = 2)
 	tastes = list("rice" = 3, "seaweed" = 2)
 	goal_difficulty = FOOD_GOAL_NORMAL
 
@@ -153,7 +153,7 @@
 	name = "fufu"
 	desc = "Best eaten with soup."
 	icon_state = "fufu"
-	list_reagents = list("nutriment" = 2, "vitamin" = 2)
+	list_reagents = list("banana" = 5)
 	tastes = list("banana" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -161,7 +161,7 @@
 	name = "fried rice"
 	desc = "Rice, but fried!"
 	icon_state = "friedrice"
-	list_reagents = list("nutriment" = 4)
+	list_reagents = list("rice" = 4, "bread" = 2)
 	tastes = list("fried rice" = 1)
 	goal_difficulty = FOOD_GOAL_EASY
 
@@ -169,6 +169,6 @@
 	name = "egg fried rice"
 	desc = "Fried rice with a fried egg on top!"
 	icon_state = "friedriceegg"
-	list_reagents = list("nutriment" = 4, "protein" = 7)
+	list_reagents = list("rice" = 5, "egg" = 5)
 	tastes = list("fried rice" = 1, "egg"= 1)
 	goal_difficulty = FOOD_GOAL_EASY

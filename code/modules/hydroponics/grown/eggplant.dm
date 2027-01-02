@@ -36,7 +36,7 @@
 	lifespan = 75
 	production = 12
 	mutatelist = list()
-	reagents_add = list("nutriment" = 0.1)
+	reagents_add = list("plantmatter" = 0.1)
 
 /obj/item/food/grown/shell/eggy
 	seed = /obj/item/seeds/eggplant/eggy
