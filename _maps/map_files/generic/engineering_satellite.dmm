@@ -660,10 +660,6 @@
 /obj/structure/lattice/catwalk,
 /turf/space,
 /area/space/nearstation)
-"cn" = (
-/obj/structure/lattice/catwalk,
-/turf/space,
-/area/ruin/space/engiestation/solars)
 "cq" = (
 /obj/structure/inflatable/door,
 /turf/simulated/floor/plasteel/airless,
@@ -787,15 +783,6 @@
 	icon_state = "bcircuit"
 	},
 /area/constructionsite/ai)
-"cR" = (
-/obj/machinery/light_switch{
-	pixel_y = -28;
-	dir = 1
-	},
-/turf/simulated/floor/plasteel{
-	icon_state = "tile_dark_standard"
-	},
-/area/ruin/space/engiestation)
 "cS" = (
 /turf/simulated/floor/plasteel{
 	icon_state = "tile_dark_standard"
@@ -813,20 +800,6 @@
 /area/constructionsite/ai)
 "cW" = (
 /turf/simulated/wall/r_wall,
-/area/ruin/space/engiestation/solars)
-"cX" = (
-/obj/effect/spawner/window/reinforced,
-/turf/simulated/floor/plating,
-/area/ruin/space/engiestation/solars)
-"cY" = (
-/obj/effect/spawner/window/reinforced,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plating,
-/area/ruin/space/engiestation/solars)
-"cZ" = (
-/turf/simulated/wall,
 /area/ruin/space/engiestation/solars)
 "da" = (
 /turf/simulated/wall,
@@ -892,7 +865,51 @@
 	},
 /area/ruin/space/engiestation)
 "di" = (
-/obj/machinery/suit_storage_unit/industrial/engine,
+/obj/item/stack/sheet/metal{
+	amount = 50
+	},
+/obj/item/stack/sheet/metal{
+	amount = 50
+	},
+/obj/item/stack/sheet/metal{
+	amount = 50
+	},
+/obj/item/stack/sheet/metal{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/glass{
+	amount = 50
+	},
+/obj/item/stack/sheet/wood{
+	amount = 30
+	},
+/obj/item/stack/sheet/wood{
+	amount = 30
+	},
+/obj/item/stack/sheet/wood{
+	amount = 30
+	},
+/obj/structure/table,
+/obj/item/flashlight/flare,
+/obj/item/flashlight/flare,
+/obj/item/flashlight/flare,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 8
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost - Construction Driver";
+	dir = 4;
+	network = list("Engineering Outpost")
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "dj" = (
@@ -902,10 +919,6 @@
 /obj/machinery/light{
 	icon_state = "tube1";
 	dir = 1
-	},
-/obj/machinery/status_display{
-	pixel_x = 0;
-	pixel_y = 32
 	},
 /obj/structure/closet/crate/internals,
 /obj/item/clothing/mask/breath,
@@ -924,6 +937,9 @@
 /obj/item/clothing/head/hardhat/orange,
 /obj/item/clothing/head/hardhat/orange,
 /obj/item/clothing/head/hardhat/orange,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "dl" = (
@@ -932,7 +948,10 @@
 	name = "Construction Driver #0";
 	pixel_x = 25
 	},
-/obj/structure/engineeringcart,
+/obj/structure/engineeringcart/full,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 5
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "dm" = (
@@ -976,10 +995,7 @@
 /turf/space,
 /area/ruin/space/engiestation/solars)
 "ds" = (
-/obj/effect/spawner/window/reinforced,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
+/obj/effect/spawner/window/reinforced/grilled,
 /turf/simulated/floor/plating,
 /area/ruin/space/engiestation/solars)
 "dt" = (
@@ -1061,7 +1077,10 @@
 /turf/space,
 /area/ruin/space/engiestation/solars)
 "dC" = (
-/obj/machinery/recharge_station,
+/obj/machinery/suit_storage_unit/industrial/engine,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 8
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "dD" = (
@@ -1082,6 +1101,9 @@
 /area/ruin/space/engiestation)
 "dE" = (
 /obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 4
 	},
 /turf/simulated/floor/plasteel,
@@ -1173,6 +1195,10 @@
 	name = "Construction Driver #1";
 	pixel_x = 25
 	},
+/obj/machinery/recharge_station,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 4
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "dQ" = (
@@ -1258,49 +1284,10 @@
 /turf/space,
 /area/ruin/space/engiestation/solars)
 "ed" = (
-/obj/item/stack/sheet/metal{
-	amount = 50
+/obj/machinery/economy/vending/tool/free,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 8
 	},
-/obj/item/stack/sheet/metal{
-	amount = 50
-	},
-/obj/item/stack/sheet/metal{
-	amount = 50
-	},
-/obj/item/stack/sheet/metal{
-	amount = 50
-	},
-/obj/item/stack/sheet/metal{
-	amount = 50
-	},
-/obj/item/stack/sheet/glass{
-	amount = 50
-	},
-/obj/item/stack/sheet/glass{
-	amount = 50
-	},
-/obj/item/stack/sheet/glass{
-	amount = 50
-	},
-/obj/item/stack/sheet/glass{
-	amount = 50
-	},
-/obj/item/stack/sheet/glass{
-	amount = 50
-	},
-/obj/item/stack/sheet/wood{
-	amount = 30
-	},
-/obj/item/stack/sheet/wood{
-	amount = 30
-	},
-/obj/item/stack/sheet/wood{
-	amount = 30
-	},
-/obj/structure/table,
-/obj/item/flashlight/flare,
-/obj/item/flashlight/flare,
-/obj/item/flashlight/flare,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "ee" = (
@@ -1368,24 +1355,11 @@
 	icon_state = "tile_dark_standard"
 	},
 /area/ruin/space/engiestation)
-"el" = (
-/obj/structure/sign/securearea{
-	desc = "A warning sign which reads 'HIGH VOLTAGE'";
-	icon_state = "shock";
-	name = "HIGH VOLTAGE";
-	pixel_x = 0;
-	pixel_y = -32
-	},
-/obj/machinery/light,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/plasteel{
-	icon_state = "tile_dark_standard"
-	},
-/area/ruin/space/engiestation)
 "en" = (
-/obj/machinery/economy/vending/tool/free,
+/obj/machinery/economy/vending/engivend,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 8
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eo" = (
@@ -1393,6 +1367,9 @@
 	id_tag = "constructiondriver2";
 	name = "Construction Driver #2";
 	pixel_x = 25
+	},
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
@@ -1415,16 +1392,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/constructionsite/ai)
-"et" = (
-/obj/machinery/door/airlock/maintenance{
-	req_one_access = list(10, 24)
-	},
-/turf/simulated/floor/plasteel{
-	icon_state = "tile_dark_standard"
-	},
-/area/ruin/space/engiestation)
 "eu" = (
-/obj/machinery/economy/vending/engivend,
+/obj/effect/turf_decal/tiles/department/engineering/corner{
+	dir = 1
+	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "ev" = (
@@ -1451,70 +1422,12 @@
 /obj/machinery/recharge_station,
 /turf/simulated/floor/plating/airless,
 /area/constructionsite/ai)
-"ey" = (
-/obj/structure/table,
-/obj/item/lighter/random,
-/obj/item/food/frozen/berryicecreamsandwich,
-/obj/item/clothing/head/chefhat,
-/obj/item/storage/box/donkpockets,
-/obj/structure/sign/fire{
-	pixel_y = 32
-	},
-/obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 9
-	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
-"ez" = (
-/obj/structure/table,
-/obj/machinery/kitchen_machine/microwave{
-	pixel_x = -3;
-	pixel_y = 6
-	},
-/obj/machinery/newscaster/directional/north,
-/obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
-"eA" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/machinery/status_display{
-	pixel_x = 0;
-	pixel_y = 32
-	},
-/obj/item/kirbyplants/medium,
-/obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
-"eB" = (
-/obj/structure/chair/office/dark{
-	dir = 4
-	},
-/obj/structure/sign/singulo{
-	pixel_y = 32
-	},
-/obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
 "eC" = (
 /obj/structure/table,
-/obj/item/food/soup/meatballsoup,
 /obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 5
+	dir = 4
 	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
-"eD" = (
-/obj/machinery/computer/shuttle/engineering{
-	dir = 8
-	},
+/obj/effect/spawner/random/food_or_drink/soup,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eE" = (
@@ -1529,43 +1442,24 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eG" = (
-/obj/machinery/status_display{
-	pixel_x = 0;
-	pixel_y = 32
-	},
-/obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 5
-	},
+/obj/effect/turf_decal/tiles/department/engineering/corner,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eH" = (
 /obj/machinery/door/airlock/engineering/glass{
-	name = "Engineering";
-	req_one_access = list(10, 24)
+	name = "Engineering"
 	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
-"eI" = (
-/obj/machinery/light{
-	dir = 1;
-	on = 1
-	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eJ" = (
-/obj/machinery/light_switch{
-	pixel_y = -28;
-	dir = 1
-	},
 /obj/effect/turf_decal/tiles/department/engineering/side,
+/obj/machinery/light_switch/directional/south,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eK" = (
-/obj/item/radio/intercom{
-	dir = 1;
-	name = "station intercom (General)";
-	pixel_y = -28
-	},
+/obj/item/radio/intercom/directional/south,
+/obj/effect/turf_decal/tiles/department/engineering/side,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eL" = (
@@ -1585,19 +1479,12 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
-"eN" = (
-/obj/structure/table,
-/obj/item/food/meatsteak,
-/obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
 "eO" = (
-/obj/machinery/floodlight,
+/obj/machinery/atmospherics/portable/pump,
 /obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 9
+	dir = 8
 	},
+/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eP" = (
@@ -1608,9 +1495,13 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "eQ" = (
-/obj/machinery/economy/vending/wallmed/directional/east,
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 4
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost - Central Chamber 2";
+	dir = 8;
+	network = list("Engineering Outpost")
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
@@ -1621,6 +1512,9 @@
 	},
 /obj/machinery/atmospherics/portable/canister/air{
 	filled = 0.1
+	},
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 10
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
@@ -1643,27 +1537,14 @@
 /obj/machinery/atmospherics/portable/pump,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
-"eW" = (
-/obj/machinery/atmospherics/portable/canister/air,
-/obj/effect/turf_decal/stripes/line{
-	dir = 2
-	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
 "eX" = (
 /obj/structure/bedsheetbin,
 /obj/structure/table,
-/obj/machinery/light_switch{
-	pixel_x = 0;
-	pixel_y = 28
-	},
+/obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/wood,
 /area/ruin/space/engiestation)
 "eY" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -5;
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/wood,
 /area/ruin/space/engiestation)
 "eZ" = (
@@ -1687,13 +1568,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
-"fd" = (
-/obj/machinery/atmospherics/portable/canister/oxygen,
-/obj/effect/turf_decal/stripes/line{
-	dir = 6
-	},
-/turf/simulated/floor/plasteel,
-/area/ruin/space/engiestation)
 "ff" = (
 /obj/machinery/washing_machine,
 /turf/simulated/floor/wood,
@@ -1713,11 +1587,6 @@
 /area/ruin/space/engiestation)
 "fk" = (
 /obj/machinery/light,
-/obj/item/radio/intercom{
-	dir = 1;
-	name = "station intercom (General)";
-	pixel_y = -28
-	},
 /obj/effect/turf_decal/tiles/department/engineering/side,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
@@ -1725,15 +1594,13 @@
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk,
 /obj/effect/turf_decal/tiles/department/engineering/side,
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "fm" = (
-/obj/machinery/light_switch{
-	pixel_y = -28;
-	dir = 1
-	},
 /obj/item/kirbyplants/medium,
 /obj/effect/turf_decal/tiles/department/engineering/side,
+/obj/machinery/light_switch/directional/south,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "fo" = (
@@ -1760,7 +1627,8 @@
 /area/ruin/space/engiestation)
 "ft" = (
 /obj/machinery/door/airlock{
-	name = "Restroom"
+	name = "Restroom";
+	dir = 4
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
@@ -1769,6 +1637,7 @@
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 8
 	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "fv" = (
@@ -1826,10 +1695,7 @@
 	},
 /area/ruin/space/engiestation)
 "fD" = (
-/obj/machinery/light_switch{
-	pixel_x = 0;
-	pixel_y = 28
-	},
+/obj/machinery/light_switch/directional/north,
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -1923,11 +1789,6 @@
 /area/ruin/space/engiestation)
 "fP" = (
 /obj/machinery/light,
-/obj/item/radio/intercom{
-	dir = 1;
-	name = "station intercom (General)";
-	pixel_y = -28
-	},
 /turf/simulated/floor/wood,
 /area/ruin/space/engiestation)
 "fQ" = (
@@ -1961,11 +1822,6 @@
 /area/ruin/space/engiestation)
 "fU" = (
 /obj/machinery/light,
-/obj/item/radio/intercom{
-	dir = 1;
-	name = "station intercom (General)";
-	pixel_y = -28
-	},
 /turf/simulated/floor/plasteel{
 	icon_state = "freezerfloor"
 	},
@@ -2013,11 +1869,8 @@
 /area/ruin/space/engiestation)
 "ga" = (
 /obj/structure/table,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -5;
-	pixel_y = 30
-	},
 /obj/machinery/cell_charger,
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "gb" = (
@@ -2047,12 +1900,7 @@
 /turf/space,
 /area/space/nearstation)
 "gg" = (
-/obj/item/radio/intercom{
-	dir = 1;
-	name = "station intercom (General)";
-	pixel_x = -28;
-	pixel_y = 0
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "gi" = (
@@ -2074,21 +1922,13 @@
 /area/constructionsite/hallway/center)
 "gm" = (
 /obj/structure/closet/wardrobe/atmospherics_yellow,
-/obj/machinery/light_switch{
-	pixel_y = -28;
-	dir = 1
-	},
+/obj/machinery/light_switch/directional/south,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "gn" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light,
-/obj/item/radio/intercom{
-	dir = 1;
-	name = "station intercom (General)";
-	pixel_y = -28
-	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "go" = (
@@ -2096,14 +1936,11 @@
 /obj/item/storage/box/drinkingglasses,
 /obj/structure/table,
 /obj/item/reagent_containers/condiment/milk,
+/obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "gp" = (
-/obj/machinery/light_switch{
-	pixel_x = -28;
-	pixel_y = 0;
-	dir = 4
-	},
+/obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "gq" = (
@@ -2118,15 +1955,10 @@
 /obj/machinery/door/airlock/external{
 	id_tag = "engineering_away";
 	name = "Engineering Dock Airlock";
-	req_one_access = list(10, 24)
-	},
-/obj/structure/fans/tiny,
-/turf/simulated/floor/plating,
-/area/ruin/space/engiestation)
-"gs" = (
-/obj/machinery/light/small{
 	dir = 4
 	},
+/obj/structure/fans/tiny,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /turf/simulated/floor/plating,
 /area/ruin/space/engiestation)
 "gt" = (
@@ -2174,17 +2006,6 @@
 	},
 /turf/simulated/floor/plasteel/airless,
 /area/constructionsite/hallway/engcore)
-"gC" = (
-/obj/machinery/door/airlock/titanium/glass{
-	id_tag = "s_docking_airlock";
-	name = "Engineering Shuttle Airlock"
-	},
-/obj/docking_port/mobile/engineering,
-/obj/docking_port/stationary/engineering_outpost/away{
-	dir = 2
-	},
-/turf/simulated/floor/mineral/titanium,
-/area/shuttle/engineering)
 "gD" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -3363,6 +3184,16 @@
 /obj/machinery/power/solar_control,
 /turf/simulated/floor/plating/airless,
 /area/constructionsite/engineering)
+"kt" = (
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/obj/machinery/door/airlock/engineering/glass{
+	name = "Engineering"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "kv" = (
 /obj/machinery/door/airlock/external,
 /turf/simulated/floor/plating/airless,
@@ -3852,16 +3683,90 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/constructionsite/engineering)
+"mz" = (
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost - Starboard Hallway";
+	dir = 6;
+	network = list("Engineering Outpost")
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"mI" = (
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating,
+/area/ruin/space/engiestation)
+"nC" = (
+/obj/structure/table,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/obj/machinery/newscaster/directional/north,
+/obj/machinery/kitchen_machine/microwave{
+	pixel_y = 6
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"nU" = (
+/obj/effect/turf_decal/tiles/department/engineering/side,
+/obj/machinery/door/airlock/engineering/glass{
+	name = "Engineering"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "nY" = (
 /obj/effect/spawner/window/shuttle,
 /turf/simulated/floor/plating,
 /area/shuttle/engineering)
+"oE" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating,
+/area/ruin/space/engiestation/solars)
+"qe" = (
+/obj/structure/sign/securearea{
+	desc = "A warning sign which reads 'HIGH VOLTAGE'";
+	icon_state = "shock";
+	name = "HIGH VOLTAGE";
+	pixel_x = 0;
+	pixel_y = -32
+	},
+/turf/simulated/floor/plasteel{
+	icon_state = "tile_dark_standard"
+	},
+/area/ruin/space/engiestation)
+"qx" = (
+/obj/structure/table,
+/obj/item/lighter/random,
+/obj/item/food/frozen/berryicecreamsandwich,
+/obj/item/clothing/head/chefhat,
+/obj/item/storage/box/donkpockets,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 9
+	},
+/obj/structure/sign/fire{
+	pixel_y = 32
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "qJ" = (
 /obj/machinery/computer/shuttle/engineering{
 	dir = 4
 	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/engineering)
+"rY" = (
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/obj/machinery/economy/vending/wallmed/directional/north,
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "sh" = (
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 1
@@ -3875,18 +3780,69 @@
 "sT" = (
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/engineering)
+"uy" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/dock_marker,
+/turf/space,
+/area/space/nearstation)
+"uU" = (
+/obj/machinery/atmospherics/portable/canister/oxygen,
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "uW" = (
 /obj/structure/shuttle/engine/propulsion/burst{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/engineering)
+"vo" = (
+/obj/machinery/door/airlock/engineering/glass{
+	name = "Engineering";
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "vp" = (
 /obj/machinery/alarm/monitor/directional/north,
 /turf/simulated/floor/plasteel/airless{
 	icon_state = "gcircuit"
 	},
 /area/constructionsite/ai)
+"vY" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating,
+/area/ruin/space/engiestation/solars)
+"yt" = (
+/obj/machinery/status_display{
+	pixel_x = 0;
+	pixel_y = 32
+	},
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"yC" = (
+/obj/structure/table,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 5
+	},
+/obj/effect/spawner/random/food_or_drink/dinner,
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost - Kitchen";
+	dir = 6;
+	network = list("Engineering Outpost")
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "yO" = (
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 6
@@ -3898,13 +3854,13 @@
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "zk" = (
-/obj/item/radio/intercom{
-	dir = 1;
-	name = "station intercom (General)";
-	pixel_y = -28
-	},
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 10
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost - Central Chamber";
+	dir = 10;
+	network = list("Engineering Outpost")
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
@@ -3915,16 +3871,30 @@
 	},
 /turf/space,
 /area/space/nearstation)
+"BD" = (
+/obj/machinery/door/airlock/maintenance{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/general,
+/turf/simulated/floor/plasteel{
+	icon_state = "tile_dark_standard"
+	},
+/area/ruin/space/engiestation)
 "DF" = (
 /obj/effect/turf_decal/tiles/department/engineering/corner{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
-"FX" = (
-/obj/machinery/atmospherics/portable/pump,
+"Hk" = (
+/obj/structure/chair/office/dark{
+	dir = 4
+	},
 /obj/effect/turf_decal/tiles/department/engineering/side{
-	dir = 8
+	dir = 1
+	},
+/obj/structure/sign/singulo{
+	pixel_y = 32
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
@@ -3935,7 +3905,51 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 6
+	},
 /turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"KB" = (
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/obj/structure/sign/poster/random/directional/north,
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"LS" = (
+/obj/machinery/light,
+/obj/structure/cable/extra_insulated{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/plasteel{
+	icon_state = "tile_dark_standard"
+	},
+/area/ruin/space/engiestation)
+"Mr" = (
+/obj/machinery/door/airlock/titanium/glass{
+	id_tag = "s_docking_airlock";
+	name = "Engineering Shuttle Airlock";
+	dir = 4
+	},
+/obj/docking_port/mobile/engineering,
+/obj/docking_port/stationary/engineering_outpost/away{
+	dir = 2
+	},
+/turf/simulated/floor/mineral/titanium,
+/area/shuttle/engineering)
+"Nc" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost - Solar Array Control";
+	dir = 9;
+	network = list("Engineering Outpost")
+	},
+/turf/simulated/floor/plasteel{
+	icon_state = "tile_dark_standard"
+	},
 /area/ruin/space/engiestation)
 "Ng" = (
 /obj/structure/chair/comfy/shuttle{
@@ -3943,11 +3957,14 @@
 	},
 /turf/simulated/floor/mineral/titanium/blue,
 /area/shuttle/engineering)
+"Ns" = (
+/obj/structure/closet/secure_closet/engineering_personal,
+/obj/item/radio/intercom/directional/south,
+/turf/simulated/floor/wood,
+/area/ruin/space/engiestation)
 "Ol" = (
-/obj/machinery/light_switch{
-	pixel_y = -28;
-	dir = 1
-	},
+/obj/machinery/light_switch/directional/south,
+/obj/effect/turf_decal/tiles/department/engineering/side,
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
 "OY" = (
@@ -3963,10 +3980,25 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/engineering)
+"QE" = (
+/obj/machinery/atmospherics/portable/canister/air,
+/obj/effect/turf_decal/stripes/line{
+	dir = 2
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "Ri" = (
 /obj/machinery/light/floor,
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/engineering)
+"TV" = (
+/obj/machinery/suit_storage_unit/industrial/engine,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 9
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "TY" = (
 /obj/machinery/atmospherics/portable/canister/air,
 /obj/effect/turf_decal/stripes/line{
@@ -3976,6 +4008,23 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"Ua" = (
+/obj/machinery/computer/shuttle/engineering{
+	dir = 8
+	},
+/obj/machinery/camera{
+	c_tag = "Engineering Outpost - Shuttle Dock";
+	dir = 9;
+	network = list("Engineering Outpost")
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"Ub" = (
+/obj/item/radio/intercom/directional/south,
+/turf/simulated/floor/plasteel{
+	icon_state = "freezerfloor"
+	},
 /area/ruin/space/engiestation)
 "Vt" = (
 /obj/effect/turf_decal/stripes/line{
@@ -3995,9 +4044,40 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/ruin/space/engiestation)
+"Wm" = (
+/obj/machinery/floodlight,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 9
+	},
+/obj/machinery/status_display{
+	pixel_x = 0;
+	pixel_y = 32
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
+"Xj" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/item/kirbyplants/medium,
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 "XL" = (
 /turf/simulated/floor/mineral/titanium,
 /area/shuttle/engineering)
+"YM" = (
+/obj/machinery/light{
+	dir = 1;
+	on = 1
+	},
+/obj/effect/turf_decal/tiles/department/engineering/side{
+	dir = 1
+	},
+/turf/simulated/floor/plasteel,
+/area/ruin/space/engiestation)
 
 (1,1,1) = {"
 aa
@@ -13607,7 +13687,7 @@ ab
 ab
 aa
 aa
-ab
+cl
 cl
 cl
 ab
@@ -13853,25 +13933,25 @@ aa
 aa
 aa
 aa
-aa
 ab
 cl
 cl
 cl
 cl
 cl
-cn
-cn
-cn
-cn
-cn
-cn
+cl
+cl
+cl
+cl
+cl
+cl
 cC
-cF
-cF
-cF
-cF
-cF
+mI
+mI
+mI
+mI
+mI
+mI
 cC
 aa
 aa
@@ -14110,21 +14190,21 @@ aa
 aa
 aa
 aa
-aa
 ab
 cl
 ab
 ab
 aa
 ab
-cn
+cl
 dd
 dp
 dK
 dS
 dK
-da
-ey
+cC
+qx
+cH
 cH
 eT
 fb
@@ -14368,20 +14448,20 @@ aa
 aa
 aa
 aa
-aa
 cl
 ab
 ab
 ab
 ab
-cn
+cl
 dd
 dq
 dK
 dT
 dK
-da
-ez
+cC
+nC
+dj
 dj
 dj
 dj
@@ -14625,20 +14705,20 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 ab
 ab
 ab
-cn
+cl
 dd
 dq
 dK
 dT
 dK
-da
-eA
+cC
+Xj
+dj
 dj
 dj
 dj
@@ -14882,28 +14962,28 @@ aa
 aa
 aa
 aa
-aa
 cl
 ab
 ab
 ab
-cn
-cn
+cl
+cl
 dd
 dq
 dK
 dT
 dK
-da
-eB
+cC
+Hk
 eM
 eM
+dj
 dj
 fm
 da
 fD
 fJ
-fT
+Ub
 cC
 gf
 aa
@@ -15138,23 +15218,23 @@ aa
 aa
 aa
 aa
-aa
 ab
-cn
-cn
-cn
-cn
-cn
-cW
-cX
-ds
+cl
+cl
+cl
+cl
+cl
 cW
 ds
-cX
-da
+vY
+cW
+vY
+ds
+cC
+yC
 eC
-eN
 eU
+VN
 VN
 yO
 ft
@@ -15165,7 +15245,7 @@ cC
 gf
 ab
 aa
-aa
+gf
 aa
 aa
 aa
@@ -15395,20 +15475,20 @@ aa
 aa
 aa
 aa
-aa
 ab
-cn
+cl
 ct
 ct
 ct
 ct
-cX
+ds
 de
 dt
 df
 dV
 ej
 da
+cF
 cF
 cF
 cF
@@ -15422,13 +15502,13 @@ cC
 gf
 ab
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+gf
+uy
+ab
+ab
+ab
+ab
+uy
 aa
 aa
 aa
@@ -15652,23 +15732,23 @@ aa
 aa
 aa
 aa
-aa
 ab
-cn
+cl
 cu
 cA
 cA
 cA
-cY
+oE
 df
 du
 dL
 dW
 ek
 da
+Wm
 eO
-FX
 TY
+cH
 cH
 zk
 da
@@ -15678,15 +15758,15 @@ da
 cC
 cC
 ab
+gf
+gf
 ab
-ab
-aa
-aa
-ab
-aa
 sT
 nY
 sT
+aa
+ab
+aa
 aa
 aa
 aa
@@ -15909,9 +15989,8 @@ aa
 aa
 aa
 aa
-aa
 ab
-cn
+cl
 cv
 ct
 ct
@@ -15921,11 +16000,12 @@ dg
 dv
 dM
 dO
-el
+LS
 da
 eE
 eV
-eW
+QE
+dj
 dj
 DF
 fu
@@ -15935,16 +16015,16 @@ da
 fW
 cC
 ab
-ab
-ab
-ab
-ab
-ab
+gf
+gf
 sT
 sT
 qJ
 sT
 sT
+ab
+aa
+aa
 aa
 aa
 aa
@@ -16166,23 +16246,23 @@ aa
 aa
 aa
 aa
-aa
 ab
-cn
+cl
 cw
 cB
 cB
 cB
-cY
+oE
 df
 dw
 dN
 dY
-cR
+qe
 da
 ev
 eP
-fd
+uU
+dj
 dj
 dj
 dj
@@ -16194,14 +16274,14 @@ da
 da
 da
 da
-da
-da
-da
 nY
 XL
 kd
 XL
 nY
+ab
+aa
+aa
 aa
 aa
 aa
@@ -16423,20 +16503,19 @@ aa
 aa
 aa
 aa
-aa
 ab
-cn
+cl
 cx
 cx
 cx
 cx
-cX
+ds
 dh
 dx
-df
+Nc
 dZ
 cS
-et
+BD
 sh
 dj
 dj
@@ -16444,21 +16523,22 @@ dj
 dj
 dj
 dj
+dj
 yV
-eH
+vo
 fX
 gg
 dj
 gp
 gr
-dW
-dW
-gr
-gC
+Mr
 XL
 Ri
 XL
 nY
+ab
+aa
+aa
 aa
 aa
 aa
@@ -16680,20 +16760,20 @@ aa
 aa
 aa
 aa
-aa
 ab
-cn
-cn
-cn
-cn
-cn
-cW
-cX
-ds
+cl
+cl
+cl
+cl
+cl
 cW
 ds
-cX
-da
+vY
+cW
+vY
+ds
+cC
+rY
 eG
 eQ
 VN
@@ -16702,20 +16782,20 @@ VN
 fv
 VN
 yO
-eH
+vo
 fY
 dj
-eD
 gq
-cF
-gs
-dW
-cF
+Ua
+mI
 nY
 Vt
 Vt
 Vt
 nY
+ab
+aa
+aa
 aa
 aa
 aa
@@ -16938,20 +17018,20 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 aa
 ab
-cn
-cn
+cl
+cl
 dd
 dy
 dK
 ea
 dK
-da
-eH
+cC
+kt
+nU
 da
 cF
 cF
@@ -16965,14 +17045,14 @@ eH
 da
 cC
 cC
-da
-da
-da
 OY
 Ng
 Ng
 Ng
 OY
+ab
+aa
+aa
 aa
 aa
 aa
@@ -17195,20 +17275,20 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 ab
 ab
 ab
-cn
+cl
 dd
 dy
 dK
 ea
 dK
-da
-eI
+cC
+YM
+yV
 da
 eX
 ff
@@ -17222,14 +17302,14 @@ dj
 gm
 cC
 gf
-gf
-ab
-ab
 uW
 sT
 sT
 sT
 uW
+ab
+aa
+aa
 aa
 aa
 aa
@@ -17452,20 +17532,20 @@ aa
 aa
 aa
 aa
-aa
 cl
 ab
 ab
 ab
 ab
-cn
+cl
 dd
 dy
 dK
 ea
 dK
-da
-dj
+cC
+mz
+yV
 da
 eY
 fg
@@ -17479,12 +17559,12 @@ dj
 gn
 cC
 gf
+uy
 ab
-aa
 ab
-aa
-aa
-aa
+ab
+ab
+uy
 aa
 aa
 aa
@@ -17709,20 +17789,20 @@ aa
 aa
 aa
 aa
-aa
 cl
 ab
 ab
 aa
 ab
-cn
+cl
 dd
 dA
 dK
 cu
 dK
-da
-dj
+cC
+KB
+yV
 da
 eZ
 fh
@@ -17966,27 +18046,27 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 aa
 aa
 aa
-cn
-cn
-cn
-cn
-cn
-cn
-da
-eI
+cl
+cl
+cl
+cl
+cl
+cl
+cC
+YM
+yV
 da
 fa
 fh
 fq
 fy
 fh
-fq
+Ns
 cC
 cC
 cC
@@ -18223,32 +18303,32 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 aa
 aa
 aa
-cZ
-cZ
-cZ
-cZ
-cZ
-cZ
-da
-eH
+aa
 cC
-cF
-cF
-cF
-cF
-cF
-cF
+cC
+cC
+cC
+cC
+cC
+kt
+nU
+cC
+mI
+mI
+mI
+mI
+mI
+mI
 cC
 cl
-aa
-aa
-aa
+ab
+ab
+ab
 ab
 aa
 aa
@@ -18480,14 +18560,14 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 aa
 aa
 aa
-da
-di
+aa
+cC
+TV
 dC
 di
 ed
@@ -18737,14 +18817,14 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 aa
 aa
 aa
-da
-dj
+aa
+cC
+yt
 dj
 dj
 dj
@@ -18994,20 +19074,20 @@ aa
 aa
 aa
 aa
-aa
 cl
 aa
 aa
 aa
 aa
-da
+aa
+cC
 dk
 dj
 dj
 dj
 dj
 dj
-dj
+DF
 eR
 cC
 aa
@@ -19250,21 +19330,21 @@ aa
 aa
 aa
 aa
-aa
 ab
 cl
 aa
 aa
 aa
 aa
-da
+aa
+cC
 dl
 dE
 dP
 dE
 eo
 dE
-dj
+VN
 Iu
 cC
 cl
@@ -19507,8 +19587,8 @@ aa
 aa
 aa
 aa
-aa
 ab
+cl
 cl
 cl
 cl
@@ -19764,9 +19844,9 @@ aa
 aa
 aa
 aa
+ab
+ab
 aa
-ab
-ab
 aa
 aa
 aa
