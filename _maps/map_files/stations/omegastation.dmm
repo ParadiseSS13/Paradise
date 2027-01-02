@@ -19661,6 +19661,10 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/permabrig)
+"etb" = (
+/obj/structure/dresser,
+/turf/simulated/floor/wood,
+/area/station/public/dorms)
 "eth" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 4
@@ -87419,7 +87423,7 @@ biv
 uvF
 aJF
 pbT
-pbT
+etb
 qqw
 pMW
 qfw
