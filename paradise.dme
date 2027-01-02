@@ -2034,6 +2034,8 @@
 #include "code\modules\antagonists\survivalist\survivalist.dm"
 #include "code\modules\antagonists\traitor\datum_mindslave.dm"
 #include "code\modules\antagonists\traitor\datum_traitor.dm"
+#include "code\modules\antagonists\traitor\malfunctioning_ai\datum_malf.dm"
+#include "code\modules\antagonists\traitor\malfunctioning_ai\malf_gamemode.dm"
 #include "code\modules\antagonists\traitor\misc_mindslave.dm"
 #include "code\modules\antagonists\traitor\contractor\datums\contractor_hub.dm"
 #include "code\modules\antagonists\traitor\contractor\datums\contractor_hub_ui.dm"
