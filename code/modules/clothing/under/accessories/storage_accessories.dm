@@ -33,7 +33,10 @@
 		..(over_object)
 
 /obj/item/clothing/accessory/storage/item_interaction(mob/living/user, obj/item/used, list/modifiers)
-	return hold.attackby__legacy__attackchain(used, user, modifiers)
+	if(!hold.item_interaction(user, used, modifiers))
+		return hold.attackby__legacy__attackchain(used, user, modifiers)
+
+	return ITEM_INTERACT_COMPLETE
 
 /obj/item/clothing/accessory/storage/emp_act(severity)
 	..()

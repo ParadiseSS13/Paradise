@@ -200,7 +200,6 @@
 
 /obj/item/mmi/proc/install_radio()
 	radio = new(src)
-	radio.stationary = TRUE // Most scuffed fix ever but it works.
 	radio.broadcasting = TRUE
 	radio_action = new(radio, src)
 	if(brainmob && brainmob.loc == src)

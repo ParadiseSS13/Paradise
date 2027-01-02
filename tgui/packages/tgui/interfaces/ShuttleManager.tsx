@@ -433,12 +433,13 @@ const Content = (props: ManagerData) => {
 };
 
 export const ShuttleManager = () => {
+  const { tabIndex } = useTabs();
   const { data } = useBackend<ManagerData>();
 
   return (
     <Window width={700} height={650} title="Shuttle Manager">
       <Window.Content scrollable>
-        <TabsContext.Default tabIndex={0}>
+        <TabsContext.Default tabIndex={tabIndex}>
           <Stack fill vertical>
             <Stack.Item>
               <Navigation />

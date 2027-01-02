@@ -231,32 +231,13 @@
 	containername = "supermatter shard crate"
 	containertype = /obj/structure/closet/crate/secure/radiation
 
-/datum/supply_packs/engineering/engine/reactor
-	name = "Nuclear Fission Reactor Crate"
-	contains = list(
-		/obj/machinery/atmospherics/fission_reactor/mobile,
-		/obj/item/circuitboard/machine/reactor_gas_node,
-		/obj/item/circuitboard/machine/reactor_gas_node,
-		/obj/item/circuitboard/machine/reactor_chamber,
-		/obj/item/circuitboard/machine/reactor_chamber,
-		/obj/item/circuitboard/machine/reactor_chamber,
-		/obj/item/circuitboard/machine/reactor_chamber,
-		/obj/item/circuitboard/machine/reactor_chamber,
-		/obj/item/circuitboard/nuclear_centrifuge,
-		/obj/item/circuitboard/nuclear_rod_fabricator,
-		/obj/item/circuitboard/reactor_monitor,
-		)
-	cost = 750 // So cargo thinks twice before killing themselves with it.
-	containername = "nuclear fission reactor Crate"
-	containertype = /obj/structure/closet/crate/secure/radiation
-
 /datum/supply_packs/engineering/engine/nuclear_supermatter_rod
 	name = "Nuclear Supermatter Rod Crate"
 	contains = list(
 	/obj/item/nuclear_rod/fuel/supermatter,
 	/obj/item/nuclear_rod/fuel/supermatter,
 	)
-	cost = 300
+	cost = 400
 	containername = "nuclear supermatter rod crate"
 	containertype = /obj/structure/closet/crate/secure/radiation
 
@@ -270,7 +251,7 @@
 	/obj/item/nuclear_rod/moderator/plasma_agitator,
 	/obj/item/nuclear_rod/moderator/plasma_agitator
 	)
-	cost = 500
+	cost = 800
 	containername = "nuclear supermatter starter crate"
 	containertype = /obj/structure/closet/crate/secure/radiation
 
@@ -282,7 +263,7 @@
 		/obj/item/nuclear_rod/moderator/aluminum_reflector,
 		/obj/item/nuclear_rod/moderator/aluminum_reflector
 	)
-	cost = 300
+	cost = 600
 	containername = "Forged Nuclear Moderator crate"
 	containertype = /obj/structure/closet/crate/secure/radiation
 
@@ -294,7 +275,7 @@
 		/obj/item/nuclear_rod/coolant/molten_salt,
 		/obj/item/nuclear_rod/coolant/molten_salt
 	)
-	cost = 300
+	cost = 600
 	containername = "Forged Nuclear Coolant crate"
 	containertype = /obj/structure/closet/crate/secure/radiation
 
@@ -303,24 +284,12 @@
 	contains = list(
 		/obj/item/nuclear_rod/moderator/platinum_plating,
 		/obj/item/nuclear_rod/moderator/platinum_plating,
-		/obj/item/nuclear_rod/moderator/platinum_plating,
-		/obj/item/nuclear_rod/moderator/platinum_plating,
-		/obj/item/nuclear_rod/coolant/iridium_conductor,
-		/obj/item/nuclear_rod/coolant/iridium_conductor,
 		/obj/item/nuclear_rod/coolant/iridium_conductor,
 		/obj/item/nuclear_rod/coolant/iridium_conductor,
 	)
-	cost = 500
+	cost = 1500
 	containername = "Forged Premium Nuclear Rods crate"
 	containertype = /obj/structure/closet/crate/secure/radiation
-
-/datum/supply_packs/engineering/engine/nuclear_rod_chambers
-	name = "NGCR Reactor Rod Housing 4-pack"
-	contains = list(
-		/obj/item/storage/box/large/rod_chamber_boards
-	)
-	cost = 150
-	containername = "rod housing pack crate"
 
 /* Commented out as the TEG is fully problematic. If the syndie base is changed to be dependant on another powersource, we can look at a rework.
 /datum/supply_packs/engineering/engine/teg

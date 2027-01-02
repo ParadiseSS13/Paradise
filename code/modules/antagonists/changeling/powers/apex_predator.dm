@@ -25,8 +25,7 @@
 		return
 
 	var/mob/living/carbon/human/target = target_by_name[target_name]
-	var/target_dir = angle2dir(get_angle(get_turf(user), get_turf(target)))
-	var/message = "[target_name] is in [get_area(target)], [dir2text(target_dir)] of us."
+	var/message = "[target_name] is in [get_area(target)], [dir2text(get_dir(user, target))] of us."
 	if(target.get_damage_amount() >= 40 || target.bleed_rate)
 		message += " <i>They are wounded...</i>"
 	to_chat(user, SPAN_CHANGELING("[message]"))

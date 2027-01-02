@@ -25,11 +25,11 @@
 			if(params["msgnum"])
 				switch(text2num(params["msgnum"]))
 					if(1)
-						message1 = tgui_input_text(usr, "Line 1", "Enter Message Text", message1)
+						message1 = tgui_input_text(usr, "Line 1", "Enter Message Text", message1, encode = FALSE)
 						if(isnull(message1))
 							return
 					if(2)
-						message2 = tgui_input_text(usr, "Line 2", "Enter Message Text", message2)
+						message2 = tgui_input_text(usr, "Line 2", "Enter Message Text", message2, encode = FALSE)
 						if(isnull(message2))
 							return
 
@@ -225,8 +225,7 @@
 		var/botsCount = 0
 		var/list/mob/living/basic/bot/bots = list()
 		for(var/mob/living/basic/bot/secbot/SB in GLOB.bots_list)
-			if(!istype(SB, /mob/living/basic/bot/secbot/ed209))
-				bots += SB
+			bots += SB
 		for(var/mob/living/basic/bot/secbot/ed209/ED in GLOB.bots_list)
 			if(!("syndicate" in ED.faction))
 				bots += ED

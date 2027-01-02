@@ -52,10 +52,10 @@
 		air_contents.set_temperature(new_temperature)
 		partner.air_contents.set_temperature(new_temperature)
 
-	if(old_temperature != air_contents.temperature())
+	if(abs(old_temperature-air_contents.temperature()) > 1)
 		parent.update = 1
 
-	if(other_old_temperature != partner.air_contents.temperature())
+	if(abs(other_old_temperature-partner.air_contents.temperature()) > 1)
 		partner.parent.update = 1
 
 

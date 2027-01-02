@@ -36,8 +36,7 @@ SUBSYSTEM_DEF(icon_smooth)
 	smooth_queue = list()
 	for(var/V in queue)
 		var/atom/A = V
-		// Anything without SMOOTH_QUEUED was already smoothed above
-		if(!A || A.z <= 2 || !(A.smoothing_flags & SMOOTH_QUEUED))
+		if(!A || A.z <= 2)
 			continue
 		A.smooth_icon()
 		CHECK_TICK

@@ -92,9 +92,6 @@
 		trunk.remove_trunk_links()
 	return ..()
 
-/obj/machinery/disposal/abstract_move(atom/new_loc)
-	loc = new_loc
-
 /obj/machinery/disposal/singularity_pull(S, current_size)
 	..()
 	if(current_size >= STAGE_FIVE)
@@ -1623,9 +1620,6 @@
 	C.anchored = FALSE
 	C.density = TRUE
 	qdel(src)
-
-/obj/structure/disposaloutlet/abstract_move(atom/new_loc)
-	loc = new_loc
 
 /obj/structure/disposaloutlet/cere
 	delay_large_object_expel_enabled = TRUE

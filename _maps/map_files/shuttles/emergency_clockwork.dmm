@@ -41,7 +41,7 @@
 /obj/machinery/light/clockwork{
 	dir = 1
 	},
-/mob/living/basic/clockwork_construct/clockwork_marauder,
+/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder,
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "eR" = (
@@ -450,7 +450,7 @@
 /turf/simulated/floor/clockwork,
 /area/shuttle/escape)
 "Su" = (
-/mob/living/basic/clockwork_construct/clockwork_marauder{
+/mob/living/simple_animal/hostile/clockwork_construct/clockwork_marauder{
 	dir = 1
 	},
 /turf/simulated/floor/clockwork,

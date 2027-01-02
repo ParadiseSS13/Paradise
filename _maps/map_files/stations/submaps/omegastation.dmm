@@ -81,7 +81,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "bA" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -119,7 +119,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "bN" = (
 /obj/effect/turf_decal/trimline/misc/toxins/filled/shrink_cw,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -135,7 +135,7 @@
 	icon_state = "1-8"
 	},
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "ca" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green,
 /turf/simulated/floor/engine,
@@ -180,7 +180,7 @@
 "cL" = (
 /obj/structure/reflector/double,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "db" = (
 /obj/effect/map_effect/marker_helper/mapmanip/submap/edge{
 	dir = 1
@@ -206,7 +206,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "ds" = (
 /obj/machinery/atmospherics/binary/pump{
 	name = "Cooling Loop Bypass";
@@ -222,7 +222,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "dE" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 6
@@ -234,7 +234,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "dN" = (
 /obj/machinery/atmospherics/pipe/manifold4w/visible/green,
 /obj/machinery/atmospherics/meter,
@@ -282,7 +282,7 @@
 	},
 /obj/structure/closet/firecloset,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "eu" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -299,7 +299,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "fm" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan,
 /obj/effect/turf_decal/stripes/line{
@@ -312,7 +312,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "fq" = (
 /obj/effect/turf_decal/trimline/misc/toxins/arrow_cw,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -367,7 +367,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "fM" = (
 /obj/structure/rack{
 	dir = 1
@@ -408,24 +408,12 @@
 	},
 /turf/simulated/floor/plasteel/reactor_pool,
 /area/station/engineering/engine/reactor)
-"gs" = (
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/structure/table/reinforced,
-/obj/item/storage/toolbox/mechanical,
-/obj/item/clothing/glasses/meson/engine,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "gC" = (
 /obj/structure/reflector/box{
 	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "gD" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -446,7 +434,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "gQ" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -482,7 +470,7 @@
 	name = "Cooling Loop to Gas"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "hf" = (
 /obj/structure/cable{
 	icon_state = "0-4"
@@ -493,7 +481,7 @@
 	state = 2
 	},
 /turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "hq" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan,
 /turf/simulated/wall/r_wall,
@@ -529,7 +517,7 @@
 	dir = 9
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "ia" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -551,18 +539,10 @@
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "iw" = (
 /obj/machinery/shower/directional/north,
 /turf/simulated/floor/noslip,
-/area/station/engineering/control)
-"iL" = (
-/obj/structure/table/reinforced,
-/obj/effect/spawner/random/plushies,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/turf/simulated/floor/engine,
 /area/station/engineering/control)
 "jh" = (
 /obj/structure/cable{
@@ -575,7 +555,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "jt" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 5
@@ -589,7 +569,7 @@
 /obj/machinery/atmospherics/meter,
 /obj/effect/turf_decal/delivery,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "jF" = (
 /obj/item/kirbyplants/large,
 /obj/effect/turf_decal/tiles/department/engineering/side{
@@ -629,7 +609,7 @@
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "kf" = (
 /obj/structure/closet/firecloset,
 /obj/structure/railing/corner/pool_corner{
@@ -640,19 +620,10 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"kg" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/manifold/visible/cyan{
-	dir = 8
-	},
-/turf/simulated/floor/plasteel,
-/area/station/engineering/control)
 "ki" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "kp" = (
 /obj/machinery/access_button{
 	autolink_id = "engsm_btn_ext";
@@ -673,7 +644,7 @@
 	state = 2
 	},
 /turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "ku" = (
 /obj/structure/table/reinforced,
 /obj/item/bikehorn/rubberducky,
@@ -698,7 +669,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "kU" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 4
@@ -751,7 +722,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "lQ" = (
 /obj/machinery/door/airlock/engineering/glass{
 	autoclose = 0;
@@ -781,28 +752,19 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "mK" = (
 /obj/effect/turf_decal/trimline/misc/toxins/line,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"mQ" = (
-/obj/machinery/access_button{
-	autolink_id = "engsm_btn_ext";
-	name = "Engine Access Button";
-	pixel_y = 24;
-	req_access = list(10)
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
 "nh" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "nn" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/red,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -811,7 +773,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "nq" = (
 /obj/structure/railing/corner/pool_corner{
 	dir = 4
@@ -823,12 +785,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"nu" = (
-/obj/machinery/atmospherics/pipe/simple/visible/red{
-	dir = 4
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "nx" = (
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas to Chamber"
@@ -852,11 +808,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"nS" = (
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/obj/machinery/atmospherics/pipe/simple/visible/yellow,
-/turf/simulated/floor/plating,
-/area/station/engineering/control)
 "nT" = (
 /obj/machinery/atmospherics/pipe/simple/visible/supply{
 	dir = 10
@@ -870,7 +821,7 @@
 /obj/effect/turf_decal/delivery/hollow,
 /obj/machinery/atmospherics/portable/canister/nitrogen,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "oy" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
 	dir = 6
@@ -881,7 +832,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "oT" = (
 /obj/machinery/door/airlock/engineering/glass{
 	autoclose = 0;
@@ -910,20 +861,13 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "oZ" = (
 /obj/effect/map_effect/marker_helper/mapmanip/submap/edge{
 	dir = 8
 	},
 /turf/template_noop,
 /area/template_noop)
-"pq" = (
-/obj/machinery/atmospherics/binary/valve/digital/open{
-	name = "Output to Exhaust";
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "pr" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -944,7 +888,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "pz" = (
 /obj/machinery/atmospherics/binary/pump{
 	dir = 1;
@@ -968,7 +912,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "pS" = (
 /obj/structure/table/reinforced,
 /obj/item/clothing/head/welding,
@@ -985,7 +929,7 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "pY" = (
 /obj/structure/table/reinforced,
 /obj/item/rpd,
@@ -1005,7 +949,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "qs" = (
 /obj/effect/turf_decal/stripes/red/line,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1015,7 +959,7 @@
 	icon_state = "2-4"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "qt" = (
 /obj/machinery/door/airlock/engineering/glass{
 	autoclose = 0;
@@ -1108,7 +1052,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "ry" = (
 /obj/machinery/atmospherics/unary/thermomachine/freezer{
 	dir = 8
@@ -1139,28 +1083,21 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
-"rJ" = (
-/obj/machinery/atmospherics/binary/pump{
-	name = "Cooling Loop";
-	dir = 4
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "rL" = (
 /obj/structure/rack,
 /obj/item/wrench,
 /obj/item/weldingtool,
 /obj/item/clothing/head/welding,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "sb" = (
 /obj/structure/closet/emcloset,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "sd" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan,
 /obj/effect/turf_decal/stripes/line{
@@ -1176,7 +1113,7 @@
 /obj/item/stack/cable_coil,
 /obj/structure/table/reinforced,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "sk" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/machinery/atmospherics/pipe/simple/visible/green{
@@ -1187,7 +1124,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "so" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -1196,7 +1133,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "sG" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
@@ -1215,7 +1152,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "sL" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 10
@@ -1242,6 +1179,12 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
+"sY" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/engineering/engine/reactor)
 "tb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -1249,7 +1192,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "te" = (
 /obj/machinery/atmospherics/binary/pump{
 	name = "Cooling Loop";
@@ -1271,7 +1214,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "tx" = (
 /obj/structure/rack{
 	dir = 1
@@ -1293,7 +1236,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "tD" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -1302,7 +1245,7 @@
 	dir = 10
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "tE" = (
 /obj/effect/map_effect/marker_helper/mapmanip/submap/edge,
 /turf/template_noop,
@@ -1333,9 +1276,9 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "tM" = (
-/obj/machinery/atmospherics/supermatter_crystal/engine,
+/obj/machinery/atmospherics/supermatter_crystal,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
 "tO" = (
@@ -1368,7 +1311,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "ux" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
@@ -1388,22 +1331,19 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"uE" = (
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "uJ" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
 	dir = 8
 	},
 /obj/effect/spawner/window/reinforced/plasma/grilled,
 /turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "uQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "vn" = (
 /obj/effect/turf_decal/trimline/misc/toxins/corner{
 	dir = 1
@@ -1420,7 +1360,7 @@
 "vp" = (
 /obj/structure/girder,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "vB" = (
 /obj/effect/turf_decal/trimline/misc/toxins/filled/shrink_ccw{
 	dir = 4
@@ -1438,13 +1378,13 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "vR" = (
 /obj/structure/reflector/single{
 	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "vY" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -1453,7 +1393,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "wa" = (
 /obj/machinery/light{
 	dir = 4
@@ -1488,7 +1428,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "wI" = (
 /obj/machinery/atmospherics/binary/pump{
 	name = "Gas Intake"
@@ -1536,16 +1476,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"xt" = (
-/obj/machinery/access_button{
-	autolink_id = "engsm_btn_ext";
-	name = "Engine Access Button";
-	pixel_y = -24;
-	req_access = list(10)
-	},
-/obj/effect/turf_decal/stripes/line,
-/turf/simulated/floor/plasteel,
-/area/station/engineering/equipmentstorage)
 "xD" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan{
 	dir = 1
@@ -1557,21 +1487,14 @@
 	dir = 5
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "xU" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
 	dir = 6
 	},
 /obj/effect/turf_decal/delivery,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"ym" = (
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "yu" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -1590,7 +1513,7 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "yJ" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan{
 	dir = 1
@@ -1602,7 +1525,10 @@
 	dir = 9
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
+"yR" = (
+/turf/simulated/floor/plasteel/dark,
+/area/station/engineering/engine/reactor)
 "yV" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -1617,7 +1543,7 @@
 /obj/item/rpd,
 /obj/structure/table/reinforced,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "zl" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -1634,13 +1560,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
-"zq" = (
-/obj/machinery/atmospherics/unary/portables_connector{
-	dir = 8
-	},
-/obj/effect/turf_decal/stripes/line,
-/turf/simulated/floor/plasteel,
-/area/station/engineering/control)
 "zs" = (
 /obj/effect/turf_decal/stripes/corner,
 /obj/structure/cable/yellow{
@@ -1650,7 +1569,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "zt" = (
 /obj/structure/rack{
 	dir = 1
@@ -1681,7 +1600,7 @@
 	icon_state = "1-8"
 	},
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "zS" = (
 /obj/machinery/status_display,
 /turf/simulated/wall/r_wall,
@@ -1706,7 +1625,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Aa" = (
 /obj/effect/spawner/window/reinforced/plasma,
 /turf/simulated/floor/plating,
@@ -1734,7 +1653,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "At" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 9
@@ -1746,7 +1665,7 @@
 	icon_state = "1-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "AA" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
@@ -1819,15 +1738,6 @@
 "Bi" = (
 /turf/simulated/wall/r_wall,
 /area/station/engineering/engine/supermatter)
-"Bl" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/manifold/visible/cyan{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel,
-/area/station/engineering/control)
 "BH" = (
 /obj/effect/turf_decal/trimline/misc/toxins/arrow_cw{
 	dir = 1
@@ -1845,14 +1755,7 @@
 	dir = 6
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"BN" = (
-/obj/machinery/atmospherics/trinary/filter/flipped{
-	dir = 4;
-	filter_type = 2
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "BO" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan{
 	dir = 1
@@ -1868,12 +1771,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"Ca" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "Cj" = (
 /obj/structure/window/plasmareinforced{
 	dir = 8
@@ -1889,15 +1786,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
-"Cm" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "Ct" = (
 /obj/machinery/atmospherics/binary/pump{
 	dir = 1;
@@ -1905,7 +1793,7 @@
 	},
 /obj/effect/turf_decal/delivery,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Cu" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
@@ -1917,7 +1805,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "CP" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
 	dir = 10
@@ -1928,6 +1816,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "CQ" = (
+/obj/machinery/power/apc/directional/north,
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
@@ -1943,9 +1832,8 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/power/apc/critical/directional/north,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "CT" = (
 /obj/machinery/atmospherics/pipe/simple/visible/universal{
 	dir = 4
@@ -1971,7 +1859,7 @@
 	},
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Ds" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 6
@@ -1980,16 +1868,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"Dt" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Dw" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -2003,7 +1882,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Dx" = (
 /obj/machinery/hologram/holopad,
 /obj/effect/turf_decal/delivery/hollow,
@@ -2019,7 +1898,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Ee" = (
 /obj/structure/sign/radiation,
 /turf/simulated/wall/r_wall,
@@ -2042,12 +1921,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"EB" = (
-/obj/machinery/atmospherics/pipe/simple/visible/green{
-	dir = 4
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "EF" = (
 /obj/effect/map_effect/marker/mapmanip/submap/extract/station/omegastation/engine,
 /turf/template_noop,
@@ -2076,17 +1949,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
-"Fm" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Fu" = (
 /obj/effect/turf_decal/trimline/misc/toxins/line{
 	dir = 10
@@ -2143,7 +2006,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "FU" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
@@ -2164,7 +2027,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Gn" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
 	dir = 5
@@ -2199,27 +2062,13 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "GP" = (
+/obj/machinery/computer/fission_monitor{
+	dir = 1
+	},
 /obj/effect/turf_decal/trimline/misc/toxins/filled/line,
-/obj/machinery/computer/reactor_monitor{
-	dir = 1
-	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
-"GV" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/turf/simulated/floor/engine,
 /area/station/engineering/control)
 "GY" = (
 /obj/effect/spawner/window/reinforced/plasma/grilled,
@@ -2259,25 +2108,10 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
-"HF" = (
-/obj/structure/table/reinforced,
-/obj/item/clothing/suit/radiation{
-	pixel_x = 8;
-	pixel_y = -6
-	},
-/obj/item/geiger_counter{
-	pixel_x = -6;
-	pixel_y = -3
-	},
-/obj/item/clothing/head/radiation{
-	pixel_x = 2;
-	pixel_y = 10
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+"HE" = (
+/obj/effect/spawner/window/reinforced/plasma,
+/turf/simulated/floor/plating,
+/area/station/engineering/engine/reactor)
 "HT" = (
 /obj/machinery/atmospherics/meter,
 /obj/effect/turf_decal/stripes/line{
@@ -2288,7 +2122,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "HU" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
 	dir = 5
@@ -2310,14 +2144,7 @@
 	},
 /obj/structure/dispenser,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"Ic" = (
-/obj/machinery/atmospherics/binary/valve/digital{
-	dir = 4;
-	name = "Output to Waste"
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Iz" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 5
@@ -2332,16 +2159,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"Ja" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/stripes/corner,
-/turf/simulated/floor/plasteel,
-/area/station/engineering/equipmentstorage)
 "Ji" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/toolbox/mechanical,
@@ -2361,17 +2178,11 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Jq" = (
 /obj/machinery/poolcontroller/invisible/nuclear,
 /turf/simulated/floor/plasteel/reactor_pool,
 /area/station/engineering/engine/reactor)
-"Js" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "Jx" = (
 /obj/effect/turf_decal/trimline/misc/toxins/corner{
 	dir = 4
@@ -2388,18 +2199,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"Jz" = (
-/obj/structure/table/reinforced,
-/obj/item/stack/cable_coil/random{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/item/weldingtool,
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "JA" = (
 /obj/machinery/atmospherics/binary/pump{
 	name = "Atmos in"
@@ -2408,25 +2207,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"JH" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/purple{
-	dir = 4
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
-"JJ" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/machinery/atmospherics/unary/thermomachine/freezer{
-	dir = 8
-	},
-/turf/simulated/floor/plasteel,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "JT" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/red{
 	dir = 8
@@ -2444,15 +2225,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"JY" = (
-/obj/structure/table/reinforced,
-/obj/item/rpd,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "JZ" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
 	dir = 4
@@ -2483,13 +2256,13 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "KX" = (
 /obj/structure/rack,
 /obj/item/flashlight,
 /obj/item/crowbar/red,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "La" = (
 /obj/structure/window/plasmareinforced{
 	dir = 8
@@ -2532,36 +2305,13 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"Lu" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/green,
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "LC" = (
 /obj/item/stack/sheet/metal/fifty,
 /obj/machinery/firealarm/directional/north,
 /obj/structure/table/reinforced,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
-"LD" = (
-/obj/structure/reagent_dispensers/fueltank,
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
-"LG" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 8
-	},
-/obj/effect/turf_decal/stripes/corner,
-/turf/simulated/floor/plasteel,
-/area/station/engineering/equipmentstorage)
+/area/station/engineering/engine/reactor)
 "LL" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -2571,7 +2321,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable,
-/obj/machinery/power/apc/critical/directional/east,
+/obj/machinery/power/apc/directional/east,
 /turf/simulated/floor/catwalk/black,
 /area/station/engineering/control)
 "LW" = (
@@ -2612,7 +2362,7 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Mq" = (
 /obj/structure/table/reinforced,
 /obj/item/beach_ball,
@@ -2628,27 +2378,18 @@
 /obj/effect/turf_decal/stripes,
 /obj/effect/turf_decal/stripes/red,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Mv" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "My" = (
 /turf/simulated/wall/r_wall,
 /area/station/engineering/gravitygenerator)
 "MC" = (
 /obj/effect/turf_decal/stripes/line,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"MD" = (
-/obj/machinery/atmospherics/unary/thermomachine/freezer{
-	dir = 8
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "ME" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/machinery/light,
@@ -2660,13 +2401,13 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "MU" = (
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
 /turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "MX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -2678,7 +2419,7 @@
 	name = "Cooling Loop to Gas"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "MY" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan,
 /obj/effect/turf_decal/stripes/line{
@@ -2691,7 +2432,7 @@
 	icon_state = "2-4"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Nj" = (
 /turf/simulated/floor/plasteel/reactor_pool,
 /area/station/engineering/engine/reactor)
@@ -2700,7 +2441,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Nt" = (
 /obj/machinery/nuclear_centrifuge,
 /turf/simulated/floor/plasteel,
@@ -2751,7 +2492,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Oa" = (
 /obj/machinery/camera/autoname{
 	dir = 4;
@@ -2761,7 +2502,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Ov" = (
 /obj/machinery/atmospherics/trinary/filter{
 	dir = 8
@@ -2787,24 +2528,6 @@
 	},
 /turf/simulated/floor/plasteel/reactor_pool/wall,
 /area/station/engineering/engine/reactor)
-"OI" = (
-/obj/structure/table/reinforced,
-/obj/item/geiger_counter{
-	pixel_y = -4
-	},
-/obj/item/geiger_counter{
-	pixel_x = 10;
-	pixel_y = 3
-	},
-/obj/item/geiger_counter{
-	pixel_x = -7;
-	pixel_y = 8
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 9
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "OR" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan{
 	dir = 8
@@ -2829,7 +2552,7 @@
 	icon_state = "1-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Pb" = (
 /obj/machinery/atmospherics/unary/portables_connector{
 	dir = 8
@@ -2845,20 +2568,20 @@
 	dir = 10
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Px" = (
 /obj/machinery/light,
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "PA" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "PL" = (
 /obj/effect/turf_decal/trimline/misc/toxins/line{
 	dir = 4
@@ -2914,10 +2637,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"Qv" = (
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/turf/simulated/floor/plating,
-/area/station/engineering/control)
 "QA" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan{
 	dir = 4
@@ -2937,7 +2656,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "QN" = (
 /obj/effect/spawner/window/reinforced/plasma/grilled,
 /obj/structure/cable{
@@ -2952,7 +2671,7 @@
 /obj/effect/turf_decal/stripes,
 /obj/effect/turf_decal/stripes/red,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "RA" = (
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
@@ -2961,7 +2680,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "RD" = (
 /obj/structure/table/reinforced,
 /obj/item/clothing/suit/radiation{
@@ -3013,7 +2732,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "RS" = (
 /obj/effect/turf_decal/trimline/misc/toxins/arrow_cw{
 	dir = 1
@@ -3029,13 +2748,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"Sb" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/cyan,
-/obj/effect/turf_decal/stripes/line{
-	dir = 10
-	},
-/turf/simulated/floor/plasteel,
-/area/station/engineering/control)
 "Sd" = (
 /obj/machinery/door/poddoor/shutters/radiation/preopen{
 	dir = 2;
@@ -3068,14 +2780,7 @@
 	network = list("SS13","Engineering")
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
-"SJ" = (
-/obj/machinery/atmospherics/binary/pump{
-	name = "Cooling Loop";
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "SO" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
@@ -3091,42 +2796,18 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Tn" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/machinery/atmospherics/pipe/simple/visible/universal{
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
-"To" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/table/reinforced,
-/obj/machinery/camera/autoname{
-	network = list("SS13", "Engineering")
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 5
-	},
-/obj/item/stack/sheet/metal/fifty{
-	pixel_x = -2;
-	pixel_y = 3
-	},
-/obj/item/stack/sheet/glass/fifty{
-	pixel_x = 6;
-	pixel_y = 3
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
-"TA" = (
-/obj/effect/turf_decal/stripes/line{
+/area/station/engineering/engine/reactor)
+"TL" = (
+/obj/machinery/power/reactor_power{
 	dir = 1
 	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
-"TL" = (
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
@@ -3141,16 +2822,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/engine/reactor)
-"TU" = (
-/obj/machinery/access_button{
-	autolink_id = "engsm_btn_ext";
-	name = "Reactor Access Button";
-	pixel_y = -24;
-	req_access = list(10)
-	},
-/obj/effect/turf_decal/stripes/line,
-/turf/simulated/floor/plasteel,
-/area/station/engineering/equipmentstorage)
 "Ub" = (
 /obj/effect/turf_decal/trimline/misc/toxins/line{
 	dir = 1
@@ -3180,7 +2851,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Uy" = (
 /obj/structure/shelf/engineering,
 /obj/item/grenade/nuclear_starter{
@@ -3222,44 +2893,16 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"UF" = (
-/obj/machinery/alarm/directional/west,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
-"UM" = (
-/obj/machinery/atmospherics/pipe/simple/visible/green{
-	dir = 4
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "UV" = (
 /obj/machinery/atmospherics/binary/pump{
 	name = "Atmos in"
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"Vf" = (
-/obj/machinery/access_button{
-	autolink_id = "engsm_btn_int";
-	name = "Engine Access Button";
-	pixel_y = -24;
-	req_access = list(10)
-	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
 "Vg" = (
 /obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Vh" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -3268,7 +2911,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Vs" = (
 /obj/machinery/hologram/holopad,
 /obj/effect/turf_decal/delivery/hollow,
@@ -3290,7 +2933,7 @@
 	icon_state = "1-4"
 	},
 /turf/simulated/floor/catwalk/black,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Wp" = (
 /turf/simulated/wall/r_wall,
 /area/station/maintenance/aft)
@@ -3319,7 +2962,7 @@
 "WK" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "WO" = (
 /obj/machinery/atmospherics/portable/canister/nitrogen,
 /obj/machinery/atmospherics/unary/portables_connector,
@@ -3337,7 +2980,7 @@
 	icon_state = "0-4"
 	},
 /turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Xa" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 9
@@ -3363,21 +3006,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
-"XD" = (
-/obj/machinery/airlock_controller/access_controller{
-	name = "Engine Access Console";
-	pixel_y = 24;
-	ext_door_link_id = "engsm_door_ext";
-	int_door_link_id = "engsm_door_int";
-	ext_button_link_id = "engsm_btn_ext";
-	int_button_link_id = "engsm_btn_int";
-	req_one_access = list(10,24)
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/turf/simulated/floor/engine,
-/area/station/engineering/control)
 "XG" = (
 /obj/structure/sign/poster/official/random/directional/south,
 /turf/simulated/floor/plasteel/reactor_pool,
@@ -3393,7 +3021,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "XV" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan{
 	dir = 8
@@ -3406,7 +3034,7 @@
 	},
 /obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "XW" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -3427,7 +3055,7 @@
 	icon_state = "0-8"
 	},
 /turf/simulated/floor/plating,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Ys" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
@@ -3439,7 +3067,7 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "YI" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 4
@@ -3475,13 +3103,13 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Ze" = (
+/obj/machinery/power/apc/directional/north,
 /obj/structure/cable{
 	icon_state = "0-8"
 	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/power/apc/critical/directional/north,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Zh" = (
@@ -3490,7 +3118,7 @@
 	},
 /obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
-/area/station/engineering/control)
+/area/station/engineering/engine/reactor)
 "Zj" = (
 /obj/machinery/atmospherics/reactor_chamber,
 /turf/simulated/floor/engine,
@@ -3840,7 +3468,7 @@ fw
 fw
 fw
 fw
-Ja
+fw
 qt
 lT
 jO
@@ -3870,7 +3498,7 @@ fw
 fw
 fw
 fw
-TU
+fw
 cm
 kp
 SO
@@ -3900,7 +3528,7 @@ fw
 fw
 fw
 fw
-LG
+fw
 oT
 AU
 LL
@@ -4175,22 +3803,22 @@ fw
 fw
 fw
 fw
-cm
-cm
-cm
-cm
-cm
-cm
-cm
-Qv
-ym
-cm
-cm
-cm
-Qv
+qL
+qL
+qL
+qL
+qL
+qL
+qL
+Uh
+GY
+qL
+qL
+qL
+Uh
 uJ
-cm
-cm
+qL
+qL
 fw
 fw
 EF
@@ -4205,25 +3833,25 @@ fw
 fw
 fw
 fw
-Qv
-OI
-gs
-JY
+Uh
+Bc
+Qs
+pY
 HX
-Ca
-Ca
-Ca
-UM
+ia
+ia
+ia
+kU
 sb
-UF
+Zn
 Oa
 Ds
 Ph
-cm
-cm
-cm
-cm
-cm
+qL
+qL
+qL
+qL
+qL
 fw
 "}
 (24,1,1) = {"
@@ -4235,21 +3863,21 @@ fw
 fw
 fw
 fw
-Qv
-iL
+Uh
+jP
 BL
 WK
 WK
 WK
 RC
-uE
-SJ
+zE
+OT
 Mv
-uE
-uE
-rJ
+zE
+zE
+te
 MC
-cm
+qL
 se
 Vg
 SH
@@ -4265,7 +3893,7 @@ fw
 fw
 fw
 fw
-nS
+wp
 eT
 JA
 zs
@@ -4277,13 +3905,13 @@ ii
 yy
 uq
 vF
-Lu
+nI
 MC
-Aa
-Qn
+HE
+yR
 ki
 nh
-Qn
+yR
 fw
 "}
 (26,1,1) = {"
@@ -4296,7 +3924,7 @@ cm
 cm
 cm
 cm
-TA
+xl
 uQ
 mD
 xU
@@ -4307,7 +3935,7 @@ gQ
 gQ
 dW
 vY
-EB
+RH
 qs
 JU
 VO
@@ -4337,9 +3965,9 @@ wL
 Qk
 Bi
 dE
-BN
+bI
 FX
-Aa
+HE
 MU
 MU
 Ye
@@ -4356,7 +3984,7 @@ Qn
 Qn
 Fu
 Aa
-TA
+xl
 uQ
 sk
 Bi
@@ -4367,9 +3995,9 @@ YT
 HU
 Bi
 Cu
-nu
+JZ
 FX
-cm
+qL
 so
 Nr
 Nr
@@ -4386,7 +4014,7 @@ Vs
 Qn
 Mj
 Aa
-HF
+RD
 uQ
 tL
 Mg
@@ -4399,10 +4027,10 @@ hB
 xD
 kP
 Ls
-Aa
+HE
 cL
-Qn
-Qn
+yR
+yR
 Fb
 fw
 "}
@@ -4416,7 +4044,7 @@ iw
 qQ
 aW
 Aa
-TA
+xl
 tv
 rt
 Lr
@@ -4429,9 +4057,9 @@ hB
 Mr
 Rj
 GA
-Aa
+HE
 gC
-Qn
+yR
 gC
 vp
 fw
@@ -4440,13 +4068,13 @@ fw
 fw
 fw
 fw
-Ja
+fw
 qt
 lT
 jO
 lT
 lQ
-Cm
+nR
 zZ
 Mn
 hq
@@ -4459,10 +4087,10 @@ hB
 yJ
 tC
 XT
-Aa
-Qn
-Qn
-Qn
+HE
+yR
+yR
+yR
 vR
 fw
 "}
@@ -4470,13 +4098,13 @@ fw
 fw
 fw
 fw
-xt
+fw
 cm
-mQ
+kp
 SO
-Vf
+Ai
 cm
-XD
+Hq
 Vh
 ME
 WH
@@ -4487,9 +4115,9 @@ La
 qY
 Bi
 Cu
-nu
+JZ
 FX
-cm
+qL
 qb
 As
 As
@@ -4500,13 +4128,13 @@ fw
 fw
 fw
 fw
-LG
+fw
 oT
 AU
-Fm
+LL
 bA
 zl
-GV
+rk
 jR
 dp
 Ct
@@ -4517,9 +4145,9 @@ Ki
 Ki
 Bi
 lG
-BN
+bI
 FX
-Aa
+HE
 WU
 WU
 hf
@@ -4547,7 +4175,7 @@ Sd
 Sd
 dW
 Cu
-nu
+JZ
 fz
 wz
 zR
@@ -4579,11 +4207,11 @@ XV
 At
 Zh
 RN
-Aa
-Qn
-Qn
-SO
-Qn
+HE
+yR
+yR
+sY
+yR
 fw
 "}
 (36,1,1) = {"
@@ -4609,11 +4237,11 @@ hd
 oy
 nn
 OY
-cm
-Qn
+qL
+yR
 ki
 PA
-Qn
+yR
 fw
 "}
 (37,1,1) = {"
@@ -4630,16 +4258,16 @@ Wp
 Wp
 Wp
 Wp
-Dt
-Js
-uE
-Bl
-kg
-Sb
-pq
-Ic
+eu
+gf
+zE
+bG
+tH
+sd
+bc
+NR
 Tn
-cm
+qL
 LC
 zf
 hM
@@ -4660,20 +4288,20 @@ fw
 fw
 fw
 Wp
-To
-Jz
-LD
-JJ
-MD
-zq
-JH
+AF
+bi
+Gw
+TT
+ry
+Pb
+wJ
 tD
 et
-cm
-cm
-cm
-cm
-cm
+qL
+qL
+qL
+qL
+qL
 db
 "}
 (39,1,1) = {"

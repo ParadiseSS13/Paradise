@@ -39,8 +39,7 @@
 			/obj/item/toy/plushie/lizardplushie,
 			/obj/item/toy/plushie/slimeplushie,
 			/obj/item/toy/plushie/nukeplushie,
-			/obj/item/toy/plushie/shark,
-			/obj/item/toy/plushie/spacewhale
+			/obj/item/toy/plushie/shark
 		),
 
 		list(

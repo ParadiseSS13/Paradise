@@ -10,7 +10,6 @@ GLOBAL_VAR_INIT(send_emergency_team, FALSE)
 GLOBAL_VAR_INIT(ert_request_answered, FALSE)
 GLOBAL_DATUM_INIT(ert_manager, /datum/ert_response_manager, new)
 GLOBAL_LIST_EMPTY(ert_request_messages)
-GLOBAL_LIST_INIT(ert_custom_codenames, list("MAUVE", "BURGUNDY", "CHARTREUSE", "PASTEL PINK", "PLAID", "MINT GREEN", "PAISLEY", "MANGO"))
 
 /mob/proc/JoinResponseTeam()
 	if(!GLOB.send_emergency_team)
@@ -46,13 +45,10 @@ GLOBAL_LIST_INIT(ert_custom_codenames, list("MAUVE", "BURGUNDY", "CHARTREUSE", "
 		GLOB.send_emergency_team = FALSE
 		return
 
-	// Take out players banned from these jobs first, so the second pass below can't add them back
-	for(var/mob/M in ert_candidates)
-		if(jobban_isbanned(M, ROLE_TRAITOR) || jobban_isbanned(M, "Security Officer") || jobban_isbanned(M, "Captain") || jobban_isbanned(M, "Cyborg"))
-			ert_candidates -= M
-
 	// Respawnable players get first dibs
 	for(var/mob/M in ert_candidates)
+		if(jobban_isbanned(M, ROLE_TRAITOR) || jobban_isbanned(M, "Security Officer") || jobban_isbanned(M, "Captain") || jobban_isbanned(M, "Cyborg"))
+			continue
 		if((HAS_TRAIT(M, TRAIT_RESPAWNABLE)) && M.JoinResponseTeam())
 			GLOB.ert_manager.add_candidate(M)
 
@@ -248,10 +244,6 @@ GLOBAL_LIST_INIT(ert_custom_codenames, list("MAUVE", "BURGUNDY", "CHARTREUSE", "
 	var/rt_assignment = "Emergency Response Team Member"
 	var/rt_job = "This is a bug"
 	var/rt_mob_job = "This is a bug" // The job set on the actual mob.
-	/// The role of ERT this outfit is for, e.g. "Security", "Paranormal".
-	/// Is not a hard requirement, is just used to categorize ERT loadouts
-	/// for customization.
-	var/base_role
 	allow_backbag_choice = FALSE
 	allow_loadout = FALSE
 	pda = /obj/item/pda/heads/ert
@@ -267,16 +259,6 @@ GLOBAL_LIST_INIT(ert_custom_codenames, list("MAUVE", "BURGUNDY", "CHARTREUSE", "
 	frequency = ERT_FREQ
 	icon_state = "radio"
 	freqlock = TRUE
-
-/// A sentintel response team for use with custom ERT loadouts.
-/datum/response_team/custom
-
-/datum/response_team/custom/announce_team()
-	if(silent)
-		return
-	var/code_name = pick(GLOB.ert_custom_codenames)
-	GLOB.major_announcement.Announce("Attention, [station_name()]. We are sending a code [code_name] elite Emergency Response Team. Standby.", "ERT En-Route")
-
 
 #undef ERT_TYPE_AMBER
 #undef ERT_TYPE_RED

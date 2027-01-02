@@ -2,8 +2,8 @@
 	if(!check_rights(R_EVENT))
 		return
 
-	var/sum = direct_input_number(usr, "How many times should we throw?")
-	var/side = direct_input_number(usr, "Select the number of sides.")
+	var/sum = input("How many times should we throw?") as num
+	var/side = input("Select the number of sides.") as num
 	if(!side)
 		side = 6
 	if(!sum)

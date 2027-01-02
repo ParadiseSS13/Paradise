@@ -343,6 +343,7 @@
 	new /obj/item/radio/headset/headset_iaa(src)
 	new /obj/item/radio/headset/headset_iaa(src)
 	new /obj/item/clothing/accessory/legal_badge/iaa(src)
+<<<<<<< HEAD
 	new /obj/item/clipboard(src)
 	new /obj/item/clipboard(src)
 
@@ -361,3 +362,5 @@
 	new /obj/item/storage/toolbox/electrical(src)
 	new /obj/item/clothing/head/welding(src)
 	new /obj/item/storage/belt/security/full(src)
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)

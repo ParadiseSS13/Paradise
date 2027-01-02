@@ -167,13 +167,12 @@
 	setme.desc = "[name.desc] It has been [thiscooktype]."
 
 /obj/machinery/cooker/proc/putIn(obj/item/tocook, mob/chef)
-	if(!chef.transfer_item_to(tocook, src))
-		return FALSE
 	icon_state = onicon
 	to_chat(chef, SPAN_NOTICE("You put [tocook] into [src]."))
 	soundloop.start()
 	on = TRUE
-	return TRUE
+	chef.drop_item()
+	tocook.loc = src
 
 // Override this with the correct snack type
 /obj/machinery/cooker/proc/gettype()
@@ -202,8 +201,7 @@
 			if(checkCooked(used))
 				to_chat(user, SPAN_WARNING("That is already [thiscooktype], it would do nothing!"))
 				return ITEM_INTERACT_COMPLETE
-	if(!putIn(used, user))
-		return ITEM_INTERACT_COMPLETE
+	putIn(used, user)
 	for(var/mob/living/L in used.contents) //Emagged cookers - Any mob put in will not survive the trip
 		if(L.stat != DEAD)
 			if(ispAI(L)) //Snowflake check because pAIs are weird

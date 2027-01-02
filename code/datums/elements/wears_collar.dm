@@ -15,10 +15,6 @@
 
 	if(!isliving(target))
 		return ELEMENT_INCOMPATIBLE
-	// Sentience and lazarus injectors can add this to a pet that already has a collar slot
-	if(HAS_TRAIT(target, TRAIT_WEARS_COLLAR))
-		return
-	ADD_TRAIT(target, TRAIT_WEARS_COLLAR, ELEMENT_TRAIT(type))
 
 	collar_icon = collar_icon_
 	collar_icon_state = collar_icon_state_
@@ -35,7 +31,6 @@
 
 /datum/element/wears_collar/Detach(datum/target)
 	. = ..()
-	REMOVE_TRAIT(target, TRAIT_WEARS_COLLAR, ELEMENT_TRAIT(type))
 	UnregisterSignal(target, list(
 		COMSIG_ATTACK_BY,
 		COMSIG_ATOM_UPDATE_OVERLAYS,

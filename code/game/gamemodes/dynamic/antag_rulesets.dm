@@ -21,25 +21,24 @@
 	var/list/banned_jobs = list("Cyborg")
 	/// These roles can't be antagonists because mindshielding or are command staff (this can be disabled via config)
 	var/list/protected_jobs = list(
-		"Blueshield",
-		"Brig Pilot",
-		"Captain",
-		"Chief Engineer",
-		"Chief Medical Officer",
+		"Security Officer",
+		"Warden",
 		"Detective",
-		"Head of Personnel",
 		"Head of Security",
-		"Internal Affairs Agent",
+		"Captain",
+		"Blueshield",
+		"Nanotrasen Representative",
 		"Magistrate",
+		"Internal Affairs Agent",
 		"Nanotrasen Career Trainer",
 		"Nanotrasen Navy Officer",
-		"Nanotrasen Representative",
-		"Quartermaster",
-		"Research Director",
-		"Security Officer",
 		"Special Operations Officer",
 		"Trans-Solar Federation General",
-		"Warden",
+		"Research Director",
+		"Head of Personnel",
+		"Chief Medical Officer",
+		"Chief Engineer",
+		"Quartermaster"
 	)
 	/// Roles that shouldn't be an antag if hijack isn't allowed.
 	var/list/hijack_only_jobs = list(

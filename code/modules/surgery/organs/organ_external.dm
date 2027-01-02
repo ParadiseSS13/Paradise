@@ -70,8 +70,6 @@
 	var/synthetic_skin_identity = null
 	/// Stored skin color for synthetic skin
 	var/synthetic_skin_colour = null
-	/// Stored tone for IPC synthetic skin (because they're so special)
-	var/synthetic_skin_robot_tone = 'icons/mob/human_races/r_human.dmi'
 
 // When the limb is not on a person, make sure it faces south so it's always visible.
 /obj/item/organ/external/setDir()
@@ -387,33 +385,17 @@
 	else if(emp_resistant) // IPC limbs
 		switch(severity)
 			if(EMP_HEAVY)
-				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
-					// 5.9 burn damage, 64.9 damage with 11 limbs.
-					receive_damage(0, 5.9)
-				else
-					// 2.3 burn damage, 25.3 damage with 11 limbs.
-					receive_damage(0, 2.3)
+				// 2.3 burn damage, 25.3 damage with 11 limbs.
+				receive_damage(0, 2.3)
 			if(EMP_LIGHT)
-				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
-					// 3.63 burn damage, 39.93 damage with 11 limbs.
-					receive_damage(0, 3.63)
-				else
-					// 1.1 burn damage, 12.1 damage with 11 limbs.
-					receive_damage(0, 1.1)
+				// 1.1 burn damage, 12.1 damage with 11 limbs.
+				receive_damage(0, 1.1)
 			if(EMP_RESIST_BODY)
-				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
-					// 1.9 burn damage, 20.9 damage with 11 limbs.
-					receive_damage(0, 1.9)
-				else
-					// 0.9 burn damage, 9.9 damage with 11 limbs.
-					receive_damage(0, 0.9)
+				// 0.9 burn damage, 9.9 damage with 11 limbs.
+				receive_damage(0, 0.9)
 			if(EMP_WEAKENED)
-				if(owner && HAS_TRAIT(owner, TRAIT_EMP_WEAK))
-					// 1.32 (2 * .66 burn mod) burn damage, 14.52 damage with 11 limbs.
-					receive_damage(0, 2)
-				else
-					// 0.6 burn damage, 6.6 damage with 11 limbs.
-					receive_damage(0, 0.6)
+				// 0.6 burn damage, 6.6 damage with 11 limbs.
+				receive_damage(0, 0.6)
 	else // Basic prosthetic limbs
 		switch(severity)
 			if(EMP_HEAVY)

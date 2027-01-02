@@ -61,6 +61,7 @@
 /datum/outfit/job/atmos/on_mind_initialize(mob/living/carbon/human/H)
 	. = ..()
 	ADD_TRAIT(H.mind, TRAIT_FIRE_FIGHTER, JOB_TRAIT)
+<<<<<<< HEAD
 
 /datum/outfit/job/atmos/preview_layered_icon(species, body_parts, backpack_choice = GBACKPACK, monitor_head = FALSE)
 	var/list/icon/icon_layers = ..()
@@ -113,3 +114,5 @@
 		final_icon.Blend(worn_item.color, ICON_MULTIPLY)
 	qdel(worn_item)
 	return final_icon
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)

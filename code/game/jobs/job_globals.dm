@@ -72,7 +72,6 @@ GLOBAL_LIST_INIT(engineering_positions, list(
 	"Chief Engineer",
 	"Station Engineer",
 	"Life Support Specialist",
-	"Shipwright",
 ))
 
 
@@ -123,8 +122,7 @@ GLOBAL_LIST_INIT(security_positions, list(
 	"Detective",
 	"Security Officer",
 	"Magistrate",
-	"Blueshield",
-	"Brig Pilot",
+	"Blueshield"
 ))
 
 /// Active security roles
@@ -132,8 +130,7 @@ GLOBAL_LIST_INIT(active_security_positions, list(
 	"Head of Security",
 	"Warden",
 	"Detective",
-	"Security Officer",
-	"Brig Pilot",
+	"Security Officer"
 ))
 
 

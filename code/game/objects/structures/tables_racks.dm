@@ -218,7 +218,7 @@
 			return FALSE
 		if(!G.confirm())
 			return FALSE
-		var/blocking_object = density_check(G.affecting)
+		var/blocking_object = density_check()
 		if(blocking_object)
 			to_chat(user, SPAN_WARNING("You cannot do this there is \a [blocking_object] in the way!"))
 			return FALSE

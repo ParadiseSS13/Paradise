@@ -84,7 +84,7 @@ function createStatusTab(name) {
 		statcontentdiv.focus();
 	};
 	button.id = name;
-	button.className = name == current_tab ? 'button active' : 'button'; // keep the current tab active if it gets remade
+	button.className = 'button';
 	button_text.textContent = name;
 	button_text.className = 'button-text';
 	//ORDERING ALPHABETICALLY
@@ -155,9 +155,13 @@ function removePermanentTab(name) {
 }
 
 function checkStatusTab() {
+<<<<<<< HEAD
 	// backwards so removing a tab doesn't skip the next one
 	for (var i = menu.children.length - 1; i >= 0; i--) {
 		if (menu.children[i].id == 'verbsearch') continue; // the search box sits in the tab row too
+=======
+	for (var i = 0; i < menu.children.length; i++) {
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 		if (!verb_tabs.includes(menu.children[i].id) && !permanent_tabs.includes(menu.children[i].id)) {
 			menu.removeChild(menu.children[i]);
 		}
@@ -511,14 +515,6 @@ function listedturf_render_row(row, item_index) {
 	label.style.marginLeft = '0.5em';
 	label.textContent = object_info[0];
 	button.appendChild(label);
-
-	// Alike things share a row, this says how many
-	if (object_info[5] > 1) {
-		let count = document.createElement('span');
-		count.className = 'listedturf_count';
-		count.textContent = '×' + object_info[5];
-		button.appendChild(count);
-	}
 
 	return true;
 }
@@ -1126,6 +1122,7 @@ Byond.subscribeTo('init_verbs', function (payload) {
 			draw_verbs(current_tab);
 		}
 	}
+<<<<<<< HEAD
 	for (var t = 0; t < dotted_tabs.length; t++) {
 		mark_tab(dotted_tabs[t]);
 	}
@@ -1139,6 +1136,8 @@ Byond.subscribeTo('init_verbs', function (payload) {
 	if (current_tab != SEARCH_TAB && !verb_tabs.includes(current_tab) && !permanent_tabs.includes(current_tab)) {
 		tab_change('Status'); // go back to Status if our open tab went away
 	}
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 	SendTabsToByond();
 });
 

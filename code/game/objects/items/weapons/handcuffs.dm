@@ -110,13 +110,15 @@
 
 /obj/item/restraints/handcuffs/proc/apply_cuffs(mob/living/carbon/target, mob/user, remove_src = TRUE)
 	if(!target.handcuffed)
+		if(remove_src)
+			user.drop_item()
 		if(trashtype)
 			target.handcuffed = new trashtype(target)
 			if(remove_src)
 				qdel(src)
 		else
 			if(remove_src)
-				user.transfer_item_to(src, target, force = TRUE)
+				loc = target
 				target.handcuffed =  src
 			else
 				target.handcuffed = new type(loc)

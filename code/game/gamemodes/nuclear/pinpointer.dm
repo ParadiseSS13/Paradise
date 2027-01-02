@@ -130,8 +130,7 @@
 	if(!(T && L) || (T.z != L.z))
 		icon_state = icon_null
 	else
-		// get_dir() would point the arrow diagonally at anything that isn't in a straight line.
-		dir = angle2dir(get_angle(L, T))
+		dir = get_dir(L, T)
 		switch(get_dist(L, T))
 			if(-1)
 				icon_state = icon_direct
@@ -207,10 +206,10 @@
 		if("Location")
 			setting = SETTING_LOCATION
 
-			var/locationx = tgui_input_number(user, "Please input the x coordinate to search for.", "Location?" , 0)
+			var/locationx = input(user, "Please input the x coordinate to search for.", "Location?" , "") as num
 			if(!locationx || !(user in view(1,src)))
 				return
-			var/locationy = tgui_input_number(user, "Please input the y coordinate to search for.", "Location?" , 0)
+			var/locationy = input(user, "Please input the y coordinate to search for.", "Location?" , "") as num
 			if(!locationy || !(user in view(1,src)))
 				return
 
@@ -270,7 +269,7 @@
 					to_chat(user, SPAN_NOTICE("You set the pinpointer to locate [targetitem]."))
 
 				if("DNA")
-					var/DNAstring = tgui_input_text(user, "Input DNA string to search for." , "Please Enter String.")
+					var/DNAstring = input("Input DNA string to search for." , "Please Enter String." , "")
 					if(!DNAstring)
 						return
 					for(var/mob/living/carbon/C in GLOB.mob_list)

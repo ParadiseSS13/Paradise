@@ -969,22 +969,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"amM" = (
-/obj/machinery/light_switch/directional/north,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/obj/structure/disposalpipe/segment/corner{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "amO" = (
 /obj/structure/chair{
 	dir = 1
@@ -2341,10 +2325,10 @@
 /obj/structure/chair{
 	dir = 4
 	},
+/obj/effect/landmark/start/security_officer,
 /obj/effect/turf_decal/tiles/department/security/side{
 	dir = 5
 	},
-/obj/effect/landmark/start/brig_pilot,
 /turf/simulated/floor/plasteel,
 /area/station/security/prison/cell_block)
 "azt" = (
@@ -2356,21 +2340,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
-"azv" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/ai_status_display{
-	pixel_y = 32
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "azx" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
@@ -2441,10 +2410,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
-"aAn" = (
-/obj/machinery/r_n_d/protolathe/pod_fabricator,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "aAq" = (
 /obj/structure/rack,
 /obj/item/grenade/chem_grenade/adv_release,
@@ -5371,7 +5336,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
 "bfK" = (
@@ -5677,24 +5641,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/east)
-"biM" = (
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "2-8"
-	},
-/obj/structure/disposalpipe/segment/corner{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/apmaint)
 "biW" = (
 /obj/effect/spawner/window/reinforced/polarized{
 	id = "TheatreCurtain"
@@ -5959,7 +5905,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
 "blK" = (
@@ -6230,11 +6175,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
-"boB" = (
-/obj/effect/map_effect/dynamic_airlock,
-/obj/machinery/atmospherics/pipe/manifold4w/hidden,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "boC" = (
 /obj/effect/spawner/random/fungus/maybe,
 /turf/simulated/wall/r_wall,
@@ -6812,12 +6752,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
-"btV" = (
-/obj/structure/railing/cap{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/white,
-/area/station/medical/medbay2)
 "btW" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -7309,12 +7243,6 @@
 /obj/item/book/manual/wiki/security_space_law,
 /turf/simulated/floor/plasteel,
 /area/station/security/prison/cell_block)
-"byo" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/pipe/manifold4w/hidden,
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "byt" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -7436,13 +7364,6 @@
 	},
 /turf/simulated/floor/carpet/royalblack,
 /area/station/command/office/ntrep)
-"bzB" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "bzD" = (
 /turf/space,
 /area/station/engineering/solar/aft_port)
@@ -8293,14 +8214,6 @@
 /obj/item/analyzer,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
-"bHg" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/railing/cap{
-	dir = 9
-	},
-/turf/simulated/floor/plasteel,
-/area/station/hallway/primary/central/south)
 "bHh" = (
 /obj/structure/closet/emcloset,
 /obj/effect/decal/cleanable/dirt,
@@ -11099,13 +11012,6 @@
 /obj/structure/sign/poster/contraband/random/directional/west,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
-"ciH" = (
-/obj/structure/flora/ash/rock/style_random,
-/obj/structure/railing/cap{
-	dir = 6
-	},
-/turf/simulated/floor/plating/asteroid/basalt/plasma,
-/area/station/engineering/atmos/asteroid_core)
 "ciJ" = (
 /obj/structure/table,
 /obj/item/poster/random_contraband,
@@ -11163,13 +11069,15 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/aft)
 "ckc" = (
-/obj/machinery/power/apc/directional/west,
-/obj/structure/cable{
-	icon_state = "0-4"
+/obj/structure/chair/sofa{
+	dir = 1;
+	color = "#85130b"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/wood,
+/area/station/security/permabrig)
 "ckg" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/cable/yellow{
@@ -13199,18 +13107,6 @@
 /obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/plasteel,
 /area/station/supply/miningdock)
-"cGz" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
-	},
-/obj/structure/cable{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "cGA" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
@@ -13667,13 +13563,6 @@
 /obj/effect/landmark/start/psychiatrist,
 /turf/simulated/floor/carpet,
 /area/station/medical/psych)
-"cKL" = (
-/obj/effect/map_effect/dynamic_airlock,
-/obj/machinery/atmospherics/pipe/manifold/hidden{
-	dir = 8
-	},
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "cKN" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -14497,6 +14386,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/public/storage/emergency)
+"cUc" = (
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/wood,
+/area/station/hallway/secondary/exit)
 "cUg" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -14886,28 +14784,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/sw)
-"cYg" = (
-/obj/machinery/flasher_button{
-	pixel_y = 25;
-	id = "Perma Cell 2"
-	},
-/obj/machinery/door_control{
-	desc = "A remote control-switch to lock down the prison wing's blast doors";
-	id = "Prison Perma Cell 2";
-	name = "Cell Lockdown";
-	pixel_y = 31;
-	specialfunctions = 4;
-	normaldoorcontrol = 1;
-	req_access = list(2)
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "cYh" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -16233,6 +16109,22 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/maintenance/aft2)
+"dlP" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/ai_status_display{
+	pixel_y = 32
+	},
+/obj/effect/turf_decal/tiles/department/security/corner,
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/prison)
 "dlV" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -16452,10 +16344,6 @@
 	},
 /turf/simulated/floor/lava/plasma/fuming,
 /area/station/engineering/atmos/asteroid_core)
-"dop" = (
-/obj/machinery/alarm/directional/south,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "dos" = (
 /obj/machinery/door/airlock/public/glass{
 	name = "Central Access"
@@ -17934,8 +17822,14 @@
 	network = list("Prison","SS13");
 	dir = 8
 	},
+<<<<<<< HEAD
 /obj/item/radio/intercom/locked/prison/directional/east{
 	name = "Prison Intercom (General)"
+=======
+/obj/item/radio/intercom/locked/prison{
+	name = "Prison Intercom (General)";
+	pixel_x = 28
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
@@ -18256,14 +18150,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/science/xenobiology)
-"dGP" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/effect/map_effect/dynamic_airlock/door/interior,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "dGS" = (
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
@@ -18573,11 +18459,6 @@
 "dKf" = (
 /turf/simulated/wall,
 /area/station/command/office/captain)
-"dKl" = (
-/obj/effect/map_effect/dynamic_airlock,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "dKo" = (
 /obj/structure/table,
 /obj/item/wrench,
@@ -18633,20 +18514,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos/control)
-"dLe" = (
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	icon_state = "2-4"
-	},
-/obj/structure/cable{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "dLq" = (
 /obj/structure/railing/cap,
 /turf/simulated/floor/plating/asteroid/basalt/plasma,
@@ -19441,12 +19308,6 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/science/testrange)
-"dUp" = (
-/obj/structure/railing/cap{
-	dir = 9
-	},
-/turf/simulated/floor/lava/plasma/fuming,
-/area/station/engineering/atmos/asteroid_core)
 "dUt" = (
 /obj/structure/closet/coffin,
 /obj/machinery/door/window/classic/normal{
@@ -19458,24 +19319,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/chapel)
-"dUD" = (
-/obj/effect/turf_decal/tiles/department/security/checker{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "dUF" = (
 /obj/machinery/navbeacon{
 	codes_txt = "patrol;next_patrol=Armory_North";
@@ -20864,9 +20707,6 @@
 "ekz" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
-	},
-/obj/structure/railing/cap{
-	dir = 9
 	},
 /turf/simulated/floor/plasteel,
 /area/station/public/park)
@@ -22277,12 +22117,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/aft)
-"eyM" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "eyQ" = (
 /obj/structure/cable{
 	icon_state = "2-8"
@@ -23224,15 +23058,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room/secondary)
-"eHB" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/structure/sign/vacuum/external{
-	pixel_y = 32
-	},
-/obj/machinery/atmospherics/unary/vent_pump/high_volume,
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "eHF" = (
 /obj/structure/table/reinforced,
 /obj/machinery/cell_charger,
@@ -23242,6 +23067,15 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/command/bridge)
+"eHO" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/effect/turf_decal/tiles/department/security/corner{
+	dir = 1
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/prison)
 "eHX" = (
 /obj/machinery/camera{
 	c_tag = "Dorms Storefront 2";
@@ -23702,6 +23536,25 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/entry/east)
+"eNy" = (
+/obj/machinery/door/airlock/public/glass{
+	name = "Prison Library";
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden,
+/turf/simulated/floor/wood,
+/area/station/security/permabrig)
 "eNB" = (
 /obj/machinery/power/terminal{
 	dir = 1
@@ -24417,15 +24270,6 @@
 /obj/item/reagent_containers/drinks/mug,
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/bar)
-"eVq" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/machinery/access_button/offset/south,
-/obj/effect/map_effect/dynamic_airlock/door/exterior,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "eVs" = (
 /obj/machinery/door/airlock/maintenance,
 /obj/effect/decal/cleanable/dirt,
@@ -24596,12 +24440,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/reception)
-"eWE" = (
-/obj/structure/railing/cap{
-	dir = 9
-	},
-/turf/simulated/floor/plasteel,
-/area/station/hallway/secondary/exit)
 "eWH" = (
 /obj/structure/chair/sofa{
 	dir = 1
@@ -24914,24 +24752,35 @@
 /turf/simulated/floor/wood,
 /area/station/command/office/captain)
 "eZE" = (
-/obj/machinery/door/airlock/security/glass{
-	name = "Labor Camp Transfer"
+/obj/machinery/flasher_button{
+	pixel_y = 25;
+	id = "Perma Cell 1"
+	},
+/obj/machinery/door_control{
+	desc = "A remote control-switch to lock down the prison wing's blast doors";
+	id = "Prison Perma Cell 1";
+	name = "Cell Lockdown";
+	pixel_y = 31;
+	specialfunctions = 4;
+	normaldoorcontrol = 1;
+	req_access = list(2)
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/access/any/security/brig_hangar,
-/obj/machinery/door/firedoor{
-	dir = 1
+/obj/structure/cable{
+	icon_state = "4-8"
 	},
+/obj/machinery/camera{
+	c_tag = "Brig Perma Hall West";
+	dir = 6
+	},
+/obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
+/area/station/security/prison)
 "eZF" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/classic/normal,
@@ -26074,11 +25923,6 @@
 "flb" = (
 /turf/simulated/floor/plasteel,
 /area/station/engineering/ai_transit_tube)
-"fll" = (
-/obj/machinery/light,
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "fls" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 5;
@@ -26133,12 +25977,6 @@
 /obj/item/wrench,
 /turf/simulated/floor/plating,
 /area/station/maintenance/storage)
-"flQ" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "flR" = (
 /obj/effect/turf_decal/tiles/department/medical/corner{
 	dir = 4
@@ -28174,12 +28012,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/hardsuitstorage)
-"fFH" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume,
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "fFL" = (
 /obj/structure/flora/rock/jungle,
 /obj/structure/flora/ausbushes/sparsegrass,
@@ -28352,7 +28184,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
 "fGJ" = (
@@ -28894,6 +28725,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
 "fLC" = (
+/obj/structure/railing/cap{
+	dir = 9
+	},
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/flora/ausbushes/ppflowers,
 /turf/simulated/floor/grass,
@@ -29872,13 +29706,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/secondary)
-"fVZ" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/effect/map_effect/dynamic_airlock/door/interior,
-/turf/simulated/floor/plating,
-/area/station/security/brig_pilot)
 "fWa" = (
 /obj/effect/spawner/window/reinforced/grilled,
 /obj/structure/cable{
@@ -30835,9 +30662,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/sleeper)
-"ggu" = (
-/turf/simulated/wall,
-/area/station/engineering/shipwright)
 "ggv" = (
 /obj/machinery/computer/atmos_alert,
 /obj/machinery/newscaster/directional/north,
@@ -30851,12 +30675,6 @@
 /obj/item/radio/intercom/directional/west,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
-"ggO" = (
-/obj/structure/table/reinforced,
-/obj/item/radio,
-/obj/item/flashlight,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "ggT" = (
 /obj/structure/morgue{
 	dir = 2
@@ -31772,18 +31590,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/aft)
-"gpE" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "gpH" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/trash,
@@ -32072,12 +31878,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room/secondary)
-"gsN" = (
-/obj/structure/railing/cap{
-	dir = 4
-	},
-/turf/simulated/floor/plating/asteroid/basalt/plasma,
-/area/station/engineering/atmos/asteroid_core)
 "gsP" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/trash,
@@ -32623,12 +32423,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/medical/storage)
-"gzB" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/wood,
-/area/station/security/permabrig)
 "gzD" = (
 /obj/machinery/atmospherics/unary/tank/air{
 	dir = 4
@@ -33213,19 +33007,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/security/fore)
-"gGd" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/firealarm/directional/north,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "gGj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 4
@@ -33258,22 +33039,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/virology/lab)
-"gGv" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/hologram/holopad,
-/obj/effect/turf_decal/tiles/department/security/checker{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "gGy" = (
 /obj/structure/chair/office{
 	dir = 8
@@ -35140,11 +34905,19 @@
 /turf/simulated/floor/plating,
 /area/station/command/office/ntrep)
 "hbf" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
+/obj/effect/spawner/window/reinforced/grilled,
+/obj/machinery/door/poddoor/preopen{
+	id_tag = "Secure Gate";
+	name = "Security Blast Door"
 	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/plating,
+/area/station/security/prison)
 "hbp" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/trash,
@@ -38191,14 +37964,6 @@
 /obj/effect/spawner/random/blood/maybe,
 /turf/simulated/floor/engine/cult,
 /area/station/maintenance/apmaint)
-"hDB" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/fuel_pump{
-	pixel_y = 32
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "hDC" = (
 /obj/effect/decal/cleanable/glass,
 /obj/effect/decal/cleanable/dirt,
@@ -40665,22 +40430,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
-"igv" = (
-/obj/structure/table,
-/obj/item/radio{
-	pixel_x = 7;
-	pixel_y = 6
-	},
-/obj/structure/disposalpipe/segment/corner{
-	dir = 8
-	},
-/obj/machinery/light/small,
-/obj/item/book/manual/shipwright_basics{
-	pixel_x = -7
-	},
-/obj/item/tank/internals/oxygen,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "igw" = (
 /obj/structure/closet,
 /obj/effect/decal/cleanable/dirt,
@@ -40688,10 +40437,6 @@
 /obj/item/toy/crayon/spraycan,
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
-"igx" = (
-/obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "igA" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -41211,15 +40956,6 @@
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel,
 /area/station/medical/break_room)
-"ilY" = (
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/disposalpipe/segment,
-/turf/simulated/floor/plating,
-/area/station/maintenance/apmaint)
 "imd" = (
 /obj/structure/table/reinforced,
 /obj/machinery/recharger{
@@ -44050,13 +43786,6 @@
 /obj/structure/sign/poster/contraband/random/directional/north,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
-"iPm" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "iPp" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/grass/jungle,
@@ -44697,13 +44426,6 @@
 /obj/effect/spawner/random/barrier/grille_maybe,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
-"iVs" = (
-/obj/effect/map_effect/dynamic_airlock,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "iVu" = (
 /obj/effect/spawner/random/oil/maybe,
 /obj/effect/decal/cleanable/dirt,
@@ -46965,18 +46687,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
-"jvv" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "jvw" = (
 /obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tiles/department/medical/corner,
@@ -47308,6 +47018,7 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/atmos/transit)
+<<<<<<< HEAD
 "jyL" = (
 /obj/item/radio/intercom/department/security/directional/north,
 /obj/structure/cable{
@@ -47319,6 +47030,8 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig_pilot)
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 "jyT" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/poster/contraband/random/directional/north,
@@ -48810,13 +48523,6 @@
 "jMN" = (
 /turf/simulated/floor/plasteel/reactor_pool/wall/ladder,
 /area/station/engineering/engine/reactor)
-"jMO" = (
-/obj/effect/map_effect/dynamic_airlock,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "jMU" = (
 /obj/machinery/camera{
 	c_tag = "Arrivals Shuttle East";
@@ -49172,6 +48878,9 @@
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
 "jQG" = (
+/obj/machinery/power/reactor_power{
+	dir = 1
+	},
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
@@ -49988,10 +49697,14 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/security/aft_port)
 "jZP" = (
-/obj/machinery/atmospherics/portable/canister/air,
-/obj/machinery/atmospherics/unary/portables_connector,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/wood,
+/area/station/security/permabrig)
 "jZS" = (
 /obj/effect/spawner/random/trash,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -50455,12 +50168,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
-"kdO" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/light,
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "kdV" = (
 /obj/effect/spawner/random/barrier/grille_maybe,
 /obj/effect/decal/cleanable/dirt,
@@ -50808,18 +50515,18 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/dorms/port)
 "khL" = (
-/obj/effect/turf_decal/tiles/department/security/checker{
-	dir = 4
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
+/obj/structure/cable{
+	icon_state = "2-4"
 	},
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
+/obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison)
 "khZ" = (
@@ -51603,18 +51310,22 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/dorms/port)
 "kqR" = (
-/obj/effect/turf_decal/tiles/department/security/checker{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "4-8"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/item/radio/intercom/department/security{
+	pixel_y = 25
+	},
+/obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison)
 "kqT" = (
@@ -52009,9 +51720,6 @@
 /obj/effect/spawner/window/reinforced/grilled,
 /turf/simulated/floor/plating,
 /area/station/hallway/spacebridge/security/south)
-"kuo" = (
-/turf/simulated/wall/r_wall,
-/area/station/security/brig_pilot)
 "kup" = (
 /obj/machinery/disposal,
 /obj/machinery/camera{
@@ -52199,9 +51907,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/segment/corner{
-	dir = 4
-	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
 "kwy" = (
@@ -52384,13 +52089,6 @@
 	},
 /turf/simulated/floor/carpet/royalblack,
 /area/station/command/office/ntrep)
-"kyH" = (
-/obj/machinery/fuel_pump{
-	pixel_y = 32
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "kyJ" = (
 /obj/structure/closet/crate,
 /obj/effect/spawner/random/maintenance,
@@ -52961,10 +52659,6 @@
 "kFG" = (
 /turf/simulated/wall/r_wall,
 /area/station/science/toxins/mixing)
-"kFL" = (
-/obj/machinery/suit_storage_unit/standard_unit,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "kFN" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/carpet,
@@ -53686,12 +53380,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
-"kMG" = (
-/obj/structure/railing/cap{
-	dir = 9
-	},
-/turf/simulated/floor/plasteel/white,
-/area/station/medical/medbay2)
 "kMJ" = (
 /obj/machinery/light{
 	dir = 1
@@ -54417,15 +54105,6 @@
 /obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dorms/starboard)
-"kTw" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "kTE" = (
 /obj/machinery/door/window/reinforced/normal{
 	name = "Prisoner Holding"
@@ -54814,18 +54493,6 @@
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/plasteel/airless,
 /area/station/science/toxins/test)
-"kYW" = (
-/obj/structure/table,
-/obj/item/fan,
-/obj/item/gps{
-	pixel_x = 11
-	},
-/obj/machinery/alarm/directional/south,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "kYX" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -55283,16 +54950,17 @@
 /area/station/engineering/atmos/asteroid_filtering)
 "led" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/structure/cable{
-	icon_state = "1-4"
+	dir = 5
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
+	dir = 5
 	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
+/area/station/security/prison)
 "lee" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -55463,16 +55131,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/aisat/breakroom)
-"lgm" = (
-/obj/machinery/door/airlock/security/glass{
-	name = "Labor Camp Transfer"
-	},
-/obj/effect/mapping_helpers/airlock/access/any/security/brig_hangar,
-/obj/machinery/door/firedoor{
-	dir = 1
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "lgn" = (
 /obj/structure/closet/secure_closet/security,
 /obj/machinery/status_display{
@@ -55594,12 +55252,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
-"lhD" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "lhR" = (
 /obj/item/decorations/sticky_decorations/flammable/singleeye{
 	pixel_y = 20
@@ -56050,13 +55702,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/brig)
-"lni" = (
-/obj/machinery/disposal,
-/obj/structure/disposalpipe/trunk{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "lny" = (
 /obj/structure/transit_tube,
 /turf/simulated/floor/plating/asteroid/ancient/airless,
@@ -56767,10 +56412,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dorms/starboard)
-"lux" = (
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "luC" = (
 /obj/effect/decal/cleanable/confetti,
 /obj/effect/decal/cleanable/dirt,
@@ -57496,11 +57137,6 @@
 /obj/effect/landmark/spawner/late/crew,
 /turf/simulated/floor/indestructible/titanium/blue,
 /area/shuttle/arrival/station)
-"lAO" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "lBb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
@@ -58034,6 +57670,9 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/gravitygenerator)
 "lHn" = (
+/obj/structure/railing/cap{
+	dir = 9
+	},
 /turf/simulated/floor/wood,
 /area/station/hallway/secondary/exit)
 "lHr" = (
@@ -59881,16 +59520,6 @@
 	},
 /turf/simulated/floor/catwalk/black,
 /area/station/turret_protected/aisat/interior)
-"mdu" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 9
-	},
-/turf/simulated/floor/wood,
-/area/station/security/permabrig)
 "mdw" = (
 /obj/item/kirbyplants/large,
 /obj/machinery/camera{
@@ -60502,13 +60131,6 @@
 /obj/machinery/light,
 /turf/simulated/floor/wood,
 /area/station/command/office/blueshield)
-"mkE" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/effect/map_effect/dynamic_airlock/door/exterior,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "mkG" = (
 /obj/machinery/economy/vending/coffee,
 /obj/machinery/light,
@@ -61078,32 +60700,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
-"mqE" = (
-/obj/machinery/flasher_button{
-	pixel_y = 25;
-	id = "Perma Cell 1"
-	},
-/obj/machinery/door_control{
-	desc = "A remote control-switch to lock down the prison wing's blast doors";
-	id = "Prison Perma Cell 1";
-	name = "Cell Lockdown";
-	pixel_y = 31;
-	specialfunctions = 4;
-	normaldoorcontrol = 1;
-	req_access = list(2)
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/camera{
-	c_tag = "Brig Perma Hall West";
-	dir = 6
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "mqF" = (
 /obj/structure/table/wood,
 /obj/item/folder/blue,
@@ -62954,6 +62550,12 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/security/aft_port)
+"mLz" = (
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/medical/surgery/observation)
 "mLA" = (
 /obj/machinery/door_control{
 	id = "shopdoor1";
@@ -63137,10 +62739,6 @@
 	pixel_y = 3
 	},
 /obj/item/pen/multi,
-/obj/item/toner{
-	pixel_y = -4;
-	pixel_x = -4
-	},
 /turf/simulated/floor/plasteel{
 	icon_state = "cult"
 	},
@@ -63364,7 +62962,6 @@
 /obj/structure/cable/extra_insulated/pre_connect{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
 "mPX" = (
@@ -64945,6 +64542,13 @@
 /obj/structure/reagent_dispensers/water_cooler,
 /turf/simulated/floor/wood,
 /area/station/legal/courtroom/gallery)
+"nfo" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing/cap{
+	dir = 6
+	},
+/turf/simulated/floor/lava/plasma/fuming,
+/area/station/engineering/atmos/asteroid_core)
 "nfM" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/turf_decal/tiles/department/virology/side{
@@ -65046,14 +64650,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/ai)
-"ngG" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/pipe/manifold/hidden{
-	dir = 8
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "ngM" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -65883,12 +65479,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboard)
-"noC" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 2
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "noG" = (
 /obj/effect/mapping_helpers/turfs/rust/maybe,
 /turf/simulated/wall,
@@ -66214,9 +65804,7 @@
 /area/station/maintenance/aft2)
 "nrm" = (
 /obj/structure/table/wood,
-/obj/machinery/computer/library{
-	dir = 4
-	},
+/obj/machinery/computer/library,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/maintenance/apmaint2)
@@ -68131,15 +67719,6 @@
 /obj/item/storage/box/evidence,
 /turf/simulated/floor/carpet/grimey,
 /area/station/security/detective)
-"nJT" = (
-/obj/structure/shelf/engineering,
-/obj/item/storage/toolbox/mechanical{
-	pixel_y = 3
-	},
-/obj/effect/spawner/random/engineering/design_materials/pod_materials,
-/obj/item/stack/sheet/glass/ten,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "nJW" = (
 /obj/effect/turf_decal/tiles/department/engineering/side{
 	dir = 8
@@ -69507,9 +69086,7 @@
 	dir = 9
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/structure/disposalpipe/junction/reversed{
-	dir = 1
-	},
+/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/control)
 "nXu" = (
@@ -70810,6 +70387,15 @@
 /obj/item/weldingtool/largetank,
 /turf/simulated/floor/plasteel,
 /area/station/ai_monitored/storage/eva)
+"oiX" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/effect/turf_decal/tiles/department/security/corner{
+	dir = 1
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/prison)
 "oiZ" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -71845,14 +71431,6 @@
 /obj/effect/spawner/random/maintenance,
 /turf/simulated/floor/plating,
 /area/station/maintenance/asmaint)
-"osM" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "osR" = (
 /obj/effect/turf_decal/tiles/neutral/corner,
 /turf/simulated/floor/plasteel,
@@ -72396,21 +71974,6 @@
 /obj/machinery/gameboard,
 /turf/simulated/floor/carpet/arcade,
 /area/station/public/arcade)
-"oAb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/apmaint)
 "oAj" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/yellow{
 	dir = 8
@@ -73434,6 +72997,20 @@
 /obj/machinery/light_switch/directional/west,
 /turf/simulated/floor/plasteel/dark,
 /area/station/aisat/breakroom)
+"oLd" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/firealarm/directional/north,
+/obj/effect/turf_decal/tiles/department/security/corner,
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/prison)
 "oLl" = (
 /obj/structure/table,
 /obj/item/storage/box/syringes,
@@ -73902,17 +73479,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/fore/north)
-"oPa" = (
-/obj/machinery/door/window/reinforced/normal{
-	dir = 8
-	},
-/obj/structure/table/reinforced,
-/obj/item/desk_bell,
-/obj/effect/mapping_helpers/airlock/windoor/access/any/engineering/shipwright{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/station/engineering/shipwright)
 "oPb" = (
 /obj/structure/chair/office{
 	dir = 4
@@ -74228,13 +73794,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/maintenance/apmaint)
-"oSs" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/airlock_controller/air_cycler/directional/south,
-/obj/effect/map_effect/dynamic_airlock,
-/obj/effect/mapping_helpers/airlock/access/any/engineering/shipwright,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "oSA" = (
 /obj/structure/grille/broken,
 /obj/item/stack/rods,
@@ -74596,6 +74155,9 @@
 "oVC" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/structure/railing/cap{
 	dir = 9
 	},
 /turf/simulated/floor/carpet/orange,
@@ -76100,6 +75662,15 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
+"pjB" = (
+/obj/structure/railing/cap{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/plating/asteroid/basalt/plasma,
+/area/station/engineering/atmos/asteroid_core)
 "pjF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -76878,9 +76449,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/railing/cap{
-	dir = 4
-	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/secondary/exit)
 "pro" = (
@@ -77428,11 +76996,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
-"pxP" = (
-/obj/structure/closet/secure_closet/shipwright,
-/obj/item/clothing/head/welding,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "pxW" = (
 /obj/machinery/camera{
 	c_tag = "Funeral Services";
@@ -77479,9 +77042,6 @@
 /obj/effect/turf_decal/tiles/department/security/corner,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/lobby)
-"pyA" = (
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "pyD" = (
 /obj/item/kirbyplants/large,
 /turf/simulated/floor/wood,
@@ -78227,10 +77787,6 @@
 /obj/structure/railing,
 /turf/simulated/floor/carpet/red,
 /area/station/public/fitness)
-"pGp" = (
-/obj/structure/disposalpipe/segment,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "pGy" = (
 /obj/machinery/power/apc/reinforced/critical/directional/east,
 /obj/structure/cable/yellow{
@@ -78932,21 +78488,6 @@
 	},
 /turf/simulated/floor/catwalk/black,
 /area/station/turret_protected/aisat/interior)
-"pMA" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-4"
-	},
-/obj/effect/turf_decal/stripes/end,
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/power/apc/reinforced/directional/north,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "pMG" = (
 /obj/machinery/door/airlock/glass{
 	name = "Prison";
@@ -79503,17 +79044,6 @@
 /obj/item/storage/toolbox/mechanical,
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/asmaint)
-"pTI" = (
-/obj/structure/table/reinforced,
-/obj/item/book/manual/wiki/security_space_law,
-/obj/item/tank/internals/oxygen,
-/obj/machinery/light_switch{
-	dir = 1;
-	name = "south bump";
-	pixel_y = -24
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "pTR" = (
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-8"
@@ -79630,15 +79160,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/sw)
-"pVh" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/machinery/access_button/offset/southeast,
-/obj/effect/map_effect/dynamic_airlock/door/interior,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "pVl" = (
 /turf/simulated/wall,
 /area/station/legal/magistrate)
@@ -80724,17 +80245,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/west)
-"qgb" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/obj/effect/map_effect/dynamic_airlock/door/interior,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "qge" = (
 /obj/structure/chair/barber{
 	dir = 8
@@ -81638,6 +81148,18 @@
 /obj/structure/girder,
 /turf/simulated/floor/plating,
 /area/station/maintenance/security/aft_port)
+"qqz" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/effect/turf_decal/tiles/department/security/corner,
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/prison)
 "qqA" = (
 /obj/effect/spawner/window/reinforced/polarized/grilled{
 	id = "Processing"
@@ -81986,6 +81508,12 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/maintenance/incinerator)
+"quC" = (
+/obj/structure/railing/cap{
+	dir = 9
+	},
+/turf/simulated/floor/plasteel/dark,
+/area/station/medical/surgery/observation)
 "quF" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -82223,7 +81751,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
 "qxF" = (
@@ -84773,14 +84300,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/maintenance/dorms/starboard)
-"qYw" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/effect/map_effect/dynamic_airlock/door/exterior,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "qYy" = (
 /obj/effect/spawner/window/reinforced/grilled,
 /obj/structure/cable,
@@ -85821,14 +85340,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/command/meeting_room)
-"rhK" = (
-/obj/tgvehicle/sealed/vectorcraft/spacepod/sec/fueled,
-/obj/effect/map_effect/dynamic_airlock,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "rhL" = (
 /obj/effect/decal/cleanable/blood/drip,
 /obj/structure/cable/extra_insulated{
@@ -86581,11 +86092,11 @@
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/apmaint)
 "roN" = (
+/obj/machinery/computer/fission_monitor{
+	dir = 4
+	},
 /obj/effect/turf_decal/trimline/misc/toxins/filled/line{
 	dir = 8
-	},
-/obj/machinery/computer/reactor_monitor{
-	dir = 4
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/engine)
@@ -89645,12 +89156,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/aft)
-"rTQ" = (
-/obj/structure/railing/cap{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel,
-/area/station/hallway/primary/central/south)
 "rUc" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -89783,14 +89288,6 @@
 /obj/effect/spawner/random/cobweb/right/rare,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
-"rVm" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "rVv" = (
 /obj/structure/chair{
 	dir = 4
@@ -90390,14 +89887,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/electrical/aft_starboard)
-"saA" = (
-/obj/machinery/camera{
-	c_tag = "Shipwright's Office";
-	dir = 10
-	},
-/obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "saF" = (
 /obj/structure/table/wood,
 /obj/item/paper_bin{
@@ -90731,13 +90220,6 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/science/robotics)
-"sfo" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 1
-	},
-/obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "sfq" = (
 /obj/structure/rack,
 /obj/item/storage/briefcase{
@@ -91006,22 +90488,6 @@
 /obj/machinery/space_heater,
 /turf/simulated/floor/plating,
 /area/station/maintenance/security/fore)
-"shy" = (
-/obj/machinery/door/airlock/public/glass{
-	name = "Prison Library";
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable{
-	icon_state = "1-8"
-	},
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/wood,
-/area/station/security/permabrig)
 "shE" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table_frame,
@@ -91552,14 +91018,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/asmaint)
-"snf" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 1
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "snD" = (
 /obj/structure/table/glass,
 /obj/item/reagent_containers/glass/bottle/morphine{
@@ -92399,14 +91857,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plasteel/dark,
 /area/station/supply/qm)
-"swz" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
-/obj/structure/cable{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "swK" = (
 /obj/structure/chair/sofa/corp/right{
 	dir = 1
@@ -93435,6 +92885,35 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft2)
+"sGU" = (
+/obj/machinery/flasher_button{
+	pixel_y = 25;
+	id = "Perma Cell 2"
+	},
+/obj/machinery/door_control{
+	desc = "A remote control-switch to lock down the prison wing's blast doors";
+	id = "Prison Perma Cell 2";
+	name = "Cell Lockdown";
+	pixel_y = 31;
+	specialfunctions = 4;
+	normaldoorcontrol = 1;
+	req_access = list(2)
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	icon_state = "2-4"
+	},
+/obj/effect/turf_decal/tiles/department/security/corner,
+/turf/simulated/floor/plasteel/dark,
+/area/station/security/prison)
 "sGV" = (
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
@@ -93649,12 +93128,6 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/ai_monitored/storage/eva)
-"sJJ" = (
-/obj/effect/turf_decal/tiles/department/security/checker{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "sJK" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
@@ -93678,6 +93151,9 @@
 /area/station/medical/break_room)
 "sKb" = (
 /obj/structure/flora/ausbushes/ywflowers,
+/obj/structure/railing/cap{
+	dir = 4
+	},
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/grass,
 /area/station/public/park)
@@ -94556,16 +94032,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room/secondary)
-"sUK" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "sUN" = (
 /turf/simulated/floor/wood,
 /area/station/maintenance/dorms/starboard)
@@ -95022,7 +94488,6 @@
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/segment,
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint)
 "sYm" = (
@@ -96609,9 +96074,6 @@
 "tnB" = (
 /obj/structure/table,
 /obj/item/storage/photo_album,
-/obj/item/toner{
-	pixel_y = 6
-	},
 /turf/simulated/floor/wood,
 /area/station/security/permabrig)
 "tnK" = (
@@ -99371,12 +98833,6 @@
 /obj/item/radio/intercom/directional/south,
 /turf/simulated/floor/catwalk,
 /area/station/science/testrange)
-"tQx" = (
-/obj/structure/chair/office/dark{
-	dir = 2
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "tQz" = (
 /obj/structure/table,
 /obj/item/book/manual/wiki/sop_service,
@@ -100816,13 +100272,6 @@
 /obj/structure/table_frame,
 /turf/simulated/floor/plating,
 /area/station/maintenance/aft)
-"ueJ" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/suit_storage_unit/standard_unit,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "ueM" = (
 /obj/effect/spawner/random/blood/maybe,
 /obj/effect/spawner/random/trash,
@@ -101471,12 +100920,6 @@
 "ulI" = (
 /turf/simulated/wall/mineral/titanium,
 /area/shuttle/pod_3)
-"ulU" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "ulW" = (
 /obj/machinery/door/airlock/medical/glass{
 	name = "Medbay Cloning"
@@ -101821,6 +101264,19 @@
 /obj/effect/mapping_helpers/airlock/locked,
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/entry/west)
+"uqp" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 9
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 9
+	},
+/turf/simulated/floor/wood,
+/area/station/security/permabrig)
 "uqq" = (
 /turf/simulated/wall,
 /area/station/public/mrchangs)
@@ -103123,13 +102579,6 @@
 /obj/machinery/light_switch/offset/north,
 /turf/simulated/floor/wood,
 /area/station/public/mrchangs)
-"uEE" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 10
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "uEG" = (
 /turf/simulated/floor/plasteel/dark,
 /area/station/medical/surgery/observation)
@@ -103610,12 +103059,6 @@
 /obj/structure/cable,
 /turf/simulated/floor/wood,
 /area/station/command/office/blueshield)
-"uIu" = (
-/obj/effect/map_effect/dynamic_airlock,
-/obj/machinery/airlock_controller/air_cycler/directional/south,
-/obj/effect/mapping_helpers/airlock/access/any/security/brig_hangar,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/security/brig_pilot)
 "uIx" = (
 /turf/simulated/floor/plating,
 /area/station/turret_protected/aisat/interior)
@@ -105474,11 +104917,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/maintenance/apmaint2)
-"vef" = (
-/obj/structure/closet/secure_closet/brig_pilot,
-/obj/item/gps,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "veh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
@@ -105826,10 +105264,6 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/medical/cryo)
-"vhb" = (
-/obj/machinery/r_n_d/circuit_imprinter/pod_board_etcher,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "vhh" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -105918,17 +105352,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/maintenance/asmaint)
-"viD" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/effect/map_effect/dynamic_airlock/door/interior,
-/obj/machinery/access_button/offset/north,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "viG" = (
 /obj/effect/spawner/window/reinforced/grilled,
 /turf/simulated/floor/plating,
@@ -106849,14 +106272,6 @@
 /obj/effect/turf_decal/tiles/dark/corner,
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
-"vrD" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/machinery/atmospherics/unary/portables_connector{
-	dir = 1
-	},
-/obj/machinery/atmospherics/portable/canister/air,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "vrF" = (
 /obj/machinery/status_display{
 	pixel_x = 32
@@ -109054,14 +108469,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/service/theatre)
-"vMW" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 2
-	},
-/obj/effect/map_effect/dynamic_airlock/door/exterior,
-/obj/machinery/access_button/offset/northwest,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "vNc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -109616,14 +109023,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/atmos)
-"vSO" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/effect/spawner/random/dirt/frequent,
-/obj/effect/landmark/start/shipwright,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "vTb" = (
 /obj/machinery/light,
 /turf/simulated/floor/plasteel{
@@ -109756,18 +109155,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/apmaint2)
-"vUm" = (
-/obj/machinery/computer/rdconsole/core/shipwright{
-	dir = 2
-	},
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/machinery/fuel_pump{
-	pixel_y = 32
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "vUu" = (
 /obj/structure/table,
 /obj/item/tank/internals/anesthetic,
@@ -110005,15 +109392,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/se)
-"vXf" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/effect/turf_decal/tiles/department/security/checker{
-	dir = 4
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "vXk" = (
 /obj/effect/turf_decal/tiles/department/medical/side{
 	dir = 1
@@ -111525,10 +110903,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/bar)
-"wne" = (
-/obj/machinery/hologram/holopad,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "wni" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -111667,11 +111041,6 @@
 	},
 /turf/simulated/floor/plasteel/white,
 /area/station/science/xenobiology)
-"wor" = (
-/obj/item/kirbyplants/large,
-/obj/structure/sign/poster/official/random/directional/north,
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "wou" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -113024,6 +112393,13 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/medical/cloning)
+"wEP" = (
+/obj/structure/lattice/catwalk/mining,
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/turf/simulated/floor/lava/plasma/fuming,
+/area/station/engineering/atmos/asteroid_core)
 "wET" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -113138,17 +112514,18 @@
 /turf/simulated/floor/wood,
 /area/station/service/bar)
 "wGe" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/cable{
-	icon_state = "2-4"
+/obj/machinery/hologram/holopad,
+/obj/effect/turf_decal/tiles/department/security/corner{
+	dir = 1
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison)
@@ -113252,6 +112629,12 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/central/nw)
+"wHo" = (
+/obj/structure/railing/cap{
+	dir = 4
+	},
+/turf/simulated/floor/carpet/orange,
+/area/station/service/kitchen)
 "wHE" = (
 /obj/machinery/newscaster/directional/south,
 /obj/structure/disposalpipe/segment{
@@ -115100,29 +114483,6 @@
 /obj/effect/turf_decal/tiles/dark/checker,
 /turf/simulated/floor/plasteel,
 /area/station/science/break_room)
-"xcv" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/door/airlock/engineering/glass{
-	name = "Engineering"
-	},
-/obj/effect/mapping_helpers/airlock/autoname,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/door/firedoor{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/airlock/access/any/engineering/shipwright,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "xcQ" = (
 /turf/simulated/wall,
 /area/station/security/warden)
@@ -117115,15 +116475,6 @@
 /obj/structure/cable,
 /turf/simulated/floor/plasteel/dark,
 /area/station/turret_protected/aisat/interior)
-"xwz" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/prison)
 "xwA" = (
 /obj/structure/chair/office,
 /obj/effect/landmark/start/scientist,
@@ -117563,17 +116914,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/engineering/break_room)
-"xAQ" = (
-/obj/effect/spawner/random/dirt/frequent,
-/obj/structure/sign/vacuum/external{
-	pixel_y = -32
-	},
-/obj/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 1
-	},
-/obj/effect/map_effect/dynamic_airlock,
-/turf/simulated/floor/plasteel/dark/full,
-/area/station/engineering/shipwright)
 "xAR" = (
 /obj/machinery/camera{
 	c_tag = "Perma A Botany";
@@ -118049,6 +117389,7 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/asmaint)
+<<<<<<< HEAD
 "xFU" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -118059,6 +117400,8 @@
 /obj/item/radio/intercom/department/security/directional/north,
 /turf/simulated/floor/plasteel/dark,
 /area/station/security/prison)
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 "xFW" = (
 /obj/structure/cable/extra_insulated{
 	icon_state = "1-2"
@@ -118140,13 +117483,6 @@
 	},
 /turf/simulated/floor/plasteel,
 /area/station/hallway/primary/starboard/south)
-"xHv" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/effect/spawner/random/dirt/frequent,
-/turf/simulated/floor/plasteel/dark,
-/area/station/engineering/shipwright)
 "xHx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
@@ -120068,9 +119404,6 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/machinery/hologram/holopad,
-/obj/structure/railing/cap{
-	dir = 4
-	},
 /turf/simulated/floor/plasteel,
 /area/station/public/park)
 "yds" = (
@@ -120174,12 +119507,6 @@
 /obj/effect/turf_decal/tiles/department/medical/corner,
 /turf/simulated/floor/plasteel/white,
 /area/station/medical/paramedic)
-"yeq" = (
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 9
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "yev" = (
 /obj/machinery/atmospherics/binary/volume_pump/on{
 	dir = 4;
@@ -120570,6 +119897,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/fsmaint2)
+"yhU" = (
+/obj/structure/railing/cap{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/plating/asteroid/basalt/plasma,
+/area/station/engineering/atmos/asteroid_core)
 "yib" = (
 /obj/structure/window/reinforced,
 /obj/structure/table,
@@ -120609,13 +119945,6 @@
 /obj/effect/turf_decal/tiles/department/security,
 /turf/simulated/floor/plasteel,
 /area/station/security/permabrig)
-"yiB" = (
-/obj/item/kirbyplants/large,
-/obj/structure/cable{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/plasteel/dark,
-/area/station/security/brig_pilot)
 "yiE" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -125898,10 +125227,10 @@ wPA
 wPA
 vPx
 vPx
-gsN
-pgC
-pgC
-ciH
+vPx
+wEP
+nfo
+sdA
 vPx
 rYG
 rYG
@@ -128020,9 +127349,9 @@ jnP
 jnP
 jnP
 aZS
-gDq
-gDq
 jnP
+gDq
+gDq
 jnP
 jnP
 jnP
@@ -128277,14 +127606,14 @@ aZS
 aZS
 aZS
 aZS
+aZS
 hcP
 gDq
 gDq
 jnP
 jnP
-jnP
-jnP
-jnP
+aZS
+aZS
 jnP
 jnP
 jnP
@@ -128534,6 +127863,7 @@ aSd
 kxw
 kxw
 jnP
+jnP
 hcP
 hcP
 gDq
@@ -128542,8 +127872,7 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
+aZS
 jnP
 jnP
 jnP
@@ -128793,8 +128122,8 @@ kxw
 jnP
 jnP
 jnP
-aZS
 jnP
+aZS
 jnP
 jnP
 jnP
@@ -129051,10 +128380,10 @@ aZS
 aZS
 aZS
 aZS
-jnP
-jnP
-jnP
-jnP
+gDq
+gDq
+gDq
+gDq
 gDq
 gDq
 gDq
@@ -129308,11 +128637,11 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
 gDq
+hcP
+hcP
+hcP
+hcP
 hcP
 hcP
 gDq
@@ -129503,8 +128832,8 @@ vPx
 rYG
 rYG
 pUV
-vPx
 xPf
+vPx
 rYG
 vPx
 vPx
@@ -129562,13 +128891,13 @@ upA
 jET
 kxw
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
+aZS
+aZS
+aZS
+gDq
+gDq
+gDq
+gDq
 gDq
 gDq
 hcP
@@ -129758,8 +129087,8 @@ sdA
 vPx
 rYG
 rYG
-dUp
-vPx
+rYG
+epc
 vPx
 vPx
 vPx
@@ -131289,10 +130618,10 @@ sdA
 vPx
 vPx
 vPx
-epc
-sRv
-sRv
-xPf
+vPx
+pjB
+yhU
+vPx
 sdA
 vPx
 vPx
@@ -131621,10 +130950,10 @@ hHD
 hHD
 jMp
 kxw
-qYw
-qYw
-eVq
-ggu
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 aZS
@@ -131878,10 +131207,10 @@ hHD
 hHD
 sKk
 kxw
-eHB
-ngG
-xAQ
-ggu
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 aZS
@@ -132135,10 +131464,10 @@ hHD
 hHD
 sKk
 kxw
-rVm
-osM
-kdO
-ggu
+jnP
+jnP
+jnP
+jnP
 jnP
 aZS
 aZS
@@ -132392,10 +131721,10 @@ hHD
 hHD
 sKk
 kxw
-hDB
-osM
-oSs
-ggu
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 aZS
@@ -132649,10 +131978,10 @@ thd
 hHD
 hWI
 kxw
-fFH
-byo
-snf
-ggu
+jnP
+jnP
+jnP
+jnP
 jnP
 aZS
 aZS
@@ -132906,11 +132235,11 @@ hHD
 hHD
 xWZ
 kxw
-dGP
-qgb
-pVh
-ggu
-ggu
+jnP
+jnP
+jnP
+jnP
+jnP
 aZS
 aZS
 jnP
@@ -133163,11 +132492,11 @@ hHD
 hHD
 xWZ
 kxw
-nJT
-uEE
-lAO
-vrD
-ggu
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 aZS
 jnP
@@ -133420,11 +132749,11 @@ hHD
 hHD
 nIh
 kxw
-vhb
-igx
-bzB
-saA
-ggu
+jnP
+jnP
+jnP
+jnP
+jnP
 oQf
 oQf
 oQf
@@ -133677,11 +133006,11 @@ hHD
 hHD
 vSq
 kxw
-vUm
-igx
-vSO
-igx
-pxP
+jnP
+jnP
+jnP
+jnP
+jnP
 oQf
 sOp
 tkD
@@ -133934,11 +133263,11 @@ hHD
 hHD
 hHD
 kxw
-aAn
-igx
-xHv
-igx
-kFL
+jnP
+jnP
+jnP
+jnP
+jnP
 oQf
 dXl
 lkf
@@ -134191,11 +133520,11 @@ hHD
 ixI
 iGS
 kxw
-ggu
-ggu
-sUK
-sfo
-lni
+jnP
+jnP
+jnP
+jnP
+jnP
 oQf
 peU
 gkt
@@ -134449,10 +133778,10 @@ kxw
 kxw
 kxw
 aZS
-ggu
-pMA
-igx
-kYW
+jnP
+jnP
+jnP
+jnP
 oQf
 duW
 oSn
@@ -134706,10 +134035,10 @@ aZS
 aZS
 aZS
 aZS
-ggu
-amM
-pGp
-igv
+aZS
+jnP
+jnP
+jnP
 oQf
 vlS
 aPv
@@ -134964,8 +134293,8 @@ aZS
 jnP
 oQf
 oQf
-xcv
-oPa
+oQf
+oQf
 oQf
 oQf
 kOl
@@ -135221,8 +134550,8 @@ oQf
 oQf
 oQf
 qey
-oAb
-vGF
+xBo
+pGI
 xBo
 wmA
 vGF
@@ -135472,13 +134801,13 @@ rsz
 kws
 mPW
 sYi
-ilY
+pru
 fGG
 bfI
-ilY
+pru
 blH
 qxD
-biM
+pru
 cVm
 hUe
 pru
@@ -152202,7 +151531,7 @@ osJ
 vAZ
 tbi
 dJp
-bHg
+ffC
 oVC
 jzD
 kBU
@@ -152459,8 +151788,8 @@ lMT
 vAZ
 evu
 iSc
-rTQ
-fyO
+rxd
+wHo
 kCk
 rYV
 eZF
@@ -165979,13 +165308,13 @@ jnP
 jnP
 jnP
 jnP
+aZS
+aZS
+aZS
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
+aZS
 jnP
 jnP
 jnP
@@ -166233,16 +165562,16 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
+aZS
+iWn
+fjJ
+fjJ
+fjJ
+fjJ
+fjJ
+fjJ
+fjJ
+fjJ
 jnP
 jnP
 jnP
@@ -166489,22 +165818,22 @@ jnP
 jnP
 jnP
 jnP
+aZS
+aZS
+fjJ
+fjJ
+pzW
+tua
+hfE
+cFO
+mct
+hcc
+fjJ
 jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
+aZS
 aZS
 cwI
 fGL
@@ -166747,18 +166076,18 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
+aZS
+fjJ
+qes
+hfE
+hfE
+hfE
+eTx
+eTx
+eTx
+fjJ
+aZS
+aZS
 jnP
 jnP
 jnP
@@ -166838,8 +166167,8 @@ juI
 eGE
 jJu
 ivo
-kMG
-uEG
+uBc
+quC
 rnE
 bhq
 mlm
@@ -167005,20 +166334,20 @@ jnP
 jnP
 jnP
 jnP
+fjJ
+qes
+hfE
+hfE
+hfE
+cFO
+mct
+hsh
+fjJ
+aZS
 jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-kuo
-vMW
-mkE
-mkE
-kuo
 jnP
 sIS
 rmc
@@ -167262,20 +166591,20 @@ jnP
 jnP
 jnP
 jnP
+fjJ
+qes
+hfE
+oXJ
+eTx
+eTx
+eTx
+eTx
+fjJ
+fjJ
 jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-kuo
-dKl
-cKL
-jMO
-kuo
 jnP
 sIS
 pZW
@@ -167352,8 +166681,8 @@ tZw
 ibK
 vph
 ivo
-btV
-uEG
+uBc
+mLz
 dKr
 lQs
 tAu
@@ -167514,25 +166843,25 @@ jnP
 jnP
 jnP
 jnP
+aZS
+jnP
+fjJ
+teD
+coB
+fjJ
+eTx
+joC
+iYO
+eTx
+bTk
+mTh
+mTh
+rzL
+fjJ
+aZS
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-kuo
-iPm
-iVs
-fll
-kuo
 jnP
 cwI
 cwI
@@ -167771,25 +167100,25 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
 aZS
 aZS
+fjJ
+oWL
+kwy
+arw
+eTx
+joC
+hfE
+eTx
+bTk
+mTh
+mTh
+hcq
+fjJ
 aZS
 jnP
 jnP
 jnP
-aZS
-jnP
-kuo
-kyH
-rhK
-uIu
-kuo
 jnP
 aZS
 cwI
@@ -168022,31 +167351,31 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
 aZS
 iWn
 fjJ
 fjJ
+teD
+mTb
+qvC
 fjJ
 fjJ
-fjJ
-fjJ
+eVz
+kcq
+cMi
+eTx
+eTx
+aiX
+eTx
+eTx
+tnY
+vqv
+fNa
 fjJ
 fjJ
 jnP
-kuo
-dKl
-boB
-jMO
-kuo
+jnP
+jnP
 aZS
 cwI
 cwI
@@ -168279,31 +167608,31 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-aZS
 aZS
 fjJ
 fjJ
-pzW
-tua
-hfE
-cFO
-mct
-hcc
-kuo
-kuo
-kuo
-kuo
-viD
-fVZ
-kuo
+nJu
+nJu
+vPM
+nJu
+oqn
+fjJ
+aSj
+jmr
+kwy
+hhU
+kAa
+xhr
+egp
+otB
+sUV
+fEn
+oDN
+lKv
+otB
+aZS
+jnP
+jnP
 aZS
 cwI
 rpU
@@ -168535,32 +167864,32 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
+xzz
 aZS
 fjJ
-qes
-hfE
-hfE
-hfE
-eTx
-eTx
-eTx
-kuo
+eTc
+nnB
+ekC
+uHT
+hkd
+nJu
+fjJ
+lGv
+sFE
+dEd
+unt
+rnM
+jRV
+bRb
+eNy
+rWK
+uqp
 jZP
 ckc
-lux
-yeq
-pyA
-kuo
+hAl
+aZS
+jnP
+jnP
 jnP
 cwI
 gMH
@@ -168794,30 +168123,30 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
 fjJ
-qes
-hfE
-hfE
-hfE
-cFO
-mct
-hsh
-kuo
-vef
-lhD
-pyA
-eyM
-pyA
-kuo
+oPR
+mKT
+nnB
+fnn
+nnB
+gQU
+eTx
+nmU
+rnM
+pYB
+jkq
+jkq
+uNI
+xhr
+hRG
+nsF
+bFa
+fKL
+ojt
+fjJ
+aZS
+aZS
+jnP
 jnP
 cwI
 tcL
@@ -169051,31 +168380,31 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
-jnP
+ore
+lon
+mKT
+hkd
+uHT
+rnx
+mKT
+eTx
+bil
+rnM
+iPI
+fpY
+sNd
+pmI
+xhr
+cER
+eTx
+eTx
+eTx
+eTx
 fjJ
-qes
-hfE
-oXJ
-eTx
-eTx
-eTx
-eTx
-kuo
-kuo
-jyL
-wne
 hbf
-dop
-kuo
-kuo
+xvy
+sAG
+sAG
 cwI
 iOR
 vxO
@@ -169308,31 +168637,31 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-aZS
-jnP
-fjJ
-teD
-coB
-fjJ
+nXN
+loZ
+sWj
+bws
+qgl
+rnM
+xAR
 eTx
-joC
-iYO
 eTx
-bTk
-mTh
-mTh
-rzL
-kuo
-ueJ
-noC
-kTw
-tQx
-ggO
-kuo
+hdW
+iPI
+lRQ
+eTO
+pmI
+xhr
+mIj
+gLW
+eTx
+xnS
+vHR
+fjJ
+mTP
+tfV
+hEM
+sAG
 rjZ
 gNy
 gNy
@@ -169565,31 +168894,31 @@ jnP
 jnP
 jnP
 jnP
-jnP
-jnP
-jnP
-jnP
-aZS
-aZS
-fjJ
-oWL
-kwy
-arw
-eTx
-joC
-hfE
-eTx
-bTk
-mTh
-mTh
-hcq
-kuo
-yiB
-flQ
+krr
+qZD
+qkF
+cBF
+sgq
+cix
+wqY
+bbR
+jYs
+bbR
+wAR
+iKE
+nXL
+uNI
+rnM
+rnM
+sMk
+mSv
+nFO
+taP
+tOr
 led
-pyA
-pTI
-kuo
+tfV
+bDs
+sAG
 nDt
 fee
 cjO
@@ -169820,33 +169149,33 @@ jnP
 jnP
 jnP
 jnP
-aZS
-iWn
+jnP
+jnP
 fjJ
+ivr
+ljV
+tHm
+fEB
+uuY
+aHz
+nsB
+eTx
+lcn
+xUq
+dwY
+hnp
+aSf
+teq
+rnM
+wde
+eTx
+gFD
+kGI
 fjJ
-teD
-mTb
-qvC
-fjJ
-fjJ
-eVz
-kcq
-cMi
-eTx
-eTx
-aiX
-eTx
-eTx
-tnY
-vqv
-fNa
-kuo
-kuo
-kuo
 eZE
-lgm
-kuo
-kuo
+tfV
+sxU
+sAG
 sAG
 sAG
 gBG
@@ -170077,31 +169406,31 @@ jnP
 jnP
 jnP
 jnP
-aZS
+jnP
+jnP
 fjJ
+gIA
+rsS
+rDG
+rsS
+cTn
+bWa
+vrI
+eTx
+yjR
+fEd
+fEd
+aja
+xme
+rnM
+rLS
+pYT
+eTx
+eTx
+eTx
 fjJ
-nJu
-nJu
-vPM
-nJu
-oqn
-fjJ
-aSj
-jmr
-kwy
-hhU
-kAa
-xhr
-egp
-otB
-sUV
-fEn
-oDN
-lKv
-fjJ
-hEM
 kqR
-drX
+tfV
 xic
 snD
 bYD
@@ -170333,32 +169662,32 @@ jnP
 jnP
 jnP
 jnP
-xzz
-aZS
+jnP
+jnP
+jnP
 fjJ
-eTc
-nnB
-ekC
-uHT
-hkd
-nJu
-fjJ
-lGv
-sFE
-dEd
-unt
+qUs
+rsS
+rsS
+rsS
+cTn
+ldR
+gfX
+eTx
+lhq
 rnM
-jRV
-bRb
-shy
-gzB
-mdu
-sBC
-gOw
+xUv
+jOh
+xme
+qFg
+rnM
+xqc
+eTx
+yiq
+vHR
 fjJ
-bDs
-dUD
-ulU
+sGU
+oiX
 kjq
 bkj
 kBy
@@ -170592,30 +169921,30 @@ jnP
 jnP
 jnP
 jnP
+jnP
 fjJ
-oPR
-mKT
-nnB
-fnn
-nnB
-gQU
+nAw
+rsS
+rsS
+rsS
+cTn
+iIR
+wSH
 eTx
-nmU
-rnM
-pYB
-jkq
-jkq
-uNI
-xhr
-hRG
-nsF
-bFa
-fKL
-ojt
-fjJ
-drX
-kqR
-drX
+jdu
+cko
+hlh
+uKH
+roQ
+xaM
+aXL
+rKW
+gYF
+fOx
+vKI
+lOm
+qqz
+tfV
 vdU
 rRs
 jZa
@@ -170849,30 +170178,36 @@ jnP
 jnP
 jnP
 jnP
-ore
-lon
-mKT
-hkd
-uHT
-rnx
-mKT
-eTx
-bil
-rnM
-iPI
-fpY
-sNd
-pmI
-xhr
-cER
-eTx
-eTx
-eTx
-eTx
+jnP
 fjJ
+<<<<<<< HEAD
 nLI
 kqR
 drX
+=======
+wen
+rkC
+ciW
+ePB
+tcF
+vzu
+lLN
+cwI
+cwI
+bas
+ydT
+cwI
+ght
+hpA
+dSr
+sMk
+eTx
+kQR
+rIG
+fjJ
+oLd
+tfV
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 sxU
 sxU
 sxU
@@ -171105,31 +170440,31 @@ jnP
 jnP
 jnP
 jnP
-jnP
-nXN
-loZ
-sWj
-bws
-qgl
-rnM
-xAR
-eTx
-eTx
-hdW
-iPI
-lRQ
-eTO
-pmI
-xhr
-mIj
-gLW
-eTx
-xnS
-vHR
+xzz
+aZS
 fjJ
-wor
-kqR
-drX
+fjJ
+fjJ
+lsR
+frX
+rvi
+qvC
+cwI
+cwI
+vVz
+gjn
+ksv
+cwI
+cDG
+teD
+iEl
+qvC
+fjJ
+fjJ
+fjJ
+fjJ
+dlP
+tfV
 wQl
 rAh
 sxU
@@ -171363,30 +170698,30 @@ jnP
 jnP
 jnP
 jnP
-krr
-qZD
-qkF
-cBF
-sgq
-cix
-wqY
-bbR
-jYs
-bbR
-wAR
-iKE
-nXL
-uNI
-rnM
-rnM
-sMk
-mSv
-nFO
-taP
-tOr
-xwz
-kqR
-drX
+jnP
+jnP
+aZS
+gDq
+aZS
+aZS
+aZS
+aZS
+cwI
+sUW
+gjn
+wiA
+gjn
+sgI
+vJX
+dcH
+viW
+iCF
+xVo
+ibL
+lhb
+otB
+aGl
+eHO
 drX
 hRl
 sxU
@@ -171620,28 +170955,28 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-ivr
-ljV
-tHm
-fEB
-uuY
-aHz
-nsB
-eTx
-lcn
-xUq
-dwY
-hnp
-aSf
-teq
-rnM
-wde
-eTx
-gFD
-kGI
-fjJ
-mqE
+jnP
+jnP
+aZS
+gDq
+gDq
+gDq
+gDq
+gDq
+cwI
+imq
+gjn
+oMl
+vJy
+fRy
+cDG
+jnr
+cCl
+rRk
+kOj
+kMS
+emp
+fGn
 khL
 wGe
 wFz
@@ -171877,30 +171212,30 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-gIA
-rsS
-rDG
-rsS
-cTn
-bWa
-vrI
-eTx
-yjR
-fEd
-fEd
-aja
-xme
-rnM
-rLS
-pYT
-eTx
-eTx
-eTx
-fjJ
-xFU
-sJJ
-gpE
+jnP
+jnP
+aZS
+gDq
+aZS
+aZS
+aZS
+aZS
+cwI
+lFn
+orr
+gjn
+swd
+rXy
+vJX
+jVX
+chH
+bkn
+rSu
+fCE
+cZq
+hRG
+aGl
+oHg
 drX
 hRl
 dOV
@@ -171959,7 +171294,7 @@ qiw
 mKN
 rul
 mKN
-eWE
+jgL
 lHn
 biq
 gZV
@@ -172133,31 +171468,31 @@ jnP
 jnP
 jnP
 jnP
-jnP
+xzz
+aZS
 fjJ
-qUs
-rsS
-rsS
-rsS
-cTn
-ldR
-gfX
-eTx
-lhq
-rnM
-xUv
-jOh
-xme
-qFg
-rnM
-xqc
-eTx
-yiq
-vHR
 fjJ
-cYg
-sJJ
-gpE
+fjJ
+lsR
+frX
+paI
+qSw
+cwI
+cwI
+xxe
+gjn
+urT
+cwI
+cDG
+lsR
+uGH
+qSw
+fjJ
+fjJ
+fjJ
+fjJ
+mTp
+tfV
 oTT
 dCr
 sxU
@@ -172217,7 +171552,7 @@ eFA
 dmX
 uMW
 prh
-hys
+cUc
 hys
 hys
 vjF
@@ -172391,30 +171726,30 @@ jnP
 jnP
 jnP
 jnP
+jnP
 fjJ
-nAw
-rsS
-rsS
-rsS
-cTn
-iIR
-wSH
+wen
+sBh
+ciW
+ePB
+tcF
+vzu
+lLN
+cwI
+cwI
+bas
+ydT
+cwI
+ght
+xhr
+vAU
+sMk
 eTx
-jdu
-cko
-hlh
-uKH
-roQ
-xaM
-aXL
-rKW
-gYF
-fOx
-vKI
-lOm
-swz
-sJJ
-gpE
+xnS
+vHR
+fjJ
+okN
+tfV
 tsa
 tsa
 tsa
@@ -172648,30 +171983,30 @@ jnP
 jnP
 jnP
 jnP
+jnP
 fjJ
-wen
-rkC
-ciW
-ePB
-tcF
-vzu
-lLN
-cwI
-cwI
-bas
-ydT
-cwI
-ght
-hpA
-dSr
-sMk
+nAw
+rsS
+rsS
+rsS
+cTn
+qSS
+wSH
 eTx
-kQR
-rIG
-fjJ
-gGd
-sJJ
-gpE
+eMt
+fEd
+oXO
+xHp
+onB
+pJn
+ehR
+rKW
+ipK
+fOx
+vKI
+rQQ
+bRN
+pFz
 tsa
 aUu
 wWu
@@ -172903,10 +172238,31 @@ jnP
 jnP
 jnP
 jnP
-xzz
-aZS
+jnP
+jnP
+jnP
 fjJ
+qUs
+rsS
+rsS
+rsS
+cTn
+bdx
+kdB
+eTx
+lhq
+rnM
+rnM
+jOh
+xme
+qfI
+rnM
+fTd
+eTx
+oJI
+ilG
 fjJ
+<<<<<<< HEAD
 fjJ
 lsR
 frX
@@ -172929,6 +172285,10 @@ fjJ
 azv
 sJJ
 nQu
+=======
+eNs
+tfV
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 tsa
 nwi
 oqq
@@ -173163,29 +172523,29 @@ jnP
 jnP
 jnP
 jnP
-aZS
-gDq
-aZS
-aZS
-aZS
-aZS
-cwI
-sUW
-gjn
-wiA
-gjn
-sgI
-vJX
-dcH
-viW
-iCF
-xVo
-ibL
-lhb
-otB
-jvv
-vXf
-gpE
+fjJ
+gIA
+rsS
+aZT
+rsS
+cTn
+bWa
+vrI
+eTx
+jEq
+cko
+cko
+udU
+xme
+rnM
+rLS
+pYT
+eTx
+eTx
+eTx
+fjJ
+riP
+nRp
 tsa
 myc
 dGH
@@ -173420,29 +172780,29 @@ jnP
 jnP
 jnP
 jnP
-aZS
-gDq
-gDq
-gDq
-gDq
-gDq
-cwI
-imq
-gjn
-oMl
-vJy
-fRy
-cDG
-jnr
-cCl
-rRk
-kOj
-kMS
-emp
-fGn
-dLe
-gGv
-cGz
+fjJ
+ncU
+uHR
+uHR
+vko
+htA
+ibh
+ogl
+eTx
+qrS
+rhr
+uvg
+xxj
+hFT
+hxa
+rnM
+wde
+eTx
+gWn
+vHR
+fjJ
+kgh
+tfV
 tsa
 ffa
 dGH
@@ -173677,29 +173037,29 @@ jnP
 jnP
 jnP
 jnP
-aZS
-gDq
-aZS
-aZS
-aZS
-aZS
-cwI
-lFn
-orr
-gjn
-swd
-rXy
-vJX
-jVX
-chH
-bkn
-rSu
-fCE
-cZq
-hRG
-aGl
-oHg
-drX
+ore
+eQN
+lpk
+kEt
+rFX
+ksT
+iVN
+bbR
+ehA
+uHN
+dCE
+jkq
+sCQ
+uNI
+rnM
+rnM
+sMk
+pMG
+nFO
+taP
+wwB
+hua
+brr
 tsa
 nwi
 dGH
@@ -173931,32 +173291,32 @@ jnP
 jnP
 jnP
 jnP
-xzz
-aZS
+jnP
+jnP
+jnP
+nXN
+loZ
+kFk
+dxJ
+aSV
+rnM
+pKo
+eTx
+eTx
+aXc
+iPI
+apz
+sbN
+pmI
+hpA
+gTg
+gLW
+eTx
+kQR
+dDM
 fjJ
-fjJ
-fjJ
-lsR
-frX
-paI
-qSw
-cwI
-cwI
-xxe
-gjn
-urT
-cwI
-cDG
-lsR
-uGH
-qSw
-fjJ
-fjJ
-fjJ
-fjJ
-mTp
+mTP
 tfV
-drX
 tsa
 tEa
 dGH
@@ -174190,30 +173550,30 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-wen
-sBh
-ciW
-ePB
-tcF
-vzu
-lLN
-cwI
-cwI
-bas
-ydT
-cwI
-ght
-xhr
-vAU
-sMk
+jnP
+krr
+lon
+nnB
+hkd
+uHT
+rnx
+mKT
 eTx
-xnS
-vHR
+itK
+rnM
+iPI
+fkI
+uRK
+pmI
+hpA
+cER
+eTx
+eTx
+eTx
+eTx
 fjJ
-okN
-tfV
-sAG
+tRq
+xvy
 wiL
 wiL
 hXK
@@ -174447,30 +173807,30 @@ jnP
 jnP
 jnP
 jnP
+jnP
 fjJ
-nAw
-rsS
-rsS
-rsS
-cTn
-qSS
-wSH
+oPR
+mKT
+mKT
+cfZ
+mKT
+nJu
 eTx
-eMt
-fEd
-oXO
-xHp
-onB
-pJn
-ehR
-rKW
-ipK
-fOx
-vKI
-rQQ
-bRN
-pFz
-sAG
+nmU
+rnM
+pYB
+iKE
+iKE
+uNI
+hpA
+otB
+nsF
+bFa
+tnw
+uiH
+fjJ
+jnP
+aZS
 jnP
 jnP
 hGR
@@ -174703,31 +174063,31 @@ jnP
 jnP
 jnP
 jnP
+xzz
+aZS
+fjJ
+evQ
+hkd
+qtA
+hIi
+nnB
+nJu
+fjJ
+eAQ
+aAG
+oaS
+unt
+rnM
+xXa
+dUP
+hbu
+rWK
+mfV
+sBC
+gOw
+otB
 jnP
-fjJ
-qUs
-rsS
-rsS
-rsS
-cTn
-bdx
-kdB
-eTx
-lhq
-rnM
-rnM
-jOh
-xme
-qfI
-rnM
-fTd
-eTx
-oJI
-ilG
-fjJ
-eNs
-tfV
-sAG
+aZS
 jnP
 jnP
 jnP
@@ -174961,30 +174321,30 @@ jnP
 jnP
 jnP
 jnP
+aZS
 fjJ
-gIA
-rsS
-aZT
-rsS
-cTn
-bWa
-vrI
-eTx
-jEq
-cko
-cko
-udU
-xme
-rnM
-rLS
-pYT
-eTx
-eTx
-eTx
 fjJ
-riP
-nRp
-sAG
+nJu
+nJu
+vPM
+nJu
+hoE
+fjJ
+aSj
+esI
+kwy
+rbY
+tgF
+hpA
+eaY
+hRG
+sUV
+kfm
+tCI
+kst
+hAl
+jnP
+aVk
 jnP
 jnP
 jnP
@@ -175218,30 +174578,36 @@ jnP
 jnP
 jnP
 jnP
+aZS
+kvZ
 fjJ
-ncU
-uHR
-uHR
-vko
-htA
-ibh
-ogl
-eTx
-qrS
-rhr
-uvg
-xxj
-hFT
-hxa
-rnM
-wde
-eTx
-gWn
-vHR
 fjJ
+<<<<<<< HEAD
 kgh
 jTQ
 sAG
+=======
+lsR
+uGH
+qSw
+fjJ
+fjJ
+eVz
+fvn
+fds
+eTx
+eTx
+aiX
+eTx
+eTx
+sUV
+aak
+lYj
+fjJ
+fjJ
+jnP
+aZS
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 jnP
 jnP
 jnP
@@ -175475,30 +174841,30 @@ jnP
 jnP
 jnP
 jnP
-ore
-eQN
-lpk
-kEt
-rFX
-ksT
-iVN
-bbR
-ehA
-uHN
-dCE
-jkq
-sCQ
-uNI
-rnM
-rnM
-sMk
-pMG
-nFO
-taP
-wwB
-hua
-brr
-sAG
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+aZS
+fjJ
+oWL
+kwy
+oip
+eTx
+ivh
+hfE
+eTx
+bTk
+mTh
+mTh
+hcq
+fjJ
+jnP
+jnP
+aZS
 jnP
 jnP
 jnP
@@ -175732,6 +175098,7 @@ jnP
 jnP
 jnP
 jnP
+<<<<<<< HEAD
 nXN
 loZ
 kFk
@@ -175752,11 +175119,33 @@ gLW
 eTx
 kQR
 dDM
+=======
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 fjJ
-mTP
-tfV
-sAG
+lsR
+xkR
+fjJ
+eTx
+ivh
+iYO
+eTx
+bTk
+mTh
+mTh
+tnB
+fjJ
+aZS
+aZS
 aVk
+aZS
 aZS
 aZS
 aZS
@@ -175989,30 +175378,30 @@ jnP
 jnP
 jnP
 jnP
-krr
-lon
-nnB
-hkd
-uHT
-rnx
-mKT
-eTx
-itK
-rnM
-iPI
-fkI
-uRK
-pmI
-hpA
-cER
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+aZS
+aZS
+fjJ
+qes
+hfE
+oXJ
 eTx
 eTx
 eTx
 eTx
 fjJ
-tRq
-xvy
-sAG
+fjJ
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -176246,29 +175635,29 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-oPR
-mKT
-mKT
-cfZ
-mKT
-nJu
-eTx
-nmU
-rnM
-pYB
-iKE
-iKE
-uNI
-hpA
-otB
-nsF
-bFa
-tnw
-uiH
-fjJ
 jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+fjJ
+qes
+hfE
+hfE
+hfE
+cFO
+mct
+hsh
+fjJ
 aZS
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -176501,31 +175890,31 @@ jnP
 jnP
 jnP
 jnP
-xzz
-aZS
-fjJ
-evQ
-hkd
-qtA
-hIi
-nnB
-nJu
-fjJ
-eAQ
-aAG
-oaS
-unt
-rnM
-xXa
-dUP
-hbu
-rWK
-mfV
-sBC
-gOw
-otB
 jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+fjJ
+qes
+hfE
+hgN
+hfE
+eTx
+eTx
+eTx
+fjJ
 aZS
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -176759,30 +176148,30 @@ jnP
 jnP
 jnP
 jnP
-aZS
-fjJ
-fjJ
-nJu
-nJu
-vPM
-nJu
-hoE
-fjJ
-aSj
-esI
-kwy
-rbY
-tgF
-hpA
-eaY
-hRG
-sUV
-kfm
-tCI
-kst
-hAl
 jnP
-aVk
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+fjJ
+fjJ
+jMs
+jMs
+hfE
+cFO
+mct
+hcc
+fjJ
+aZS
+aZS
+jnP
 jnP
 jnP
 jnP
@@ -177016,30 +176405,30 @@ jnP
 jnP
 jnP
 jnP
-aZS
-kvZ
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+ecA
 fjJ
 fjJ
-lsR
-uGH
-qSw
 fjJ
 fjJ
-eVz
-fvn
-fds
-eTx
-eTx
-aiX
-eTx
-eTx
-sUV
-aak
-lYj
+fjJ
+fjJ
 fjJ
 fjJ
 jnP
 aZS
+jnP
 jnP
 jnP
 jnP
@@ -177280,23 +176669,23 @@ jnP
 jnP
 jnP
 jnP
-aZS
-fjJ
-oWL
-kwy
-oip
-eTx
-ivh
-hfE
-eTx
-bTk
-mTh
-mTh
-hcq
-fjJ
+jnP
+jnP
+jnP
 jnP
 jnP
 aZS
+aZS
+aZS
+aZS
+aZS
+aZS
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -177538,22 +176927,22 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-lsR
-xkR
-fjJ
-eTx
-ivh
-iYO
-eTx
-bTk
-mTh
-mTh
-tnB
-fjJ
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 aZS
 aZS
-aVk
+aZS
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -177796,18 +177185,18 @@ jnP
 jnP
 jnP
 jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 aZS
-aZS
-fjJ
-qes
-hfE
-oXJ
-eTx
-eTx
-eTx
-eTx
-fjJ
-fjJ
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -178055,16 +177444,16 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-qes
-hfE
-hfE
-hfE
-cFO
-mct
-hsh
-fjJ
+jnP
+jnP
+jnP
 aZS
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -178312,16 +177701,16 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-qes
-hfE
-hgN
-hfE
-eTx
-eTx
-eTx
-fjJ
-aZS
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -178569,17 +177958,17 @@ jnP
 jnP
 jnP
 jnP
-fjJ
-fjJ
-jMs
-jMs
-hfE
-cFO
-mct
-hcc
-fjJ
-aZS
-aZS
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -178826,17 +178215,17 @@ jnP
 jnP
 jnP
 jnP
-ecA
-fjJ
-fjJ
-fjJ
-fjJ
-fjJ
-fjJ
-fjJ
-fjJ
 jnP
-aZS
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -179083,12 +178472,12 @@ jnP
 jnP
 jnP
 jnP
-aZS
-aZS
-aZS
-aZS
-aZS
-aZS
+jnP
+jnP
+jnP
+jnP
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -179328,6 +178717,7 @@ jnP
 jnP
 jnP
 jnP
+fNb
 jnP
 jnP
 jnP
@@ -179342,9 +178732,8 @@ jnP
 jnP
 jnP
 jnP
-aZS
-aZS
-aZS
+jnP
+jnP
 jnP
 jnP
 jnP
@@ -179599,7 +178988,7 @@ jnP
 jnP
 jnP
 jnP
-aZS
+jnP
 jnP
 jnP
 jnP

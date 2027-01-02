@@ -27,13 +27,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/engine/reactor)
-"ah" = (
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plating,
-/area/station/engineering/control)
 "aq" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -651,9 +644,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "gF" = (
-/obj/machinery/power/reactor_power{
-	dir = 2
-	},
+/obj/machinery/power/reactor_power,
 /obj/structure/cable/yellow,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
@@ -1315,10 +1306,8 @@
 /turf/simulated/floor/noslip,
 /area/station/engineering/control)
 "op" = (
+/obj/structure/grille,
 /obj/effect/turf_decal/stripes/corner,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/control)
 "or" = (
@@ -2249,9 +2238,6 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
 /turf/simulated/floor/carpet/arcade,
 /area/station/maintenance/fsmaint2)
 "xF" = (
@@ -2980,11 +2966,11 @@
 	dir = 8;
 	initialize_directions = 11
 	},
+/obj/machinery/computer/fission_monitor{
+	dir = 8
+	},
 /obj/effect/turf_decal/trimline/misc/toxins/line{
 	dir = 4
-	},
-/obj/machinery/computer/reactor_monitor{
-	dir = 8
 	},
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
@@ -3158,9 +3144,6 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "Gq" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/carpet/arcade,
 /area/station/maintenance/fsmaint2)
 "Gs" = (
@@ -3371,6 +3354,10 @@
 /obj/effect/mapping_helpers/airlock/access/any/engineering/general,
 /turf/simulated/floor/plasteel/dark,
 /area/station/maintenance/fsmaint2)
+"Io" = (
+/obj/effect/map_effect/marker/mapmanip/submap/extract/station/omegastation/engine,
+/turf/template_noop,
+/area/template_noop)
 "Iv" = (
 /obj/effect/turf_decal/trimline/misc/toxins/line{
 	dir = 4
@@ -4285,18 +4272,6 @@
 /obj/effect/turf_decal/delivery/hollow,
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
-"Qy" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/plating/airless,
-/area/station/engineering/control)
 "Qz" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -4594,7 +4569,7 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/control)
 "Td" = (
-/obj/machinery/atmospherics/supermatter_crystal/engine,
+/obj/machinery/atmospherics/supermatter_crystal,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
 "Tg" = (
@@ -4792,18 +4767,6 @@
 	name = "Reactor Interior Access"
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/engineering/control)
-"UL" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plating/airless,
 /area/station/engineering/control)
 "UM" = (
 /obj/structure/closet/firecloset/full,
@@ -5507,7 +5470,7 @@ wY
 wY
 wY
 wY
-Ak
+Io
 wY
 "}
 (3,1,1) = {"
@@ -7644,8 +7607,8 @@ Oe
 Bd
 MS
 cV
-wF
-bb
+vF
+fy
 nz
 bY
 na
@@ -7672,10 +7635,10 @@ Oe
 ww
 xD
 Gq
-ah
+vF
 op
-UL
-Qy
+Fs
+Qz
 fT
 eK
 ZH

@@ -1,7 +1,7 @@
 use crate::jobs;
 use byondapi::{prelude::ValueType, value::ByondValue};
 use dashmap::DashMap;
-use eyre::Result;
+use eyre::{eyre, Result};
 use mysql::{
     consts::{ColumnFlags, ColumnType::*},
     prelude::Queryable,
@@ -66,7 +66,7 @@ fn sql_connect_pool(options_p: ByondValue) -> Result<ByondValue> {
     };
 
     let target_type = ByondValue::new_str("/datum/db_connection_response")?;
-    let mut response_datum = ByondValue::builtin_new(&target_type, &[])?;
+    let mut response_datum = ByondValue::builtin_new(target_type, &[])?;
 
     match sql_connect(options) {
         Ok(v) => {
@@ -107,7 +107,7 @@ fn sql_query_blocking(mut options_p: ByondValue) -> Result<ByondValue> {
         Ok(o) => {
             let query_response: LocalResponse = serde_json::from_str(&o).unwrap();
 
-            query_data_to_byond(query_response, &mut options_p)
+            query_data_to_byond(query_response, options_p)
         }
         Err(e) => {
             // Write error back to BYOND
@@ -186,13 +186,12 @@ fn sql_check_query(mut query: ByondValue) -> Result<ByondValue> {
                 Ok(v) => {
                     // It decoded fine
                     let query_response: LocalResponse = v;
-                    // Clear the error first so a "DB offline" set below isnt wiped
+                    query_data_to_byond(query_response, query);
                     query.write_var("last_error", &ByondValue::null())?;
-                    query_data_to_byond(query_response, &mut query);
                     query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                     return Ok(ByondValue::null());
                 }
-                Err(_) => {
+                Err(e) => {
                     // It was not fine
                     if res.len() == 0 {
                         // But maybe it was
@@ -203,16 +202,15 @@ fn sql_check_query(mut query: ByondValue) -> Result<ByondValue> {
                             last_insert_id: None,
                             rows: None,
                         };
-                        query_data_to_byond(localres, &mut query);
+                        query_data_to_byond(localres, query);
                         query.write_var("last_error", &ByondValue::null())?;
                         query.write_var("in_progress", &ByondValue::new_num(0f32))?;
                         return Ok(ByondValue::null());
                     } else {
-                        // The query failed and the job gave us its error message
-                        // Hand it back like a blocking query does, so DM can log it and clean up
-                        query.write_var("last_error", &ByondValue::new_str(res)?)?;
+                        // But it probably wasnt
+                        query.write_var("last_error", &ByondValue::new_str(jobs::JOB_PANICKED)?)?;
                         query.write_var("in_progress", &ByondValue::new_num(0f32))?;
-                        return Ok(ByondValue::null());
+                        return Err(eyre!("{} - {}", e, &res));
                     }
                 }
             },
@@ -319,7 +317,42 @@ fn do_query(lq: LocalQuery) -> Result<String, Box<dyn Error>> {
             let value = row
                 .as_ref(i)
                 .ok_or("length of row was smaller than column count")?;
-            let converted = serialize_column(col, ctype, value);
+            let converted = match value {
+                mysql::Value::Bytes(b) => match ctype {
+                    MYSQL_TYPE_VARCHAR | MYSQL_TYPE_STRING | MYSQL_TYPE_VAR_STRING => {
+                        serde_json::Value::String(String::from_utf8_lossy(b).into_owned())
+                    }
+                    MYSQL_TYPE_BLOB
+                    | MYSQL_TYPE_LONG_BLOB
+                    | MYSQL_TYPE_MEDIUM_BLOB
+                    | MYSQL_TYPE_TINY_BLOB => {
+                        if col.flags().contains(ColumnFlags::BINARY_FLAG) {
+                            serde_json::Value::Array(
+                                b.iter()
+                                    .map(|x| serde_json::Value::Number(Number::from(*x)))
+                                    .collect(),
+                            )
+                        } else {
+                            serde_json::Value::String(String::from_utf8_lossy(b).into_owned())
+                        }
+                    }
+                    _ => serde_json::Value::Null,
+                },
+                mysql::Value::Float(f) => serde_json::Value::Number(
+                    Number::from_f64(f64::from(*f)).unwrap_or_else(|| Number::from(0)),
+                ),
+                mysql::Value::Double(f) => serde_json::Value::Number(
+                    Number::from_f64(*f).unwrap_or_else(|| Number::from(0)),
+                ),
+                mysql::Value::Int(i) => serde_json::Value::Number(Number::from(*i)),
+                mysql::Value::UInt(u) => serde_json::Value::Number(Number::from(*u)),
+                mysql::Value::Date(year, month, day, hour, minute, second, _ms) => {
+                    serde_json::Value::String(format!(
+                        "{year}-{month:02}-{day:02} {hour:02}:{minute:02}:{second:02}"
+                    ))
+                }
+                _ => serde_json::Value::Null,
+            };
             json_row.push(converted);
         }
         rows.push(serde_json::Value::Array(json_row));
@@ -335,54 +368,6 @@ fn do_query(lq: LocalQuery) -> Result<String, Box<dyn Error>> {
         rows: Some(rows),
     })
     .unwrap())
-}
-
-fn serialize_column(
-    col: &mysql::Column,
-    ctype: mysql::consts::ColumnType,
-    value: &Value,
-) -> serde_json::Value {
-    let converted = match value {
-        mysql::Value::Bytes(b) => match ctype {
-            MYSQL_TYPE_DECIMAL
-            | MYSQL_TYPE_NEWDECIMAL
-            | MYSQL_TYPE_VARCHAR
-            | MYSQL_TYPE_STRING
-            | MYSQL_TYPE_VAR_STRING => {
-                serde_json::Value::String(String::from_utf8_lossy(b).into_owned())
-            }
-            MYSQL_TYPE_BLOB
-            | MYSQL_TYPE_LONG_BLOB
-            | MYSQL_TYPE_MEDIUM_BLOB
-            | MYSQL_TYPE_TINY_BLOB => {
-                if col.flags().contains(ColumnFlags::BINARY_FLAG) {
-                    serde_json::Value::Array(
-                        b.iter()
-                            .map(|x| serde_json::Value::Number(Number::from(*x)))
-                            .collect(),
-                    )
-                } else {
-                    serde_json::Value::String(String::from_utf8_lossy(b).into_owned())
-                }
-            }
-            _ => serde_json::Value::Null,
-        },
-        mysql::Value::Float(f) => serde_json::Value::Number(
-            Number::from_f64(f64::from(*f)).unwrap_or_else(|| Number::from(0)),
-        ),
-        mysql::Value::Double(f) => {
-            serde_json::Value::Number(Number::from_f64(*f).unwrap_or_else(|| Number::from(0)))
-        }
-        mysql::Value::Int(i) => serde_json::Value::Number(Number::from(*i)),
-        mysql::Value::UInt(u) => serde_json::Value::Number(Number::from(*u)),
-        mysql::Value::Date(year, month, day, hour, minute, second, _ms) => {
-            serde_json::Value::String(format!(
-                "{year}-{month:02}-{day:02} {hour:02}:{minute:02}:{second:02}"
-            ))
-        }
-        _ => serde_json::Value::Null,
-    };
-    converted
 }
 
 // ----------------------------------------------------------------------------
@@ -458,7 +443,7 @@ fn serde_to_byondvalue(val: serde_json::Value) -> ByondValue {
     }
 }
 
-fn query_data_to_byond(raw_data: LocalResponse, byond_obj: &mut ByondValue) {
+fn query_data_to_byond(raw_data: LocalResponse, mut byond_obj: ByondValue) {
     if raw_data.status != "ok" {
         byond_obj
             .write_var("last_error", &ByondValue::new_str("DB offline").unwrap())

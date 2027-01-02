@@ -40,7 +40,7 @@
 			. += get_health_string(subject)
 	else if(isatom(subject))
 		var/atom/A = subject
-		. = lesser_html_encode(A.name)
+		. = A.name
 	else if(istype(subject, /datum))
 		var/datum/D = subject
 		return D.type

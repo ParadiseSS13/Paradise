@@ -132,6 +132,7 @@
 	difficulty = MEDIUM_DIFFICULTY
 	description = "Security Officers have the responsibility of enforcing Space Law and protecting the crew.\n\n\
 					Difficulties: Space Law, Standard Operating Procedure (Legal), combat, identifying antagonists"
+<<<<<<< HEAD
 
 /datum/job/brig_pilot
 	title = "Brig Pilot"
@@ -167,3 +168,5 @@
 	outfit = /datum/outfit/job/brig_pilot
 	difficulty = MEDIUM_DIFFICULTY
 	alt_titles = list("Security Pilot", "Space Guard", "Mounted Ranger")
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)

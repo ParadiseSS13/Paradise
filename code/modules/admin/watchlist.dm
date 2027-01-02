@@ -33,7 +33,7 @@
 	if(already_watched)
 		to_chat(usr, SPAN_REDTEXT("[target_ckey] is already on the watchlist."))
 		return
-	var/reason = stripped_multiline_input(usr, "Please state the reason", "Reason")
+	var/reason = input(usr,"Please state the reason","Reason") as message|null
 	if(!reason)
 		return
 	var/adminckey = usr.ckey
@@ -51,9 +51,7 @@
 	if(!query_watchadd.Execute())
 		var/err = query_watchadd.ErrorMsg()
 		log_game("SQL ERROR during adding new watch entry. Error : \[[err]\]\n")
-		qdel(query_watchadd)
 		return
-	qdel(query_watchadd)
 	log_admin("[key_name(usr)] has added [target_ckey] to the watchlist - Reason: [reason]")
 	message_admins("[key_name_admin(usr)] has added [target_ckey] to the watchlist - Reason: [reason]", 1)
 	if(GLOB.directory[target_ckey])
@@ -91,9 +89,8 @@
 		return
 	if(query_watchreason.NextRow())
 		var/watch_reason = query_watchreason.item[1]
-		var/new_reason = stripped_multiline_input(usr, "Input the new reason", "New Reason", "[watch_reason]")
+		var/new_reason = input("Input the new reason", "New Reason", "[watch_reason]") as message|null
 		if(!new_reason || new_reason == watch_reason)
-			qdel(query_watchreason)
 			return
 		var/sql_ckey = usr.ckey
 		var/edit_text = "Edited by [sql_ckey] on [SQLtime()] from \"[watch_reason]\" to \"[new_reason]\""

@@ -1982,10 +1982,10 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/control)
 "sS" = (
-/obj/effect/turf_decal/trimline/misc/toxins/line,
-/obj/machinery/computer/reactor_monitor{
+/obj/machinery/computer/fission_monitor{
 	dir = 1
 	},
+/obj/effect/turf_decal/trimline/misc/toxins/line,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "sW" = (
@@ -2779,6 +2779,9 @@
 /turf/simulated/floor/noslip,
 /area/station/engineering/control)
 "Av" = (
+/obj/machinery/power/reactor_power{
+	dir = 1
+	},
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
@@ -3735,7 +3738,7 @@
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/control)
 "KO" = (
-/obj/machinery/atmospherics/supermatter_crystal/engine,
+/obj/machinery/atmospherics/supermatter_crystal,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/supermatter)
 "KP" = (
@@ -4137,7 +4140,7 @@
 /area/station/engineering/control)
 "OA" = (
 /obj/machinery/atmospherics/pipe/simple/visible/purple,
-/obj/machinery/atmospherics/meter,
+/obj/item/pipe_meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "OC" = (
@@ -4390,8 +4393,8 @@
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Rm" = (
+/obj/item/pipe_meter,
 /obj/machinery/atmospherics/pipe/manifold/visible/red,
-/obj/machinery/atmospherics/meter,
 /turf/simulated/floor/engine,
 /area/station/engineering/engine/reactor)
 "Rn" = (

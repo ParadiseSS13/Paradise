@@ -112,12 +112,8 @@
 	//Admin PM
 	if(href_list["priv_msg"])
 		var/ckey_txt = href_list["priv_msg"]
-		var/pm_type = href_list["type"]
-		var/list/valid_pm_types = list("PM", "Mentorhelp", "", null, "Adminhelp") // sanity check this
-		if(!(pm_type in valid_pm_types))
-			return
 
-		cmd_admin_pm(ckey_txt, null, pm_type, ticket_id = text2num(href_list["ticket_id"]))
+		cmd_admin_pm(ckey_txt, null, href_list["type"], ticket_id = text2num(href_list["ticket_id"]))
 		return
 
 	if(href_list["discord_msg"])
@@ -154,10 +150,8 @@
 			))
 
 			if(!query.warn_execute())
-				qdel(query)
 				to_chat(usr, "Well, this is embarassing. We tried to save your ToS withdrawal but the DB failed. Please contact the server host")
 				return
-			qdel(query)
 
 			// I know its a very rare occurance, but I wouldnt doubt people using this to withdraw consent right when sec captures them
 			message_admins("[key_name_admin(usr)] was disconnected due to withdrawing their ToS consent.")
@@ -359,7 +353,6 @@
 
 	// Setup widescreen
 	view = prefs.viewrange
-	INVOKE_ASYNC(src, PROC_REF(load_viewport_layout))
 
 	prefs.init_keybindings(prefs.keybindings_overrides) //The earliest sane place to do it where prefs are not null, if they are null you can't do crap at lobby
 	fps = prefs.clientfps
@@ -796,7 +789,7 @@
 	var/const/adminckey = "CID-Error"
 
 	// Check for notes in the last day - only 1 note per 24 hours
-	var/datum/db_query/query_get_notes = SSdbcore.NewQuery("SELECT id from notes WHERE ckey=:ckey AND adminckey=:adminckey AND timestamp + INTERVAL 1 DAY > NOW()", list(
+	var/datum/db_query/query_get_notes = SSdbcore.NewQuery("SELECT id from notes WHERE ckey=:ckey AND adminckey=:adminckey AND timestamp + INTERVAL 1 DAY < NOW()", list(
 		"ckey" = ckey,
 		"adminckey" = adminckey
 	))
@@ -826,8 +819,7 @@
 			return
 
 	qdel(query_get_note)
-	// No rights check, the connecting player is not an admin
-	add_note(ckey, "Detected as using a cid randomizer.", null, adminckey, logged = FALSE, checkrights = FALSE)
+	add_note(ckey, "Detected as using a cid randomizer.", null, adminckey, logged = FALSE)
 
 /client/proc/cid_check_reconnect()
 	var/token = md5("[rand(0,9999)][world.time][rand(0,9999)][ckey][rand(0,9999)][address][rand(0,9999)][computer_id][rand(0,9999)]")
@@ -1135,8 +1127,6 @@
 	return max(screensize[1], screensize[2])
 
 /client/Click(object, location, control, params)
-	if(pile_right_click(object, control, params))
-		return
 	. = ..()
 	// please yell at me if this is Too Much
 	SEND_SIGNAL(src, COMSIG_CLIENT_CLICK, object, location, control, params, usr)
@@ -1237,7 +1227,7 @@
 		winset(usr, "mainwindow", "menu=menu")
 	var/fullscreen_state = fullscreen ? "on" : "off"
 	to_chat(usr, "Toggled fullscreen [fullscreen_state]. To Toggle fullscreen; Go to the tab OOC -> Toggle fullscreen or press F11")
-	queue_viewport_fit(TRUE)
+	fit_viewport()
 
 /client/proc/try_open_reagent_editor(atom/target)
 	var/target_UID = target.UID()

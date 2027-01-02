@@ -26,10 +26,6 @@
 	path = /obj/item/clothing/accessory/holobadge/cord
 	allowed_roles = list("Head of Security", "Warden", "Detective", "Security Officer")
 
-/datum/gear/accessory/waistcoat
-	display_name = "Waistcoat"
-	path = /obj/item/clothing/accessory/waistcoat
-
 /datum/gear/accessory/cowboyshirt
 	display_name = "Cowboy shirt, black"
 	path = /obj/item/clothing/accessory/cowboyshirt

@@ -397,17 +397,9 @@ SUBSYSTEM_DEF(ticker)
 	cinematic = new /atom/movable/screen(src)
 	cinematic.icon = 'icons/effects/station_explosion.dmi'
 	cinematic.icon_state = "station_intact"
-	cinematic.plane = SPLASHSCREEN_PLANE
-	cinematic.layer = SPLASHSCREEN_LAYER
+	cinematic.layer = 21
 	cinematic.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	cinematic.screen_loc = "CENTER-7,CENTER-7"
-	// Big black square behind the picture so you never see the map around it
-	var/mutable_appearance/backdrop = mutable_appearance('icons/mob/screen_gen.dmi', "black")
-	backdrop.transform = matrix(80, 0, 0, 0, 80, 0)
-	cinematic.underlays += backdrop
-	// Unzoom any ghosts so it fills their screen
-	for(var/client/C in GLOB.clients)
-		C.end_ghost_zoom()
+	cinematic.screen_loc = "1,1"
 
 	if(nuke_site == NUKE_SITE_ON_STATION)
 		// Kill everyone on z-level 1 except for mobs in freezers and

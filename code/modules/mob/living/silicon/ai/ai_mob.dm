@@ -130,7 +130,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	var/can_shunt = TRUE
 	var/last_announcement = ""
 	var/datum/announcer/announcer
-	var/mob/living/Bot
+	var/mob/living/basic/bot/Bot
 	var/turf/waypoint //Holds the turf of the currently selected waypoint.
 	var/waypoint_mode = FALSE //Waypoint mode is for selecting a turf via clicking.
 	var/apc_override = FALSE	//hack for letting the AI use its APC even when visionless
@@ -351,6 +351,49 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 	status_tab_data = show_borg_info(status_tab_data)
 
+<<<<<<< HEAD
+=======
+/mob/living/silicon/ai/proc/ai_alerts()
+	var/list/dat = list("<!DOCTYPE html><meta charset='utf-8'><head><title>Current Station Alerts</title><meta http-equiv='Refresh' content='10'></head><body>\n")
+	dat += "<a href='byond://?src=[UID()];mach_close=aialerts'>Close</a><br><br>"
+	var/list/list/temp_alarm_list = GLOB.alarm_manager.alarms.Copy()
+	for(var/cat in temp_alarm_list)
+		if(!(cat in alarms_listened_for))
+			continue
+		dat += "<b>[cat]</b><br>\n"
+		var/list/list/L = temp_alarm_list[cat].Copy()
+		for(var/alarm in L)
+			var/list/list/alm = L[alarm].Copy()
+			var/area_name = alm[1]
+			var/C = alm[2]
+			var/list/list/sources = alm[3].Copy()
+			for(var/thing in sources)
+				var/atom/A = locateUID(thing)
+				if(A && A.z != z)
+					L -= alarm
+					continue
+				dat += "<nobr>"
+				if(C && islist(C))
+					var/dat2 = ""
+					for(var/cam in C)
+						var/obj/machinery/camera/I = locateUID(cam)
+						if(!QDELETED(I))
+							dat2 += "[(dat2 == "") ? "" : " | "]<a href=byond://?src=[UID()];switchcamera=[cam]>[I.c_tag]</A>"
+					dat += "-- [area_name] ([(dat2 != "") ? dat2 : "No Camera"])"
+				else
+					dat += "-- [area_name] (No Camera)"
+				if(length(sources) > 1)
+					dat += "- [length(sources)] sources"
+				dat += "</nobr><br>\n"
+		if(!length(L))
+			dat += "-- All Systems Nominal<br>\n"
+		dat += "<br>\n"
+
+	viewalerts = TRUE
+	var/dat_text = dat.Join("")
+	src << browse(dat_text, "window=aialerts&can_close=0")
+
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 /mob/living/silicon/ai/proc/deploy_to_shell(mob/living/silicon/robot/target)
 	if(stat || lacks_power() || control_disabled)
 		to_chat(src, SPAN_DANGER("Wireless networking module is offline."))
@@ -755,14 +798,14 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		to_chat(src, SPAN_WARNING("Please allow one minute to pass between announcements."))
 		return
 
-	var/input_value = tgui_input_text(usr, "Please write a message to announce to the station crew.", "A.I. Announcement", multiline = TRUE)
-	if(!input_value)
+	var/input = tgui_input_text(usr, "Please write a message to announce to the station crew.", "A.I. Announcement", multiline = TRUE, encode = FALSE)
+	if(!input)
 		return
 
 	if(check_unable(AI_CHECK_WIRELESS | AI_CHECK_RADIO))
 		return
 
-	announcer.Announce(input_value)
+	announcer.Announce(input)
 	next_text_announcement = world.time + TEXT_ANNOUNCEMENT_COOLDOWN
 
 /mob/living/silicon/ai/proc/ai_call_shuttle()
@@ -772,14 +815,14 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	var/input_value = tgui_input_text(src, "Please enter the reason for calling the shuttle.", "Shuttle Call Reason", multiline = TRUE)
-	if(!input_value || stat)
+	var/input = tgui_input_text(src, "Please enter the reason for calling the shuttle.", "Shuttle Call Reason", multiline = TRUE, encode = FALSE)
+	if(!input || stat)
 		return
 
 	if(check_unable(AI_CHECK_WIRELESS))
 		return
 
-	call_shuttle_proc(src, input_value)
+	call_shuttle_proc(src, input)
 
 	return
 
@@ -906,7 +949,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 		return
 
 	if(href_list["trackbot"])
-		var/mob/living/target = locate(href_list["trackbot"]) in GLOB.bots_list
+		var/mob/living/basic/bot/target = locate(href_list["trackbot"]) in GLOB.bots_list
 		if(istype(target))
 			ai_actual_track(target)
 		else
@@ -1001,23 +1044,11 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if(!Bot)
 		return
 
-	// MULEbots are still the older kind of bot and take calls their own way.
-	if(istype(Bot, /mob/living/simple_animal/bot))
-		var/mob/living/simple_animal/bot/old_bot = Bot
-		if(old_bot.calling_ai && old_bot.calling_ai != src)
-			to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
-			return
-		old_bot.call_bot(src, waypoint)
-		return
-
-	var/mob/living/basic/bot/basic_bot = Bot
-	if(!istype(basic_bot))
-		return
-	if(basic_bot.calling_ai && basic_bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
+	if(Bot.calling_ai && Bot.calling_ai != src) //Prevents an override if another AI is controlling this bot.
 		to_chat(src, SPAN_DANGER("Interface error. Unit is already in use."))
 		return
 
-	basic_bot.summon_bot(src, waypoint)
+	Bot.summon_bot(src, waypoint)
 
 /mob/living/silicon/ai/alarm_triggered(source, class, area/A, list/O, obj/alarmsource)
 	if(!(class in alarms_listened_for))
@@ -1423,7 +1454,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	set desc = "Change the message that's transmitted when a new crew member arrives on station."
 	set category = "AI Commands"
 
-	var/newmsg = tgui_input_text(usr, "What would you like the arrival message to be? List of options: $name, $rank, $species, $gender, $age", "Change Arrival Message", arrivalmsg)
+	var/newmsg = tgui_input_text(usr, "What would you like the arrival message to be? List of options: $name, $rank, $species, $gender, $age", "Change Arrival Message", arrivalmsg, encode = FALSE)
 	if(!newmsg || newmsg == arrivalmsg)
 		return
 

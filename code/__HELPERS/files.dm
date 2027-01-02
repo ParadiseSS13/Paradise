@@ -46,8 +46,7 @@
 		if(path != root)
 			choices.Insert(1,"/")
 
-
-		var/choice = direct_input_list(src, "Choose a file to access:", "Download", choices)
+		var/choice = input(src,"Choose a file to access:","Download",null) as null|anything in choices
 		switch(choice)
 			if(null)
 				return

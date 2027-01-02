@@ -1,9 +1,4 @@
-/// While this is set, new humans start with their icon updates on hold. Mob spawners use it.
-GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
-
 /mob/living/carbon/human/Initialize(mapload, datum/species/new_species = /datum/species/human)
-	if(GLOB.hold_new_human_icons)
-		icon_updates_held = TRUE
 	icon = null // This is now handled by overlays -- we just keep an icon for the sake of the map editor.
 	create_dna()
 
@@ -768,7 +763,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 	if(href_list["secrecordadd"])
 		if(usr.incapacitated() || !hasHUD(usr, EXAMINE_HUD_SECURITY_WRITE))
 			return
-		var/raw_input = tgui_input_text(usr, "Add Comment:", "Security records", multiline = TRUE)
+		var/raw_input = tgui_input_text(usr, "Add Comment:", "Security records", multiline = TRUE, encode = FALSE)
 		var/sanitized = copytext(trim(sanitize(raw_input)), 1, MAX_MESSAGE_LEN)
 		if(!sanitized || usr.stat || usr.restrained() || !hasHUD(usr,  EXAMINE_HUD_SECURITY_WRITE))
 			return
@@ -785,8 +780,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 				if(E.fields["name"] == perpname)
 					for(var/datum/data/record/R in GLOB.data_core.general)
 						if(R.fields["id"] == E.fields["id"])
-							var/list/valid_statuses = list("*SSD*", "*Deceased*", "Physically Unfit", "Active", "Disabled", "Cancel")
-							var/setmedical = tgui_input_list(usr, "Specify a new medical status for this person.", "Medical HUD", valid_statuses, R.fields["p_stat"])
+							var/setmedical = input(usr, "Specify a new medical status for this person.", "Medical HUD", R.fields["p_stat"]) in list("*SSD*", "*Deceased*", "Physically Unfit", "Active", "Disabled", "Cancel")
 
 							if(hasHUD(usr, EXAMINE_HUD_MEDICAL_WRITE))
 								if(setmedical != "Cancel")
@@ -809,8 +803,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 				if(E.fields["name"] == perpname)
 					for(var/datum/data/record/R in GLOB.data_core.general)
 						if(R.fields["id"] == E.fields["id"])
-							var/list/valid_statuses = list("*Insane*", "*Unstable*", "*Watch*", "Stable", "Cancel")
-							var/setmental = tgui_input_list(usr, "Specify a new mental status for this person.", "Medical HUD", valid_statuses, R.fields["m_stat"])
+							var/setmental = input(usr, "Specify a new mental status for this person.", "Medical HUD", R.fields["m_stat"]) in list("*Insane*", "*Unstable*", "*Watch*", "Stable", "Cancel")
 
 							if(hasHUD(usr, EXAMINE_HUD_MEDICAL_WRITE))
 								if(setmental != "Cancel")
@@ -871,7 +864,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 	if(href_list["medrecordadd"])
 		if(usr.incapacitated() || !hasHUD(usr, EXAMINE_HUD_MEDICAL_WRITE))
 			return
-		var/raw_input = tgui_input_text(usr, "Add Comment:", "Medical records", multiline = TRUE)
+		var/raw_input = tgui_input_text(usr, "Add Comment:", "Medical records", multiline = TRUE, encode = FALSE)
 		var/sanitized = copytext(trim(sanitize(raw_input)), 1, MAX_MESSAGE_LEN)
 		if(!sanitized || usr.stat || usr.restrained() || !hasHUD(usr,  EXAMINE_HUD_MEDICAL_WRITE))
 			return
@@ -939,7 +932,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 	if(!new_status)
 		return
 
-	var/reason = tgui_input_text(user, "Enter reason:", "Security HUD")
+	var/reason = copytext(trim(sanitize(input(user, "Enter reason:", "Security HUD") as text)), 1, MAX_MESSAGE_LEN)
 	if(!reason)
 		reason = "(none)"
 
@@ -1342,10 +1335,6 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 
 /mob/living/carbon/human/proc/export_dmi_json()
 	var/filename = clean_input("filename", "filename", "my_character")
-	// none of this please
-	filename = replacetext(filename, ".", "")
-	filename = replacetext(filename, "/", "")
-	filename = replacetext(filename, "\\", "")
 
 	if(filename == "")
 		return
@@ -1395,7 +1384,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
  * * transformation - If true, don't apply new species traits to the mob. A false value should be used when creating a new mob instead of transforming into a new species.
  * * keep_missing_bodyparts - If true, any bodyparts (legs, head, etc.) that were missing on the mob before species change will be missing post-change as well.
  */
-/mob/living/carbon/human/proc/set_species(datum/species/new_species, use_default_color = FALSE, delay_icon_update = FALSE, skip_same_check = FALSE, retain_damage = FALSE, transformation = FALSE, keep_missing_bodyparts = FALSE, keep_implants = TRUE)
+/mob/living/carbon/human/proc/set_species(datum/species/new_species, use_default_color = FALSE, delay_icon_update = FALSE, skip_same_check = FALSE, retain_damage = FALSE, transformation = FALSE, keep_missing_bodyparts = FALSE)
 	if(!skip_same_check)
 		if(dna.species.name == initial(new_species.name))
 			return
@@ -1430,10 +1419,6 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 
 	if(HAS_TRAIT(src, TRAIT_FOREIGNER))
 		remove_language("Galactic Common")
-		set_default_language(languages[1])
-
-	if(HAS_TRAIT(src, TRAIT_NO_SPECIES_LANGUAGE))
-		remove_language(dna.species.language)
 		set_default_language(languages[1])
 
 	hunger_drain = dna.species.hunger_drain
@@ -1493,7 +1478,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 			internal_damages += list(stats)
 
 		//Create the new organs for the species change
-		dna.species.create_organs(src, missing_bodyparts, keep_implants = keep_implants)
+		dna.species.create_organs(src, missing_bodyparts)
 
 		//Apply relevant damages and variables to the new organs.
 		for(var/obj/item/organ/external/E as anything in bodyparts)
@@ -1528,7 +1513,7 @@ GLOBAL_VAR_INIT(hold_new_human_icons, FALSE)
 					qdel(part)
 
 	else
-		dna.species.create_organs(src, missing_bodyparts, keep_implants = keep_implants)
+		dna.species.create_organs(src, missing_bodyparts)
 
 	for(var/obj/item/thing in kept_items)
 		var/equipped = equip_to_slot_if_possible(thing, kept_items[thing])

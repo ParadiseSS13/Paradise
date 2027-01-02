@@ -25,8 +25,6 @@ Pipelines + Other Objects -> Pipe network
 	var/can_be_undertile = FALSE
 	/// If the machine is currently operating or not.
 	var/on = FALSE
-	/// We've got nothing to do until something changes, so SSair only needs to look at us every fourth cycle
-	var/atmos_napping = FALSE
 	/// The amount of pressure the machine wants to operate at.
 	var/target_pressure = 0
 
@@ -82,6 +80,7 @@ Pipelines + Other Objects -> Pipe network
 
 /obj/machinery/atmospherics/Destroy()
 	SSair.atmos_machinery -= src
+	SSair.pipenets_to_build -= src
 	for(var/mob/living/L in src) //ventcrawling is serious business
 		L.remove_ventcrawl()
 		L.forceMove(get_turf(src))
@@ -177,9 +176,13 @@ Pipelines + Other Objects -> Pipe network
 /obj/machinery/atmospherics/proc/replacePipenet()
 	return
 
-/obj/machinery/atmospherics/proc/build_network()
+/obj/machinery/atmospherics/proc/build_network(remove_deferral = FALSE)
 	// Called to build a network from this node
-	return
+	if(remove_deferral)
+		SSair.pipenets_to_build -= src
+
+/obj/machinery/atmospherics/proc/defer_build_network()
+	SSair.pipenets_to_build += src
 
 /obj/machinery/atmospherics/proc/disconnect(obj/machinery/atmospherics/reference)
 	return

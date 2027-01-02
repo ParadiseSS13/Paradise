@@ -20,8 +20,8 @@
 	LAZYINITLIST(airlock.req_access)
 	airlock.req_access |= access
 
-// MARK: ANY COMMAND
-
+// -------------------- Req Any (Only requires ONE of the given accesses to open)
+// -------------------- Command access helpers
 /obj/effect/mapping_helpers/airlock/access/any/command
 	icon_state = "access_helper_com"
 
@@ -55,8 +55,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/command/magistrate
 	access = ACCESS_MAGISTRATE
 
-// MARK: ANY ENGINEERING
-
+// -------------------- Engineering access helpers
 /obj/effect/mapping_helpers/airlock/access/any/engineering
 	icon_state = "access_helper_eng"
 
@@ -84,14 +83,10 @@
 /obj/effect/mapping_helpers/airlock/access/any/engineering/tcoms
 	access = ACCESS_TCOMSAT
 
-/obj/effect/mapping_helpers/airlock/access/any/engineering/shipwright
-	access = ACCESS_SHIPWRIGHT
-
 /obj/effect/mapping_helpers/airlock/access/any/engineering/ce
 	access = ACCESS_CE
 
-// MARK: ANY MEDICAL
-
+// -------------------- Medical access helpers
 /obj/effect/mapping_helpers/airlock/access/any/medical
 	icon_state = "access_helper_med"
 
@@ -122,8 +117,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/medical/paramedic
 	access = ACCESS_PARAMEDIC
 
-// MARK: ANY SCI
-
+// -------------------- Science access helpers
 /obj/effect/mapping_helpers/airlock/access/any/science
 	icon_state = "access_helper_sci"
 
@@ -148,8 +142,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/science/rd
 	access = ACCESS_RD
 
-// MARK: ANY SEC
-
+// -------------------- Security access helpers
 /obj/effect/mapping_helpers/airlock/access/any/security
 	icon_state = "access_helper_sec"
 
@@ -180,11 +173,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/security/evidence
 	access = ACCESS_EVIDENCE
 
-/obj/effect/mapping_helpers/airlock/access/any/security/brig_hangar
-	access = ACCESS_BRIG_PILOT
-
-// MARK: ANY SERVICE
-
+// -------------------- Service access helpers
 /obj/effect/mapping_helpers/airlock/access/any/service
 	icon_state = "access_helper_serv"
 
@@ -218,8 +207,7 @@
 /obj/effect/mapping_helpers/airlock/access/any/service/mime
 	access = ACCESS_MIME
 
-// MARK: ANY SUPPLY
-
+// -------------------- Supply access helpers
 /obj/effect/mapping_helpers/airlock/access/any/supply
 	icon_state = "access_helper_sup"
 
@@ -257,8 +245,8 @@
 /obj/effect/mapping_helpers/airlock/access/any/supply/mule_bot
 	access = ACCESS_CARGO_BOT
 
-// MARK: ALL COMMAND
-
+// -------------------- Req All (Requires ALL of the given accesses to open)
+// -------------------- Command access helpers
 /obj/effect/mapping_helpers/airlock/access/all/command
 	icon_state = "access_helper_com"
 
@@ -292,8 +280,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/command/magistrate
 	access = ACCESS_MAGISTRATE
 
-// MARK: ALL ENGINEERING
-
+// -------------------- Engineering access helpers
 /obj/effect/mapping_helpers/airlock/access/all/engineering
 	icon_state = "access_helper_eng"
 
@@ -327,8 +314,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/engineering/ce
 	access = ACCESS_CE
 
-// MARK: ALL MEDICAL
-
+// -------------------- Medical access helpers
 /obj/effect/mapping_helpers/airlock/access/all/medical
 	icon_state = "access_helper_med"
 
@@ -359,8 +345,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/medical/genetics
 	access = ACCESS_GENETICS
 
-// MARK: ALL SCI
-
+// -------------------- Science access helpers
 /obj/effect/mapping_helpers/airlock/access/all/science
 	icon_state = "access_helper_sci"
 
@@ -385,8 +370,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/rd
 	access = ACCESS_RD
 
-// MARK: ALL SEC
-
+// -------------------- Security access helpers
 /obj/effect/mapping_helpers/airlock/access/all/security
 	icon_state = "access_helper_sec"
 
@@ -417,8 +401,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/security/evidence
 	access = ACCESS_EVIDENCE
 
-// MARK: ALL SERVICE
-
+// -------------------- Service access helpers
 /obj/effect/mapping_helpers/airlock/access/all/service
 	icon_state = "access_helper_serv"
 
@@ -453,8 +436,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/service/mime
 	access = ACCESS_MIME
 
-// MARK: ALL SUPPLY
-
+// -------------------- Supply access helpers
 /obj/effect/mapping_helpers/airlock/access/all/supply
 	icon_state = "access_helper_sup"
 
@@ -523,8 +505,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/centcomm/traders
 	access = ACCESS_TRADE_SOL
 
-// MARK: ALL PROCEDURE
-
+// -------------------- Procedure access helpers
 /obj/effect/mapping_helpers/airlock/access/all/procedure
 	icon_state = "access_helper_pro"
 

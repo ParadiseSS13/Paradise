@@ -1,13 +1,13 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ab" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/delivery,
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
+/obj/structure/sign/poster/ripped/directional/south,
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/damage,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "ay" = (
 /obj/item/stack/rods,
 /obj/effect/decal/cleanable/dirt,
@@ -19,12 +19,6 @@
 /obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"aC" = (
-/obj/item/stack/ore,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
 "aS" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -33,7 +27,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "aZ" = (
 /obj/structure/chair,
 /obj/effect/decal/cleanable/dirt,
@@ -53,43 +47,32 @@
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"bA" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
 "bG" = (
-/obj/item/conveyor_construct{
-	pixel_y = -9;
-	pixel_x = -2
+/obj/effect/turf_decal{
+	dir = 8
+	},
+/obj/structure/disposalpipe/segment/corner{
+	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory)
-"bJ" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/salvageable/destructive_analyzer,
+/obj/effect/mapping_helpers/turfs/burn,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
+"bJ" = (
+/obj/structure/machine_frame,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
 "bL" = (
 /obj/structure/girder,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"bQ" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/cable/extra_insulated{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
 "bS" = (
 /obj/effect/turf_decal/box/white,
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
@@ -99,7 +82,7 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "cj" = (
 /obj/structure/shelf,
 /obj/effect/spawner/random/loot,
@@ -108,16 +91,15 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "cs" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
+/obj/structure/sign/poster/ripped/directional/north,
+/obj/item/conveyor_construct{
+	pixel_y = -9;
+	pixel_x = -2
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/obj/structure/cable/extra_insulated{
-	icon_state = "2-8"
-	},
+/obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "dm" = (
@@ -130,56 +112,47 @@
 	},
 /area/ruin/unpowered/althland_factory)
 "dq" = (
-/obj/structure/sign/poster/official/state_laws/directional/south,
-/obj/effect/turf_decal/stripes/line{
+/obj/structure/disposalpipe/segment/corner{
 	dir = 1
 	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/machinery/light_construct/small,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"dA" = (
+/obj/effect/turf_decal,
+/obj/structure/disposalpipe/broken{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"dN" = (
+/obj/machinery/atmospherics/portable/scrubber,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"dV" = (
+/obj/structure/door_assembly/door_assembly_ext{
+	name = "Broken External Airlock"
+	},
+/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"dA" = (
-/obj/structure/sign/nosmoking{
-	pixel_y = -30
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"dL" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"dN" = (
-/obj/item/stack/ore/iron{
-	amount = 30
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"dV" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/effect/turf_decal/stripes/line{
-	dir = 5
-	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
 "dW" = (
 /obj/structure/lattice/lava,
 /turf/simulated/floor/lava/mapping_lava,
 /area/lavaland/surface/outdoors)
 "dY" = (
+/obj/item/clothing/suit/hooded/explorer,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/box,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/obj/effect/decal/cleanable/generic,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "eo" = (
 /obj/structure/shelf/supply,
 /obj/structure/shelf/supply,
@@ -187,29 +160,14 @@
 /obj/effect/spawner/random/loot,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"eu" = (
-/obj/structure/window/reinforced{
+/area/ruin/unpowered/althland_factory)
+"eD" = (
+/obj/structure/railing{
 	dir = 8
 	},
-/obj/effect/turf_decal/box/white,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/closet,
-/obj/item/bombcore/training{
-	name = "degraded payload";
-	desc = "A weathered payload core, its once vital center now shattered, rendering it indistinguishable from a mere stone."
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"eD" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic,
-/obj/effect/spawner/random/food_trash,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "eF" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -218,20 +176,11 @@
 /obj/effect/mapping_helpers/turfs/damage,
 /mob/living/basic/abandoned_minebot,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "eJ" = (
 /obj/item/clothing/suit/hooded/explorer,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"eT" = (
-/obj/effect/decal/cleanable/blood/gibs/robot/gib,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/disposalpipe/broken,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "fb" = (
@@ -243,24 +192,32 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "fj" = (
-/obj/effect/spawner/random/loot,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/table/reinforced,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/effect/decal/cleanable/generic,
+/obj/effect/decal/cleanable/blood/gibs/robot/gib{
+	pixel_y = 9
+	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "fp" = (
+/obj/structure/table/holotable,
+/obj/effect/spawner/random/food_trash,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/official/dig/directional/north,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "ft" = (
 /obj/item/rack_parts,
 /obj/effect/decal/cleanable/dirt,
@@ -268,57 +225,34 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "fA" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/table/reinforced,
-/obj/item/storage/toolbox/electrical,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"fL" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock/public/glass{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"fO" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/obj/item/stack/sheet/mineral/gold/five,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"fR" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/ash,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"fW" = (
-/obj/machinery/door/airlock/research/glass{
-	dir = 8
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/obj/effect/mapping_helpers/airlock/autoname,
+/obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"fX" = (
+"fL" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass,
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/lavaland_air,
+/area/lavaland/surface/outdoors)
+"fR" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/ash,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"fW" = (
+/obj/structure/table,
+/obj/item/circuitboard/aiupload_broken,
+/obj/item/screwdriver,
+/obj/item/multitool,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "fZ" = (
 /obj/structure/chair,
 /obj/effect/decal/cleanable/dirt,
@@ -330,12 +264,13 @@
 /area/ruin/unpowered/althland_factory)
 "gd" = (
 /obj/effect/turf_decal,
+/obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "ge" = (
 /obj/structure/shelf/supply,
 /obj/structure/sign/poster/ripped/directional/east,
@@ -345,10 +280,7 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"gh" = (
-/turf/simulated/wall/r_wall,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "gj" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 8
@@ -356,24 +288,16 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"gn" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "gs" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/structure/grille/broken,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/decal/cleanable/glass/plasma,
+/obj/structure/sign/nosmoking{
+	pixel_y = -30
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light_construct/small,
+/obj/effect/baseturf_helper/lava/mapping_lava,
 /turf/simulated/floor/plating/lavaland_air,
-/area/lavaland/surface/outdoors)
+/area/ruin/unpowered/althland_factory)
 "gL" = (
 /obj/structure/grille,
 /obj/effect/decal/cleanable/glass,
@@ -381,7 +305,7 @@
 	icon_state = "medium"
 	},
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "gX" = (
 /obj/structure/shelf/supply,
 /obj/effect/spawner/random/traders/minerals,
@@ -391,27 +315,24 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "gZ" = (
 /obj/structure/shelf,
 /obj/effect/spawner/random/loot,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"hg" = (
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "hB" = (
-/obj/item/conveyor_construct{
-	pixel_y = -1;
-	pixel_x = 1
-	},
+/obj/structure/table/holotable,
+/obj/item/reagent_containers/spray/cleaner,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
+/obj/machinery/light_construct/small{
+	dir = 4
+	},
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
 /area/ruin/unpowered/althland_factory)
 "hP" = (
 /obj/structure/shelf/service,
@@ -420,39 +341,20 @@
 /obj/item/grenade/chem_grenade/cleaner,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "hV" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
-/obj/effect/baseturf_helper/lava/mapping_lava,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "hX" = (
-/obj/item/conveyor_construct{
-	pixel_x = -5;
-	pixel_y = -5
-	},
+/obj/structure/table/reinforced,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory)
-"im" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/generic,
-/obj/effect/turf_decal/stripes/line,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory)
-"iu" = (
-/obj/structure/sign/poster/official/pda_ad/directional/north,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/line,
+/obj/item/stack/cable_coil,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
@@ -463,46 +365,31 @@
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/decal/cleanable/ash,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "ja" = (
-/obj/effect/turf_decal/box/red,
-/obj/effect/decal/cleanable/blood/gibs/robot/gib,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
+/obj/structure/sign/nosmoking{
+	pixel_x = -2;
+	pixel_y = 35
 	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "jd" = (
 /obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "je" = (
-/turf/simulated/floor/lava/mapping_lava,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/obj/structure/mecha_wreckage/ripley,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "ji" = (
 /obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"jl" = (
-/obj/machinery/door/airlock/mining/glass{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/obj/effect/mapping_helpers/airlock/autoname,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "jt" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -510,25 +397,28 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/ash,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "jB" = (
+/obj/effect/turf_decal,
+/obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
 "jI" = (
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
+/obj/item/stack/ore/plasma,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "jT" = (
+/obj/structure/table,
+/obj/item/t_scanner/adv_mining_scanner,
 /obj/effect/decal/cleanable/dirt,
+<<<<<<< HEAD
 /obj/structure/extinguisher_cabinet/directional/west,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
@@ -543,48 +433,45 @@
 	icon_state = "0-8"
 	},
 /obj/machinery/power/apc/off_station/empty_charge/directional/east,
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"jZ" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/structure/sign/nosmoking{
-	pixel_y = -30
+"ka" = (
+/obj/structure/door_assembly/door_assembly_ext{
+	name = "Broken External Airlock"
 	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"ka" = (
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
 "kf" = (
 /obj/structure/chair/sofa/left,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "kg" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 4
-	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
-"kl" = (
+/obj/structure/sign/poster/official/air2/directional/north,
+/obj/effect/turf_decal/box/white,
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
+/obj/item/slimepotion/sentience/mining,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
-/mob/living/basic/abandoned_minebot,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-4"
-	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
+"kl" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/glass,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "kp" = (
 /obj/structure/disposalpipe/broken{
 	dir = 1
@@ -592,7 +479,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "kz" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/conveyor/west{
@@ -608,43 +495,36 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"kF" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/ash,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
+"kK" = (
+/obj/item/conveyor_construct{
+	pixel_x = -5;
+	pixel_y = -5
 	},
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"kU" = (
+/obj/effect/turf_decal/box/white,
+/obj/effect/turf_decal/caution/stand_clear/white,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
-"kK" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light{
+/area/ruin/unpowered/althland_factory)
+"kX" = (
+/obj/machinery/mech_bay_recharge_port{
 	dir = 8
 	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"kU" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
+/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"kX" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/effect/mapping_helpers/turfs/damage,
-/turf/simulated/floor/plating/lavaland_air,
-/area/lavaland/surface/outdoors)
+/area/ruin/unpowered/althland_factory)
 "lf" = (
+/obj/effect/baseturf_helper/lava/mapping_lava,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /obj/machinery/conveyor/west{
@@ -654,33 +534,22 @@
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "ln" = (
-/obj/effect/decal/cleanable/glass,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"lo" = (
+/obj/structure/sign/poster/official/walk/directional/south,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic,
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-2"
-	},
-/obj/effect/turf_decal/stripes/end,
-/obj/machinery/power/apc/off_station/empty_charge/directional/north,
+/obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
+"lo" = (
+/obj/structure/table/reinforced,
+/obj/item/borg/upgrade/modkit/minebot_passthrough,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "lV" = (
 /obj/machinery/mech_bay_recharge_port{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"md" = (
-/obj/structure/table/reinforced,
-/obj/effect/decal/cleanable/dirt,
-/obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
@@ -693,15 +562,13 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "mj" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/conveyor/west{
-	layer = 1.9;
-	plane = -6
+/obj/effect/turf_decal{
+	dir = 8
 	},
-/obj/structure/salvageable/circuit_imprinter,
-/obj/item/circuitboard/aiupload_broken,
+/obj/structure/disposalpipe/segment,
+/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
@@ -715,7 +582,7 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "mq" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/conveyor/south{
@@ -724,21 +591,20 @@
 	},
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"mv" = (
-/obj/structure/grille/broken,
-/obj/effect/decal/cleanable/glass/plasma,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
 "mJ" = (
+/obj/item/stack/ore/iron,
 /obj/effect/decal/cleanable/dirt,
+<<<<<<< HEAD
 /obj/effect/mapping_helpers/turfs/burn,
 /obj/structure/extinguisher_cabinet/directional/north,
 /obj/effect/turf_decal/delivery,
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "mW" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -749,7 +615,7 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "ne" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
@@ -759,64 +625,60 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "od" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
-"ow" = (
+/obj/structure/ore_box,
+/obj/effect/turf_decal/box/white,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/mineral/processing_unit,
-/obj/machinery/conveyor/east,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"oF" = (
-/obj/structure/grille,
-/obj/item/shard/plasma,
-/obj/effect/decal/cleanable/glass/plasma,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"oI" = (
-/obj/effect/decal/cleanable/blood/gibs/robot/gib,
-/obj/effect/turf_decal/delivery/white/hollow,
-/obj/effect/decal/cleanable/dirt,
-/obj/item/storage/toolbox/emergency,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"oJ" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/computer/loreconsole/althland_factory{
-	dir = 8
-	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"oM" = (
-/obj/effect/turf_decal/box/white,
-/obj/effect/decal/cleanable/blood/gibs/robot/gib,
-/obj/item/slimepotion/sentience/mining,
+"ow" = (
+/obj/structure/shelf/supply,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
+/obj/item/circuitboard/aiupload_broken,
+/obj/item/circuitboard/aiupload_broken,
+/obj/item/circuitboard/aiupload_broken,
+/obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
-"oT" = (
+/area/ruin/unpowered/althland_factory)
+"oI" = (
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
+/obj/effect/turf_decal/delivery/white/hollow,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/salvageable/machine,
-/turf/simulated/floor/plating/lavaland_air,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"oJ" = (
+/obj/effect/turf_decal/box/white,
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"oT" = (
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
+/obj/item/tank/internals/oxygen,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
 /area/ruin/unpowered/althland_factory)
 "pp" = (
 /obj/item/conveyor_construct{
@@ -828,11 +690,16 @@
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "pr" = (
-/obj/structure/bed,
+/obj/structure/chair/sofa,
 /obj/effect/decal/cleanable/dirt,
-/obj/item/bedsheet/brown,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
 "pM" = (
 /obj/item/stack/ore{
 	pixel_y = -9;
@@ -853,37 +720,28 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "qn" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/item/crowbar/large,
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
-/area/lavaland/surface/outdoors)
-"qq" = (
+/obj/structure/rack,
+/obj/item/mop,
+/obj/item/reagent_containers/glass/bucket,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/table/reinforced,
-/obj/item/storage/belt/utility/full/multitool,
+/obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "qy" = (
 /obj/effect/baseturf_helper/lava/mapping_lava,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "rn" = (
-/obj/structure/shelf/supply,
-/obj/effect/decal/cleanable/dirt,
-/obj/item/circuitboard/aiupload_broken,
-/obj/item/circuitboard/aiupload_broken,
-/obj/item/circuitboard/aiupload_broken,
-/obj/item/circuitboard/aiupload_broken,
-/obj/structure/sign/poster/official/air1/directional/west,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
+/obj/structure/door_assembly/door_assembly_ext{
+	name = "Broken External Airlock"
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plasteel/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "rp" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -895,34 +753,14 @@
 	},
 /area/ruin/unpowered/althland_factory)
 "rq" = (
+/obj/structure/sign/poster/official/pda_ad/directional/north,
+/obj/item/conveyor_construct{
+	pixel_y = -1;
+	pixel_x = 1
+	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"rs" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/mineral/processing_unit_console{
-	pixel_y = -32
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"rC" = (
-/obj/structure/sign/poster/official/soft_cap_pop_art/directional/north,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "rE" = (
 /obj/effect/spawner/random/loot_crate,
 /obj/structure/window/reinforced{
@@ -930,34 +768,34 @@
 	},
 /obj/effect/turf_decal/box/white,
 /obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"rM" = (
+/obj/machinery/r_n_d/circuit_imprinter,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/conveyor/west{
+	layer = 1.9;
+	plane = -6
+	},
+/obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"rM" = (
-/obj/structure/disposalpipe/segment/corner{
-	dir = 1
+/area/ruin/unpowered/althland_factory)
+"sn" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"sn" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/delivery,
+/obj/machinery/light_construct/small,
+/obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"sE" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/structure/railing{
-	dir = 4
-	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
+/area/ruin/unpowered/althland_factory)
 "sL" = (
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/effect/decal/cleanable/dirt,
@@ -967,41 +805,14 @@
 	},
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"sP" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"td" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/baseturf_helper/lava/mapping_lava,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
 "tf" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
+/obj/machinery/power/apc/unbuilt/directional/east,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
-"tk" = (
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "tw" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/item/stack/rods,
@@ -1025,6 +836,7 @@
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "ud" = (
+<<<<<<< HEAD
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -1040,6 +852,10 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
+=======
+/obj/effect/spawner/window/reinforced/grilled,
+/turf/simulated/floor/plating/lavaland_air,
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 /area/ruin/unpowered/althland_factory)
 "up" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1056,46 +872,32 @@
 	},
 /area/ruin/unpowered/althland_factory)
 "ut" = (
-/obj/machinery/power/smes,
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"uz" = (
 /obj/effect/turf_decal{
 	dir = 1
 	},
+/obj/machinery/atmospherics/portable/canister/air,
 /obj/effect/decal/cleanable/dirt,
-/obj/item/stack/ore/diamond{
-	amount = 5
-	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"uN" = (
+/area/ruin/unpowered/althland_factory)
+"uz" = (
+/obj/structure/disposalpipe/broken{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"uT" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/ash,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
+/obj/machinery/light_construct/small{
+	dir = 8
 	},
-/area/ruin/unpowered/althland_factory/lab)
-"uT" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/machinery/light,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
+/obj/effect/decal/cleanable/generic,
+/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "uU" = (
 /obj/structure/table/holotable,
@@ -1105,7 +907,7 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "uV" = (
 /obj/item/stack/rods,
 /obj/effect/decal/cleanable/dirt,
@@ -1130,11 +932,7 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"vg" = (
-/obj/effect/mapping_helpers/turfs/rust/maybe,
-/turf/simulated/wall/r_wall,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "vy" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 2
@@ -1145,23 +943,13 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
-"vC" = (
-/obj/effect/turf_decal/box/white,
-/obj/effect/turf_decal/caution/stand_clear/white,
-/obj/structure/mecha_wreckage/ripley,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "vE" = (
 /obj/item/stock_parts/scanning_module,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "vL" = (
 /obj/structure/shelf/supply,
 /obj/effect/spawner/random/loot,
@@ -1170,41 +958,28 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "vM" = (
+/obj/structure/table,
+/obj/effect/spawner/random/engineering/toolbox,
+/obj/item/extinguisher/mini,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/mineral/unloading_machine,
-/obj/machinery/conveyor/east,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"wu" = (
-/obj/structure/table/reinforced,
-/obj/effect/decal/cleanable/dirt,
-/obj/item/borg/upgrade/modkit/minebot_passthrough{
-	pixel_y = 8
-	},
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"wO" = (
-/obj/structure/lattice/catwalk/mining,
+"wu" = (
 /obj/structure/railing{
 	dir = 8
 	},
-/turf/simulated/floor/lava/mapping_lava,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"wT" = (
+"wO" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/computer/loreconsole/althland_factory/laboratory{
-	dir = 4
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/obj/effect/decal/cleanable/generic,
+/obj/machinery/power/apc/unbuilt/directional/north,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "wW" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 4
@@ -1212,73 +987,43 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "xb" = (
-/obj/effect/turf_decal/box/white,
-/obj/effect/turf_decal/caution/stand_clear/white,
-/obj/mecha/working/ripley/mining/old,
+/obj/structure/sign/poster/official/air1/directional/north,
+/obj/machinery/computer/nonfunctional,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light{
-	dir = 1
-	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
-"xe" = (
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/mapping_helpers/no_lava,
-/obj/structure/sink/directional/west,
-/obj/structure/mirror{
-	icon_state = "mirror_broke";
-	pixel_x = -28
-	},
-/turf/simulated/floor/plasteel/lavaland_air{
-	icon_state = "freezerfloor"
-	},
-/area/lavaland/surface/outdoors)
+/area/ruin/unpowered/althland_factory)
 "xh" = (
 /obj/structure/disposalpipe/segment/corner{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "xi" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/effect/turf_decal/box/white,
+/obj/item/clothing/suit/bomb_suit,
+/obj/item/clothing/head/bomb_hood,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock/external/glass{
+/obj/structure/closet,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"xq" = (
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"xj" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"xq" = (
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"xs" = (
-/obj/effect/spawner/random/engineering/toolbox,
-/obj/item/extinguisher/mini,
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light,
-/obj/structure/table/reinforced,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "xJ" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt,
@@ -1286,37 +1031,73 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "xZ" = (
+/obj/item/stack/sheet/metal,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/salvageable/machine,
-/obj/item/stack/cable_coil,
+/obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "yd" = (
 /obj/structure/grille/broken,
 /obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "yj" = (
+/obj/structure/disposalpipe/broken{
+	dir = 4
+	},
+/obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/power/apc/off_station/empty_charge/directional/east,
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-8"
-	},
-/obj/effect/turf_decal/stripes/end{
-	dir = 8
-	},
+/obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"yk" = (
-/obj/effect/baseturf_helper/lava/mapping_lava,
+/area/ruin/unpowered/althland_factory)
+"yE" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
+"yF" = (
+/obj/effect/turf_decal,
+/obj/structure/sign/poster/official/air1/directional/west,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"yH" = (
+/obj/effect/turf_decal/box/red,
+/obj/effect/decal/cleanable/dirt,
+/mob/living/basic/abandoned_minebot,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"yJ" = (
+/obj/structure/sign/poster/official/soft_cap_pop_art/directional/north,
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/burn,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"yR" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/generic,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"yV" = (
+/obj/structure/ore_box,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
+<<<<<<< HEAD
 "yq" = (
 /obj/structure/sign/poster/ripped/directional/south,
 /obj/item/robotanalyzer,
@@ -1379,55 +1160,56 @@
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory/mining_and_processing)
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 "za" = (
-/obj/machinery/conveyor/east,
-/obj/machinery/light,
+/obj/structure/bed,
+/obj/item/bedsheet,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "zc" = (
+/obj/structure/sign/poster/ripped/directional/south,
+/obj/machinery/atmospherics/portable/canister/air,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/bed,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"zm" = (
-/obj/structure/girder,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "zq" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
+/obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "zF" = (
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
+/obj/structure/door_assembly/door_assembly_ext{
+	name = "Broken External Airlock"
 	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-4"
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
+/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "zR" = (
 /obj/machinery/economy/vending/assist/free,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Ak" = (
-/obj/structure/cable/extra_insulated{
-	icon_state = "2-8"
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/machinery/light_construct/small{
+	dir = 4
 	},
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
@@ -1436,95 +1218,34 @@
 /obj/effect/mapping_helpers/turfs/damage,
 /mob/living/basic/abandoned_minebot,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"Au" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/machinery/light/exterior/outdoors{
-	dir = 4
-	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
-/area/lavaland/surface/outdoors)
-"Aw" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"AN" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "AO" = (
-/obj/machinery/atmospherics/portable/scrubber,
+/obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
 "AS" = (
-/obj/machinery/door/airlock/external/glass{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/airlock/autoname,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"AY" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/item/circuitboard/aiupload_broken,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"Be" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/machinery/light/small{
-	dir = 4
-	},
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"Bg" = (
-/obj/structure/disposalpipe/segment/corner{
-	dir = 2
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Bl" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/computer/loreconsole/althland_factory/mining{
-	dir = 8
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Bm" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light{
+/obj/machinery/light_construct/small{
 	dir = 1
 	},
+/obj/machinery/conveyor/west{
+	layer = 1.9;
+	plane = -6
+	},
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
+"Be" = (
+/obj/structure/bed{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/generic,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "BK" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -1532,21 +1253,18 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "BS" = (
-/obj/item/stack/ore,
+/obj/item/stack/sheet/mineral/silver,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-8"
-	},
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "BZ" = (
 /obj/machinery/atmospherics/portable/canister/air,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Cb" = (
 /obj/structure/sign/nosmoking{
 	pixel_x = 30
@@ -1554,86 +1272,37 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"Cn" = (
-/obj/effect/turf_decal/box/white,
-/obj/effect/decal/cleanable/blood/gibs/robot/gib,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/official/air2/directional/north,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
 "Cp" = (
 /obj/structure/chair,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "CG" = (
-/obj/structure/sign/poster/official/walk/directional/south,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"CL" = (
-/obj/machinery/mineral/unloading_machine,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/conveyor/west{
-	layer = 1.9;
-	plane = -6
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
+/obj/item/food/badrecipe,
+/obj/effect/decal/cleanable/glass,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"CL" = (
+/obj/structure/machine_frame,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "CX" = (
 /obj/structure/shelf/supply,
 /obj/effect/spawner/random/loot,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"CY" = (
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Dk" = (
+/obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/line,
+/obj/effect/mapping_helpers/turfs/burn,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"DD" = (
-/obj/effect/decal/cleanable/blood/gibs/robot/gib,
-/obj/effect/decal/cleanable/dirt,
-/obj/item/tank/internals/oxygen,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Eg" = (
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/mapping_helpers/no_lava,
-/obj/item/bikehorn/rubberducky,
-/turf/simulated/floor/plasteel/lavaland_air{
-	icon_state = "freezerfloor"
-	},
-/area/lavaland/surface/outdoors)
-"Eq" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/baseturf_helper/lava/mapping_lava,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
 "Ez" = (
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/effect/decal/cleanable/dirt,
@@ -1644,56 +1313,21 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"ES" = (
-/obj/machinery/cell_charger,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/table/reinforced,
-/obj/item/stock_parts/cell/high,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
 "Fb" = (
 /obj/structure/disposalpipe/broken{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "Fe" = (
-/obj/structure/disposalpipe/broken{
-	dir = 8
-	},
-/obj/item/stack/ore,
+/obj/structure/door_assembly/door_assembly_mhatch,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/obj/effect/turf_decal/stripes/line,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"Fk" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/conveyor/east,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Fl" = (
-/obj/structure/rack,
-/obj/item/reagent_containers/glass/bucket,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
 "FT" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/decal/cleanable/dirt,
@@ -1701,42 +1335,25 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Ge" = (
-/obj/structure/sign/poster/official/air1/directional/north,
-/obj/machinery/computer/mech_bay_power_console{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"Gg" = (
+/obj/effect/baseturf_helper/lava/mapping_lava,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/decal/cleanable/ash,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Gk" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	dir = 8;
 	name = "Truck Delivery Port"
 	},
+/obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Gz" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
+/area/ruin/unpowered/althland_factory)
 "GN" = (
 /obj/effect/mapping_helpers/lava_magnet,
 /turf/simulated/floor/lava/mapping_lava,
@@ -1748,27 +1365,20 @@
 /obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "GV" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "GX" = (
-/obj/structure/chair/sofa,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light{
+/obj/machinery/power/terminal{
 	dir = 1
 	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"Hd" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "Hh" = (
@@ -1776,32 +1386,14 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "Hl" = (
-/obj/machinery/light{
-	dir = 1
+/obj/structure/janitorialcart{
+	dir = 4
 	},
-/obj/effect/mapping_helpers/turfs/damage,
+/obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"Hs" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/table/reinforced,
-/obj/item/stack/sheet/metal/ten,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"Ht" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/ash,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
 "Hy" = (
 /obj/structure/shelf/supply,
 /obj/effect/spawner/random/trash,
@@ -1812,105 +1404,77 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Hz" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
 /obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "HC" = (
-/obj/effect/mapping_helpers/turfs/rust/maybe,
-/turf/simulated/wall/r_wall,
-/area/ruin/unpowered/althland_factory/lab)
-"HG" = (
-/obj/effect/turf_decal/box/red,
-/obj/effect/decal/cleanable/dirt,
-/mob/living/basic/abandoned_minebot,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"HJ" = (
-/obj/structure/table/holotable,
-/obj/item/reagent_containers/spray/cleaner,
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
+/obj/effect/spawner/random/loot_crate,
+/obj/structure/window/reinforced{
 	dir = 4
 	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"HW" = (
-/obj/machinery/power/port_gen/pacman/super{
-	anchored = 1
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-8"
-	},
-/obj/effect/turf_decal/delivery/hollow,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"HZ" = (
-/obj/item/stack/ore/plasma{
-	amount = 10
-	},
+/obj/effect/turf_decal/box/white,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Ie" = (
-/obj/structure/disposalpipe/segment,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "2-4"
-	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"If" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/item/food/badrecipe,
-/obj/effect/decal/cleanable/glass,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
+"HG" = (
+/obj/item/stack/ore/bluespace_crystal{
+	pixel_x = 5;
+	pixel_y = 3
 	},
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"HJ" = (
+/obj/structure/bed{
+	dir = 1
+	},
+/obj/effect/spawner/random/food_trash,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
+"HW" = (
+/obj/machinery/computer/nonfunctional,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"HZ" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/effect/decal/cleanable/ash,
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/lavaland_air,
+/area/lavaland/surface/outdoors)
 "Ig" = (
-/obj/structure/toilet/directional/north,
-/obj/machinery/light/small{
+/obj/effect/turf_decal,
+/obj/structure/disposalpipe/broken{
 	dir = 8
 	},
-/turf/simulated/floor/plasteel/lavaland_air{
-	icon_state = "freezerfloor"
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"Ii" = (
-/obj/structure/disposalpipe/broken{
-	dir = 4
-	},
+/obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-4"
+/obj/machinery/light_construct/small{
+	dir = 1
 	},
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"Ii" = (
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "Ij" = (
@@ -1931,39 +1495,27 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Im" = (
+/obj/machinery/power/smes,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock{
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"Iz" = (
+/obj/item/stack/ore,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/machinery/light_construct/small{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/airlock/autoname,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
-"Is" = (
-/obj/item/t_scanner/adv_mining_scanner,
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/structure/table/reinforced,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"Iz" = (
-/obj/structure/table/holotable,
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/item/clothing/suit/hooded/explorer,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "IF" = (
 /turf/simulated/floor/lava/mapping_lava,
 /area/lavaland/surface/outdoors)
@@ -1974,13 +1526,13 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "JA" = (
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "JK" = (
 /obj/effect/decal/cleanable/glass,
 /obj/item/shard{
@@ -1991,19 +1543,12 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "JL" = (
-/obj/item/stack/ore/bluespace_crystal{
-	pixel_x = 5;
-	pixel_y = 3;
-	amount = 3
-	},
+/obj/structure/ore_box,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "JO" = (
 /obj/machinery/disposal,
 /obj/effect/decal/cleanable/dirt,
@@ -2011,24 +1556,12 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "JV" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /mob/living/basic/abandoned_minebot,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Kd" = (
-/obj/structure/sign/poster/ripped/directional/north,
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/line,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
 /area/ruin/unpowered/althland_factory)
 "Kf" = (
 /obj/structure/chair/light{
@@ -2036,26 +1569,22 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"Ki" = (
-/obj/item/stack/ore,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Kl" = (
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/mapping_helpers/no_lava,
-/turf/simulated/floor/plating/lavaland_air,
-/area/lavaland/surface/outdoors)
-"Ks" = (
+/obj/structure/table/holotable,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/salvageable/machine,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
+"Ks" = (
+/obj/structure/sign/poster/ripped/directional/south,
+/turf/simulated/floor/lava/mapping_lava,
+/area/lavaland/surface/outdoors)
 "KD" = (
 /obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
@@ -2064,67 +1593,67 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "KN" = (
-/obj/effect/mapping_helpers/turfs/rust/maybe,
-/turf/simulated/wall/r_wall,
-/area/ruin/unpowered/althland_factory/dorms)
-"Lw" = (
-/obj/structure/sign/poster/official/cohiba_robusto_ad/directional/east,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
+/obj/structure/sign/nosmoking{
+	pixel_y = -30
 	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"LA" = (
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"LF" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/table/reinforced,
+/obj/machinery/conveyor/west{
+	layer = 1.9;
+	plane = -6
+	},
+/obj/effect/decal/cleanable/blood/gibs/robot/gib{
+	pixel_y = 9
+	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
-"LH" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/machinery/light/exterior/outdoors{
-	dir = 8
+/area/ruin/unpowered/althland_factory)
+"Lw" = (
+/obj/structure/table,
+/obj/machinery/cell_charger,
+/obj/item/stock_parts/cell,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
 	},
+/area/ruin/unpowered/althland_factory)
+"LF" = (
+/obj/structure/table,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/power/apc/unbuilt/directional/north,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"LH" = (
+/obj/item/shard{
+	icon_state = "small"
+	},
+/obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "LM" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/effect/turf_decal/stripes/line{
-	dir = 6
+/obj/structure/disposalpipe/segment/corner{
+	dir = 1
 	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
-"LQ" = (
+/obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic,
-/obj/structure/bed,
-/obj/item/bedsheet/brown,
+/obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"LR" = (
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/effect/turf_decal/box/white,
+/area/ruin/unpowered/althland_factory)
+"LQ" = (
+/obj/structure/door_assembly,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/closet,
-/obj/item/clothing/suit/bomb_suit,
-/obj/item/clothing/head/bomb_hood,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Mk" = (
 /obj/structure/table/reinforced,
 /obj/item/borg/upgrade/modkit/cooldown/minebot,
@@ -2141,16 +1670,13 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "Mv" = (
+/obj/structure/sign/poster/official/cohiba_robusto_ad/directional/east,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock,
-/obj/effect/mapping_helpers/airlock/autoname,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
+/obj/effect/mapping_helpers/turfs/damage,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "MK" = (
 /obj/structure/chair,
 /obj/effect/decal/remains/human,
@@ -2162,37 +1688,13 @@
 	},
 /area/ruin/unpowered/althland_factory)
 "MN" = (
-/obj/structure/lattice/lava,
-/turf/simulated/floor/lava/mapping_lava,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"MQ" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/economy/vending/wallmed/directional/west,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"MT" = (
 /obj/structure/disposalpipe/segment/corner{
-	dir = 1
+	dir = 2
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
+/obj/effect/mapping_helpers/turfs/damage,
+/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"Ng" = (
-/obj/structure/lattice/catwalk/mining,
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
 "Nl" = (
 /obj/item/stack/ore{
 	pixel_y = -9;
@@ -2206,84 +1708,36 @@
 	},
 /area/ruin/unpowered/althland_factory)
 "Nm" = (
-/obj/structure/disposalpipe/segment/corner{
-	dir = 1
-	},
-/obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/effect/mapping_helpers/no_lava,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"NG" = (
-/obj/item/stack/ore,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/lavaland/surface/outdoors)
 "NN" = (
-/obj/machinery/door/poddoor/shutters/preopen{
-	dir = 8;
-	name = "Truck Delivery Port";
-	id_tag = "truck_depot"
-	},
-/obj/machinery/door_control{
-	id = "truck_depot";
-	pixel_y = 28
-	},
-/obj/effect/mapping_helpers/turfs/burn,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"NW" = (
-/obj/machinery/disposal,
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Ov" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/turf/simulated/wall/r_wall,
+/area/ruin/unpowered/althland_factory)
 "OE" = (
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/item/conveyor_construct,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"OJ" = (
-/obj/item/stack/ore,
+"Pb" = (
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/effect/turf_decal/box/white,
+/obj/item/bombcore/training{
+	name = "degraded payload";
+	desc = "A weathered payload core, its once vital center now shattered, rendering it indistinguishable from a mere stone."
+	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
+/obj/structure/closet,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
-"Pb" = (
-/obj/effect/decal/cleanable/blood/gibs/robot/gib,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Pk" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/pod/light/lavaland_air{
@@ -2291,15 +1745,6 @@
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"Pn" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/item/storage/toolbox/mechanical,
-/obj/structure/table/reinforced,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
 "Pw" = (
 /obj/effect/turf_decal/box/white,
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
@@ -2312,26 +1757,39 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Pz" = (
-/obj/structure/disposalpipe/broken{
-	dir = 8
+/obj/machinery/mineral/unloading_machine,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/conveyor/west{
+	layer = 1.9;
+	plane = -6
+	},
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"PB" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"PB" = (
-/obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "PI" = (
-/obj/effect/turf_decal/stripes/line{
+/obj/item/stack/rods,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light_construct/small{
 	dir = 1
 	},
+/obj/item/stack/cable_coil,
+/obj/machinery/conveyor/west{
+	layer = 1.9;
+	plane = -6
+	},
+/obj/item/circuitboard/aiupload_broken,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
@@ -2347,71 +1805,64 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"PO" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/apc/off_station/empty_charge/directional/east,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"PQ" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/item/stack/sheet/mineral/silver/five,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Qc" = (
-/obj/machinery/computer/mech_bay_power_console{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"Qj" = (
-/obj/structure/ore_box,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/line,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Qq" = (
-/obj/structure/disposalpipe/broken{
-	dir = 4
-	},
-/obj/machinery/light,
-/turf/simulated/floor/plating/lavaland_air,
-/area/lavaland/surface/outdoors)
-"Qx" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/structure/marker_beacon/dock_marker,
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
-"Rh" = (
-/obj/structure/table/reinforced,
-/obj/effect/decal/cleanable/dirt,
-/obj/item/slimepotion/sentience/mining,
-/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"Ro" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/structure/marker_beacon/dock_marker,
-/obj/effect/turf_decal/stripes/line{
+"PO" = (
+/obj/structure/disposalpipe/broken{
 	dir = 1
 	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"PQ" = (
+/obj/item/stack/ore/plasma,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"Qj" = (
+/obj/structure/sign/poster/official/get_your_legs/directional/north,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"Qq" = (
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
+/obj/effect/turf_decal,
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	invisibility = 101
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/effect/decal/cleanable/glass,
+/obj/machinery/power/apc/unbuilt/directional/north,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
+"Rh" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/burn,
+/mob/living/basic/abandoned_minebot,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"Ro" = (
+/obj/structure/sign/poster/ripped/directional/north,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/generic,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
 "RA" = (
 /obj/item/clothing/mask/gas/explorer,
 /obj/effect/decal/cleanable/dirt,
@@ -2419,15 +1870,7 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"RB" = (
-/obj/effect/decal/cleanable/generic,
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "RM" = (
 /obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
@@ -2436,66 +1879,24 @@
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "RN" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	invisibility = 101
-	},
+/obj/structure/machine_frame,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/obj/effect/turf_decal/stripes/line,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
+/obj/item/stack/cable_coil,
+/turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"RP" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
 "RU" = (
 /obj/effect/decal/remains/human,
 /obj/effect/decal/cleanable/dirt,
 /mob/living/basic/abandoned_minebot,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"Si" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/effect/decal/cleanable/generic,
-/obj/effect/decal/cleanable/blood/gibs/robot/gib{
-	pixel_y = 9
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
 /area/ruin/unpowered/althland_factory)
 "Sq" = (
-/obj/effect/decal/cleanable/ash,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
+/obj/structure/sign/nosmoking{
+	pixel_y = -30
 	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
-"St" = (
-/obj/structure/grille/broken,
-/obj/effect/decal/cleanable/glass/plasma,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "Su" = (
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/effect/decal/cleanable/dirt,
@@ -2503,53 +1904,28 @@
 /mob/living/basic/abandoned_minebot,
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
-"Sx" = (
-/obj/machinery/door/airlock/research/glass{
-	dir = 8
-	},
-/obj/effect/mapping_helpers/airlock/autoname,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory)
-"SL" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
 "Tl" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Tn" = (
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"Tp" = (
-/obj/structure/disposalpipe/broken{
-	dir = 4
-	},
-/obj/item/stack/ore,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
+/obj/structure/grille,
+/obj/effect/decal/cleanable/glass,
+/obj/item/shard,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
+"Tp" = (
+/obj/effect/decal/remains/human,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "Tu" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Tw" = (
 /obj/effect/spawner/random/loot_crate,
 /obj/structure/window/reinforced{
@@ -2557,29 +1933,25 @@
 	},
 /obj/effect/turf_decal/box/white,
 /obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "TE" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light,
-/obj/structure/ore_box,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
+/obj/effect/turf_decal,
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	invisibility = 101
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light_construct/small{
+	dir = 1
+	},
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "TI" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"TR" = (
-/obj/effect/mapping_helpers/turfs/damage,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "TY" = (
 /obj/item/rack_parts,
 /obj/effect/decal/cleanable/dirt,
@@ -2590,74 +1962,42 @@
 	nitrogen = 0
 	},
 /area/ruin/unpowered/althland_factory)
-"Ug" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
 "Ur" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/machinery/light/exterior/outdoors{
-	dir = 1
-	},
-/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
-/area/lavaland/surface/outdoors)
-"Uw" = (
-/obj/item/stack/ore,
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/mob/living/basic/abandoned_minebot,
+/obj/machinery/light_construct/small,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Ux" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Uy" = (
-/obj/structure/sign/poster/ripped/directional/north,
+/obj/effect/turf_decal,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/burn,
 /obj/effect/decal/cleanable/generic,
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/turf_decal/delivery,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"UG" = (
-/obj/effect/mapping_helpers/turfs/damage,
-/obj/effect/mapping_helpers/no_lava,
-/turf/simulated/floor/plasteel/lavaland_air{
-	icon_state = "freezerfloor"
+/area/ruin/unpowered/althland_factory)
+"Uy" = (
+/obj/structure/table_frame,
+/obj/structure/sign/poster/ripped/directional/south,
+/obj/item/robotanalyzer,
+/obj/item/clothing/head/welding,
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
 	},
-/area/lavaland/surface/outdoors)
+/area/ruin/unpowered/althland_factory)
 "UI" = (
 /turf/template_noop,
 /area/template_noop)
 "UJ" = (
-/obj/structure/shelf/supply,
-/obj/effect/spawner/random/loot,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/lavaland_air,
+/area/lavaland/surface/outdoors)
 "UO" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/conveyor/west{
@@ -2667,12 +2007,21 @@
 /turf/simulated/floor/plating/lavaland_air,
 /area/ruin/unpowered/althland_factory)
 "UP" = (
+<<<<<<< HEAD
 /obj/item/stack/sheet/metal,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
 /obj/structure/extinguisher_cabinet/directional/north,
+=======
+/obj/structure/noticeboard{
+	dir = 1;
+	pixel_y = -27
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/generic,
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "Vg" = (
 /obj/effect/turf_decal/box/red,
 /obj/effect/decal/cleanable/blood/gibs/robot/gib,
@@ -2683,81 +2032,29 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
-"Vh" = (
-/obj/effect/mapping_helpers/turfs/rust/maybe,
-/obj/effect/mapping_helpers/no_lava,
-/turf/simulated/wall/r_wall,
-/area/lavaland/surface/outdoors)
-"VF" = (
-/obj/effect/turf_decal,
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
-/obj/effect/mapping_helpers/turfs/burn,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"VP" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Wh" = (
 /obj/effect/turf_decal/delivery/white/hollow,
 /obj/structure/closet/crate,
 /obj/effect/spawner/random/loot,
 /obj/effect/decal/cleanable/dirt,
-/obj/item/gps/ruin{
-	pixel_x = -32;
-	gpstag = "Althland Mining Company Minebot Home Base (Site M8)"
+/obj/machinery/light_construct/small{
+	dir = 8
 	},
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Wk" = (
 /obj/effect/mapping_helpers/turfs/rust/maybe,
 /turf/simulated/wall/r_wall,
 /area/ruin/unpowered/althland_factory)
 "Wn" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/damage,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/mining_and_processing)
-"Wz" = (
-/obj/structure/disposalpipe/segment,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory)
-"WL" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/mineral/smart_hopper{
-	dir = 8
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/obj/effect/mapping_helpers/turfs/rust/maybe,
+/obj/structure/lattice/lava,
+/turf/simulated/floor/lava/mapping_lava,
+/area/lavaland/surface/outdoors)
 "WN" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/conveyor/west{
@@ -2773,36 +2070,29 @@
 /obj/structure/disposalpipe/broken,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "WR" = (
+/obj/structure/table,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light_construct/small{
 	dir = 1
 	},
 /obj/effect/spawner/random/loot,
 /obj/structure/sign/poster/official/space_cops/directional/north,
-/obj/structure/table/reinforced,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Xb" = (
-/obj/effect/spawner/window/reinforced/plasma/grilled,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"Xk" = (
-/obj/structure/disposalpipe/broken{
-	dir = 1
-	},
+/obj/structure/table,
+/obj/effect/spawner/random/loot,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/noticeboard{
-	dir = 4;
-	pixel_x = -32
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
 	},
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "Xo" = (
 /obj/structure/shelf/service,
 /obj/item/clothing/gloves/janitor,
@@ -2810,45 +2100,25 @@
 /obj/item/storage/belt/janitor,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "Xp" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
+/obj/structure/table/reinforced,
 /obj/item/circuitboard/aiupload_broken,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/obj/effect/decal/cleanable/dirt,
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "Xq" = (
+/obj/structure/sign/poster/official/state_laws/directional/south,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock/external/glass,
-/obj/effect/mapping_helpers/airlock/autoname,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
+/obj/machinery/conveyor/west{
+	layer = 1.9;
+	plane = -6
 	},
-/area/ruin/unpowered/althland_factory/dorms)
-"XD" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
+/obj/effect/decal/cleanable/blood/gibs/robot/gib{
+	pixel_y = 9
 	},
-/area/ruin/unpowered/althland_factory/lab)
-"XG" = (
-/obj/structure/lattice/catwalk/mining,
-/obj/structure/marker_beacon/dock_marker,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/simulated/floor/lava/mapping_lava,
-/area/lavaland/surface/outdoors)
+/turf/simulated/floor/plating/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "XI" = (
 /obj/item/circuitboard/cyborgrecharger,
 /obj/structure/disposalpipe/segment/corner{
@@ -2860,28 +2130,14 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "XM" = (
-/obj/machinery/power/terminal{
-	dir = 8
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "0-4"
-	},
-/obj/structure/table/holotable,
-/obj/item/stack/sheet/mineral/uranium/fifty,
-/obj/item/paper/instruction/pacman_generator{
-	pixel_x = -8;
-	pixel_y = 7
-	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/structure/machine_frame,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "XV" = (
 /obj/effect/turf_decal/loading_area{
 	dir = 4
@@ -2892,37 +2148,19 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Ya" = (
 /obj/item/stack/ore,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/mapping_helpers/turfs/damage,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
-"Yi" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/structure/cable/extra_insulated{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
-"Yo" = (
-/obj/effect/mapping_helpers/turfs/burn,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/area/ruin/unpowered/althland_factory)
 "Ys" = (
 /obj/structure/sign/poster/ripped/directional/north,
 /obj/item/rack_parts,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "YB" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -2934,10 +2172,16 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "YO" = (
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
+/obj/effect/turf_decal{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/disposalpipe/broken,
 /turf/simulated/floor/plating/lavaland_air,
-/area/lavaland/surface/outdoors)
+/area/ruin/unpowered/althland_factory)
 "YS" = (
 /obj/structure/chair/light{
 	dir = 1
@@ -2948,28 +2192,19 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "YW" = (
-/obj/structure/table/holotable,
-/obj/effect/spawner/random/food_trash,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/turfs/burn,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/dorms)
+/obj/effect/mapping_helpers/turfs/damage,
+/obj/effect/decal/cleanable/generic,
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/lavaland_air,
+/area/lavaland/surface/outdoors)
 "YZ" = (
+/obj/structure/door_assembly/door_assembly_mhatch,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/computer/nonfunctional,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/mining_and_processing)
+/turf/simulated/floor/plasteel/lavaland_air,
+/area/ruin/unpowered/althland_factory)
 "Zo" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/ash,
@@ -2977,32 +2212,20 @@
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "Zz" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock/engineering{
-	dir = 1
-	},
-/obj/structure/cable/extra_insulated{
-	icon_state = "4-8"
-	},
-/obj/effect/mapping_helpers/airlock/autoname,
-/turf/simulated/floor/pod/light/lavaland_air{
-	oxygen = 0;
-	nitrogen = 0
-	},
-/area/ruin/unpowered/althland_factory/lab)
+/obj/item/stack/rods,
+/obj/effect/mapping_helpers/no_lava,
+/turf/simulated/floor/plating/asteroid/basalt/lava_land_surface,
+/area/lavaland/surface/outdoors)
 "ZG" = (
+/obj/structure/door_assembly/door_assembly_mai,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
 /turf/simulated/floor/pod/light/lavaland_air{
 	oxygen = 0;
 	nitrogen = 0
 	},
-/area/ruin/unpowered/althland_factory/dorms)
+/area/ruin/unpowered/althland_factory)
 "ZN" = (
 /obj/structure/disposalpipe/broken{
 	dir = 1
@@ -3011,31 +2234,39 @@
 /obj/effect/mapping_helpers/turfs/damage,
 /obj/effect/decal/cleanable/generic,
 /turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
+/area/ruin/unpowered/althland_factory)
 "ZQ" = (
-/obj/effect/decal/cleanable/glass,
-/obj/structure/grille/broken,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"ZR" = (
+/obj/effect/turf_decal/box/red,
+/obj/effect/decal/cleanable/blood/gibs/robot/gib,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mob_spawn/human/corpse/charredskeleton,
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/lab)
-"ZT" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/janitorialcart/full{
+/obj/machinery/light_construct/small{
 	dir = 8
 	},
-/turf/simulated/floor/plating/lavaland_air,
-/area/ruin/unpowered/althland_factory/dorms)
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
+"ZR" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/turfs/burn,
+/obj/machinery/light_construct/small{
+	dir = 4
+	},
+/turf/simulated/floor/pod/light/lavaland_air{
+	oxygen = 0;
+	nitrogen = 0
+	},
+/area/ruin/unpowered/althland_factory)
 
 (1,1,1) = {"
 IF
 IF
 IF
 IF
-IF
+UI
+UI
+UI
 UI
 UI
 UI
@@ -3075,8 +2306,10 @@ IF
 IF
 IF
 IF
-IF
-IF
+UI
+UI
+UI
+UI
 UI
 UI
 UI
@@ -3116,20 +2349,22 @@ IF
 IF
 IF
 IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
 UI
 UI
 UI
 UI
-IF
-IF
-IF
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
 UI
 UI
 UI
@@ -3148,28 +2383,30 @@ UI
 UI
 "}
 (4,1,1) = {"
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+UI
+UI
+UI
 UI
 IF
 IF
 IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
+UI
+UI
+UI
 UI
 UI
 UI
@@ -3187,29 +2424,31 @@ UI
 UI
 "}
 (5,1,1) = {"
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
 UI
 UI
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
+UI
 UI
 UI
 UI
@@ -3263,6 +2502,8 @@ UI
 UI
 UI
 UI
+UI
+UI
 "}
 (7,1,1) = {"
 UI
@@ -3275,9 +2516,50 @@ IF
 IF
 IF
 IF
-kX
-gs
-Au
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+"}
+(8,1,1) = {"
+UI
+UI
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+IF
+kB
+kB
+kB
 kB
 kB
 Cb
@@ -3302,66 +2584,70 @@ UI
 UI
 UI
 UI
-"}
-(8,1,1) = {"
-UI
-UI
-UI
-IF
-IF
-IF
-IF
-vg
-vg
-vg
-yu
-vg
-vg
-NN
-Gk
-vg
-vg
-vg
-IF
-dW
-dW
-IF
-IF
-IF
-UI
-UI
-UI
-UI
-UI
-UI
-UI
-UI
-UI
-UI
-UI
 UI
 UI
 "}
 (9,1,1) = {"
 UI
 UI
+UI
 IF
 IF
 IF
 IF
-IF
-vg
+Wk
+Wk
+Wk
 rn
+Wk
+NN
+Gk
+Gk
+NN
+Wk
+kB
+IF
+dW
+dW
+IF
+IF
+IF
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+"}
+(10,1,1) = {"
+UI
+UI
+UI
+IF
+IF
+IF
+IF
+Wk
+ow
 gX
-dN
+mJ
 Wh
 yF
 ji
-Yo
-uz
-TE
-vg
-Hl
+Ik
+ut
+Wk
+kB
+Wk
 WN
 dW
 dW
@@ -3380,28 +2666,30 @@ UI
 UI
 UI
 UI
+UI
+UI
 "}
-(10,1,1) = {"
+(11,1,1) = {"
+UI
+UI
 UI
 IF
 IF
 IF
 IF
-IF
-IF
-vg
-mJ
+bL
+Ik
 Tu
 iK
 fb
 gd
-TR
+TI
 JV
 Tu
-CG
-vg
-PB
-uV
+bL
+kB
+Wk
+PI
 bq
 dW
 dW
@@ -3419,27 +2707,29 @@ UI
 UI
 UI
 UI
+UI
+UI
 "}
-(11,1,1) = {"
+(12,1,1) = {"
+UI
+UI
+UI
 IF
 IF
 IF
 IF
-wO
-IF
-dW
-vg
+Wk
 ve
 CX
 ft
 oI
-VF
-AN
-ji
-TR
-WL
-vg
+jB
 EE
+ji
+ln
+Wk
+kB
+Wk
 UO
 Su
 fZ
@@ -3458,69 +2748,73 @@ UI
 UI
 UI
 UI
+UI
+UI
 "}
-(12,1,1) = {"
+(13,1,1) = {"
+UI
+UI
+UI
 IF
 IF
-dW
-dW
-Qx
-dW
-Ng
-vg
+IF
+IF
+Wk
 rE
 rE
 qy
-fO
-HZ
+Tu
+jI
 PJ
 XV
-Pb
-vM
-vg
-iu
-hB
-jB
-md
+Ur
+Wk
+kB
+Wk
+rq
+Dk
+hX
 up
 IF
 dW
 IF
 IF
-HC
-HC
-HC
-HC
-HC
-HC
-HC
+Wk
+Wk
+Wk
+Wk
+Wk
+Wk
+Wk
+UI
+UI
 UI
 UI
 UI
 "}
-(13,1,1) = {"
+(14,1,1) = {"
+UI
+UI
+UI
+UI
 IF
-LM
-YO
-dW
-YO
-dV
-kg
-vg
-Uy
-sn
+IF
+IF
+Wk
+Ro
+EE
 RA
 xh
 hV
 kp
-HZ
-Qj
-Fk
-vg
-Dk
-hX
+PQ
+yV
+Wk
+kB
+Wk
+kK
 tG
-oT
+CL
 WN
 dW
 dW
@@ -3528,35 +2822,37 @@ IF
 IF
 dW
 dW
-Gg
-UJ
+iK
+vL
 eo
 vL
-HC
+Wk
+UI
+UI
 UI
 UI
 UI
 "}
-(14,1,1) = {"
+(15,1,1) = {"
+UI
+UI
+UI
+UI
+IF
+IF
+IF
+Wk
+HC
+Tw
+TI
+mW
+JL
+Ik
 IF
 dW
-YO
-IF
-YO
-YO
-Ro
-vg
-Tw
-Tw
-TR
-mW
-PQ
-Ik
-je
-MN
-yV
-vg
-Dk
+Wk
+kB
+Wk
 lf
 Ez
 aZ
@@ -3569,38 +2865,40 @@ IF
 dW
 IF
 IF
-Uw
-dA
-HC
+RM
+gs
+Wk
+UI
+UI
 UI
 UI
 UI
 "}
-(15,1,1) = {"
+(16,1,1) = {"
+UI
+UI
+UI
+UI
 IF
+IF
+IF
+Wn
+Pb
+xi
+HG
+sn
+NN
+Wn
 dW
-IF
-IF
-IF
-YO
-od
-vg
-eu
-LR
-JL
-Aw
-ka
-MN
-MN
-MN
-za
-vg
-Kd
-bG
+dW
+kB
+kB
+Wk
+cs
 dm
 Mk
 UO
-Qq
+Ks
 Wk
 kB
 IF
@@ -3610,118 +2908,124 @@ dW
 dW
 IF
 JO
-HC
+Wk
 UI
 UI
-UI
-"}
-(16,1,1) = {"
-IF
-dW
-YO
-IF
-IF
-dW
-od
-xi
-sn
-sn
-aC
-Wn
-ka
-MN
-MN
-je
-ow
-vg
-Dk
-UO
-tw
-Ks
-OE
-Si
-bL
-kB
-kB
-dW
-dW
-dW
-dW
-IF
-IF
-HC
 UI
 UI
 UI
 "}
 (17,1,1) = {"
+UI
+UI
+UI
+UI
 IF
-YO
-YO
-YO
-YO
+IF
 dW
-od
-vg
-YZ
-ab
+dW
 Ik
-jt
-ka
-TR
-MN
-TR
-dY
-vg
-Dk
-UO
-pM
-Cp
-WN
-jZ
+BS
+jd
+ab
+NN
+Wn
+dW
+IF
+kB
+kB
 Wk
+AS
+tw
+bJ
+OE
+fj
+bL
 kB
 kB
-HC
-IF
+dW
+dW
+dW
 dW
 IF
 IF
-IF
-dW
+Wk
+UI
+UI
 UI
 UI
 UI
 "}
 (18,1,1) = {"
+UI
+UI
+UI
+UI
+IF
 IF
 dW
-YO
-YO
-YO
 dW
 od
-vg
-vg
-vg
-DD
+od
+Dk
+jt
+NN
+Wk
+dW
+kB
+kB
+Wk
+Wk
+UO
+pM
+Cp
+WN
+Wk
+Wk
+kB
+kB
+Wk
+IF
+dW
+IF
+IF
+IF
+dW
+UI
+UI
+UI
+UI
+UI
+"}
+(19,1,1) = {"
+UI
+UI
+UI
+UI
+UI
+IF
+IF
+dW
+Wk
+Wk
+oT
 eF
 Ik
-ka
-je
-TR
-rs
-vg
-im
+Wk
+IF
+kB
+kB
+Wk
+Ux
 ay
-Hd
-wu
-up
-PI
-bL
+Ii
+Xp
+KN
+Wk
 kB
 kB
-HC
+kB
+Wk
 bJ
 IF
 IF
@@ -3731,36 +3035,38 @@ dW
 UI
 UI
 UI
+UI
+UI
 "}
-(19,1,1) = {"
-IF
-dW
-YO
-YO
-YO
-YO
-dW
+(20,1,1) = {"
+UI
+UI
+UI
+UI
+UI
 IF
 IF
-vg
-lo
-Bg
-Nm
-Ux
-Ux
-Ux
-Ux
-jl
-Ii
+IF
+IF
+Wk
+wO
+MN
+LM
+dV
+kB
+kB
+kB
+ka
+dA
 sL
 bq
-xZ
+RN
 UO
-PI
-bL
+Wk
 kB
 kB
-HC
+kB
+Wk
 WR
 IF
 IF
@@ -3770,37 +3076,39 @@ dW
 IF
 UI
 UI
+UI
+UI
 "}
-(20,1,1) = {"
+(21,1,1) = {"
+UI
+UI
+UI
+UI
+UI
+UI
 IF
 IF
-Gz
-Gz
-Gz
-XG
 IF
-IF
-IF
-vg
+Wk
 Hy
 ge
-NW
-Bl
-ka
-ka
-TR
-vg
-RN
+Ij
+Wk
+ja
+kB
+kB
+Wk
+TE
 uV
 TY
 MK
-kz
-PI
+Xq
 Wk
-HC
-HC
-HC
-Hs
+kB
+kB
+kB
+Wk
+LF
 Zo
 IF
 dW
@@ -3809,38 +3117,40 @@ dW
 IF
 IF
 UI
+UI
+UI
 "}
-(21,1,1) = {"
+(22,1,1) = {"
+UI
+UI
+UI
+UI
+UI
+UI
 IF
 IF
-sE
-dW
-sE
 IF
+Wk
+Wk
+Wk
+bL
+Wk
+kB
+kB
 IF
-IF
-IF
-vg
-vg
-vg
-vg
-vg
-TR
-TR
-IF
-vg
-ud
+Wk
+Qq
 pp
 RM
-Rh
+lo
 UO
-dq
+bL
+kB
+kB
+kB
 Wk
-wT
-LF
-HC
-Is
-NG
+jT
+jd
 dW
 dW
 Tl
@@ -3848,53 +3158,57 @@ dW
 IF
 IF
 IF
-"}
-(22,1,1) = {"
 UI
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-IF
-kB
-kB
-kB
-zm
-TR
-IF
-IF
-vg
-Fe
-uV
-mq
-oT
-up
-uT
-Wk
-yJ
-XD
-HC
-zR
-TI
-dW
-dW
-Ov
-dW
-IF
-IF
-IF
+UI
 "}
 (23,1,1) = {"
 UI
 UI
+UI
+UI
+UI
+UI
+UI
 IF
 IF
 IF
+kB
+kB
+kB
+kB
+kB
 IF
+IF
+Wk
+Ig
+uV
+mq
+CL
+up
+bL
+kB
+kB
+Wk
+Wk
+zR
+TI
+dW
+dW
+fA
+dW
+IF
+IF
+IF
+UI
+UI
+"}
+(24,1,1) = {"
+UI
+UI
+UI
+UI
+UI
+UI
 UI
 UI
 IF
@@ -3906,64 +3220,27 @@ IF
 IF
 GN
 IF
-vg
-Ak
-CL
-eT
-Ie
-Wz
-MT
-Sx
-XD
-Eq
-rq
+Wk
+IF
+Pz
+YO
+mj
+bG
+ka
+kB
+kB
+ka
+uT
 wW
 ZN
 dW
-uN
+dm
 BZ
-HC
+Wk
 IF
 IF
 IF
-"}
-(24,1,1) = {"
 UI
-UI
-UI
-UI
-UI
-UI
-UI
-UI
-UI
-IF
-IF
-IF
-IF
-IF
-IF
-dW
-IF
-dW
-IF
-mj
-Nl
-hg
-yk
-cs
-fW
-VP
-sP
-bA
-Xp
-IF
-IF
-Ki
-AO
-HC
-IF
-IF
 UI
 "}
 (25,1,1) = {"
@@ -3974,35 +3251,37 @@ UI
 UI
 UI
 UI
-KN
-KN
-KN
-KN
-SL
-SL
+UI
+UI
+IF
+IF
+IF
+IF
+IF
+IF
 dW
 IF
 dW
-dW
-dW
-dW
-dW
+IF
+rM
+Nl
+IF
 PB
-jI
-Pk
-rp
-Wk
+ka
+kB
+kB
+ka
 Ge
 zq
-Qc
-Pz
-ne
-dL
-RP
-me
-HC
 IF
 IF
+Ya
+dN
+Wk
+IF
+IF
+UI
+UI
 UI
 "}
 (26,1,1) = {"
@@ -4013,35 +3292,37 @@ UI
 UI
 UI
 UI
-KN
-YW
-YS
-KN
-mo
-dW
-dW
-Kl
-Vh
-Kl
-dW
+Wk
+Wk
+Wk
+Wk
+bL
+bL
 dW
 IF
 dW
-jV
-oJ
-Ij
+dW
+dW
+dW
+dW
+dW
+dW
+rp
+Wk
+kB
+Wk
 Wk
 xb
-zq
-vC
+uz
+ne
 Tp
 ZR
-fA
-HC
-HC
-HC
+me
+Wk
 IF
 IF
+UI
+UI
 UI
 "}
 (27,1,1) = {"
@@ -4052,35 +3333,37 @@ UI
 UI
 UI
 UI
-KN
-As
-Hh
-Im
-SL
+Wk
+Be
+gZ
+NN
+mo
 dW
 dW
-dW
-Vh
-Kl
-Kl
-dW
-dW
-Wk
-Wk
-Wk
-Wk
-Wk
-lV
-yj
-lV
-kU
-fX
-Pn
-HC
 kB
+kB
+kB
+dW
+dW
+IF
+dW
+dW
+Ij
+Wk
+kB
+kB
+Wk
+HW
+yj
+je
+kU
+Wk
+Wk
+Wk
 IF
 IF
-IF
+UI
+UI
 UI
 "}
 (28,1,1) = {"
@@ -4091,35 +3374,37 @@ UI
 UI
 UI
 UI
-KN
+Wk
+As
+Hh
 LQ
-gZ
-KN
-Bm
+TI
 dW
 dW
-IF
-IF
 dW
-Kl
-Kl
+kB
+kB
+kB
 dW
-KN
-Ig
-xe
-IF
-HC
-HC
-HC
-HC
-Zz
-ln
-HC
-HC
+dW
+dW
+dW
+Wk
+Wk
+kB
+kB
+Wk
+Im
+GX
+kX
+lV
+Wk
 kB
 IF
 IF
 IF
+UI
+UI
 UI
 "}
 (29,1,1) = {"
@@ -4130,36 +3415,38 @@ UI
 UI
 UI
 UI
-KN
-KN
-KN
-KN
+Wk
 fp
-IF
-dW
-dW
-dW
-dW
-IF
-Kl
-IF
+YS
+NN
+kl
 dW
 dW
 IF
-Eg
-HC
-ut
+IF
+dW
+kB
+kB
+dW
+dW
+kB
+kB
+kB
+kB
+kB
+Wk
+Wk
 zF
 Tn
-AY
-JK
-ES
-HC
-kB
+Wk
+Wk
 kB
 IF
 IF
 IF
+UI
+UI
+UI
 "}
 (30,1,1) = {"
 UI
@@ -4169,36 +3456,38 @@ UI
 UI
 UI
 UI
-KN
-Iz
-Kf
-KN
-Ya
-Fb
+Wk
+NN
+NN
+NN
+Qj
+IF
 dW
-Kl
 dW
 dW
 dW
 IF
+kB
 IF
 dW
-UG
+dW
 IF
-IF
-HC
+kB
+kB
+LH
+yd
 XM
 xq
-XD
-GO
-vE
-yq
-HC
-HC
+JK
+Lw
+Wk
+kB
 kB
 IF
 IF
 IF
+UI
+UI
 "}
 (31,1,1) = {"
 UI
@@ -4208,36 +3497,38 @@ UI
 UI
 UI
 UI
-KN
-rC
-eD
-Im
-Ht
-aS
-KN
-KN
-KN
-YB
+Wk
+HJ
+cj
+NN
+Ya
+Fb
+dW
+kB
 dW
 dW
-tk
-KN
+dW
 IF
 IF
+dW
+kB
 IF
-HC
+IF
+kB
+kB
+gL
 HW
-xq
-fX
-pT
-RU
-qq
-FT
-HC
-kB
+GO
+vE
+Uy
+Wk
+Wk
 kB
 IF
 IF
+IF
+UI
+UI
 "}
 (32,1,1) = {"
 UI
@@ -4247,36 +3538,38 @@ UI
 UI
 UI
 UI
-KN
-zc
-cj
-KN
-Ys
-vy
-GV
-Xk
-WQ
-gj
-xj
-IF
+Wk
+yJ
+dY
+LQ
+dm
+aS
+Wk
+Wk
+Wk
+YB
 dW
-KN
-KN
-KN
-KN
-HC
-Vg
-ja
-TI
-XI
-xJ
-Hz
-rM
-HC
+dW
+bL
+Wk
+kB
+kB
+kB
+Wk
+Wk
+Wk
+CL
+pT
+RU
+fW
+FT
+Wk
 kB
 kB
 IF
 IF
+UI
+UI
 "}
 (33,1,1) = {"
 UI
@@ -4286,36 +3579,38 @@ UI
 UI
 UI
 UI
-KN
-KN
-KN
-KN
-LA
+Wk
+Kl
+Kf
+NN
+Ys
+vy
+GV
 PO
-Lw
-kF
-OJ
-tf
-If
-kl
-yR
+WQ
+gj
+Pk
+IF
+dW
+Wk
 yE
-MQ
-kK
-jT
-gL
-JA
-HG
-RP
+yE
+yE
+Wk
+Vg
+ZQ
+TI
+XI
+xJ
+Hz
+dq
+Wk
+kB
+kB
 IF
 IF
-Gg
-BK
-HC
-oF
-St
-HC
-IF
+UI
+UI
 "}
 (34,1,1) = {"
 UI
@@ -4324,37 +3619,39 @@ UI
 UI
 UI
 UI
-IF
-KN
-Xo
-hP
-KN
+UI
+Wk
+NN
+NN
+NN
+Tu
+tf
 Mv
-KN
-gh
-Mv
-KN
-KN
+dm
+Iz
+fA
+CG
+Rh
 UP
-bQ
-gn
+Wk
+kB
 fL
 Sq
-gn
-gn
+Wk
+JA
 yH
-Yi
-BS
-fR
-dW
+Ik
 IF
-KD
-TI
-AS
-XD
-XD
-AS
 IF
+iK
+BK
+Wk
+kB
+kB
+kB
+IF
+IF
+UI
 "}
 (35,1,1) = {"
 UI
@@ -4362,38 +3659,40 @@ UI
 UI
 UI
 UI
+UI
 IF
-IF
-KN
-yR
+Wk
+Xo
+hP
+NN
 ZG
-As
-Ug
-KN
-Mm
-eJ
-cj
-KN
-GX
-jd
-SL
-yd
-xj
-td
-RB
-ZQ
-oM
-bS
-IF
-dW
+NN
+NN
+LQ
+NN
+NN
+xZ
+Ge
+Pk
+Fe
+HZ
+UJ
+Nm
+YZ
+Ik
+Ya
+fR
 dW
 IF
-xs
-HC
-CY
-St
-HC
-Ur
+KD
+TI
+ka
+kB
+kB
+kB
+IF
+IF
+UI
 "}
 (36,1,1) = {"
 UI
@@ -4403,36 +3702,38 @@ UI
 UI
 IF
 IF
-KN
-KN
-ZT
-HJ
-Fl
-KN
-uU
-Be
+Wk
+yR
+AO
+As
+Ik
+NN
+Mm
+eJ
+cj
+NN
 pr
-KN
-kf
-Ug
-Jr
-KN
-KN
-mv
-KN
-HC
-Cn
-Pw
+jd
+zc
+Wk
+kB
+kB
+YW
+Wk
+kg
+bS
 IF
 dW
 dW
 IF
-fj
-HC
-qn
+vM
+Wk
 kB
 kB
 kB
+kB
+IF
+IF
 "}
 (37,1,1) = {"
 UI
@@ -4442,36 +3743,38 @@ UI
 UI
 IF
 IF
+Wk
+Wk
+Hl
+hB
+qn
+NN
+uU
+Ak
+za
+NN
+kf
+Ik
+Jr
+Wk
+eD
+Zz
+wu
+Wk
+oJ
+Pw
 IF
-KN
-KN
-KN
-KN
-KN
-KN
-KN
-KN
-KN
-KN
-Xq
-KN
-KN
-kB
-kB
-kB
-HC
-HC
-HC
-HC
 dW
 dW
-dW
-HC
-HC
+IF
+Xb
+Wk
 kB
 kB
 kB
 kB
+IF
+IF
 "}
 (38,1,1) = {"
 UI
@@ -4479,38 +3782,40 @@ UI
 UI
 UI
 UI
-UI
 IF
 IF
 IF
-IF
-IF
-UI
-UI
-UI
+Wk
+Wk
+Wk
+Wk
+Wk
+Wk
+Wk
+Wk
+Wk
+ud
+dV
+Wk
+Wk
 kB
 kB
 kB
-Xb
-xj
-Xb
-qn
-kB
-kB
-kB
-UI
-UI
-UI
+Wk
+Wk
+Wk
+Wk
 dW
 dW
 dW
-dW
-dW
+Wk
+Wk
+kB
+kB
+kB
+kB
+kB
 IF
-kB
-kB
-kB
-kB
 "}
 (39,1,1) = {"
 UI
@@ -4519,37 +3824,39 @@ UI
 UI
 UI
 UI
-UI
 IF
 IF
 IF
-UI
-UI
-UI
-UI
-UI
-kB
-kB
-Xb
-xj
-Xb
-kB
-kB
-kB
-kB
-UI
-UI
-UI
-UI
 IF
 IF
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+UI
+kB
+kB
+kB
+UI
+UI
+UI
+dW
+dW
+dW
+dW
 dW
 IF
+kB
+kB
+kB
+kB
+kB
 IF
-kB
-kB
-kB
-kB
 "}
 (40,1,1) = {"
 UI
@@ -4559,6 +3866,12 @@ UI
 UI
 UI
 UI
+IF
+IF
+IF
+UI
+UI
+UI
 UI
 UI
 UI
@@ -4569,26 +3882,22 @@ UI
 UI
 kB
 kB
-KN
-Xq
-KN
 kB
-kB
-kB
-kB
-UI
-UI
 UI
 UI
 UI
 UI
 IF
-UI
-UI
+IF
+dW
+IF
+IF
 kB
 kB
 kB
 kB
+kB
+IF
 "}
 (41,1,1) = {"
 UI
@@ -4606,13 +3915,14 @@ UI
 UI
 UI
 UI
+UI
+UI
+UI
+UI
+UI
+UI
 kB
 kB
-LH
-kB
-kB
-kB
-kB
 kB
 UI
 UI
@@ -4620,12 +3930,13 @@ UI
 UI
 UI
 UI
+IF
 UI
 UI
-UI
-UI
-UI
-UI
-UI
-UI
+kB
+kB
+kB
+kB
+kB
+kB
 "}

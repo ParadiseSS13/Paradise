@@ -290,7 +290,7 @@
 
 		// Imports and exports
 		if("import")
-			var/json = tgui_input_text(usr, "Provide configuration JSON below.", "Load Config", nttc.nttc_serialize(), multiline = TRUE)
+			var/json = tgui_input_text(usr, "Provide configuration JSON below.", "Load Config", nttc.nttc_serialize(), multiline = TRUE, encode = FALSE)
 			if(isnull(json))
 				return
 			if(nttc.nttc_deserialize(json, usr.ckey))
@@ -327,7 +327,8 @@
 			link_password = new_password
 
 		if("add_filter")
-			var/name_to_add = tgui_input_text(usr, "Enter a name to add to the filtering list", "Name Entry")
+			// This is a stripped input because I did NOT come this far for this system to be abused by HTML injection
+			var/name_to_add = tgui_input_text(usr, "Enter a name to add to the filtering list", "Name Entry", encode = FALSE)
 			if(!name_to_add)
 				return
 			if(name_to_add in nttc.filtering)

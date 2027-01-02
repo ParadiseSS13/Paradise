@@ -115,8 +115,7 @@ SUBSYSTEM_DEF(economy)
 		SUPPLY_MATERIALS,
 		SUPPLY_MISC,
 		SUPPLY_VEND,
-		SUPPLY_SHUTTLE,
-		SUPPLY_CONTRABAND
+		SUPPLY_SHUTTLE
 	)
 	///The modifier on crate prices to multiple the price by.
 	var/pack_price_modifier = 1

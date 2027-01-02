@@ -136,6 +136,7 @@
 	. = ..()
 	add_verb(H, /mob/living/carbon/human/proc/sop_legal)
 	add_verb(H, /mob/living/carbon/human/proc/space_law)
+<<<<<<< HEAD
 
 /datum/outfit/job/officer/preview_layered_icon(species, body_parts, backpack_choice = GBACKPACK, monitor_head = FALSE)
 	var/list/icon/icon_layers = ..()
@@ -197,3 +198,5 @@
 		final_icon.Blend(worn_item.color, ICON_MULTIPLY)
 	qdel(worn_item)
 	return final_icon
+=======
+>>>>>>> parent of 3c45ec56a62 (Merge branch 'quirk-refactoring' of github.com:iramoye/Paradise into quirk-refactoring)

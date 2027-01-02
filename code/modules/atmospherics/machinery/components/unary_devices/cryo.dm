@@ -192,7 +192,7 @@
 		temperature_archived = air_contents.temperature()
 		heat_gas_contents()
 
-	if(temperature_archived != air_contents.temperature())
+	if(abs(temperature_archived-air_contents.temperature()) > 1)
 		parent.update = 1
 
 
