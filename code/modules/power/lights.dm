@@ -304,6 +304,8 @@
 	var/fire_mode = FALSE // if true, the light swaps over to emergency colour
 	var/no_emergency = FALSE	// if true, this light cannot ever have an emergency mode
 
+	var/disassembling = FALSE
+
 /**
   * # Small light fixture
   *
@@ -750,7 +752,8 @@
 	return TRUE
 
 /obj/machinery/light/deconstruct(disassembled = TRUE)
-	if(!(flags & NODECONSTRUCT))
+	if(!(flags & NODECONSTRUCT) && !disassembling)
+		disassembling = TRUE
 		var/cur_stage = 2
 		if(!disassembled)
 			cur_stage = 1
