@@ -18,6 +18,8 @@
 	siemens_strength = 1
 	damage_deflection = 10
 	move_resist = INFINITY
+	powermon_cat = POWERMON_DEVICE_CAT_LOAD
+	powermon_class = POWERMON_DEVICE_CLASS_APCS
 
 	/*** APC construction vars***/
 	// These exist here and not as defines in `apc_defines.dm` so they can be modified for `test_apc_construction.dm`.

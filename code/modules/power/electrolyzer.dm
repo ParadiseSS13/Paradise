@@ -6,6 +6,8 @@
 	icon_state = "electrolyzer_off"
 	density = TRUE
 	active_power_consumption = 350000
+	powermon_cat = POWERMON_DEVICE_CAT_LOAD
+	powermon_class = POWERMON_DEVICE_CLASS_OTHR
 	/// whether or not we're actively using power/seeking water vapor in the air
 	var/on = FALSE
 	/// minimum water vapor present before starting to process gas
@@ -13,6 +15,12 @@
 	/// maximum water vapor we pull from the atmosphere in a single tick
 	var/extraction_rate = 5
 	var/board_path = /obj/item/circuitboard/electrolyzer
+
+/obj/machinery/power/electrolyzer/powermon_status()
+	if(!on)
+		return "Inactive"
+
+	return "Drawing [active_power_consumption]W"
 
 /obj/machinery/power/electrolyzer/Initialize(mapload)
 	. = ..()

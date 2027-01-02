@@ -7,6 +7,8 @@
 	name = "treadmill"
 	desc = "A power-generating treadmill."
 	layer = 2.2
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_OTHR
 
 	var/speed = 0
 	var/friction = 0.15		// lose this much speed every ptick
@@ -16,10 +18,18 @@
 	var/list/mobs_running[0]
 	var/id = null			// for linking to monitor
 
+	var/last_gen =  0 // Last power generated
+
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = PROC_REF(on_atom_entered),
 		COMSIG_ATOM_EXITED = PROC_REF(on_atom_exited),
 	)
+
+/obj/machinery/power/treadmill/powermon_status()
+	if(last_gen == 0)
+		return "Inactive"
+
+	return "Generating [last_gen]W"
 
 /obj/machinery/power/treadmill/Initialize(mapload)
 	. = ..()
@@ -58,6 +68,7 @@
 		A.throw_at(get_distant_turf(get_turf(src), REVERSE_DIR(dir), dist), A.throw_range, A.throw_speed, null, 1)
 
 /obj/machinery/power/treadmill/process()
+	last_gen = 0
 	if(!anchored)
 		speed = 0
 		update_icon()
@@ -94,6 +105,7 @@
 		throw_off(A)
 
 	var/output = get_power_output()
+	last_gen = output
 	if(output)
 		produce_direct_power(output)
 	update_icon()

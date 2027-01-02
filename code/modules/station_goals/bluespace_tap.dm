@@ -85,6 +85,9 @@
 	density = TRUE
 	interact_offline = TRUE
 	luminosity = 1
+	powermon_cat = POWERMON_DEVICE_CAT_LOAD
+	powermon_class = POWERMON_DEVICE_CLASS_OTHR
+
 
 	/// list of possible products
 	var/static/product_list = list(
@@ -154,6 +157,14 @@
 	var/dirty = FALSE
 	/// Internal radio to handle announcements over engineering
 	var/obj/item/radio/radio
+
+
+/obj/machinery/power/bluespace_tap/powermon_status()
+	if((mining_power + stabilizer_power) == 0)
+		return "Inactive"
+
+	return "Drawing [mining_power + stabilizer_power]W"
+
 
 /obj/machinery/power/bluespace_tap/Initialize(mapload)
 	. = ..()

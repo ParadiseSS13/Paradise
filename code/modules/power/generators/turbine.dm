@@ -122,6 +122,8 @@
 	icon_state = "turbine"
 	density = TRUE
 	resistance_flags = FIRE_PROOF
+	powermon_cat = POWERMON_DEVICE_CAT_SUPP
+	powermon_class = POWERMON_DEVICE_CLASS_GENS
 	var/opened = FALSE
 	var/obj/machinery/power/compressor/compressor
 	var/turf/simulated/outturf
@@ -129,6 +131,12 @@
 	/// If the turbine is outputing enough to visibly affect its sprite
 	var/generator_threshold = FALSE
 	var/productivity = 1
+
+/obj/machinery/power/turbine/powermon_status()
+	if(lastgen == 0)
+		return "Inactive"
+
+	return "Generating [lastgen]W"
 
 /obj/machinery/computer/turbine_computer
 	name = "gas turbine control computer"

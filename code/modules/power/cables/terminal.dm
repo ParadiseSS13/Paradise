@@ -10,6 +10,9 @@
 	level = 1
 	plane = FLOOR_PLANE
 	layer = WIRE_TERMINAL_LAYER //a bit above wires
+	// Hidden because we look up the master's device parameters not the terminals
+	powermon_cat = POWERMON_DEVICE_CAT_HLOD
+	powermon_class = POWERMON_DEVICE_CLASS_HDDN
 	var/obj/machinery/power/master = null
 
 
