@@ -8740,6 +8740,9 @@
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_y = -32
 	},
+/obj/structure/chair/stool{
+	dir = 8
+	},
 /turf/simulated/floor/wood,
 /area/station/service/bar)
 "biY" = (
@@ -67205,6 +67208,11 @@
 /obj/effect/turf_decal/tiles/department/science,
 /turf/simulated/floor/plasteel/white,
 /area/station/science/research)
+"qcW" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/sink/kitchen/directional/north,
+/turf/simulated/floor/wood,
+/area/station/service/bar)
 "qdp" = (
 /obj/machinery/camera{
 	c_tag = "Medbay Main Hallway- Surgical Junction";
@@ -74663,6 +74671,7 @@
 "szL" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light,
+/obj/effect/spawner/random/instrument/piano,
 /turf/simulated/floor/wood,
 /area/station/service/bar)
 "szM" = (
@@ -129431,7 +129440,7 @@ aIr
 bQR
 buV
 bsp
-hvW
+qcW
 azy
 aLC
 lwe

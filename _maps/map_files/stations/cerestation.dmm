@@ -49465,6 +49465,7 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
+/obj/machinery/chem_master/condimaster,
 /turf/simulated/floor/carpet/royalblack,
 /area/station/service/bar)
 "jtA" = (
@@ -91248,6 +91249,13 @@
 /obj/structure/dispenser/oxygen,
 /turf/simulated/floor/plating,
 /area/station/maintenance/security/aft_port)
+"sAo" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/structure/sink/kitchen/directional/south,
+/turf/simulated/floor/wood,
+/area/station/service/bar)
 "sAp" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
@@ -138456,7 +138464,7 @@ oOg
 iDY
 uho
 eiP
-aas
+sAo
 aZZ
 lmb
 cLl

@@ -4807,10 +4807,7 @@
 /area/station/service/bar)
 "auV" = (
 /obj/structure/table/wood,
-/obj/item/book/manual/barman_recipes,
-/obj/item/reagent_containers/drinks/shaker,
-/obj/item/toy/figure/crew/bartender,
-/obj/item/reagent_containers/glass/rag,
+/obj/machinery/bottler,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/bar)
 "auX" = (
@@ -48120,6 +48117,11 @@
 /area/station/hallway/secondary/entry)
 "tBT" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/table/wood,
+/obj/item/toy/figure/crew/bartender,
+/obj/item/reagent_containers/drinks/shaker,
+/obj/item/book/manual/barman_recipes,
+/obj/item/reagent_containers/glass/rag,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/bar)
 "tCC" = (

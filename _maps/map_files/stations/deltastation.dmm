@@ -7654,6 +7654,10 @@
 	pixel_x = 10;
 	pixel_y = 3
 	},
+/obj/item/reagent_containers/drinks/shaker{
+	pixel_x = -1;
+	pixel_y = 6
+	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/bar)
 "aGF" = (
@@ -8730,16 +8734,12 @@
 /turf/simulated/wall,
 /area/station/service/bar)
 "aKr" = (
-/obj/structure/table/reinforced,
 /obj/machinery/camera{
 	c_tag = "Bar Fore-Port";
 	dir = 4;
 	pixel_y = -22
 	},
-/obj/item/reagent_containers/drinks/shaker{
-	pixel_x = -1;
-	pixel_y = 6
-	},
+/obj/machinery/economy/slot_machine,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/bar)
 "aKs" = (
@@ -99234,6 +99234,10 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/engineering/engine)
+"xMQ" = (
+/obj/machinery/economy/slot_machine,
+/turf/simulated/floor/plasteel/dark,
+/area/station/service/bar)
 "xNp" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -137469,7 +137473,7 @@ aFA
 aGB
 byt
 glz
-aIg
+xMQ
 bsq
 aOG
 aOG
@@ -137726,7 +137730,7 @@ aFA
 iIC
 cXB
 iTB
-vNm
+aIg
 bsq
 aOG
 aOG
@@ -137983,7 +137987,7 @@ aFA
 aGD
 aMi
 aJa
-aKs
+vNm
 bsq
 aOG
 aWj

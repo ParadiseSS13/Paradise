@@ -14869,10 +14869,7 @@
 /area/station/public/dorms)
 "bfk" = (
 /obj/machinery/requests_console/directional/north,
-/obj/structure/table/reinforced,
-/obj/machinery/chem_dispenser/beer{
-	pixel_y = 8
-	},
+/obj/machinery/chem_master/condimaster,
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/bar)
 "bfl" = (
@@ -40695,7 +40692,7 @@
 	c_tag = "Bar North"
 	},
 /obj/structure/table/reinforced,
-/obj/machinery/chem_dispenser/soda{
+/obj/machinery/chem_dispenser/beer{
 	pixel_y = 8
 	},
 /turf/simulated/floor/carpet/grimey,
@@ -40704,15 +40701,12 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/structure/table/reinforced,
-/obj/item/reagent_containers/drinks/flask/barflask,
-/obj/item/reagent_containers/drinks/flask/barflask,
 /obj/machinery/status_display{
 	pixel_y = 32
 	},
-/obj/item/clothing/head/that{
-	pixel_x = 4;
-	pixel_y = 6
+/obj/structure/table/reinforced,
+/obj/machinery/chem_dispenser/soda{
+	pixel_y = 8
 	},
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/bar)
@@ -41080,6 +41074,12 @@
 	dir = 4
 	},
 /obj/structure/table/reinforced,
+/obj/item/clothing/head/that{
+	pixel_x = 4;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/drinks/flask/barflask,
+/obj/item/reagent_containers/drinks/flask/barflask,
 /turf/simulated/floor/carpet/grimey,
 /area/station/service/bar)
 "dkM" = (
