@@ -100,10 +100,19 @@
 			00, 00, 00, 01
 		)
 
-	if(applied_underlay)
-		affected_turf.underlays -= applied_underlay
-	affected_turf.underlays += underlay
+	// Only set the turf's underlays once, changing its appearance is expensive
+	var/static/mutable_appearance/holder = new
+	var/list/turf_underlays = affected_turf.underlays
+	if(length(turf_underlays) == 1 && turf_underlays[1] == applied_underlay)
+		holder.underlays.Cut()
+	else
+		holder.underlays = turf_underlays
+		if(applied_underlay)
+			holder.underlays -= applied_underlay
+	holder.underlays += underlay
+	affected_turf.underlays = holder.underlays
 	// BYOND just made this appearance putting it on, so reading it back is cheap
 	applied_underlay = underlay.appearance
 
-	affected_turf.luminosity = set_luminosity
+	if(affected_turf.luminosity != set_luminosity)
+		affected_turf.luminosity = set_luminosity

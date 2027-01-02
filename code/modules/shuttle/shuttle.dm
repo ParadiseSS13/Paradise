@@ -31,6 +31,9 @@
 	var/list/ripples = list()
 	var/hidden = FALSE //are we invisible to shuttle navigation computers?
 
+	/// Highlight colour for debug mode
+	var/highlight_colour = "#ffffff" // Default to white
+
 	//these objects are indestructable
 /obj/docking_port/Destroy(force)
 	if(force)
@@ -166,9 +169,11 @@
 
 /obj/docking_port/proc/register()
 	return 0
+
 // MARK: Stationary port
 /obj/docking_port/stationary
 	name = "dock"
+	highlight_colour = "#ff0000"
 
 	var/turf_type = /turf/space
 	var/area_type = /area/space
@@ -179,6 +184,9 @@
 	. = ..()
 	if(!mapload)
 		register()
+
+	if(mapload)
+		return INITIALIZE_HINT_LATELOAD
 
 /obj/docking_port/stationary/register()
 	if(!SSshuttle)
@@ -191,9 +199,6 @@
 	if(name == "dock")
 		name = "dock[length(SSshuttle.stationary_docking_ports)]"
 
-	#ifdef DOCKING_PORT_HIGHLIGHT
-	highlight("#f00")
-	#endif
 	return 1
 
 //returns first-found touching shuttleport
@@ -235,10 +240,137 @@
 	if(owner)
 		.["owner"] = owner.ui_data(user)
 
+// MARK: Syndicate Ports
+/obj/docking_port/stationary/syndicate/evac
+	name = "404 Not Found"
+	id = "emergency_syndicate"
+	dwidth = 16
+	width = 41
+	height = 21
+	area_type = /area/syndicate_mothership
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// SST dock on CC z-level
+// also don't ask me why the "away" is actually at the base and "home" is at the hostile station
+/obj/docking_port/stationary/syndicate/sst_away
+	name = "Syndicate Base"
+	id = "sst_away"
+	dir = EAST
+	dwidth = 7
+	width = 11
+	height = 5
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// SIT dock on CC z-level
+/obj/docking_port/stationary/syndicate/sit_away
+	name = "Syndicate Base"
+	id = "sit_away"
+	dir = WEST
+	dwidth = 3
+	width = 11
+	height = 5
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// Nukie dock on CC z-level
+/obj/docking_port/stationary/syndicate/nukie_away
+	name = "syndicate base"
+	id = "syndicate_away"
+	dir = SOUTH
+	dheight = 9
+	dwidth = 5
+	height = 22
+	width = 18
+	area_type = /area/syndicate_mothership
+	turf_type = /turf/simulated/floor/plating/asteroid/snow/airless
+
+// MARK: Central Command Ports
+// Admin ship dock
+/obj/docking_port/stationary/centcom/port_one
+	name = "centcom bay 1"
+	id = "admin_away"
+	dir = SOUTH
+	dwidth = 9
+	width = 19
+	height = 18
+	timid = TRUE
+
+// Ferry shuttle dock
+/obj/docking_port/stationary/centcom/port_two
+	name = "centcom bay 2"
+	id = "ferry_away"
+	dir = WEST
+	dwidth = 2
+	height = 12
+	width = 5
+
+// Specops shuttle dock
+/obj/docking_port/stationary/centcom/port_three
+	name = "centcom bay 3"
+	id = "specops_away"
+	dir = WEST
+	dwidth = 2
+	height = 11
+	width = 5
+
+// Emergency shuttle dock
+/obj/docking_port/stationary/centcom/evac
+	name = "emergency centcom"
+	id = "emergency_away"
+	dir = EAST
+	dwidth = 16
+	height = 21
+	width = 41
+
+// Escape Pod 1
+/obj/docking_port/stationary/centcom/pod_one
+	name = "recovery ship bay 1"
+	id = "pod1_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Escape Pod 2
+/obj/docking_port/stationary/centcom/pod_two
+	name = "recovery ship bay 2"
+	id = "pod2_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Escape Pod 3
+/obj/docking_port/stationary/centcom/pod_three
+	name = "recovery ship bay 3"
+	id = "pod3_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Escape Pod 4
+/obj/docking_port/stationary/centcom/pod_four
+	name = "recovery ship bay 4"
+	id = "pod4_away"
+	dir = SOUTH
+	dwidth = 1
+	height = 4
+	width = 3
+
+// Supply Shuttle Dock
+/obj/docking_port/stationary/centcom/supply
+	name = "supply centcom"
+	id = "supply_away"
+	dir = WEST
+	dwidth = 5
+	height = 7
+	width = 12
+
 // MARK: Mobile port
 /obj/docking_port/mobile
 	name = "shuttle"
 	icon_state = "pinonclose"
+	highlight_colour = "#00ff00"
 
 	var/area/shuttle/areaInstance
 	var/list/shuttle_areas
@@ -282,10 +414,6 @@
 		areaInstance.name = name
 		areaInstance.contents += return_ordered_turfs()
 
-	#ifdef DOCKING_PORT_HIGHLIGHT
-	highlight("#0f0")
-	#endif
-
 	if(!timid)
 		register()
 	shuttle_areas = list()
@@ -295,6 +423,15 @@
 		var/area/cur_area = curT.loc
 		if(istype(cur_area, areaInstance))
 			shuttle_areas[cur_area] = TRUE
+
+	if(mapload)
+		return INITIALIZE_HINT_LATELOAD
+
+/obj/docking_port/LateInitialize()
+	. = ..()
+	#ifdef DOCKING_PORT_HIGHLIGHT
+	highlight(highlight_colour)
+	#endif
 
 /obj/docking_port/mobile/register()
 	if(!SSshuttle)
@@ -876,6 +1013,18 @@
 	uses_lockdown = TRUE
 	port_direction = EAST
 
+/obj/docking_port/mobile/engineering
+	dir = SOUTH
+	dwidth = 3
+	height = 5
+	id = "engineering"
+	name = "engineering shuttle"
+	rebuildable = TRUE
+	width = 7
+	uses_lockdown = TRUE
+	port_direction = SOUTH
+	preferred_direction = SOUTH // Yes it flies west but the port is aligned south so we dont want to rotate it
+
 /obj/docking_port/mobile/specops
 	dir = WEST
 	dwidth = 2
@@ -924,6 +1073,17 @@
 /obj/docking_port/stationary/gamma_armory/centcomm
 	id = "gamma_away"
 	name = "Central Command Gamma Armory Shuttle Dock"
+
+/obj/docking_port/stationary/engineering_outpost
+	id = "engineering_home"
+	name = "Engineering Shuttle Bay"
+	dwidth = 3
+	width = 7
+	height = 5
+
+/obj/docking_port/stationary/engineering_outpost/away
+	name = "Engineering Outpost Dock"
+	id = "engineering_away"
 
 /obj/docking_port/mobile/gamma_armory
 	id = "gamma_armory"
@@ -1055,7 +1215,7 @@
 			data["shuttle"] = TRUE	//this should just be boolean, right?
 			var/list/docking_ports = list()
 			data["docking_ports"] = docking_ports
-			var/list/destinations = possibleDestinations2[shuttle_id]
+			var/list/destinations = possibleDestinations2[shuttle_id] || list()
 
 			for(var/obj/docking_port/stationary/S in SSshuttle.stationary_docking_ports)
 				if(!destinations.Find(S.id))
@@ -1084,7 +1244,7 @@
 			return
 
 		var/target_shuttle = params["shuttle"]
-		var/list/valid_options = possibleDestinations2[target_shuttle]
+		var/list/valid_options = possibleDestinations2[target_shuttle] || list()
 		var/destination = params["move"]
 		if(!valid_options.Find(destination))//figure out if this translation works
 			message_admins("[SPAN_BOLDANNOUNCEOOC("EXPLOIT:")] [ADMIN_LOOKUPFLW(usr)] attempted to move [src] to an invalid location! [ADMIN_COORDJMP(src)]")
@@ -1196,8 +1356,6 @@
 	shuttleIds = list("trader")
 	possibleDestinations2 = alist("trader" = list("trader_away", "trader_home"))
 
-//#undef DOCKING_PORT_HIGHLIGHT
-
 /turf/proc/copyTurf(turf/T)
 	if(T.type != type)
 		T.ChangeTurf(type, keep_icon = FALSE)
@@ -1217,3 +1375,5 @@
 		T.setDir(dir)
 	TransferComponents(T)
 	return T
+
+//#undef DOCKING_PORT_HIGHLIGHT

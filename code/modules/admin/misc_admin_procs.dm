@@ -315,6 +315,7 @@ USER_CONTEXT_MENU(update_mob_sprite, R_ADMIN, "\[Admin\] Update Mob Sprite", mob
 		SSblackbox.record_feedback("tally", "admin_verb", 1, "Ghost Drag")
 
 		tomob.ckey = frommob.ckey
+		SEND_SIGNAL(tomob, COMSIG_GHOST_DROP)
 		qdel(frommob)
 
 
@@ -341,6 +342,7 @@ USER_CONTEXT_MENU(update_mob_sprite, R_ADMIN, "\[Admin\] Update Mob Sprite", mob
 		SSblackbox.record_feedback("tally", "admin_verb", 1, "Ghost Drag")
 
 		tomob.ckey = frommob.ckey
+		SEND_SIGNAL(tomob, COMSIG_GHOST_DROP)
 		qdel(frommob)
 
 		return TRUE
@@ -367,6 +369,7 @@ USER_CONTEXT_MENU(update_mob_sprite, R_ADMIN, "\[Admin\] Update Mob Sprite", mob
 
 		ai_character.forceMove(get_turf(tothing))
 		ai_character.view_core()
+		SEND_SIGNAL(ai_character, COMSIG_GHOST_DROP)
 
 		qdel(tothing)
 

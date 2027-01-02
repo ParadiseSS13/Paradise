@@ -25,7 +25,7 @@
 	return ..()
 
 /obj/item/small_delivery/gift/random
-	desc = "PRESENTS!!!! eek!"
+	desc = "PRESENTS!!!! Eek!"
 
 /obj/item/small_delivery/gift/random/Initialize(mapload)
 	scatter_atom()
@@ -90,6 +90,27 @@
 		/obj/item/storage/box/fakesyndiesuit,
 		/obj/item/gun/projectile/shotgun/toy/tommygun,
 		/obj/item/stack/tile/fakespace/loaded,
+		/obj/item/clothing/head/santahat,
+		/obj/item/clothing/neck/scarf/christmas,
+		/obj/item/food/candy/candycane,
+		/obj/item/food/candy/chocolate_orange,
+		/obj/item/food/candy/chocolate_coin,
+		/obj/item/toy/xmas_cracker,
+		/obj/item/clothing/head/festive,
+		/obj/item/melee/candy_sword,
+		/obj/item/decorations/sticky_decorations/flammable/snowman,
+		/obj/item/decorations/sticky_decorations/flammable/christmas_tree,
+		/obj/item/decorations/sticky_decorations/flammable/snowflake,
+		/obj/item/decorations/sticky_decorations/flammable/candy_cane,
+		/obj/item/decorations/sticky_decorations/flammable/mistletoe,
+		/obj/item/decorations/sticky_decorations/flammable/holly,
+		/obj/item/toy/therapy,
+		/obj/item/toy/windup_toolbox,
+		/obj/item/toy/pet_rock,
+		/obj/item/toy/chainsaw,
+		/obj/item/toy/eight_ball,
+		/obj/item/toy/round_tuit,
+		/obj/item/toy/cattoy,
 		)
 
 	wrapped = new gift_type(src)

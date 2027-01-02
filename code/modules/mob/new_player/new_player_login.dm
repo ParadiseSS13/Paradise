@@ -1,4 +1,5 @@
 /mob/new_player/Login()
+	client.end_ghost_zoom()
 	update_Login_details()	//handles setting last_known_ckey, lastKnownIP, and computer_id for use by the ban systems as well as checking for multikeying
 	if(GLOB.join_motd)
 		to_chat(src, "<div class='motd'>[GLOB.join_motd]</div>")
