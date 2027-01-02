@@ -15,6 +15,7 @@
 				QDEL_NULL(DJ.cable)
 
 /mob/living/silicon/pai/updatehealth(reason = "none given")
+	var/old_health = health
 	if(status_flags & GODMODE)
 		health = 100
 		set_stat(CONSCIOUS)
@@ -22,3 +23,5 @@
 		health = 100 - getBruteLoss() - getFireLoss()
 		update_stat("updatehealth([reason])")
 		diag_hud_set_health()
+	if(old_health > health)
+		reset_pixel_shift()

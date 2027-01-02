@@ -23,6 +23,8 @@
 	var/visual_delay = 0
 	var/move_delay		= 1
 	var/moving			= null
+	/// If movement will instead be interpreted as pixel shifting in the direction.
+	var/pixel_shifting	= FALSE
 	var/area			= null
 
 	var/typing = FALSE // Prevents typing window stacking

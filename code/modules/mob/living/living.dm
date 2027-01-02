@@ -417,6 +417,7 @@
 		health = maxHealth
 		set_stat(CONSCIOUS)
 		return
+	var/old_health = health
 	health = maxHealth - getOxyLoss() - getToxLoss() - getFireLoss() - getBruteLoss() - getCloneLoss()
 
 	SEND_SIGNAL(src, COMSIG_LIVING_HEALTH_UPDATE)
@@ -425,6 +426,8 @@
 	med_hud_set_status()
 	update_health_hud()
 	update_stamina_hud()
+	if(old_health > health)
+		reset_pixel_shift()
 
 
 //This proc is used for mobs which are affected by pressure to calculate the amount of pressure that actually
@@ -704,6 +707,9 @@
 			return buckled.Move(newloc, direct)
 		else
 			return 0
+
+	if(pixel_shift_x || pixel_shift_y)
+		reset_pixel_shift()
 
 	var/atom/movable/pullee = pulling
 	if(pullee && get_dist(src, pullee) > 1)

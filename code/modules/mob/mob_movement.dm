@@ -135,6 +135,10 @@
 				else
 					M.stop_pulling()
 
+	if(pixel_shifting)
+		mob.pixel_shift(direct)
+		return // Interupt other movement.
+
 	// We are now going to move
 	var/add_delay = mob.movement_delay()
 
@@ -214,6 +218,27 @@
 #undef CONFUSION_HEAVY_COEFFICIENT
 #undef CONFUSION_MAX
 
+/mob/proc/pixel_shift(direct)
+	var/list/shift = pixel_shift_dir(direct, 1, 1)
+	if(pixel_shift_x + shift["x"] < max_pshift && pixel_shift_x + shift["x"] > -max_pshift)
+		pixel_shift_x += shift["x"]
+		pixel_x += shift["x"]
+	if(pixel_shift_y + shift["y"] < max_pshift && pixel_shift_y + shift["y"] > -max_pshift)
+		pixel_shift_y += shift["y"]
+		pixel_y += shift["y"]
+
+/// Reset the mobs pixel shift, if TRUE is passed it will also reset shift from other sources to 0.
+/mob/proc/reset_pixel_shift(forced = FALSE)
+	if(forced)
+		pixel_x = 0
+		pixel_shift_x = 0
+		pixel_y = 0
+		pixel_shift_y = 0
+		return
+	pixel_x -= pixel_shift_x
+	pixel_shift_x = 0
+	pixel_y -= pixel_shift_y
+	pixel_shift_y = 0
 
 ///Process_Grab()
 ///Called by client/Move()

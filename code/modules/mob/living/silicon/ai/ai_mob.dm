@@ -1814,4 +1814,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	location_blurb.fade_animation_duration = 0.5 SECONDS
 	location_blurb.show_to(client)
 
+/mob/living/silicon/ai/pixel_shift()
+	return // No shifting your core.
+
 #undef TEXT_ANNOUNCEMENT_COOLDOWN

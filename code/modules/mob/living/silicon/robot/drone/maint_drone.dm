@@ -275,8 +275,11 @@
 		health = 35
 		set_stat(CONSCIOUS)
 		return
+	var/old_health = health
 	health = 35 - (getBruteLoss() + getFireLoss() + getOxyLoss())
 	update_stat("updatehealth([reason])")
+	if(old_health > health)
+		reset_pixel_shift()
 
 /mob/living/silicon/robot/drone/death(gibbed)
 	. = ..(gibbed)

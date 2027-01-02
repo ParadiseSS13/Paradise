@@ -10,11 +10,14 @@
 	for(var/obj/item/organ/external/O in bodyparts) /// sums up all the damage of all the limbs
 		total_limb_damage += O.get_damage()
 
+	var/old_health = health
 	health = maxHealth - getOxyLoss() - getToxLoss() - getCloneLoss() - total_limb_damage
 
 	SEND_SIGNAL(src, COMSIG_LIVING_HEALTH_UPDATE)
 	update_stat("updatehealth([reason])")
 	med_hud_set_health()
+	if(old_health > health)
+		reset_pixel_shift()
 
 /mob/living/carbon/human/adjustBrainLoss(amount, updating = TRUE, use_brain_mod = TRUE)
 	if(status_flags & GODMODE)
