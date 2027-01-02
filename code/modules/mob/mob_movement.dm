@@ -81,6 +81,13 @@
 	if(moving)
 		return 0
 
+	if(pixel_shifting)
+		mob.pixel_shift(direct)
+		return // Interupt other movement.
+
+	if(mob.pixel_shift_x || mob.pixel_shift_y) // Reset pixel shift values on movement.
+		mob.reset_pixel_shift()
+
 	var/mob/living/living_mob = null
 	if(isliving(mob))
 		living_mob = mob
@@ -214,6 +221,18 @@
 #undef CONFUSION_HEAVY_COEFFICIENT
 #undef CONFUSION_MAX
 
+/mob/proc/pixel_shift(direct)
+	var/list/shift = pixel_shift_dir(direct, 1, 1)
+	pixel_shift_x = clamp(pixel_x + shift["x"], -max_pshift, max_pshift)
+	pixel_x = clamp(pixel_x + shift["x"], -max_pshift, max_pshift)
+	pixel_shift_y = clamp(pixel_y + shift["y"], -max_pshift, max_pshift)
+	pixel_y = clamp(pixel_y + shift["y"], -max_pshift, max_pshift)
+
+/mob/proc/reset_pixel_shift()
+	pixel_x = clamp(pixel_x - pixel_shift_x, -max_pshift, max_pshift)
+	pixel_shift_x = 0
+	pixel_y = clamp(pixel_y - pixel_shift_y, -max_pshift, max_pshift)
+	pixel_shift_y = 0
 
 ///Process_Grab()
 ///Called by client/Move()

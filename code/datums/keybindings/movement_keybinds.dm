@@ -23,6 +23,19 @@
 	keys = list("A", "West")
 	move_dir = WEST
 
+/datum/keybinding/pixel_shift
+	name = "Pixel Shifting (Prevents Moving When Held)"
+	category = KB_CATEGORY_MOVEMENT
+	keys = list("F")
+
+/datum/keybinding/pixel_shift/down(client/C)
+	. = ..()
+	C.pixel_shifting = TRUE
+
+/datum/keybinding/pixel_shift/up(client/C)
+	. = ..()
+	C.pixel_shifting = FALSE
+
 /datum/keybinding/lock
 	name = "Movement Lock (Prevents Moving When Held)"
 	category = KB_CATEGORY_MOVEMENT

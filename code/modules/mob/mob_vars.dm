@@ -186,6 +186,13 @@
 	/// The direction they last moved
 	var/last_movement_dir
 
+	/// Stored reference for our x shift that is caused by pixel shifting, so we know if it should be reset under certain conditions.
+	var/pixel_shift_x	= 0
+	/// Stored reference for our y shift that is caused by pixel shifting, so we know if it should be reset under certain conditions.
+	var/pixel_shift_y	= 0
+	/// Maximum this mob can pixel shift in any given direction.
+	var/max_pshift		= 16
+
 	var/last_logout = 0
 
 	var/resize = 1 //Badminnery resize
