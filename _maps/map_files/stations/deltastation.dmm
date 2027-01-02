@@ -43643,10 +43643,7 @@
 /obj/machinery/alarm/server/directional/west,
 /turf/simulated/floor/bluegrid{
 	icon_state = "gcircuit";
-	name = "Mainframe Floor";
-	nitrogen = 100;
-	oxygen = 0;
-	temperature = 80
+	name = "Mainframe Floor"
 	},
 /area/station/science/server/coldroom)
 "dzQ" = (
@@ -43851,10 +43848,7 @@
 /obj/effect/landmark/spawner/flock,
 /turf/simulated/floor/bluegrid{
 	icon_state = "gcircuit";
-	name = "Mainframe Floor";
-	nitrogen = 100;
-	oxygen = 0;
-	temperature = 80
+	name = "Mainframe Floor"
 	},
 /area/station/science/server/coldroom)
 "dBe" = (
@@ -43873,10 +43867,7 @@
 /obj/effect/landmark/spawner/flock,
 /turf/simulated/floor/bluegrid{
 	icon_state = "gcircuit";
-	name = "Mainframe Floor";
-	nitrogen = 100;
-	oxygen = 0;
-	temperature = 80
+	name = "Mainframe Floor"
 	},
 /area/station/science/server/coldroom)
 "dBk" = (
@@ -46895,10 +46886,7 @@
 	},
 /turf/simulated/floor/bluegrid{
 	icon_state = "gcircuit";
-	name = "Mainframe Floor";
-	nitrogen = 100;
-	oxygen = 0;
-	temperature = 80
+	name = "Mainframe Floor"
 	},
 /area/station/science/server/coldroom)
 "dVn" = (
@@ -66087,7 +66075,7 @@
 	},
 /obj/effect/spawner/window/reinforced/plasma/grilled,
 /turf/simulated/floor/plating,
-/area/station/science/server)
+/area/station/science/server/coldroom)
 "llm" = (
 /obj/effect/spawner/random/barrier/grille_maybe,
 /obj/structure/cable/extra_insulated{
@@ -85236,7 +85224,7 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor/plasteel/dark,
-/area/station/science/server)
+/area/station/science/server/coldroom)
 "sCK" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -88705,7 +88693,7 @@
 	},
 /obj/effect/spawner/window/reinforced/plasma/grilled,
 /turf/simulated/floor/plating,
-/area/station/science/server)
+/area/station/science/server/coldroom)
 "tSz" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/turf_decal/tiles/neutral/side{
@@ -136280,7 +136268,7 @@ dff
 dff
 dwi
 eQe
-dwi
+mYR
 mYR
 mYR
 wJr

@@ -17562,7 +17562,7 @@
 	dir = 4
 	},
 /obj/machinery/alarm/server/directional/north,
-/turf/simulated/floor/plasteel/dark/telecomms,
+/turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "cbl" = (
 /turf/simulated/floor/engine/co2,
@@ -21967,10 +21967,6 @@
 /obj/item/storage/bible,
 /turf/simulated/floor/plasteel/dark,
 /area/station/service/chapel)
-"cyP" = (
-/obj/effect/spawner/window/reinforced/plasma,
-/turf/simulated/floor/plating,
-/area/station/science/server)
 "cyR" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 5
@@ -21981,7 +21977,7 @@
 /obj/effect/turf_decal/siding{
 	dir = 4
 	},
-/turf/simulated/floor/bluegrid/telecomms/server,
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "cyS" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
@@ -21996,7 +21992,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/turf/simulated/floor/plasteel/dark/telecomms,
+/turf/simulated/floor/plasteel/dark,
 /area/station/science/server/coldroom)
 "cyT" = (
 /obj/item/toy/plushie/shark,
@@ -45809,6 +45805,9 @@
 	},
 /turf/simulated/floor/plasteel/dark,
 /area/station/science/xenobiology)
+"jcL" = (
+/turf/simulated/wall/r_wall,
+/area/station/science/server/coldroom)
 "jcU" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/light{
@@ -57012,7 +57011,7 @@
 	},
 /obj/effect/turf_decal/tiles/department/science,
 /turf/simulated/floor/plasteel/dark,
-/area/station/science/server)
+/area/station/science/server/coldroom)
 "mIh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -68137,7 +68136,7 @@
 	},
 /obj/machinery/ai_node/network_node,
 /obj/effect/landmark/spawner/flock,
-/turf/simulated/floor/bluegrid/telecomms/server,
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "quh" = (
 /obj/structure/table,
@@ -68450,7 +68449,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/bluegrid/telecomms/server,
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "qyM" = (
 /obj/effect/decal/cleanable/dirt,
@@ -88846,7 +88845,7 @@
 	icon_state = "0-8"
 	},
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging,
-/turf/simulated/floor/bluegrid/telecomms/server,
+/turf/simulated/floor/bluegrid,
 /area/station/science/server/coldroom)
 "xcy" = (
 /obj/machinery/door/airlock/public/glass{
@@ -127413,7 +127412,7 @@ cmB
 cmB
 riX
 riX
-fId
+jcL
 fId
 fId
 fId
@@ -127670,7 +127669,7 @@ ipj
 cmB
 qub
 cyR
-cyP
+riX
 hGS
 uhP
 vtI
@@ -128184,7 +128183,7 @@ cte
 cmB
 qyJ
 xcw
-cyP
+riX
 dcs
 spt
 fId
