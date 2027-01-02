@@ -355,7 +355,7 @@
 		/obj/item/bonesetter,
 		/obj/item/bonegel,
 		/obj/item/fix_o_vein,
-		/obj/item/extinguisher/mini/cyborg,
+		/obj/item/extinguisher/mini/foam,
 		/obj/item/reagent_containers/glass/beaker/large/robot,
 		/obj/item/reagent_containers/dropper,
 		/obj/item/reagent_containers/syringe,
@@ -368,7 +368,7 @@
 	)
 	malf_modules = list(/obj/item/gun/syringemalf)
 	special_rechargables = list(
-		/obj/item/extinguisher/mini/cyborg,
+		/obj/item/extinguisher/mini/foam,
 		/obj/item/gun/syringemalf
 	)
 
@@ -450,7 +450,7 @@
 		/obj/item/flash/cyborg,
 		/obj/item/rpd,
 		/obj/item/extinguisher,
-		/obj/item/extinguisher/mini/cyborg, // Give them the option of BOTH extinguishers
+		/obj/item/extinguisher/mini/foam, // Give them the option of BOTH extinguishers
 		/obj/item/weldingtool/largetank/cyborg,
 		/obj/item/screwdriver/cyborg,
 		/obj/item/wrench/cyborg,
@@ -480,7 +480,7 @@
 	emag_modules = list(/obj/item/melee/baton/loaded/borg_stun_arm, /obj/item/restraints/handcuffs/cable/zipties/cyborg, /obj/item/rcd/borg)
 	override_modules = list(/obj/item/gun/energy/emitter/cyborg/proto)
 	malf_modules = list(/obj/item/gun/energy/emitter/cyborg)
-	special_rechargables = list(/obj/item/extinguisher, /obj/item/extinguisher/mini/cyborg, /obj/item/weldingtool/largetank/cyborg, /obj/item/gun/energy/emitter/cyborg)
+	special_rechargables = list(/obj/item/extinguisher, /obj/item/extinguisher/mini/foam, /obj/item/weldingtool/largetank/cyborg, /obj/item/gun/energy/emitter/cyborg)
 
 /obj/item/robot_module/engineering/handle_death(mob/living/silicon/robot/R, gibbed)
 	..()
@@ -532,7 +532,7 @@
 		/obj/item/holosign_creator/janitor,
 		/obj/item/borg/push_broom,
 		/obj/item/melee/flyswatter,
-		/obj/item/extinguisher/mini/cyborg,
+		/obj/item/extinguisher/mini/foam,
 		/obj/item/gripper/janitor,
 	)
 	emag_override_modules = list(/obj/item/reagent_containers/spray/cyborg_lube)
@@ -542,7 +542,7 @@
 		/obj/item/lightreplacer,
 		/obj/item/reagent_containers/spray/cyborg_lube,
 		/obj/item/reagent_containers/spray/cyborg_facid,
-		/obj/item/extinguisher/mini/cyborg
+		/obj/item/extinguisher/mini/foam
 	)
 
 /obj/item/robot_module/janitor/handle_death(mob/living/silicon/robot/R, gibbed)
@@ -668,7 +668,7 @@
 		/obj/item/pickaxe/drill/cyborg,
 		/obj/item/shovel,
 		/obj/item/weldingtool/mini,
-		/obj/item/extinguisher/mini/cyborg,
+		/obj/item/extinguisher/mini/foam,
 		/obj/item/t_scanner/adv_mining_scanner/cyborg,
 		/obj/item/gun/energy/kinetic_accelerator/cyborg,
 		/obj/item/gps/cyborg,
@@ -676,7 +676,7 @@
 	)
 	emag_modules = list(/obj/item/pickaxe/drill/jackhammer)
 	malf_modules = list(/obj/item/gun/energy/kinetic_accelerator/cyborg/malf)
-	special_rechargables = list(/obj/item/extinguisher/mini/cyborg, /obj/item/weldingtool/mini)
+	special_rechargables = list(/obj/item/extinguisher/mini/foam, /obj/item/weldingtool/mini)
 
 /obj/item/robot_module/miner/handle_death(mob/living/silicon/robot/R, gibbed)
 	..()
@@ -847,13 +847,13 @@
 		/obj/item/melee/baton/loaded, // secondary weapon, for things immune to burn, immune to ranged weapons, or for arresting low-grade threats
 		/obj/item/restraints/handcuffs/cable/zipties/cyborg,
 		/obj/item/pickaxe/drill/jackhammer, // for breaking walls to execute flanking moves
-		/obj/item/extinguisher/mini/cyborg, // for friendly fire from their immolator gun.
+		/obj/item/extinguisher/mini/foam, // for friendly fire from their immolator gun.
 		/obj/item/gripper/security,
 	)
 	special_rechargables = list(
 		/obj/item/melee/baton/loaded,
 		/obj/item/gun/energy/immolator/multi/cyborg,
-		/obj/item/extinguisher/mini/cyborg
+		/obj/item/extinguisher/mini/foam
 	)
 
 // Destroyer security module.

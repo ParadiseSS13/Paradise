@@ -1,6 +1,6 @@
 /obj/item/extinguisher
 	name = "fire extinguisher"
-	desc = "A traditional red fire extinguisher."
+	desc = "A traditional red fire extinguisher. It comes pre-filled with water, not suitable for use on electical fires or greys."
 	icon_state = "fire_extinguisher0"
 	base_icon_state = "fire_extinguisher"
 	inhand_icon_state = "fire_extinguisher"
@@ -49,7 +49,7 @@
 
 /obj/item/extinguisher/atmospherics
 	name = "atmospheric fire extinguisher"
-	desc = "An extinguisher coated in yellow paint that is pre-filled with firefighting foam."
+	desc = "An extinguisher coated in yellow paint. It comes pre-filled with firefighting foam, suitable for use on electrical fires and greys."
 	icon_state = "atmoFE0"
 	base_icon_state = "atmoFE"
 	inhand_icon_state = "atmoFE"
@@ -71,7 +71,7 @@
 
 /obj/item/extinguisher/mini
 	name = "pocket fire extinguisher"
-	desc = "A light and compact fibreglass-framed model fire extinguisher."
+	desc = "A light and compact fibreglass-framed model fire extinguisher. It comes pre-filled with water, not suitable for use on electical fires or greys."
 	icon_state = "miniFE0"
 	base_icon_state = "miniFE"
 	inhand_icon_state = "miniFE"
@@ -87,9 +87,8 @@
 /obj/item/extinguisher/mini/empty
 	prefilled = FALSE
 
-/obj/item/extinguisher/mini/cyborg
-	name = "integrated fire extinguisher"
-	desc = "A miniature fire extinguisher designed to store firefighting foam."
+/obj/item/extinguisher/mini/foam
+	desc = "A light and compact fibreglass-framed model fire extinguisher. This one comes pre-filled with firefighting foam, suitable for use on electrical fires and greys."
 	icon_state = "cyborgFE0"
 	base_icon_state = "cyborgFE"
 	reagent_id = "firefighting_foam"
