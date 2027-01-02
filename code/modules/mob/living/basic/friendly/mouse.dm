@@ -114,10 +114,6 @@
 
 /// Biting into a cable will cause a mouse to get shocked and die if applicable. Or do nothing if they're lucky.
 /mob/living/basic/mouse/proc/try_bite_cable(obj/structure/cable/cable)
-	// If I left this in during the review process, scream at me
-	if(world.time > 0)
-		return
-
 	if(!prob(cable_zap_prob))
 		return
 	var/turf/simulated/floor/F = get_turf(cable)
