@@ -1613,9 +1613,7 @@
 /obj/machinery/door/airlock/public/glass{
 	name = "Cabin"
 	},
-/turf/simulated/floor/plasteel{
-	icon_state = "wood"
-	},
+/turf/simulated/floor/wood,
 /area/ruin/space/engiestation)
 "fq" = (
 /obj/structure/closet/secure_closet/engineering_personal,
