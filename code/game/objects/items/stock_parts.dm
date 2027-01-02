@@ -13,13 +13,13 @@
 		/obj/item/reagent_containers/glass/beaker/large,
 		/obj/item/reagent_containers/glass/beaker/bluespace
 		)
-	storage_slots = 50
+	storage_slots = 60
 	use_to_pickup = TRUE
 	allow_quick_gather = TRUE
 	allow_quick_empty = TRUE
 	display_contents_with_number = TRUE
 	max_w_class = WEIGHT_CLASS_NORMAL
-	max_combined_w_class = 100
+	max_combined_w_class = 120
 	usesound = 'sound/items/rped.ogg'
 	origin_tech = "engineering=1"
 	materials = list(MAT_METAL = 10000, MAT_GLASS = 5000)
