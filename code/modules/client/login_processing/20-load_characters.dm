@@ -43,6 +43,7 @@
 		med_record,
 		sec_record,
 		gen_record,
+		exp_record,
 		disabilities,
 		player_alt_titles,
 		organ_data,

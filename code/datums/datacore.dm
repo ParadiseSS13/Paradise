@@ -186,6 +186,10 @@ GLOBAL_VAR_INIT(record_id_num, 1001)
 			G.fields["notes"] = H.gen_record
 		else
 			G.fields["notes"] = "No notes found."
+		if(H.exp_record && !jobban_isbanned(H, ROLEBAN_RECORDS))
+			G.fields["exploitable"] = H.exp_record
+		else
+			G.fields["exploitable"] = "No exploitable information found."
 		G.fields["nt_relation"] = H?.client?.prefs?.active_character?.nanotrasen_relation || "Unknown relation."
 		general += G
 

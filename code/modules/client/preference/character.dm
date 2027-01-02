@@ -76,6 +76,7 @@
 	var/med_record = ""
 	var/sec_record = ""
 	var/gen_record = ""
+	var/exp_record = ""
 	var/disabilities = 0
 
 	var/nanotrasen_relation = "Neutral"
@@ -210,6 +211,7 @@
 					med_record=:med_record,
 					sec_record=:sec_record,
 					gen_record=:gen_record,
+					exp_record=:exp_record,
 					player_alt_titles=:playertitlelist,
 					disabilities=:disabilities,
 					organ_data=:organ_list,
@@ -279,6 +281,7 @@
 						"med_record" = med_record,
 						"sec_record" = sec_record,
 						"gen_record" = gen_record,
+						"exp_record" = exp_record,
 						"playertitlelist" = (playertitlelist ? playertitlelist : ""), // This it intentnional. It wont work without it!
 						"disabilities" = disabilities,
 						"organ_list" = (organ_list ? organ_list : ""),
@@ -341,6 +344,7 @@
 			med_record,
 			sec_record,
 			gen_record,
+			exp_record,
 			player_alt_titles,
 			disabilities, organ_data, rlimb_data, nanotrasen_relation, physique, height, speciesprefs,
 			socks, body_accessory, gear, autohiss,
@@ -368,6 +372,7 @@
 			:med_record,
 			:sec_record,
 			:gen_record,
+			:exp_record,
 			:playertitlelist,
 			:disabilities, :organ_list, :rlimb_list, :nanotrasen_relation, :physique, :height, :speciesprefs,
 			:socks, :body_accessory, :gearlist, :autohiss_mode,
@@ -416,6 +421,7 @@
 		"med_record" = med_record,
 		"sec_record" = sec_record,
 		"gen_record" = gen_record,
+		"exp_record" = exp_record,
 		"playertitlelist" = (playertitlelist ? playertitlelist : ""), // This it intentional. It wont work without it!
 		"disabilities" = disabilities,
 		"organ_list" = (organ_list ? organ_list : ""),
@@ -502,6 +508,7 @@
 	med_record = query.item[37]
 	sec_record = query.item[38]
 	gen_record = query.item[39]
+	exp_record = query.item[40]
 	// Apparently, the preceding vars weren't always encoded properly...
 	if(findtext(flavor_text, "<")) // ... so let's clumsily check for tags!
 		flavor_text = html_encode(flavor_text)
@@ -511,12 +518,14 @@
 		sec_record = html_encode(sec_record)
 	if(findtext(gen_record, "<"))
 		gen_record = html_encode(gen_record)
-	disabilities = text2num(query.item[40])
-	player_alt_titles = params2list(query.item[41])
-	organ_data = params2list(query.item[42])
-	rlimb_data = params2list(query.item[43])
-	nanotrasen_relation = query.item[44]
-	speciesprefs = text2num(query.item[45])
+	if(findtext(exp_record, "<"))
+		exp_record = html_encode(exp_record)
+	disabilities = text2num(query.item[41])
+	player_alt_titles = params2list(query.item[42])
+	organ_data = params2list(query.item[43])
+	rlimb_data = params2list(query.item[44])
+	nanotrasen_relation = query.item[45]
+	speciesprefs = text2num(query.item[46])
 
 	//socks
 	socks = query.item[46]
@@ -1189,9 +1198,16 @@
 	HTML += "<br><a href=\"byond://?_src_=prefs;preference=records;task=sec_record\">Security Records</a><br>"
 
 	if(length(sec_record) <= 40)
-		HTML += "[sec_record]<br>"
+		HTML += "[sec_record]"
 	else
-		HTML += "[copytext_char(sec_record, 1, 37)]...<br>"
+		HTML += "[copytext_char(sec_record, 1, 37)]..."
+
+	HTML += "<br><a href=\"byond://?_src_=prefs;preference=records;task=exp_record\">Exploitable Records</a><br>"
+
+	if(length(exp_record) <= 40)
+		HTML += "[exp_record]<br>"
+	else
+		HTML += "[copytext_char(exp_record, 1, 37)]...<br>"
 
 	HTML += "<a href=\"byond://?_src_=prefs;preference=records;records=-1\">\[Done\]</a>"
 	HTML += "</center></tt>"
@@ -1431,6 +1447,7 @@
 	character.med_record = med_record
 	character.sec_record = sec_record
 	character.gen_record = gen_record
+	character.exp_record = exp_record
 
 	character.change_blooper_data(blooper_id, blooper_speed, blooper_pitch, blooper_pitch_range)
 

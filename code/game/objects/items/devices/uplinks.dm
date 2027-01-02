@@ -229,6 +229,10 @@ GLOBAL_LIST_EMPTY(world_uplinks)
 	data["cart_price"] = calculate_cart_tc()
 	data["lucky_numbers"] = lucky_numbers
 	if(selected_record && GLOB.data_core.general.Find(selected_record))
+		var/exploitable = selected_record.fields["exploitable"]
+		if(!exploitable)
+			exploitable = "No exploitable information found."
+
 		data["selected_record"] = list(
 				"name" = html_encode(selected_record.fields["name"]),
 				"sex" = html_encode(selected_record.fields["sex"]),
@@ -237,6 +241,7 @@ GLOBAL_LIST_EMPTY(world_uplinks)
 				"rank" = html_encode(selected_record.fields["rank"]),
 				"nt_relation" = html_encode(selected_record.fields["nt_relation"]),
 				"fingerprint" = html_encode(selected_record.fields["fingerprint"]),
+				"exploitable" = html_encode(exploitable),
 				"has_photos" = (selected_record.fields["photo-south"] || selected_record.fields["photo-west"]) ? TRUE : FALSE,
 				"photos" = list(selected_record.fields["photo-south"], selected_record.fields["photo-west"])
 			)

@@ -18,6 +18,7 @@ type DatacoreRecord = {
   sex: string;
   species: string;
   nt_relation: string;
+  exploitable: string;
 };
 
 type UplinkData = {
@@ -456,7 +457,7 @@ const ExploitableInfoPage = (_properties) => {
       <Stack.Item grow>
         <Section fill scrollable title={selected_record.name}>
           <Stack>
-            <Stack.Item>
+            <Stack.Item style={{ minWidth: 0 }}>
               <LabeledList>
                 <LabeledList.Item label="Age">{selected_record.age}</LabeledList.Item>
                 <LabeledList.Item label="Fingerprint">{selected_record.fingerprint}</LabeledList.Item>
@@ -465,6 +466,10 @@ const ExploitableInfoPage = (_properties) => {
                 <LabeledList.Item label="Species">{selected_record.species}</LabeledList.Item>
                 <LabeledList.Item label="NT Relation">{selected_record.nt_relation}</LabeledList.Item>
               </LabeledList>
+              <Box mt={2} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxWidth: '100ch' }}>
+                <Box color="label">Exploitable:&nbsp;</Box>
+                {decodeHtmlEntities(selected_record.exploitable || 'No exploitable information found.')}
+              </Box>
             </Stack.Item>
             {!!selected_record.has_photos &&
               selected_record.photos.map((p, i) => (
