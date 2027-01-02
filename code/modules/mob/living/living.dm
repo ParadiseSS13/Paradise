@@ -705,6 +705,9 @@
 		else
 			return 0
 
+	if(pixel_shift_x || pixel_shift_y)
+		reset_pixel_shift()
+
 	var/atom/movable/pullee = pulling
 	if(pullee && get_dist(src, pullee) > 1)
 		stop_pulling()
