@@ -5,10 +5,10 @@
   "type": "module",
   "dependencies": {
     "@rspack/core": "^1.5.8",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "source-map": "^0.7.6",
     "stacktrace-parser": "^0.1.11",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/ws": "^8.18.2"
