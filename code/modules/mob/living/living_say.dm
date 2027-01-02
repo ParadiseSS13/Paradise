@@ -282,7 +282,7 @@ GLOBAL_LIST_EMPTY(channel_to_radio_key)
 				continue
 
 			if(isobserver(M))
-				if(M.get_preference(PREFTOGGLE_CHAT_GHOSTEARS) && client) // The client check is so that ghosts don't have to listen to mice.
+				if(M.get_preference(TOGGLES_1, PREFTOGGLE_CHAT_GHOSTEARS) && client) // The client check is so that ghosts don't have to listen to mice.
 					listening |= M
 					continue
 
@@ -448,7 +448,7 @@ GLOBAL_LIST_EMPTY(channel_to_radio_key)
 			continue
 
 		if(isobserver(M))
-			if(M.get_preference(PREFTOGGLE_CHAT_GHOSTEARS)) // The client check is so that ghosts don't have to listen to mice.
+			if(M.get_preference(TOGGLES_1, PREFTOGGLE_CHAT_GHOSTEARS)) // The client check is so that ghosts don't have to listen to mice.
 				listening |= M
 				continue
 
