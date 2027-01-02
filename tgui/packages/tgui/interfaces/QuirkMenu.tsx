@@ -160,17 +160,13 @@ export const QuirkMenu = () => {
           <Stack.Item grow basis={500}>
             <Section title="Available Quirks" fill scrollable>
               <Stack vertical>
-                {renderList(
-                  data.all_quirks.filter((q) => q.cost < 0),
-                  'Negative Quirks (Add Points)',
-                  'green',
-                  'minus-circle'
-                )}
-                {renderList(
-                  data.all_quirks.filter((q) => q.cost > 0),
-                  'Positive Quirks (Cost Points)',
-                  'bad',
-                  'plus-circle'
+                {QUIRK_CATEGORIES.map(({ cost, label, color, icon }) =>
+                  renderList(
+                    data.all_quirks.filter((q) => Math.sign(q.cost) === cost),
+                    label,
+                    color,
+                    icon
+                  )
                 )}
               </Stack>
             </Section>
